@@ -16,7 +16,7 @@ Numbers below are read from the committed result files when this summary was gen
 
 ## Secondary / robustness
 - Tuned elastic net (all candidates) vs direct: ERA -1.70% [-2.54, -0.81] (Holm/BH p 0.003); WHIP -1.42% [-2.25, -0.54] (Holm/BH p 0.004); HR -0.03% [-0.72, +0.72] (Holm/BH p 0.984); SB -0.62% [-1.68, +0.24] (Holm/BH p 0.276).
-- Hybrid vs direct: HR +0.49% [+0.20, +0.78] (Holm/BH p 0.003); others no detectable difference.
+- Hybrid vs direct: SB -0.11% [-0.19, -0.03] (BH p 0.013, negligible); HR +0.49% [+0.20, +0.78] (BH p 0.003, worse); ERA and WHIP no detectable difference.
 - 2026 retrospective (exploratory, no p-values): HR -0.22% [-3.13, +2.72]; SB -0.19% [-1.34, +1.05]; ERA -2.16% [-5.45, +1.40]; WHIP -0.25% [-3.41, +3.26].
 - Post hoc (labelled): process-only HR model still beats baseline; clipping negative count forecasts changes nothing.
 

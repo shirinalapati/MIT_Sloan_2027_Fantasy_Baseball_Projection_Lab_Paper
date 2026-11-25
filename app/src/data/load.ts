@@ -1,11 +1,12 @@
 /**
  * Runtime data access: each JSON file is fetched once from /data/*.json and cached.
  * Pages request only the files they need, so heavy files (evaluations, fantasy, casebook,
- * model comparisons) load lazily. Data were validated at build time (scripts/validate-data.ts).
+ * model comparisons, direct_targets) load lazily. Data were validated at build time (scripts/validate-data.ts).
  */
 import { useEffect, useState } from 'react';
 import type {
   Casebook,
+  DirectTargets,
   Evaluation,
   Fantasy,
   Flagship,
@@ -25,6 +26,8 @@ export interface DataFiles {
   flagships: Flagship[];
   casebook: Casebook;
   fantasy: Fantasy;
+  /** Question 2: direct fantasy-target results (HR, SB, ERA, WHIP). Fetched only by pages that show them. */
+  direct_targets: DirectTargets;
 }
 export type DataName = keyof DataFiles;
 

@@ -1,19 +1,25 @@
 import { useData } from '../data/load';
-import type { Flagship } from '../data/schemas';
+import type { DirectTargets, Flagship, Metric, Target } from '../data/schemas';
 import { hrefFor } from '../router';
 import { Callout, Gate, PageHead } from '../components/Page';
 import { ForestPlot, type ForestRow } from '../components/charts/ForestPlot';
 import { parseCiString } from '../data/validate';
-import { fmtCI, fmtP, fmtPct } from '../lib/format';
+import { digitsFor, fmtCI, fmtP, fmtPct, fmtUnits } from '../lib/format';
 import { FlaskIcon, InfoIcon } from '../components/Icons';
 import { ResultMeta } from '../components/ResultMeta';
 import { SOURCE_FILES } from '../data/constants';
+import { countPhrase, directShort, findDirectComparison, listPhrase, numberWord, primaryComparison, summarizeDirect } from '../lib/direct';
 
 const TOOLS = [
   {
     path: '/explorer',
     title: 'Metric → Target Explorer',
     text: 'Pick a metric and a target. See the verdict, why it was assigned, the fold-by-fold evidence, and how the same metric fared for other targets.',
+  },
+  {
+    path: '/targets',
+    title: 'Direct Fantasy Forecasts (Question 2)',
+    text: 'HR, SB, ERA and WHIP forecast directly: direct admission vs category history vs the two-stage bridge, with 2026 shown separately as exploratory.',
   },
   {
     path: '/fantasy',
@@ -66,10 +72,11 @@ function flagshipRows(flagships: Flagship[]): ForestRow[] {
         hollow: d.hollow,
         valueText: fmtPct(ci.est),
         valueSub: fmtCI(ci.lo, ci.hi),
-        tableExtra: {
-          holm: fmtP(f['Holm-adjusted p (H1–H6)']),
-          bh: fmtP(f['BH q (all 208)']),
-        },
+        // The p-values belong to the pooled contrast; the nested and 2026 rows (2026 is exploratory) carry none.
+        tableExtra:
+          d.col === '2019–25 pooled, % [cluster CI]'
+            ? { holm: fmtP(f['Holm-adjusted p (H1–H6)']), bh: fmtP(f['BH q (all 208)']) }
+            : { holm: '—', bh: '—' },
       });
     }
   }
@@ -83,6 +90,7 @@ export default function Home() {
       <PageHead eyebrow="Paper ID 18 · MIT Sloan Sports Analytics Conference 2027 · Baseball track" title="Fantasy Projection Lab">
         <p className="lede">Which public baseball metrics improve next-season forecasts, and does that reach your fantasy categories?</p>
       </PageHead>
+      <TwoQuestions />
       <Gate state={state} what="study overview">
         {({ meta, targets, metrics, flagships }) => {
           const nEval = targets.reduce((s, t) => s + t.n_candidates, 0);
@@ -92,7 +100,7 @@ export default function Home() {
           const wo = sprintWoba ? parseCiString(sprintWoba['2019–25 pooled, % [cluster CI]']) : null;
           return (
             <>
-              <section className="section" style={{ marginTop: 8 }} aria-labelledby="asks">
+              <section className="section" aria-labelledby="asks">
                 <h2 id="asks">What the study asks</h2>
                 <div className="prose">
                   <p style={{ fontSize: '1.12rem', fontWeight: 600 }}>
@@ -215,5 +223,131 @@ export default function Home() {
         }}
       </Gate>
     </>
+  );
+}
+
+// ------------------------------------------------------------------------- two-question entrance
+function TwoQuestions() {
+  const state = useData('targets', 'metrics', 'direct_targets');
+  const ready = state.status === 'ready' ? state.data : null;
+  const q1 = ready ? q1Counts(ready.targets, ready.metrics) : null;
+  const dt = ready?.direct_targets;
+  return (
+    <section className="section" style={{ marginTop: 4 }} aria-labelledby="two-questions">
+      <h2 id="two-questions">Two questions</h2>
+      <div className="two-q">
+        <article className="card two-q-card" aria-labelledby="q1-title">
+          <p className="two-q-kicker">Question 1 · underlying performance</p>
+          <h3 id="q1-title">Which metrics help predict underlying baseball performance?</h3>
+          <p>
+            {q1
+              ? `${q1.metrics} public metrics, tested one target at a time against a history baseline for ${numberWord(q1.targets)} next-season performance targets (${q1.shorts}): ${q1.evaluations} metric × target evaluations.`
+              : 'Public metrics tested one target at a time against a history baseline for the next-season performance targets.'}
+          </p>
+          <div className="two-q-links">
+            <a className="btn primary" href={hrefFor('/explorer')}>
+              Open the Metric Explorer
+            </a>
+            <a className="btn" href={hrefFor('/models')}>
+              Model Comparison
+            </a>
+          </div>
+        </article>
+        <article className="card two-q-card" aria-labelledby="q2-title">
+          <p className="two-q-kicker">Question 2 · what fantasy leagues score · new</p>
+          <h3 id="q2-title">Which metrics help predict what fantasy leagues actually score?</h3>
+          <p>
+            {dt
+              ? `The same admission procedure applied directly to ${listPhrase(dt.targets.map(directShort))}, against a category-history baseline and a two-stage bridge: ${dt.meta.n_new_evaluations} new evaluations, counted separately. Registered before fitting; retrospective.`
+              : 'The same admission procedure applied directly to fantasy categories, against a category-history baseline and a two-stage bridge.'}
+          </p>
+          <div className="two-q-links">
+            <a className="btn primary" href={hrefFor('/targets')}>
+              Open Fantasy Targets
+            </a>
+          </div>
+        </article>
+      </div>
+      {dt && q1 ? <ThirtySeconds dt={dt} q1Targets={q1.targets} /> : null}
+    </section>
+  );
+}
+
+function q1Counts(targets: Target[], metrics: Metric[]) {
+  return {
+    targets: targets.length,
+    metrics: metrics.length,
+    evaluations: targets.reduce((s, t) => s + t.n_candidates, 0),
+    shorts: listPhrase(targets.map((t) => t.short)),
+  };
+}
+
+function ThirtySeconds({ dt, q1Targets }: { dt: DirectTargets; q1Targets: number }) {
+  const s = summarizeDirect(dt);
+  const n = dt.targets.length;
+  const gains = [...s.cVsA.better]
+    .map((t) => ({ t, r: primaryComparison(dt, t.id, 'C vs A') }))
+    .filter((x) => !!x.r)
+    .sort((a, b) => (a.r?.delta_pct ?? 0) - (b.r?.delta_pct ?? 0))
+    .map((x) => `${directShort(x.t)} ${fmtPct(x.r?.delta_pct)}`);
+  const inc2026 = s.r2026.filter((r) => r.ci_low_pct <= 0 && r.ci_high_pct >= 0).length;
+  const pitchers = dt.decision.summary.filter((r) => r.group === 'pitcher');
+  const hitters = dt.decision.summary.filter((r) => r.group === 'hitter');
+  const pitchersBetter = pitchers.length > 0 && pitchers.every((r) => r.t_low > 0 && r.seasons_worse === 0);
+  const hittersNull = hitters.length > 0 && hitters.every((r) => r.t_low <= 0 && r.t_high >= 0);
+  const enet = s.enetVsC.better.map(directShort);
+  const smallest = s.cVsA.better
+    .map((t) => ({ t, r: findDirectComparison(dt, t.id, 'C vs A') }))
+    .sort((a, b) => Math.abs(a.r?.delta_pct ?? 0) - Math.abs(b.r?.delta_pct ?? 0))[0];
+  return (
+    <div className="card" style={{ marginTop: 16 }} aria-labelledby="thirty-title">
+      <h3 id="thirty-title" style={{ margin: 0 }}>
+        The 30-second version
+      </h3>
+      <div className="thirty-sec">
+        <div>
+          <h3>What was asked</h3>
+          <p>
+            Does adding a public metric to a strong, history-aware baseline make next-season forecasts more accurate on seasons the model has not
+            seen? First for {numberWord(q1Targets)} performance targets, then directly for {numberWord(n)} fantasy categories.
+          </p>
+        </div>
+        <div>
+          <h3>What surprised</h3>
+          <p>
+            Going direct beat each category&apos;s own history for {countPhrase(s.cVsA.better.length, n)}
+            {gains.length ? ` (${listPhrase(gains)})` : ''}
+            {smallest?.r
+              ? `, but the ${directShort(smallest.t)} gain is only ${fmtUnits(Math.abs(smallest.r.delta_rmse), digitsFor([smallest.r.delta_rmse]))} ${smallest.t.unit} of RMSE`
+              : ''}
+            . It was no better than feeding in the
+            original performance forecast for {listPhrase(s.cVsB.tie.map(directShort)) || 'any category'}
+            {enet.length ? `, and a tuned elastic net on all candidates beat direct selection for ${listPhrase(enet)}` : ''}.
+          </p>
+        </div>
+        <div>
+          <h3>What is and isn&apos;t proven</h3>
+          <ul className="tight-list">
+            <li>Retrospective evidence only: registered before fitting, but on seasons already studied.</li>
+            <li>
+              {s.all2026IncludeZero
+                ? `2026 did not confirm: all ${s.r2026.length} primary 2026 intervals include zero.`
+                : `2026 confirmed only in part: ${inc2026} of ${s.r2026.length} primary 2026 intervals include zero.`}
+            </li>
+            {pitchersBetter || hittersNull ? (
+              <li>
+                Illustrative picks: {pitchersBetter ? 'better pitcher forecasts picked pitchers who saved more runs every season' : ''}
+                {pitchersBetter && hittersNull ? '; ' : ''}
+                {hittersNull ? 'hitter selections did not improve' : ''}.
+              </li>
+            ) : null}
+            <li>No 2027 forecasts are published.</li>
+          </ul>
+        </div>
+      </div>
+      <p className="muted small" style={{ marginTop: 12, marginBottom: 0 }}>
+        <a href={hrefFor('/targets')}>Question 2 evidence</a> · <a href={hrefFor('/methods')}>Methods, tiers and sources</a>
+      </p>
+    </div>
   );
 }

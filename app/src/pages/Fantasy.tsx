@@ -10,11 +10,11 @@ import {
   type Target,
 } from '../data/schemas';
 import { SOURCE_FILES } from '../data/constants';
-import { setParams, useRoute } from '../router';
+import { hrefFor, setParams, useRoute } from '../router';
 import { Callout, Gate, PageHead, Tile } from '../components/Page';
 import { Segmented } from '../components/Segmented';
 import { FantasyVerdictBadge } from '../components/Badges';
-import { FlaskIcon } from '../components/Icons';
+import { FlaskIcon, InfoIcon } from '../components/Icons';
 import { ResultMeta } from '../components/ResultMeta';
 import { ForestPlot, type ForestRow } from '../components/charts/ForestPlot';
 import { FantasyMatrix } from '../components/charts/FantasyMatrix';
@@ -39,6 +39,7 @@ import {
   outcomeLabel,
 } from '../lib/labels';
 import { compare2026, fantasyResultSentence } from '../lib/wording';
+import { numberWord } from '../lib/direct';
 import { digitsFor, fmt, fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtSigned, fmtUnits } from '../lib/format';
 
 const POOLED = '2021-2025 pooled (primary)' as const;
@@ -86,6 +87,14 @@ function FantasyBody({ meta, targets, metrics, fantasy }: { meta: Meta; targets:
 
   return (
     <>
+      <Callout kind="info" icon={<InfoIcon />} title="A separate, earlier analysis">
+        <p>
+          This page is the exploratory bridge: forecasts of the {numberWord(targets.length)} performance targets fed into fantasy-category models. Question 2
+          forecasts fantasy categories directly (HR, SB, ERA and WHIP) under its own protocol, registered before fitting, and compares direct
+          admission with this kind of bridge on identical players. The two analyses are reported separately.{' '}
+          <a href={hrefFor('/targets')}>Open Fantasy Targets (Question 2)</a>.
+        </p>
+      </Callout>
       <Callout kind="caution" title={`Evidence tier: ${meta.evidence_tiers.exploratory_fantasy}`}>
         <p>
           Protocol: {fantasy.protocol}. The 2021–2025 seasons were already analysed in the original study and 2026 had been inspected for the six
@@ -260,6 +269,8 @@ function PooledCard({
   const ctx = { forecast: forecastLabel, outcome: oLong.charAt(0).toLowerCase() + oLong.slice(1) };
   const digits = digitsFor([r.rmse_base, r.rmse_aug, r.delta_rmse]);
   const byYear = fantasyByYearFor(fantasy.by_year, r);
+  // 2026 rows are exploratory: they never show a p-value, raw or adjusted.
+  const exploratory = r.sample === S2026;
   const l1 = level1For(fantasy.level1, r.target, r.outcome);
   const showL1 = (r.kind === 'target_forecast_added' || r.kind === 'admitted_vs_history_target_forecast') && !!l1;
 
@@ -334,7 +345,11 @@ function PooledCard({
           value={r.season_block_ci_low_pct === null ? '—' : fmtCI(r.season_block_ci_low_pct, r.season_block_ci_high_pct)}
           sub="resamples the 5 seasons; coarse"
         />
-        <Tile label="Adjusted p" value={fmtP(r.p_adjusted)} sub={r.adjustment ?? 'no adjustment'} />
+        {exploratory ? (
+          <Tile label="p-value" value="none" sub="exploratory season: intervals only" />
+        ) : (
+          <Tile label="Adjusted p" value={fmtP(r.p_adjusted)} sub={r.adjustment ?? 'no adjustment'} />
+        )}
         <Tile label="Seasons improved" value={`${r.years_improved} of ${r.n_years}`} sub="2021–2025" />
         <Tile label="Rows / players" value={fmtInt(r.n_rows)} sub={`${fmtInt(r.n_players)} players`} />
       </div>
@@ -361,7 +376,8 @@ function PooledCard({
           </div>
           <p>{fantasyResultSentence(r2026, ctx)}</p>
           <p className="muted small">
-            {compare2026(r, r2026)} n = {fmtInt(r2026.n_rows)} player-seasons; no multiplicity adjustment is applied to 2026 rows.
+            {compare2026(r, r2026)} n = {fmtInt(r2026.n_rows)} player-seasons. 2026 rows are exploratory: intervals only, with no p-values (raw or
+            adjusted) and no multiplicity adjustment.
           </p>
         </div>
       ) : null}
@@ -383,8 +399,9 @@ function PooledCard({
             ]}
           />
           <p className="muted small" style={{ marginTop: 8 }}>
-            Errors in {r.units}. Two-sided bootstrap p = {fmtP(r.p_two_sided)} before adjustment. Negative ΔRMSE means the augmented model was
-            more accurate.
+            Errors in {r.units}.{' '}
+            {exploratory ? 'Exploratory season: no p-value is reported.' : `Two-sided bootstrap p = ${fmtP(r.p_two_sided)} before adjustment.`} Negative
+            ΔRMSE means the augmented model was more accurate.
           </p>
         </div>
         <div>

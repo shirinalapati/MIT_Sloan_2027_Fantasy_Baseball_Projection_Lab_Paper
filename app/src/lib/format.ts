@@ -75,3 +75,21 @@ export function digitsFor(values: number[]): number {
   if (m < 10) return 3;
   return 2;
 }
+
+/** Ordinal for a percentile or rank: 1 → "1st", 22 → "22nd", 100 → "100th" (rounded to a whole number). */
+export function fmtOrdinal(x: number | null | undefined): string {
+  if (x === null || x === undefined || !Number.isFinite(x)) return '—';
+  const n = Math.round(x);
+  const mod100 = Math.abs(n) % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (Math.abs(n) % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}

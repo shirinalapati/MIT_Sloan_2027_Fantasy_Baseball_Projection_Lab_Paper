@@ -22,6 +22,7 @@ import {
   type CaseFilter,
 } from '../lib/casebook';
 import { fmt, fmtCI, fmtInt, fmtPct, fmtShare, fmtSigned } from '../lib/format';
+import { DirectCasesSection } from './CasebookDirect';
 
 const DEFAULT_CONTRAST = 'pitching_fip:stuff_plus';
 
@@ -46,6 +47,14 @@ export default function CasebookPage() {
           Forecasts are the study&apos;s own out-of-time forecasts; observed values are public season statistics.
         </p>
       </PageHead>
+      <DirectCasesSection />
+      <div className="section">
+        <h2 id="q1-cases-title">Performance-target cases (Question 1)</h2>
+        <p className="section-intro">
+          The original casebook: what adding one metric did to individual forecasts of the performance targets, including the cases where it made
+          them worse.
+        </p>
+      </div>
       <Gate state={state} what="the casebook">
         {(d) => <CasebookBody {...d} />}
       </Gate>

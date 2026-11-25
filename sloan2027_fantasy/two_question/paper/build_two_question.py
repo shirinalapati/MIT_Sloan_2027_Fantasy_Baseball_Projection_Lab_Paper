@@ -580,8 +580,9 @@ def build(blind: bool) -> TQBuilder:
         f"Only the lightly regularized all-candidate ridge model lost badly (for WHIP {cp('whip', 'KS_ridge vs C', '8.3', nd=1)}), the same pattern as for the original "
         "targets (Section 7.3). The value of admission is therefore a short, auditable list of metrics with recorded reasons, not superior accuracy.")
     b.para(
-        f"**The two routes did not complement each other.** The hybrid never beat direct admission and was slightly worse for home runs ({cp('hr', 'D vs C', '8.3', nd=2)}). "
-        "Once the admitted metrics are in the model, the bridge forecast carries no further information.")
+        f"**The two routes barely complement each other.** The hybrid beat direct admission only for steals, by a negligible "
+        f"{cp('sb', 'D vs C', '8.3', nd=2)}, was worse for home runs ({cp('hr', 'D vs C', '8.3', nd=2)}), and was indistinguishable for ERA and WHIP. "
+        "Once the admitted metrics are in the model, the bridge forecast adds almost nothing.")
 
     b.h2("8.4 Robustness, the 2026 season and post hoc checks")
     b.bullets([
@@ -806,10 +807,12 @@ def build(blind: bool) -> TQBuilder:
     b.unnumbered("Appendix F. Direct-target protocol details, eligibility and full comparisons")
     el = Q.elig.groupby(["target", "status"]).size().unstack(fill_value=0)
     lab = {"evaluated": "Evaluated", "excluded_baseline_member": "Baseline member", "excluded_target_alias": "Target history alias",
-           "excluded_context_role": "Context role (not evaluated)", "excluded_family_screen": "Family screen", "excluded_infeasible": "Not evaluable (empty column)"}
+           "excluded_context_role": "Context role (not evaluated)", "excluded_family_screen": "Family screen", "excluded_infeasible": "Not evaluable (empty column)",
+           "excluded_catalog_scope": "Outside the target's candidate catalog"}
     t19 = pd.DataFrame([[lab[s]] + [Q.logv(str(int(el.loc[t].get(s, 0))), Q.F_ELIG, "Table 19", f"elig:{t}:{s}") for t in Q.TARGETS] for s in lab],
                        columns=["Status", "HR", "SB", "ERA", "WHIP"])
-    b.table(t19, "Candidate eligibility for the direct targets (programmatic rules, protocol §6). Each catalog metric of the relevant player type appears once per target.",
+    b.table(t19, "Candidate eligibility for the direct targets (programmatic rules, protocol §6). Every metric in the original study's catalogs for the relevant "
+            "player type appears once per target; metrics from catalogs outside a target's candidate pool are listed as out of scope.",
             widths=[2.5, 0.9, 0.9, 0.9, 0.9], font=16)
     rows = []
     for _, r in Q.cmp[Q.cmp.family.isin(["primary", "secondary"]) & Q.cmp.variant.eq("main")].iterrows():

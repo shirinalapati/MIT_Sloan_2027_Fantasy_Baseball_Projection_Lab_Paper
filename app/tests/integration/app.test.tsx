@@ -3,7 +3,8 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App, { NAV } from '../../src/App';
 import { clearDataCache } from '../../src/data/load';
-import { installDataFetch } from '../helpers/data';
+import { installDataFetch, readData } from '../helpers/data';
+import type { DirectTargets } from '../../src/data/schemas';
 
 beforeEach(() => {
   clearDataCache();
@@ -20,12 +21,14 @@ describe('app shell', () => {
     const expected: Record<string, RegExp> = {
       '/': /Fantasy Projection Lab/,
       '/explorer': /Metric → Target Explorer/,
+      '/targets': /Direct fantasy forecasts \(Question 2\)/,
       '/fantasy': /Fantasy Linkage Explorer/,
       '/casebook': /Player Casebook/,
       '/models': /Model Comparison/,
       '/value-lab': /Fantasy Value Lab/,
       '/methods': /Methods, Limits & Sources/,
     };
+    expect(Object.keys(expected).sort()).toEqual(NAV.map((n) => n.path).sort());
     for (const item of NAV) {
       await user.click(within(nav).getByRole('link', { name: item.label }));
       expect(await screen.findByRole('heading', { level: 1, name: expected[item.path] }, { timeout: 15000 })).toBeInTheDocument();
@@ -57,5 +60,24 @@ describe('app shell', () => {
       'href',
       'https://github.com/shirinalapati/MIT_Sloan_2027_Fantasy_Baseball_Projection_Lab_Paper/issues',
     );
+  });
+
+  it('the Methods page adds the two questions, the Question 2 protocol, tiers and checksums, and keeps the abstract', async () => {
+    window.location.hash = '#/methods';
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'The two questions' }, { timeout: 15000 })).toBeInTheDocument();
+    const dt = readData<DirectTargets>('direct_targets');
+    expect(screen.getByRole('heading', { name: 'Why these six, and why these four' })).toBeInTheDocument();
+    expect(screen.getByText(dt.targets[0].why_chosen)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Question 2 protocol, in brief' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Data-provider permissions (both questions)' })).toBeInTheDocument();
+    const tiers = screen.getByRole('heading', { name: 'Evidence tiers across both questions' }).closest('section') as HTMLElement;
+    expect(within(tiers).getAllByRole('listitem')).toHaveLength(dt.meta.tiers.length);
+    const history = screen.getByRole('heading', { name: /Question 2: experiment history and source checksums/ }).closest('section') as HTMLElement;
+    expect(within(history).getAllByText(dt.meta.protocol.registered_commit).length).toBeGreaterThan(0);
+    for (const a of dt.meta.protocol.amendments) expect(within(history).getByText(`Amendment ${a}.`)).toBeInTheDocument();
+    for (const f of dt.meta.source_files) expect(within(history).getByText(f.sha256)).toBeInTheDocument();
+    // the historical submission is unchanged
+    expect(screen.getByText(/a metric that explains player performance does not necessarily improve a future projection/)).toBeInTheDocument();
   });
 });

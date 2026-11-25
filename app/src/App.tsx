@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import { ISSUES_URL } from './lib/links';
 
 const Explorer = lazy(() => import('./pages/Explorer'));
+const TargetsPage = lazy(() => import('./pages/Targets'));
 const FantasyPage = lazy(() => import('./pages/Fantasy'));
 const Casebook = lazy(() => import('./pages/Casebook'));
 const Models = lazy(() => import('./pages/Models'));
@@ -15,6 +16,7 @@ const Methods = lazy(() => import('./pages/Methods'));
 export const NAV = [
   { path: '/', label: 'Home' },
   { path: '/explorer', label: 'Metric Explorer' },
+  { path: '/targets', label: 'Fantasy Targets' },
   { path: '/fantasy', label: 'Fantasy Linkage' },
   { path: '/casebook', label: 'Player Casebook' },
   { path: '/models', label: 'Model Comparison' },
@@ -42,6 +44,8 @@ function Page({ path }: { path: string }) {
       return <Home />;
     case '/explorer':
       return <Explorer />;
+    case '/targets':
+      return <TargetsPage />;
     case '/fantasy':
       return <FantasyPage />;
     case '/casebook':

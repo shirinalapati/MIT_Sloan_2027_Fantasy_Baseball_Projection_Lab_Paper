@@ -61,6 +61,50 @@ hr,seasons_since_debut,demographic,demographic,False,excluded_context_role,demog
 hr,park_factor,environment,environment,False,excluded_baseline_member,already in the category-history baseline,False,1.0,MLB park run environment
 hr,lg_woba,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year wOBA environment
 hr,covid_season,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,2020 short-season flag
+hr,br_rv_rate,history,skill,False,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Current-season baserunning run-value rate
+hr,br_rv_rate_lag1,history,skill,False,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.839,Prior-season baserunning run-value rate
+hr,br_rv_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,PA-weighted 2-year baserunning run-value rate
+hr,br_rv_rate_w3,history,skill,False,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,PA-weighted 3-year baserunning run-value rate
+hr,br_rv,history,skill,False,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Total baserunning run value
+hr,sprint_speed_yoy,speed,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.822,Year-over-year sprint speed change
+hr,sb,stealing,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Stolen bases
+hr,cs,stealing,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Caught stealing
+hr,sb_attempts,stealing,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Stolen-base attempts (SB+CS)
+hr,attempt_rate,stealing,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Steal attempts per time on base
+hr,steal_rv_rate,stealing,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Linear-weight steal run-value rate
+hr,adv_rv_rate,advancement,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Statcast advancement run-value rate
+hr,xbt_rate,advancement,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Extra-base-taken rate on advancement opportunities
+hr,first_to_third_rate,advancement,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,First-to-third rate on singles
+hr,second_to_home_rate,advancement,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.997,Second-to-home rate on singles
+hr,outs_on_bases_rate,advancement,skill,True,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Outs on the bases per opportunity
+hr,tob,playing_time,demographic,False,excluded_catalog_scope,belongs to the original baserunning catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,1.0,Times on base (H+BB+HBP−HR)
+hr,def_rv_rate,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,"Current-season defensive run-value rate (per 1,000 innings)"
+hr,def_rv_rate_lag1,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Prior-season defensive run-value rate
+hr,def_rv_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Innings-weighted 2-year defensive run-value rate
+hr,def_rv_rate_w3,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Innings-weighted 3-year defensive run-value rate
+hr,def_rv,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Total defensive run value
+hr,epcaa,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,OAA-like expected play conversion above average (outs)
+hr,epcaa_rate,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,OAA-like conversion rate per 100 opportunities
+hr,epcaa_w2,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Opportunity-weighted 2-year OAA-like value
+hr,oaa,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Official Statcast OAA (shorter coverage)
+hr,oaa_rate,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Official Statcast OAA per opportunity
+hr,errors,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Official errors
+hr,assists,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Assists
+hr,putouts,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Putouts
+hr,fielding_pct,traditional,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Fielding percentage (not the defensive target)
+hr,double_plays,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Double plays turned
+hr,cs_pct_catcher,catcher,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Caught-stealing rate as catcher
+hr,runs_catcher,catcher,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Baseball Reference catcher defensive runs
+hr,def_inn,workload,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Defensive innings
+hr,def_opp,workload,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Tracked defensive opportunities
+hr,pos_group_if,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Primary infield
+hr,pos_group_of,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Primary outfield
+hr,pos_group_c,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Primary catcher
+hr,is_cf,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Primary center field
+hr,is_corner_of,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Primary corner outfield
+hr,war_rate,history,skill,False,excluded_catalog_scope,belongs to the original hitter WAR catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Baseball Reference WAR per 600 PA
+hr,war_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original hitter WAR catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,PA-weighted 2-year bWAR rate
+hr,war,history,skill,False,excluded_catalog_scope,belongs to the original hitter WAR catalog; the HR candidate pool uses the wOBA (hitting) catalog (protocol §6),False,0.0,Total Baseball Reference WAR
 hr,max_ev,contact_quality,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
 sb,br_rv_rate,history,skill,False,evaluated,,False,1.0,Current-season baserunning run-value rate
 sb,br_rv_rate_lag1,history,skill,False,evaluated,,False,0.839,Prior-season baserunning run-value rate
@@ -141,6 +185,33 @@ sb,bats_switch,demographic,demographic,False,excluded_context_role,demographic r
 sb,is_catcher,position,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Primary catcher
 sb,seasons_since_debut,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,MLB seasons since debut
 sb,lg_woba,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year wOBA environment
+sb,def_rv_rate,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,"Current-season defensive run-value rate (per 1,000 innings)"
+sb,def_rv_rate_lag1,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Prior-season defensive run-value rate
+sb,def_rv_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Innings-weighted 2-year defensive run-value rate
+sb,def_rv_rate_w3,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Innings-weighted 3-year defensive run-value rate
+sb,def_rv,history,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Total defensive run value
+sb,epcaa,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,OAA-like expected play conversion above average (outs)
+sb,epcaa_rate,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,OAA-like conversion rate per 100 opportunities
+sb,epcaa_w2,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Opportunity-weighted 2-year OAA-like value
+sb,oaa,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Official Statcast OAA (shorter coverage)
+sb,oaa_rate,conversion,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Official Statcast OAA per opportunity
+sb,errors,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Official errors
+sb,assists,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Assists
+sb,putouts,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Putouts
+sb,fielding_pct,traditional,skill,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Fielding percentage (not the defensive target)
+sb,double_plays,traditional,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Double plays turned
+sb,cs_pct_catcher,catcher,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Caught-stealing rate as catcher
+sb,runs_catcher,catcher,skill,True,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Baseball Reference catcher defensive runs
+sb,def_inn,workload,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Defensive innings
+sb,def_opp,workload,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Tracked defensive opportunities
+sb,pos_group_if,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Primary infield
+sb,pos_group_of,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Primary outfield
+sb,pos_group_c,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Primary catcher
+sb,is_cf,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Primary center field
+sb,is_corner_of,position,demographic,False,excluded_catalog_scope,belongs to the original fielding catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Primary corner outfield
+sb,war_rate,history,skill,False,excluded_catalog_scope,belongs to the original hitter WAR catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Baseball Reference WAR per 600 PA
+sb,war_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original hitter WAR catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,PA-weighted 2-year bWAR rate
+sb,war,history,skill,False,excluded_catalog_scope,belongs to the original hitter WAR catalog; the SB candidate pool uses the baserunning and wOBA (hitting) catalogs (protocol §6),False,0.0,Total Baseball Reference WAR
 era,era,outcome,skill,False,excluded_target_alias,the target's own history in another form (baseline information),False,1.0,Earned run average
 era,fip,outcome,skill,False,evaluated,,False,1.0,Fielding-independent pitching
 era,fip_lag1,outcome,skill,False,evaluated,,False,0.826,Prior-season FIP
@@ -210,6 +281,9 @@ era,covid_season,environment,environment,False,excluded_context_role,environment
 era,k_bb_vs_lhb,platoon,skill,True,evaluated,,False,0.953,K-BB% versus left-handed batters
 era,k_bb_vs_rhb,platoon,skill,True,evaluated,,False,0.981,K-BB% versus right-handed batters
 era,platoon_kbb_diff,platoon,skill,True,evaluated,,False,0.951,K-BB% vs LHB minus vs RHB
+era,war_rate,history,skill,False,excluded_catalog_scope,belongs to the original pitcher WAR catalog; the ERA candidate pool uses the FIP (pitching) catalog (protocol §6),False,0.0,Baseball Reference pitcher WAR per 200 IP
+era,war_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original pitcher WAR catalog; the ERA candidate pool uses the FIP (pitching) catalog (protocol §6),False,0.0,IP-weighted 2-year pitcher bWAR rate
+era,war,history,skill,False,excluded_catalog_scope,belongs to the original pitcher WAR catalog; the ERA candidate pool uses the FIP (pitching) catalog (protocol §6),False,0.0,Total Baseball Reference pitcher WAR
 era,xfip,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
 era,siera,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
 whip,era,outcome,skill,False,evaluated,,False,1.0,Earned run average
@@ -281,5 +355,8 @@ whip,covid_season,environment,environment,False,excluded_context_role,environmen
 whip,k_bb_vs_lhb,platoon,skill,True,evaluated,,False,0.953,K-BB% versus left-handed batters
 whip,k_bb_vs_rhb,platoon,skill,True,evaluated,,False,0.981,K-BB% versus right-handed batters
 whip,platoon_kbb_diff,platoon,skill,True,evaluated,,False,0.951,K-BB% vs LHB minus vs RHB
+whip,war_rate,history,skill,False,excluded_catalog_scope,belongs to the original pitcher WAR catalog; the WHIP candidate pool uses the FIP (pitching) catalog (protocol §6),False,0.0,Baseball Reference pitcher WAR per 200 IP
+whip,war_rate_w2,history,skill,False,excluded_catalog_scope,belongs to the original pitcher WAR catalog; the WHIP candidate pool uses the FIP (pitching) catalog (protocol §6),False,0.0,IP-weighted 2-year pitcher bWAR rate
+whip,war,history,skill,False,excluded_catalog_scope,belongs to the original pitcher WAR catalog; the WHIP candidate pool uses the FIP (pitching) catalog (protocol §6),False,0.0,Total Baseball Reference pitcher WAR
 whip,xfip,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
 whip,siera,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)

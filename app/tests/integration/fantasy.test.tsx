@@ -49,4 +49,25 @@ describe('Fantasy Linkage Explorer', () => {
     expect(c.querySelector('.card-head [data-verdict]')).toHaveAttribute('data-verdict', 'harmful');
     expect(within(c).getAllByText(/^Across 2021–2025 \(pooled\).*less accurate \(harmful\)\.$/)).toHaveLength(1);
   });
+
+  it('links to the separate Question 2 analysis', async () => {
+    window.location.hash = '#/fantasy?kind=target_forecast_added&target=fip&outcome=ERA';
+    render(<App />);
+    await card();
+    expect(screen.getByText('A separate, earlier analysis')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open Fantasy Targets (Question 2)' })).toHaveAttribute('href', '#/targets');
+  });
+
+  it('2026 rows are labelled exploratory and never show a p-value', async () => {
+    window.location.hash = '#/fantasy?kind=target_forecast_added&target=fip&outcome=ERA&msample=2026';
+    render(<App />);
+    const c = await card();
+    const callout = within(c).getByText(/2026 \(exploratory\): one season/).closest('.callout') as HTMLElement;
+    expect(callout).toHaveTextContent(/no p-values \(raw or\s+adjusted\)/);
+    expect(callout.textContent).not.toMatch(/\bp\s*=|adjusted p =/);
+    const matrices = screen.getByRole('heading', { name: /Overview: every forecast × category result/ }).closest('section') as HTMLElement;
+    expect(within(matrices).getAllByText(/2026, exploratory/).length).toBeGreaterThan(0);
+    expect(within(matrices).queryByRole('columnheader', { name: 'Adjusted p' })).toBeNull();
+    expect(within(matrices).getAllByText(/Exploratory 2026 values: intervals only, no p-values\./).length).toBeGreaterThan(0);
+  });
 });

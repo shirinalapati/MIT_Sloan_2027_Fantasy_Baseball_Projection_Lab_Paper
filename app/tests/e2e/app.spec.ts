@@ -8,6 +8,7 @@ mkdirSync(SHOTS, { recursive: true });
 const SCREENS = [
   { name: 'home', url: '/#/', h1: 'Fantasy Projection Lab', ready: 'Headline contrasts across three evaluation designs' },
   { name: 'explorer', url: '/#/explorer?metric=sprint_speed&target=baserunning_rv', h1: 'Metric → Target Explorer', ready: 'Same metric, different targets' },
+  { name: 'targets', url: '/#/targets', h1: 'Direct fantasy forecasts (Question 2)', ready: 'Negative, null and uncertain findings' },
   { name: 'fantasy', url: '/#/fantasy?kind=target_forecast_added&target=fip&outcome=ERA', h1: 'Fantasy Linkage Explorer', ready: 'Who is in the fantasy pools' },
   { name: 'casebook', url: '/#/casebook?contrast=pitching_fip:stuff_plus', h1: 'Player Casebook', ready: 'Decile effects: Stuff+ → FIP' },
   { name: 'models', url: '/#/models?target=pitching_fip', h1: 'Model Comparison', ready: 'What the models are' },
@@ -18,6 +19,7 @@ const SCREENS = [
 const NAV = [
   ['Home', 'Fantasy Projection Lab'],
   ['Metric Explorer', 'Metric → Target Explorer'],
+  ['Fantasy Targets', 'Direct fantasy forecasts (Question 2)'],
   ['Fantasy Linkage', 'Fantasy Linkage Explorer'],
   ['Player Casebook', 'Player Casebook'],
   ['Model Comparison', 'Model Comparison'],
@@ -134,6 +136,43 @@ test('casebook and fantasy filters operate', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test('fantasy targets: no horizontal scroll at 360 and 390 px, with every disclosure open', async ({ page }) => {
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const target of ['hr', 'sb', 'era', 'whip']) {
+      await page.goto(`/#/targets?target=${target}`);
+      await expect(page.getByRole('heading', { level: 1, name: 'Direct fantasy forecasts (Question 2)' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Negative, null and uncertain findings' })).toBeVisible();
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, `horizontal overflow on Fantasy Targets (${target}) at ${width} px`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test('fantasy targets: picker keeps the URL, 2026 shows no p-values, explorer deep link opens a fantasy category', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/#/targets');
+  await expect(page.locator('article[data-target]')).toHaveCount(4);
+  await page.getByRole('radio', { name: 'SB' }).check();
+  await expect(page).toHaveURL(/#\/targets\?target=sb$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'Stolen bases (SB): direct-target evidence' })).toBeVisible();
+  const s2026 = page.locator('section[data-exploratory="2026"]');
+  await expect(s2026).toContainText('Exploratory: no p-values');
+  await expect(s2026).not.toContainText('Holm');
+  await expect(s2026).not.toContainText('adjusted p');
+  await page.getByRole('link', { name: /SB evaluations in the Metric Explorer/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Metric → Target Explorer' })).toBeVisible();
+  const card = page.locator('article[data-question="2"]');
+  await expect(card.getByRole('heading', { level: 2 })).toContainText('→ Stolen bases (SB)');
+  await page.goto('/#/explorer?metric=sprint_speed&target=sb');
+  await expect(card.locator('.card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Projection');
+  await page.getByRole('radio', { name: 'HR', exact: true }).check();
+  await expect(card.locator('.card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Not evaluated');
+  await expect(card).toContainText("family 'speed' is outside the a priori relevance screen for HR");
+  expect(problems).toEqual([]);
+});
+
 test('value lab recomputes from components', async ({ page }) => {
   await page.goto('/#/value-lab');
   const hitting = page.locator('.card', { has: page.getByRole('heading', { name: 'Hitting categories' }) });
@@ -153,7 +192,7 @@ for (const theme of ['light', 'dark'] as const) {
       const page = await context.newPage();
       const problems = watch(page);
       for (const s of SCREENS) {
-        if (theme === 'dark' && vp.tag === 'mobile' && !['explorer', 'fantasy', 'value-lab'].includes(s.name)) continue;
+        if (theme === 'dark' && vp.tag === 'mobile' && !['explorer', 'targets', 'fantasy', 'value-lab'].includes(s.name)) continue;
         await openScreen(page, s);
         const file = `${s.name}-${vp.tag}${theme === 'dark' ? '-dark' : ''}.png`;
         await page.screenshot({ path: path.join(SHOTS, file), fullPage: true });

@@ -47,3 +47,33 @@ export function nestedSourceFile(targetId: string, year: number | string): strin
 }
 
 export const NESTED_YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'] as const;
+
+// ---------------------------------------------------------------- Question 2 (direct_targets.json)
+/**
+ * The four fantasy categories the registered Question 2 protocol evaluates directly (ids in
+ * direct_targets.json `targets`). The UI lists every one of them; a category that is absent
+ * from the data is shown as "not evaluated yet", never filled in.
+ */
+export const DIRECT_TARGET_IDS = ['hr', 'sb', 'era', 'whip'] as const;
+export type DirectTargetId = (typeof DIRECT_TARGET_IDS)[number];
+
+/** Display names used only when a category is missing from the data (no numbers attached). */
+export const DIRECT_TARGET_FALLBACK_LABELS: Record<string, string> = {
+  hr: 'Home runs (HR)',
+  sb: 'Stolen bases (SB)',
+  era: 'ERA',
+  whip: 'WHIP',
+};
+
+/** The three registered primary comparisons for every category (Holm-adjusted as one family of 12). */
+export const DIRECT_PRIMARY_COMPARISONS = ['C vs A', 'B vs A', 'C vs B'] as const;
+export type DirectPrimaryComparison = (typeof DIRECT_PRIMARY_COMPARISONS)[number];
+
+/** Number of registered primary comparisons (3 per category × 4 categories). */
+export const DIRECT_PRIMARY_FAMILY_SIZE = 12;
+
+/** Number of declared player cases (5 per category). */
+export const DIRECT_CASE_COUNT = 20;
+
+/** Where the Question 2 app data file lives in the repository (shown in provenance lines). */
+export const DIRECT_DATA_FILE = 'app/public/data/direct_targets.json';

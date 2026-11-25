@@ -23,7 +23,8 @@ F = Q.F
 sys.path.insert(0, str(Q.REPO / "sloan2027_fantasy" / "experiments"))
 import fb01_outcomes as FB01  # noqa: E402  (raw_tables(): MLB Stats API totals, IP = outs/3)
 
-from psl.catalog import BASERUNNING_FEATURES, HITTER_FEATURES, PITCHER_FEATURES  # noqa: E402
+from psl.catalog import (BASERUNNING_FEATURES, DEFENSE_FEATURES, HITTER_FEATURES, PITCHER_FEATURES,  # noqa: E402
+                         WAR_HITTER_FEATURES, WAR_PITCHER_FEATURES)
 
 INPUTS = [F.DATA / "raw/mlb_hitting_2015_2025.parquet", F.DATA / "raw/mlb_pitching_2015_2025.parquet",
           F.RAW_2026 / "mlb_hitting_2026.parquet", F.RAW_2026 / "mlb_pitching_2026.parquet",
@@ -225,6 +226,19 @@ def eligibility(hit_cols: set, pit_cols: set, hit_pool: pd.DataFrame, pit_pool: 
             rows.append({"target": t, "metric": s.name, "family": s.family, "role": s.role, "process": bool(s.process),
                          "status": status, "reason": reason, "history_derivative": s.name in hist_deriv[t],
                          "pool_coverage": round(cov, 3), "description": s.description})
+        # every other catalog metric of the same player type gets an explicit status (complete metric x target matrix)
+        scope = ([("wOBA (hitting)", HITTER_FEATURES), ("baserunning", BASERUNNING_FEATURES), ("fielding", DEFENSE_FEATURES), ("hitter WAR", WAR_HITTER_FEATURES)]
+                 if Q.GROUP[t] == "hitter" else [("FIP (pitching)", PITCHER_FEATURES), ("pitcher WAR", WAR_PITCHER_FEATURES)])
+        pool_desc = {"hr": "wOBA (hitting) catalog", "sb": "baserunning and wOBA (hitting) catalogs", "era": "FIP (pitching) catalog", "whip": "FIP (pitching) catalog"}[t]
+        for cat, fs in scope:
+            for sp in fs:
+                if sp.name in seen:
+                    continue
+                seen.add(sp.name)
+                cov = float(pool[sp.name].notna().mean()) if sp.name in pool.columns else 0.0
+                rows.append({"target": t, "metric": sp.name, "family": sp.family, "role": sp.role, "process": bool(sp.process), "status": "excluded_catalog_scope",
+                             "reason": f"belongs to the original {cat} catalog; the {t.upper()} candidate pool uses the {pool_desc} (protocol §6)",
+                             "history_derivative": False, "pool_coverage": round(cov, 3), "description": sp.description})
         for extra, fam in ((("max_ev", "contact_quality"),) if t == "hr" else (("xfip", "outcome"), ("siera", "outcome")) if Q.GROUP[t] == "pitcher" else ()):
             cov = float(pool[extra].notna().mean()) if extra in pool.columns else 0.0
             rows.append({"target": t, "metric": extra, "family": fam, "role": "skill", "process": False, "status": "excluded_infeasible",

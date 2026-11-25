@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useData } from '../data/load';
-import type { Comparison, Meta, Metric, ModelComparisons, Target } from '../data/schemas';
+import type { Comparison, DirectTargets, Meta, Metric, ModelComparisons, Target } from '../data/schemas';
 import { SOURCE_FILES } from '../data/constants';
-import { setParams, useRoute } from '../router';
+import { hrefFor, setParams, useRoute } from '../router';
 import { Callout, Gate, PageHead } from '../components/Page';
 import { Segmented } from '../components/Segmented';
 import { ResultMeta } from '../components/ResultMeta';
@@ -12,6 +12,18 @@ import { NESTED_SAMPLE, SAMPLE_2026, comparisonsFor, findComparison, metricIndex
 import { COMPARISON_GROUP_INFO, ESTIMATOR_INFO, MODEL_SET_INFO, comparisonGroup, modelLabel, type ComparisonGroup } from '../lib/labels';
 import { comparisonSentence } from '../lib/wording';
 import { digitsFor, fmtCI, fmtInt, fmtPct } from '../lib/format';
+import { polarity } from '../components/charts/scale';
+import {
+  directShort,
+  findDirectComparison,
+  listPhrase,
+  numberWord,
+  primaryComparison,
+  resolveDirectTier,
+  sourceRefs,
+  summarizeDirect,
+} from '../lib/direct';
+import { ProvenanceLine } from '../components/Direct';
 
 const DEFAULT_TARGET = 'pitching_fip';
 const GROUP_ORDER: ComparisonGroup[] = ['admission', 'kitchen', 'lookahead', 'screens', 'estimators', 'single'];
@@ -31,7 +43,7 @@ const SET_COLORS: Record<string, string> = {
 const SET_ORDER = ['B0', 'ADM', 'KS', 'FIX', 'UNI', 'FAM', 'CORR'];
 
 export default function Models() {
-  const state = useData('meta', 'targets', 'metrics', 'model_comparisons');
+  const state = useData('meta', 'targets', 'metrics', 'model_comparisons', 'direct_targets');
   return (
     <>
       <PageHead eyebrow="Historical research evidence" title="Model Comparison">
@@ -80,7 +92,19 @@ function rowFor(c: Comparison, mIdx: Map<string, Metric>, opts: { group?: string
   };
 }
 
-function ModelsBody({ meta, targets, metrics, model_comparisons }: { meta: Meta; targets: Target[]; metrics: Metric[]; model_comparisons: ModelComparisons }) {
+function ModelsBody({
+  meta,
+  targets,
+  metrics,
+  model_comparisons,
+  direct_targets,
+}: {
+  meta: Meta;
+  targets: Target[];
+  metrics: Metric[];
+  model_comparisons: ModelComparisons;
+  direct_targets: DirectTargets;
+}) {
   const route = useRoute();
   const mIdx = useMemo(() => metricIndex(metrics), [metrics]);
   const tParam = route.params.get('target');
@@ -115,6 +139,8 @@ function ModelsBody({ meta, targets, metrics, model_comparisons }: { meta: Meta;
 
   return (
     <>
+      <Takeaways meta={meta} targets={targets} rows={model_comparisons.comparisons} dt={direct_targets} />
+
       <div className="card" role="search" aria-label="Choose a target">
         <Segmented
           legend="Target (next season)"
@@ -265,5 +291,107 @@ function Def({ term, text }: { term: string; text: string }) {
       <dt>{term}</dt>
       <dd>{text}</dd>
     </>
+  );
+}
+
+// ------------------------------------------------------------------------- takeaways (both questions)
+const ADM_VS_B0 = 'ADM vs B0 (selection policy lift)';
+const KS_VS_ADM = 'KS vs ADM (kitchen minus selective)';
+const EN_VS_ADM = 'EN-KS vs ADM (tuned elastic net on kitchen)';
+
+interface Split {
+  better: Array<{ t: Target; c: Comparison }>;
+  tie: Array<{ t: Target; c: Comparison }>;
+  worse: Array<{ t: Target; c: Comparison }>;
+}
+
+/** Group the six targets by where a comparison's 95% interval sits (better = first-named model more accurate). */
+function splitBy(rows: Comparison[], targets: Target[], comparison: string): Split {
+  const out: Split = { better: [], tie: [], worse: [] };
+  for (const t of targets) {
+    const c = findComparison(rows, t.id, comparison);
+    if (!c) continue;
+    const p = polarity(c.ci_low_pct, c.ci_high_pct);
+    (p === 'better' ? out.better : p === 'worse' ? out.worse : out.tie).push({ t, c });
+  }
+  return out;
+}
+
+const withPct = (xs: Array<{ t: Target; c: Comparison }>) =>
+  listPhrase([...xs].sort((a, b) => a.c.delta_pct - b.c.delta_pct).map((x) => `${x.t.short} ${fmtPct(x.c.delta_pct)}`));
+const shorts = (xs: Array<{ t: Target; c: Comparison }>) => listPhrase(xs.map((x) => x.t.short));
+
+function Takeaways({ meta, targets, rows, dt }: { meta: Meta; targets: Target[]; rows: Comparison[]; dt: DirectTargets }) {
+  const adm = splitBy(rows, targets, ADM_VS_B0);
+  const en = splitBy(rows, targets, EN_VS_ADM);
+  const ks = splitBy(rows, targets, KS_VS_ADM);
+  const n = targets.length;
+  const s = summarizeDirect(dt);
+  const nd = dt.targets.length;
+  const q2pct = (ids: typeof s.cVsA.better, cmp: string) =>
+    listPhrase(ids.map((t) => `${directShort(t)} ${fmtPct((primaryComparison(dt, t.id, cmp) ?? findDirectComparison(dt, t.id, cmp))?.delta_pct)}`));
+  const tier = resolveDirectTier(dt.meta.tiers, 'evaluation');
+  return (
+    <section className="section" style={{ marginTop: 4, marginBottom: 24 }} aria-labelledby="models-takeaways">
+      <h2 id="models-takeaways">Takeaways</h2>
+      <p className="section-intro">
+        Three comparisons, each scored on identical player-season rows. Intervals are 95% player-cluster bootstrap intervals; the researcher tables
+        below hold every row.
+      </p>
+      <div className="takeaways">
+        <article className="card takeaway" aria-labelledby="tk-q1">
+          <h3 id="tk-q1">Question 1: nested selection vs the history baseline</h3>
+          <p>
+            Nested admission (ADM), re-selected each outer year with only earlier seasons, was more accurate than the history baseline (B0) for{' '}
+            {numberWord(adm.better.length)} of the {numberWord(n)} performance targets{adm.better.length ? ` (${withPct(adm.better)})` : ''}.
+            {adm.tie.length ? ` Its interval included zero for ${shorts(adm.tie)}.` : ''}
+            {adm.worse.length ? ` It was less accurate for ${shorts(adm.worse)}.` : ''}
+          </p>
+          <p className="muted small">
+            Sample: {NESTED_SAMPLE}; ridge estimator. Evidence tier: {meta.evidence_tiers.historical}.
+          </p>
+        </article>
+        <article className="card takeaway" aria-labelledby="tk-broad">
+          <h3 id="tk-broad">Selection vs tuned broad models</h3>
+          <p>
+            A tuned elastic net on every candidate {en.better.length ? `beat the admitted set for ${withPct(en.better)}` : 'never beat the admitted set'}
+            {en.tie.length ? ` and tied it for ${shorts(en.tie)}` : ''}
+            {en.worse.length ? `; the admitted set was better for ${shorts(en.worse)}` : ''}. The all-feature ridge (α = 1) was{' '}
+            {ks.worse.length ? `worse than selection for ${shorts(ks.worse)}` : 'never worse than selection'}
+            {ks.better.length ? ` and better for ${shorts(ks.better)}` : ''}.
+          </p>
+          <p className="muted small">
+            {en.worse.length === 0
+              ? 'The admitted set never beat the tuned elastic net: selection buys a short, auditable feature list rather than extra accuracy.'
+              : 'Selection beat the tuned elastic net for some targets; see the researcher table.'}
+          </p>
+        </article>
+        <article className="card takeaway" aria-labelledby="tk-q2">
+          <h3 id="tk-q2">Question 2: direct vs two-stage vs baseline</h3>
+          <ul>
+            <li>
+              Direct admission beat the category-history baseline for {numberWord(s.cVsA.better.length)} of {numberWord(nd)} categories
+              {s.cVsA.better.length ? ` (${q2pct(s.cVsA.better, 'C vs A')})` : ''}.
+            </li>
+            <li>
+              The two-stage bridge (performance forecast fed in) beat it for {numberWord(s.bVsA.better.length)} of {numberWord(nd)}
+              {s.bVsA.better.length ? ` (${q2pct(s.bVsA.better, 'B vs A')})` : ''}.
+            </li>
+            <li>
+              Direct vs bridge: {s.cVsB.tie.length ? `tied for ${listPhrase(s.cVsB.tie.map(directShort))}` : 'no ties'}
+              {s.cVsB.better.length ? `; direct better for ${q2pct(s.cVsB.better, 'C vs B')}` : ''}
+              {s.cVsB.worse.length ? `; bridge better for ${listPhrase(s.cVsB.worse.map(directShort))}` : ''}.
+            </li>
+            {s.enetVsC.better.length ? (
+              <li>A tuned elastic net on all candidates beat direct selection for {q2pct(s.enetVsC.better, 'KS_enet vs C')}.</li>
+            ) : null}
+          </ul>
+          <p className="small" style={{ marginBottom: 0 }}>
+            <a href={hrefFor('/targets')}>Full Question 2 evidence on Fantasy Targets</a>
+          </p>
+          <ProvenanceLine tier={tier} sources={sourceRefs(dt, ['comparisons'])} />
+        </article>
+      </div>
+    </section>
   );
 }

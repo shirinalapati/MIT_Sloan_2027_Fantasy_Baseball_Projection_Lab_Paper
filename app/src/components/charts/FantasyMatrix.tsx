@@ -58,11 +58,16 @@ export function FantasyMatrix({
   const domain: [number, number] = [Math.max(raw[0], -6), Math.min(raw[1], 6)];
 
   const tableRows = all;
+  // 2026 rows are exploratory and never show a p-value (raw or adjusted).
+  const isExploratory = (r: FantasyResult) => r.sample.startsWith('2026');
+  const allExploratory = all.length > 0 && all.every(isExploratory);
   const columns: TableColumn<FantasyResult>[] = [
     { key: 'pair', label: 'Forecast → outcome', render: (r) => `${rows.find((x) => x.key === r.target)?.label ?? r.target} → ${cols.find((x) => x.key === r.outcome)?.label ?? r.outcome}` },
     { key: 'd', label: 'ΔRMSE %', num: true, render: (r) => fmtPct(r.delta_pct) },
     { key: 'ci', label: '95% CI', num: true, render: (r) => fmtCI(r.ci_low_pct, r.ci_high_pct) },
-    { key: 'p', label: 'Adjusted p', num: true, render: (r) => fmtP(r.p_adjusted) },
+    ...(allExploratory
+      ? []
+      : [{ key: 'p', label: 'Adjusted p', num: true, render: (r: FantasyResult) => (isExploratory(r) ? 'none (exploratory)' : fmtP(r.p_adjusted)) }]),
     { key: 'v', label: 'Verdict', render: (r) => FANTASY_VERDICT_INFO[r.verdict].label },
   ];
 
@@ -147,6 +152,7 @@ export function FantasyMatrix({
       </div>
       <p className="muted small" style={{ marginTop: 6 }}>
         Glyph scale: {fmtPct(domain[0], 0)} to {fmtPct(domain[1], 0)} ΔRMSE; the vertical tick is zero; ← left of zero = augmented model more accurate.
+        {allExploratory ? ' Exploratory 2026 values: intervals only, no p-values.' : ''}
         {raw[0] < domain[0] || raw[1] > domain[1] ? ' Arrowheads mark intervals that run past the scale.' : ''}
       </p>
     </ChartFigure>

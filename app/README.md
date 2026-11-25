@@ -11,7 +11,8 @@ It is a static site, built with Vite, React 18 and TypeScript. Every number it s
 | Route | Screen |
 |---|---|
 | `#/` | Home: what the study asks, the three evidence tiers, links to each tool, headline contrasts |
-| `#/explorer` | Metric → Target Explorer: verdict, reason code, verdict basis, ΔRMSE with CI, fold-by-year chart, subgroups, nested windows; “Not evaluated” for pairs that were never evaluated |
+| `#/explorer` | Metric → Target Explorer: verdict, reason code, verdict basis, ΔRMSE with CI, fold-by-year chart, subgroups, nested windows; “Not evaluated” for pairs that were never evaluated. The four fantasy categories form a separate group with each pair's own Question 2 evaluation (window-by-window verdicts) or the eligibility reason it was not evaluated |
+| `#/targets` | Fantasy Targets (Question 2): direct forecasts of HR, SB, ERA and WHIP; direct admission vs category-history baseline vs two-stage bridge, broad competitors, per-season chart, admitted metrics by window, the exploratory 2026 check (no p-values), declared cases and the illustrative selection exercise |
 | `#/fantasy` | Fantasy Linkage Explorer: baseline vs augmented results with CI, multiplicity adjustment, by-year values, the 2026 exploratory row, the Level 1 association, and a target × category matrix |
 | `#/casebook` | Player Casebook: curated forecast changes (improved and worsened), decile effects, unit translation |
 | `#/models` | Model Comparison: nested 2021–2025 comparisons on identical rows, per-year RMSE, the 2026 check |
@@ -39,6 +40,10 @@ The app reads these files at runtime from `/data/*.json`:
 
 - `meta.json`, `targets.json`, `metrics.json`, `flagships.json` (small)
 - `evaluations.json`, `model_comparisons.json`, `casebook.json`, `fantasy.json` (loaded only by the pages that need them)
+- `direct_targets.json` (Question 2; written by `sloan2027_fantasy/two_question/experiments/tq10_export_app.py`). The validator checks
+  that there are exactly 12 primary comparisons with Holm-adjusted p-values, that no 2026 row carries a p-value, that primary and
+  secondary intervals bracket their estimates, that evaluations are unique per (target, window, metric), and that the 20 declared cases
+  are internally consistent
 - `scoring.json` (optional). If it is present at build time, the Value Lab uses its points weights and shows its source and date. If it
   is absent, the lab falls back to clearly labelled example weights.
 

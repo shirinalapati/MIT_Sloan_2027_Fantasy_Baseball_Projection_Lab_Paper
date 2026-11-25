@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useData } from '../data/load';
-import type { Evaluation, Meta, Metric, Target } from '../data/schemas';
+import type { DirectTargets, Evaluation, Meta, Metric, Target } from '../data/schemas';
 import { NESTED_YEARS, SOURCE_FILES, nestedSourceFile } from '../data/constants';
 import { setParams, useRoute } from '../router';
 import { Callout, Gate, PageHead, Tile } from '../components/Page';
@@ -20,6 +20,14 @@ import {
 import { BASIS_LABELS, VERDICT_DESCRIPTIONS, metricLabel, subgroupLabel, verdictBasisKind, type VerdictKey } from '../lib/labels';
 import { evaluationSummary, targetPhrase } from '../lib/wording';
 import { digitsFor, fmt, fmtCI, fmtInt, fmtPct, fmtShare, fmtUnits } from '../lib/format';
+import { directSlots, isDirectTargetId, numberWord } from '../lib/direct';
+import {
+  DIRECT_VERDICT_FILTERS,
+  DirectAcross,
+  DirectCandidateTable,
+  DirectResultCard,
+  type DirectVerdictFilter,
+} from './ExplorerDirect';
 
 const DEFAULT_METRIC = 'sprint_speed';
 const DEFAULT_TARGET = 'baserunning_rv';
@@ -31,19 +39,21 @@ const QUICK_PICKS: Array<{ metric: string; target: string; label: string }> = [
   { metric: 'ev', target: 'overall_war', label: 'Exit velocity → hitter bWAR' },
   { metric: 'stuff_plus', target: 'pitching_fip', label: 'Stuff+ → FIP' },
   { metric: 'k_pct', target: 'pitching_fip', label: 'Strikeout rate → FIP' },
+  { metric: 'sprint_speed', target: 'sb', label: 'Sprint speed → SB (fantasy)' },
+  { metric: 'ev', target: 'hr', label: 'Exit velocity → HR (fantasy)' },
 ];
 
 const VERDICT_FILTERS = ['all', 'Projection', 'Diagnostic', 'Exclude', 'Context'] as const;
 type VerdictFilter = (typeof VERDICT_FILTERS)[number];
 
 export default function Explorer() {
-  const state = useData('meta', 'targets', 'metrics', 'evaluations');
+  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets');
   return (
     <>
       <PageHead eyebrow="Primary tool" title="Metric → Target Explorer">
         <p className="lede">
-          Pick a metric and one of the six targets. You will see whether adding that metric to the target&apos;s history baseline made
-          out-of-time forecasts more accurate, which role the study assigned, and on what basis.
+          Pick a metric and a target: a performance target (Question 1) or a fantasy category (Question 2). You will see whether adding that
+          metric to the target&apos;s history baseline made out-of-time forecasts more accurate, which role the study assigned, and on what basis.
         </p>
       </PageHead>
       <Gate state={state} what="metric evaluations">
@@ -53,16 +63,34 @@ export default function Explorer() {
   );
 }
 
-function ExplorerBody({ meta, targets, metrics, evaluations }: { meta: Meta; targets: Target[]; metrics: Metric[]; evaluations: Evaluation[] }) {
+function ExplorerBody({
+  meta,
+  targets,
+  metrics,
+  evaluations,
+  direct_targets: dt,
+}: {
+  meta: Meta;
+  targets: Target[];
+  metrics: Metric[];
+  evaluations: Evaluation[];
+  direct_targets: DirectTargets;
+}) {
   const route = useRoute();
   const mIdx = useMemo(() => metricIndex(metrics), [metrics]);
   const eIdx = useMemo(() => buildEvaluationIndex(evaluations), [evaluations]);
   const metricParam = route.params.get('metric');
   const targetParam = route.params.get('target');
   const metricId = metricParam && mIdx.has(metricParam) ? metricParam : DEFAULT_METRIC;
+  // Question 2: a fantasy-category id selects the direct-target view; it never falls back to a Question 1 target.
+  const slots = useMemo(() => directSlots(dt), [dt]);
+  const directSlot = isDirectTargetId(dt, targetParam) ? slots.find((s) => s.id === targetParam) : undefined;
   const target = targets.find((t) => t.id === targetParam) ?? targets.find((t) => t.id === DEFAULT_TARGET) ?? targets[0];
   const verdictFilter = (VERDICT_FILTERS as readonly string[]).includes(route.params.get('verdict') ?? '')
     ? (route.params.get('verdict') as VerdictFilter)
+    : 'all';
+  const directVerdictFilter = (DIRECT_VERDICT_FILTERS as readonly string[]).includes(route.params.get('verdict') ?? '')
+    ? (route.params.get('verdict') as DirectVerdictFilter)
     : 'all';
   const metric = mIdx.get(metricId);
   const lookup = lookupEvaluation(eIdx, metricId, target.id);
@@ -72,18 +100,23 @@ function ExplorerBody({ meta, targets, metrics, evaluations }: { meta: Meta; tar
   const options: ComboOption[] = useMemo(() => {
     const byMetric = new Map<string, string[]>();
     for (const e of evaluations) byMetric.set(e.metric, [...(byMetric.get(e.metric) ?? []), e.target]);
+    const byMetricQ2 = new Map<string, string[]>();
+    for (const r of dt.eligibility) {
+      if (r.status === 'evaluated') byMetricQ2.set(r.metric, [...(byMetricQ2.get(r.metric) ?? []), r.target.toUpperCase()]);
+    }
     return [...metrics]
       .sort((a, b) => a.description.localeCompare(b.description))
       .map((m) => {
         const ts = (byMetric.get(m.id) ?? []).map((t) => targets.find((x) => x.id === t)?.short ?? t);
+        const q2 = byMetricQ2.get(m.id) ?? [];
         return {
           value: m.id,
           label: m.description,
-          sub: `${m.id} · ${m.family.replace(/_/g, ' ')} · evaluated for ${ts.join(', ') || 'no target'}`,
+          sub: `${m.id} · ${m.family.replace(/_/g, ' ')} · evaluated for ${ts.join(', ') || 'no target'}${q2.length ? ` · fantasy: ${q2.join(', ')}` : ''}`,
           keywords: `${m.family} ${m.player_types.join(' ')}`,
         };
       });
-  }, [metrics, evaluations, targets]);
+  }, [metrics, evaluations, targets, dt]);
 
   const pick = (metric: string, target: string) => setParams({ metric, target });
 
@@ -99,12 +132,22 @@ function ExplorerBody({ meta, targets, metrics, evaluations }: { meta: Meta; tar
             placeholder="Search, e.g. sprint, xwOBA, Stuff+"
             hint="Type to filter; use ↑ ↓ and Enter."
           />
-          <Segmented
-            legend="Target (next season)"
-            value={target.id}
-            onChange={(v) => setParams({ target: v })}
-            options={targets.map((t) => ({ value: t.id, label: t.short, title: t.label }))}
-          />
+          <div className="target-groups">
+            <Segmented
+              legend="Performance target (Question 1, next season)"
+              value={directSlot ? '' : target.id}
+              onChange={(v) => setParams({ target: v })}
+              options={targets.map((t) => ({ value: t.id, label: t.short, title: t.label }))}
+            />
+            <div className="target-group-q2">
+              <Segmented
+                legend="Fantasy category (Question 2, next season)"
+                value={directSlot ? directSlot.id : ''}
+                onChange={(v) => setParams({ target: v })}
+                options={slots.map((s) => ({ value: s.id, label: s.short, title: `${s.label} (fantasy category)` }))}
+              />
+            </div>
+          </div>
         </div>
         <div className="chip-row" aria-label="Headline examples">
           <span className="muted small">Headline examples:</span>
@@ -113,7 +156,7 @@ function ExplorerBody({ meta, targets, metrics, evaluations }: { meta: Meta; tar
               key={q.label}
               type="button"
               className="btn small"
-              aria-pressed={q.metric === metricId && q.target === target.id}
+              aria-pressed={q.metric === metricId && q.target === (directSlot ? directSlot.id : target.id)}
               onClick={() => pick(q.metric, q.target)}
             >
               {q.label}
@@ -122,43 +165,87 @@ function ExplorerBody({ meta, targets, metrics, evaluations }: { meta: Meta; tar
         </div>
       </div>
 
-      <section className="section" aria-labelledby="result-title" style={{ marginTop: 20 }}>
-        {lookup.status === 'evaluated' ? (
-          <EvaluatedCard row={lookup.row} metric={metric} target={target} meta={meta} metricsIdx={mIdx} />
-        ) : (
-          <NotEvaluatedCard metric={metric} metricId={metricId} target={target} evaluatedFor={evaluatedFor} targets={targets} onPick={pick} meta={meta} />
-        )}
-      </section>
+      {directSlot ? (
+        <>
+          <section className="section" aria-labelledby="result-title" style={{ marginTop: 20 }}>
+            <DirectResultCard dt={dt} slot={directSlot} metricId={metricId} metric={metric} q1Targets={targets} onPick={pick} />
+          </section>
+          <DirectAcross dt={dt} metricId={metricId} metric={metric} selected={directSlot.id} onPick={(t) => setParams({ target: t })} />
+          <section className="section" aria-labelledby="across-title">
+            <h2 id="across-title">Same metric, different targets</h2>
+            <p className="section-intro">
+              The {numberWord(targets.length)} performance targets of Question 1, for comparison. Select a row to open that pair above; the two
+              questions are evaluated separately.
+            </p>
+            <div className="card">
+              <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} selected="" />
+            </div>
+          </section>
+          {directSlot.target ? (
+            <section className="section" aria-labelledby="all-title">
+              <h2 id="all-title">All candidates evaluated for {directSlot.label} (Question 2)</h2>
+              <p className="section-intro">
+                {directSlot.target.n_candidates_evaluated} candidate metrics in the full-history window, sorted from the largest average improvement to
+                the largest average worsening.
+              </p>
+              <DirectCandidateTable
+                dt={dt}
+                target={directSlot.target}
+                metricsIdx={mIdx}
+                selectedMetric={metricId}
+                verdictFilter={directVerdictFilter}
+                onFilter={(v) => setParams({ verdict: v === 'all' ? null : v })}
+                onPick={(m) => {
+                  setParams({ metric: m });
+                  document.getElementById('result-title')?.scrollIntoView?.({ block: 'start' });
+                }}
+              />
+            </section>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <section className="section" aria-labelledby="result-title" style={{ marginTop: 20 }}>
+            {lookup.status === 'evaluated' ? (
+              <EvaluatedCard row={lookup.row} metric={metric} target={target} meta={meta} metricsIdx={mIdx} />
+            ) : (
+              <NotEvaluatedCard metric={metric} metricId={metricId} target={target} evaluatedFor={evaluatedFor} targets={targets} onPick={pick} meta={meta} />
+            )}
+          </section>
 
-      <section className="section" aria-labelledby="across-title">
-        <h2 id="across-title">Same metric, different targets</h2>
-        <p className="section-intro">
-          The study&apos;s central point: a metric&apos;s value depends on the job. Every target is listed; pairs that were never evaluated say so.
-          Select a row to open it above.
-        </p>
-        <div className="card">
-          <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} selected={target.id} />
-        </div>
-      </section>
+          <section className="section" aria-labelledby="across-title">
+            <h2 id="across-title">Same metric, different targets</h2>
+            <p className="section-intro">
+              The study&apos;s central point: a metric&apos;s value depends on the job. Every target is listed; pairs that were never evaluated say so.
+              Select a row to open it above.
+            </p>
+            <div className="card">
+              <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} selected={target.id} />
+            </div>
+          </section>
 
-      <section className="section" aria-labelledby="all-title">
-        <h2 id="all-title">All candidates evaluated for {targetPhrase(target)}</h2>
-        <p className="section-intro">
-          {target.n_candidates} candidate metrics, sorted from the largest average improvement to the largest average worsening.
-        </p>
-        <CandidateTable
-          target={target}
-          evaluations={evaluations}
-          metricsIdx={mIdx}
-          selectedMetric={metricId}
-          verdictFilter={verdictFilter}
-          onFilter={(v) => setParams({ verdict: v === 'all' ? null : v })}
-          onPick={(m) => {
-            setParams({ metric: m });
-            document.getElementById('result-title')?.scrollIntoView?.({ block: 'start' });
-          }}
-        />
-      </section>
+          <DirectAcross dt={dt} metricId={metricId} metric={metric} selected={null} onPick={(t) => setParams({ target: t })} />
+
+          <section className="section" aria-labelledby="all-title">
+            <h2 id="all-title">All candidates evaluated for {targetPhrase(target)}</h2>
+            <p className="section-intro">
+              {target.n_candidates} candidate metrics, sorted from the largest average improvement to the largest average worsening.
+            </p>
+            <CandidateTable
+              target={target}
+              evaluations={evaluations}
+              metricsIdx={mIdx}
+              selectedMetric={metricId}
+              verdictFilter={verdictFilter}
+              onFilter={(v) => setParams({ verdict: v === 'all' ? null : v })}
+              onPick={(m) => {
+                setParams({ metric: m });
+                document.getElementById('result-title')?.scrollIntoView?.({ block: 'start' });
+              }}
+            />
+          </section>
+        </>
+      )}
     </>
   );
 }

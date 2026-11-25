@@ -39,9 +39,13 @@ export function FantasyVerdictBadge({ verdict, size }: { verdict: FantasyVerdict
   );
 }
 
-export type TierKey = 'historical' | 'historical-2026' | 'exploratory_fantasy' | 'illustrative';
+/**
+ * Question 1 tiers are keys of meta.json evidence_tiers; the `direct*` keys are Question 2 results,
+ * whose labels come from direct_targets.json meta.tiers.
+ */
+export type TierKey = 'historical' | 'historical-2026' | 'exploratory_fantasy' | 'illustrative' | 'direct' | 'direct-2026' | 'direct-posthoc';
 
-/** Evidence-tier tag. Labels come from meta.json evidence_tiers. */
+/** Evidence-tier tag. Labels come from meta.json evidence_tiers (or direct_targets.json meta.tiers). */
 export function TierTag({ tier, label }: { tier: TierKey; label: string }) {
   return (
     <span className={`tier-tag${tier === 'illustrative' ? ' illustrative' : ''}`}>

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { vi } from 'vitest';
 import type {
   Casebook,
+  DirectTargets,
   Evaluation,
   Fantasy,
   Flagship,
@@ -31,15 +32,23 @@ export function loadAll() {
     flagships: readData<Flagship[]>('flagships'),
     casebook: readData<Casebook>('casebook'),
     fantasy: readData<Fantasy>('fantasy'),
+    direct_targets: readData<DirectTargets>('direct_targets'),
     ...(existsSync(path.join(DATA_DIR, 'scoring.json')) ? { scoring: readData('scoring') } : {}),
   };
 }
 
-/** Replace global fetch with one that serves public/data/*.json from disk. */
-export function installDataFetch() {
+/**
+ * Replace global fetch with one that serves public/data/*.json from disk. `overrides` maps a file
+ * name (e.g. "direct_targets.json") to a replacement JSON value, for tests of missing data.
+ */
+export function installDataFetch(overrides: Record<string, unknown> = {}) {
   const fn = vi.fn(async (input: RequestInfo | URL) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     const name = url.split('/').pop() ?? '';
+    if (name in overrides) {
+      const value = overrides[name];
+      return { ok: true, status: 200, headers: { get: () => 'application/json' }, json: async () => structuredClone(value) } as unknown as Response;
+    }
     const file = path.join(DATA_DIR, name);
     if (!existsSync(file)) {
       return { ok: false, status: 404, headers: { get: () => 'text/plain' }, json: async () => ({}) } as unknown as Response;

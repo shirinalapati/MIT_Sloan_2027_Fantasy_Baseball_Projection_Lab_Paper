@@ -76,7 +76,12 @@ function actionPhrase(r: Pick<FantasyResult, 'kind'>, ctx: FantasyWordingContext
 /** One-sentence account of a fantasy-bridge result that obeys the wording rule. */
 export function fantasyResultSentence(r: FantasyResult, ctx: FantasyWordingContext): string {
   const head = `${samplePhrase(r)}, ${actionPhrase(r, ctx)} changed ${ctx.outcome} forecast error (RMSE) by ${fmtPct(r.delta_pct)} (95% CI ${fmtCI(r.ci_low_pct, r.ci_high_pct)}).`;
-  const adj = r.adjustment ? `${r.adjustment}, adjusted p = ${fmtP(r.p_adjusted)}` : 'no multiplicity adjustment';
+  // 2026 rows are exploratory: never quote a p-value for them.
+  const adj = r.sample.startsWith('2026')
+    ? 'exploratory season, no p-value'
+    : r.adjustment
+      ? `${r.adjustment}, adjusted p = ${fmtP(r.p_adjusted)}`
+      : 'no multiplicity adjustment';
   switch (r.verdict) {
     case 'adds information':
       return `${head} The interval lies below zero and the gain survives the multiplicity adjustment (${adj}), so under the protocol's rule it adds information about ${ctx.outcome}.`;
