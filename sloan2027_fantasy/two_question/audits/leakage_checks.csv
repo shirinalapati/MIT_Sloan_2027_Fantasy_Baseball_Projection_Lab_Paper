@@ -1,0 +1,11 @@
+check,result,detail
+HR/SB outcome = raw MLB total in outcome season (0 if absent; 2020 scaled),pass,4215 hitter rows; non-returners kept with 0: 359
+HR/SB cohort uses only feature-season information (non-returners retained),pass,all rows have PA >= 150 in t; 359 rows have no MLB PA in t+1 and score 0
+ERA/WHIP defined only when IP_T >= 20; never imputed as 0,pass,3336 rows in accuracy cohort; 1192 rows undefined (kept for selection exercise only)
+History features recompute from raw seasons <= t (400 random rows),pass,0 mismatches
+No outcome-year column in any fitted model's feature list,pass,154 distinct features; offending: []
+Admission for window T uses feature seasons <= T-2 and inner years <= T-1,pass,24 target-window runs
+Model training rows end at feature season T-2; test rows are feature season T-1,pass,480 fitted models; 190320 prediction rows
+Upstream wOBA forecast for feature season f comes from window f+1 (selection used outcomes <= f),pass,2238 rows with f+1 >= 2021 matched exactly; rows with f+1 <= 2020 use the window-independent B0 forecast
+Upstream window-(f+1) selections were trained on feature seasons <= f-1,pass,original nested admission metadata
+Imputation uses training-fold medians only,pass,tq_lib.impute

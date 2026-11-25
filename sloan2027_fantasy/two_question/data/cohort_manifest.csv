@@ -1,0 +1,23 @@
+player_group,outcome_season,pool_rows,returned_share,status,zero_hr_share,zero_sb_share,mean_hr,mean_sb,cov_up_woba,cov_up_br,cov_up_fld,cov_up_hwar,ratio_cohort_rows,attrition_share_ip_lt_20,ip_weighted_era,cov_up_fip,cov_up_pwar
+hitter,2016,389,0.915,training only,0.159,0.334,12.03,5.14,0.0,0.0,0.0,0.0,,,,,
+hitter,2017,394,0.886,training only,0.168,0.33,12.46,5.22,0.0,0.0,0.0,0.0,,,,,
+hitter,2018,391,0.908,training only,0.138,0.322,11.68,4.98,1.0,1.0,0.921,1.0,,,,,
+hitter,2019,392,0.921,training only,0.138,0.347,13.57,4.42,1.0,1.0,0.921,1.0,,,,,
+hitter,2020,411,0.888,training only,0.224,0.501,12.76,4.49,1.0,1.0,0.925,1.0,,,,,
+hitter,2021,203,0.985,primary,0.03,0.187,16.75,6.09,1.0,1.0,0.872,1.0,,,,,
+hitter,2022,411,0.922,primary,0.158,0.314,10.15,4.42,1.0,1.0,0.912,1.0,,,,,
+hitter,2023,417,0.911,primary,0.151,0.321,11.19,5.98,1.0,1.0,0.906,1.0,,,,,
+hitter,2024,404,0.916,primary,0.149,0.27,11.11,6.63,1.0,1.0,0.908,1.0,,,,,
+hitter,2025,410,0.924,primary,0.166,0.249,11.59,6.48,1.0,1.0,0.9,1.0,,,,,
+hitter,2026,393,0.921,retrospective exploratory,0.132,0.254,11.25,6.13,1.0,1.0,0.916,1.0,,,,,
+pitcher,2016,376,0.91,training only,,,,,,,,,302.0,0.197,3.99,0.0,0.0
+pitcher,2017,388,0.879,training only,,,,,,,,,313.0,0.193,4.163,0.0,0.0
+pitcher,2018,410,0.868,training only,,,,,,,,,315.0,0.232,3.923,1.0,1.0
+pitcher,2019,427,0.888,training only,,,,,,,,,333.0,0.22,4.281,1.0,1.0
+pitcher,2020,407,0.843,training only,,,,,,,,,201.0,0.506,4.084,1.0,1.0
+pitcher,2021,457,0.91,primary,,,,,,,,,340.0,0.256,4.077,1.0,1.0
+pitcher,2022,421,0.86,primary,,,,,,,,,314.0,0.254,3.744,1.0,1.0
+pitcher,2023,413,0.884,primary,,,,,,,,,311.0,0.247,4.1,1.0,1.0
+pitcher,2024,417,0.863,primary,,,,,,,,,309.0,0.259,3.919,1.0,1.0
+pitcher,2025,407,0.88,primary,,,,,,,,,293.0,0.28,3.902,1.0,1.0
+pitcher,2026,405,0.886,retrospective exploratory,,,,,,,,,305.0,0.247,4.004,1.0,1.0

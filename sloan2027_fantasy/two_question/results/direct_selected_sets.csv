@@ -1,0 +1,25 @@
+target,window_T,n_train,inner_years,n_candidates,n_selected,selected,verdict_counts,seconds
+hr,2021,1977,2018-2020,49,6,"woba,wrc_plus,xwoba_w2,ev,iso,ops_vs_rhp","{""Diagnostic"": 40, ""Projection"": 6, ""Exclude"": 3}",29.7
+hr,2022,2180,2018-2021,49,5,"woba_w3,xiso,ev,iso,ops_vs_rhp","{""Diagnostic"": 40, ""Projection"": 5, ""Exclude"": 4}",37.0
+hr,2023,2591,2018-2022,49,6,"woba_w3,xwoba_w2,ev,iso,ld_pct,ops_vs_rhp","{""Diagnostic"": 38, ""Projection"": 6, ""Exclude"": 5}",45.2
+hr,2024,3008,2018-2023,49,5,"woba_w3,xwoba_w2,ev,iso,ops_vs_rhp","{""Diagnostic"": 39, ""Exclude"": 5, ""Projection"": 5}",54.9
+hr,2025,3412,2018-2024,49,5,"woba_w3,xwoba_w2,ev,iso,ops_vs_rhp","{""Diagnostic"": 39, ""Exclude"": 5, ""Projection"": 5}",66.9
+hr,2026,3822,2018-2025,49,5,"woba_w3,xwoba_w2,ev,iso,ops_vs_rhp","{""Diagnostic"": 39, ""Exclude"": 5, ""Projection"": 5}",75.2
+sb,2021,1977,2018-2020,36,0,,"{""Diagnostic"": 31, ""Exclude"": 5}",22.0
+sb,2022,2180,2018-2021,36,0,,"{""Diagnostic"": 31, ""Exclude"": 5}",27.1
+sb,2023,2591,2018-2022,36,1,sprint_speed,"{""Diagnostic"": 30, ""Exclude"": 5, ""Projection"": 1}",32.3
+sb,2024,3008,2018-2023,36,1,sprint_speed,"{""Diagnostic"": 30, ""Exclude"": 5, ""Projection"": 1}",40.6
+sb,2025,3412,2018-2024,36,1,sprint_speed,"{""Diagnostic"": 30, ""Exclude"": 5, ""Projection"": 1}",46.7
+sb,2026,3822,2018-2025,36,1,sprint_speed,"{""Diagnostic"": 30, ""Exclude"": 5, ""Projection"": 1}",53.6
+era,2021,1464,2018-2020,58,6,"k_bb_pct_z,k_pct,xwoba_against,offspeed_velo,whiff_rate,k_bb_vs_rhb","{""Diagnostic"": 45, ""Exclude"": 6, ""Projection"": 6, ""Insufficient Evidence"": 1}",30.9
+era,2022,1804,2018-2021,58,9,"k_bb_pct_w2,k_pct,xba,ff_velo,avg_spin,extension,whiff_rate,stuff_plus,k_bb_vs_rhb","{""Diagnostic"": 43, ""Projection"": 9, ""Exclude"": 5, ""Insufficient Evidence"": 1}",39.7
+era,2023,2118,2018-2022,58,9,"k_bb_pct_w2,k_pct,xba,ff_velo,avg_spin,extension,whiff_rate,stuff_plus,k_bb_vs_rhb","{""Diagnostic"": 44, ""Projection"": 9, ""Exclude"": 4, ""Insufficient Evidence"": 1}",48.6
+era,2024,2429,2018-2023,58,10,"k_bb_pct_w2,k_pct,xba,ff_velo,avg_spin,extension,whiff_rate,stuff_plus,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 43, ""Projection"": 10, ""Exclude"": 4, ""Insufficient Evidence"": 1}",54.4
+era,2025,2738,2018-2024,58,10,"k_bb_pct_w2,k_pct,xba,ff_velo,avg_spin,extension,whiff_rate,stuff_plus,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 45, ""Projection"": 10, ""Exclude"": 3}",60.7
+era,2026,3031,2018-2025,58,11,"k_bb_pct_w2,k_pct,xwoba_against,z_contact_pct,ff_velo,avg_spin,extension,csw_rate,stuff_plus,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 44, ""Projection"": 11, ""Exclude"": 3}",63.2
+whip,2021,1464,2018-2020,58,7,"k_bb_pct,k_pct,z_contact_pct,avg_spin,csw_rate,strike_pct,k_bb_vs_rhb","{""Diagnostic"": 42, ""Exclude"": 8, ""Projection"": 7, ""Insufficient Evidence"": 1}",29.3
+whip,2022,1804,2018-2021,58,10,"k_bb_pct_w3,k_pct,z_contact_pct,ff_velo,avg_spin,extension,csw_rate,whiff_fb,strike_pct,k_bb_vs_rhb","{""Diagnostic"": 39, ""Projection"": 10, ""Exclude"": 8, ""Insufficient Evidence"": 1}",36.4
+whip,2023,2118,2018-2022,58,12,"k_bb_pct_w2,k_pct,z_contact_pct,ff_velo,avg_spin,extension,csw_rate,whiff_fb,strike_pct,stuff_plus,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 38, ""Projection"": 12, ""Exclude"": 7, ""Insufficient Evidence"": 1}",39.5
+whip,2024,2429,2018-2023,58,12,"k_bb_pct_w3,k_pct,z_contact_pct,ff_velo,avg_spin,extension,csw_rate,whiff_fb,strike_pct,stuff_plus,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 39, ""Projection"": 12, ""Exclude"": 6, ""Insufficient Evidence"": 1}",43.3
+whip,2025,2738,2018-2024,58,11,"k_bb_pct_w2,k_pct,z_contact_pct,ff_velo,avg_spin,extension,csw_rate,whiff_fb,strike_pct,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 41, ""Projection"": 11, ""Exclude"": 6}",45.3
+whip,2026,3031,2018-2025,58,11,"k_bb_pct_w3,k_pct,z_contact_pct,ff_velo,avg_spin,extension,csw_rate,whiff_fb,strike_pct,k_bb_vs_lhb,k_bb_vs_rhb","{""Diagnostic"": 43, ""Projection"": 11, ""Exclude"": 4}",49.1

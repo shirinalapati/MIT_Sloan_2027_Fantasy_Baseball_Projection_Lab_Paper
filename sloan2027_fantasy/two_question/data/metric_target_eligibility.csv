@@ -1,0 +1,285 @@
+target,metric,family,role,process,status,reason,history_derivative,pool_coverage,description
+hr,avg,outcome,skill,False,evaluated,,False,1.0,Batting average
+hr,obp,outcome,skill,False,evaluated,,False,1.0,On-base percentage
+hr,slg,outcome,skill,False,evaluated,,True,1.0,Slugging percentage
+hr,ops,outcome,skill,False,evaluated,,True,1.0,On-base plus slugging
+hr,woba,outcome,skill,False,evaluated,,True,1.0,Current-season weighted on-base average
+hr,woba_lag1,outcome,skill,False,evaluated,,True,0.839,Prior-season wOBA
+hr,woba_w2,outcome,skill,False,evaluated,,True,1.0,PA-weighted 2-year wOBA (current if no prior)
+hr,woba_w3,outcome,skill,False,evaluated,,True,1.0,PA-weighted 3-year wOBA
+hr,woba_yoy,outcome,skill,False,evaluated,,True,0.839,Year-over-year wOBA change
+hr,woba_z,outcome,skill,False,evaluated,,True,1.0,League-year standardized wOBA
+hr,woba_x_age,outcome,skill,False,evaluated,,True,1.0,Current wOBA × (age − 27)
+hr,wrc_plus,outcome,skill,False,evaluated,,True,1.0,Park/league-adjusted offensive runs index
+hr,babip,outcome,skill,True,evaluated,,False,1.0,Batting average on balls in play
+hr,xwoba,expected,skill,True,evaluated,,False,1.0,Expected wOBA from quality of contact
+hr,xba,expected,skill,True,evaluated,,False,1.0,Expected batting average
+hr,xslg,expected,skill,True,evaluated,,False,1.0,Expected slugging
+hr,xwobacon,expected,skill,True,evaluated,,False,1.0,Expected wOBA on contact
+hr,xiso,expected,skill,True,evaluated,,False,1.0,Expected isolated power
+hr,xwoba_w2,expected,skill,True,evaluated,,False,1.0,PA-weighted 2-year xwOBA
+hr,o_swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,Chase rate (O-Swing%)
+hr,z_swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,In-zone swing rate
+hr,swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,Overall swing rate
+hr,meatball_swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,Swing rate on meatballs
+hr,edge_pct,plate_discipline,skill,True,evaluated,,False,1.0,Share of pitches on the edge of the zone
+hr,bb_pct,plate_discipline,skill,True,evaluated,,False,1.0,Walk rate
+hr,bb_pct_w2,plate_discipline,skill,True,evaluated,,False,1.0,PA-weighted 2-year walk rate
+hr,z_contact_pct,contact_ability,skill,True,evaluated,,False,1.0,In-zone contact rate
+hr,o_contact_pct,contact_ability,skill,True,evaluated,,False,1.0,Out-of-zone contact rate
+hr,swstr_pct,contact_ability,skill,True,evaluated,,False,1.0,Whiff rate (Savant swings-and-misses / swings)
+hr,k_pct,contact_ability,skill,True,evaluated,,False,1.0,Strikeout rate
+hr,k_pct_w2,contact_ability,skill,True,evaluated,,False,1.0,PA-weighted 2-year strikeout rate
+hr,ev,contact_quality,skill,True,evaluated,,False,1.0,Average exit velocity
+hr,avg_best_speed,contact_quality,skill,True,evaluated,,False,1.0,Average best-speed (bat-to-ball quality)
+hr,hard_hit_pct,contact_quality,skill,True,evaluated,,False,1.0,Hard-hit rate
+hr,barrel_pct,contact_quality,skill,True,evaluated,,False,1.0,Barrel rate
+hr,sweet_spot_pct,contact_quality,skill,True,evaluated,,False,1.0,Sweet-spot rate
+hr,la,contact_quality,skill,True,evaluated,,False,1.0,Average launch angle
+hr,barrel_pct_w2,contact_quality,skill,True,evaluated,,False,1.0,PA-weighted 2-year barrel rate
+hr,ev_w2,contact_quality,skill,True,evaluated,,False,1.0,PA-weighted 2-year exit velocity
+hr,iso,power,skill,True,evaluated,,True,1.0,Isolated power
+hr,gb_pct,batted_ball,skill,True,evaluated,,False,1.0,Ground-ball rate
+hr,fb_pct,batted_ball,skill,True,evaluated,,False,1.0,Fly-ball rate
+hr,ld_pct,batted_ball,skill,True,evaluated,,False,1.0,Line-drive rate
+hr,pull_pct,batted_ball,skill,True,evaluated,,False,1.0,Pull rate
+hr,cent_pct,batted_ball,skill,True,evaluated,,False,1.0,Center-field spray rate
+hr,oppo_pct,batted_ball,skill,True,evaluated,,False,1.0,Opposite-field rate
+hr,sprint_speed,speed,skill,True,excluded_family_screen,family 'speed' is outside the a priori relevance screen for HR,False,1.0,Statcast sprint speed
+hr,hp_to_1b,speed,skill,True,excluded_family_screen,family 'speed' is outside the a priori relevance screen for HR,False,0.995,Home-to-first time
+hr,sb_rate,speed,skill,True,excluded_family_screen,family 'speed' is outside the a priori relevance screen for HR,False,1.0,Stolen bases per plate appearance
+hr,sb_pct,speed,skill,True,excluded_family_screen,family 'speed' is outside the a priori relevance screen for HR,False,0.864,Stolen-base success rate
+hr,ops_vs_lhp,platoon,skill,True,evaluated,,False,0.923,OPS versus left-handed pitching
+hr,ops_vs_rhp,platoon,skill,True,evaluated,,False,0.999,OPS versus right-handed pitching
+hr,platoon_ops_diff,platoon,skill,True,evaluated,,False,0.922,OPS vs LHP minus OPS vs RHP
+hr,age,demographic,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Season age
+hr,bats_left,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Bats left-handed
+hr,bats_switch,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Switch hitter
+hr,pa,playing_time,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Plate appearances / playing time
+hr,is_catcher,position,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Primary catcher
+hr,seasons_since_debut,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,MLB seasons since debut
+hr,park_factor,environment,environment,False,excluded_baseline_member,already in the category-history baseline,False,1.0,MLB park run environment
+hr,lg_woba,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year wOBA environment
+hr,covid_season,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,2020 short-season flag
+hr,max_ev,contact_quality,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
+sb,br_rv_rate,history,skill,False,evaluated,,False,1.0,Current-season baserunning run-value rate
+sb,br_rv_rate_lag1,history,skill,False,evaluated,,False,0.839,Prior-season baserunning run-value rate
+sb,br_rv_rate_w2,history,skill,False,evaluated,,False,1.0,PA-weighted 2-year baserunning run-value rate
+sb,br_rv_rate_w3,history,skill,False,evaluated,,False,1.0,PA-weighted 3-year baserunning run-value rate
+sb,br_rv,history,skill,False,evaluated,,False,1.0,Total baserunning run value
+sb,sprint_speed,speed,skill,True,evaluated,,False,1.0,Statcast sprint speed
+sb,hp_to_1b,speed,skill,True,evaluated,,False,0.995,Home-to-first time
+sb,sprint_speed_yoy,speed,skill,True,evaluated,,False,0.822,Year-over-year sprint speed change
+sb,sb,stealing,skill,True,excluded_target_alias,the target's own history in another form (baseline information),False,1.0,Stolen bases
+sb,cs,stealing,skill,True,evaluated,,True,1.0,Caught stealing
+sb,sb_pct,stealing,skill,True,evaluated,,True,0.864,Stolen-base success rate
+sb,sb_rate,stealing,skill,True,excluded_target_alias,the target's own history in another form (baseline information),False,1.0,Stolen bases per plate appearance
+sb,sb_attempts,stealing,skill,True,evaluated,,True,1.0,Stolen-base attempts (SB+CS)
+sb,attempt_rate,stealing,skill,True,evaluated,,True,1.0,Steal attempts per time on base
+sb,steal_rv_rate,stealing,skill,True,evaluated,,True,1.0,Linear-weight steal run-value rate
+sb,adv_rv_rate,advancement,skill,True,evaluated,,False,1.0,Statcast advancement run-value rate
+sb,xbt_rate,advancement,skill,True,evaluated,,False,1.0,Extra-base-taken rate on advancement opportunities
+sb,first_to_third_rate,advancement,skill,True,evaluated,,False,1.0,First-to-third rate on singles
+sb,second_to_home_rate,advancement,skill,True,evaluated,,False,0.997,Second-to-home rate on singles
+sb,outs_on_bases_rate,advancement,skill,True,evaluated,,False,1.0,Outs on the bases per opportunity
+sb,age,demographic,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Season age
+sb,bats_left,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Bats left-handed
+sb,pa,playing_time,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Plate appearances
+sb,tob,playing_time,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Times on base (H+BB+HBP−HR)
+sb,park_factor,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,MLB park run environment
+sb,covid_season,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,2020 short-season flag
+sb,avg,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,Batting average
+sb,obp,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,On-base percentage
+sb,slg,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,Slugging percentage
+sb,ops,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,On-base plus slugging
+sb,woba,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,Current-season weighted on-base average
+sb,woba_lag1,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,0.839,Prior-season wOBA
+sb,woba_w2,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,PA-weighted 2-year wOBA (current if no prior)
+sb,woba_w3,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,PA-weighted 3-year wOBA
+sb,woba_yoy,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,0.839,Year-over-year wOBA change
+sb,woba_z,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,League-year standardized wOBA
+sb,woba_x_age,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,Current wOBA × (age − 27)
+sb,wrc_plus,outcome,skill,False,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,Park/league-adjusted offensive runs index
+sb,babip,outcome,skill,True,excluded_family_screen,family 'outcome' is outside the a priori relevance screen for SB,False,1.0,Batting average on balls in play
+sb,xwoba,expected,skill,True,evaluated,,False,1.0,Expected wOBA from quality of contact
+sb,xba,expected,skill,True,evaluated,,False,1.0,Expected batting average
+sb,xslg,expected,skill,True,evaluated,,False,1.0,Expected slugging
+sb,xwobacon,expected,skill,True,evaluated,,False,1.0,Expected wOBA on contact
+sb,xiso,expected,skill,True,evaluated,,False,1.0,Expected isolated power
+sb,xwoba_w2,expected,skill,True,evaluated,,False,1.0,PA-weighted 2-year xwOBA
+sb,o_swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,Chase rate (O-Swing%)
+sb,z_swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,In-zone swing rate
+sb,swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,Overall swing rate
+sb,meatball_swing_pct,plate_discipline,skill,True,evaluated,,False,1.0,Swing rate on meatballs
+sb,edge_pct,plate_discipline,skill,True,evaluated,,False,1.0,Share of pitches on the edge of the zone
+sb,bb_pct,plate_discipline,skill,True,evaluated,,False,1.0,Walk rate
+sb,bb_pct_w2,plate_discipline,skill,True,evaluated,,False,1.0,PA-weighted 2-year walk rate
+sb,z_contact_pct,contact_ability,skill,True,evaluated,,False,1.0,In-zone contact rate
+sb,o_contact_pct,contact_ability,skill,True,evaluated,,False,1.0,Out-of-zone contact rate
+sb,swstr_pct,contact_ability,skill,True,evaluated,,False,1.0,Whiff rate (Savant swings-and-misses / swings)
+sb,k_pct,contact_ability,skill,True,evaluated,,False,1.0,Strikeout rate
+sb,k_pct_w2,contact_ability,skill,True,evaluated,,False,1.0,PA-weighted 2-year strikeout rate
+sb,ev,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,Average exit velocity
+sb,avg_best_speed,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,Average best-speed (bat-to-ball quality)
+sb,hard_hit_pct,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,Hard-hit rate
+sb,barrel_pct,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,Barrel rate
+sb,sweet_spot_pct,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,Sweet-spot rate
+sb,la,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,Average launch angle
+sb,barrel_pct_w2,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,PA-weighted 2-year barrel rate
+sb,ev_w2,contact_quality,skill,True,excluded_family_screen,family 'contact_quality' is outside the a priori relevance screen for SB,False,1.0,PA-weighted 2-year exit velocity
+sb,iso,power,skill,True,excluded_family_screen,family 'power' is outside the a priori relevance screen for SB,False,1.0,Isolated power
+sb,gb_pct,batted_ball,skill,True,excluded_family_screen,family 'batted_ball' is outside the a priori relevance screen for SB,False,1.0,Ground-ball rate
+sb,fb_pct,batted_ball,skill,True,excluded_family_screen,family 'batted_ball' is outside the a priori relevance screen for SB,False,1.0,Fly-ball rate
+sb,ld_pct,batted_ball,skill,True,excluded_family_screen,family 'batted_ball' is outside the a priori relevance screen for SB,False,1.0,Line-drive rate
+sb,pull_pct,batted_ball,skill,True,excluded_family_screen,family 'batted_ball' is outside the a priori relevance screen for SB,False,1.0,Pull rate
+sb,cent_pct,batted_ball,skill,True,excluded_family_screen,family 'batted_ball' is outside the a priori relevance screen for SB,False,1.0,Center-field spray rate
+sb,oppo_pct,batted_ball,skill,True,excluded_family_screen,family 'batted_ball' is outside the a priori relevance screen for SB,False,1.0,Opposite-field rate
+sb,ops_vs_lhp,platoon,skill,True,excluded_family_screen,family 'platoon' is outside the a priori relevance screen for SB,False,0.923,OPS versus left-handed pitching
+sb,ops_vs_rhp,platoon,skill,True,excluded_family_screen,family 'platoon' is outside the a priori relevance screen for SB,False,0.999,OPS versus right-handed pitching
+sb,platoon_ops_diff,platoon,skill,True,excluded_family_screen,family 'platoon' is outside the a priori relevance screen for SB,False,0.922,OPS vs LHP minus OPS vs RHP
+sb,bats_switch,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Switch hitter
+sb,is_catcher,position,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Primary catcher
+sb,seasons_since_debut,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,MLB seasons since debut
+sb,lg_woba,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year wOBA environment
+era,era,outcome,skill,False,excluded_target_alias,the target's own history in another form (baseline information),False,1.0,Earned run average
+era,fip,outcome,skill,False,evaluated,,False,1.0,Fielding-independent pitching
+era,fip_lag1,outcome,skill,False,evaluated,,False,0.826,Prior-season FIP
+era,fip_w2,outcome,skill,False,evaluated,,False,1.0,IP-weighted 2-year FIP (current if no prior)
+era,fip_w3,outcome,skill,False,evaluated,,False,1.0,IP-weighted 3-year FIP
+era,fip_yoy,outcome,skill,False,evaluated,,False,0.826,Year-over-year FIP change
+era,fip_z,outcome,skill,False,evaluated,,False,1.0,League-year standardized FIP
+era,fip_minus,outcome,skill,False,evaluated,,False,1.0,Park/league-adjusted FIP (FIP- equivalent; 100 is average)
+era,whip,outcome,skill,False,evaluated,,False,1.0,Walks plus hits per inning
+era,k_bb_pct,outcome,skill,True,evaluated,,False,1.0,Current-season strikeout minus walk rate
+era,k_bb_pct_lag1,outcome,skill,True,evaluated,,False,0.826,Prior-season K-BB%
+era,k_bb_pct_w2,outcome,skill,True,evaluated,,False,1.0,IP-weighted 2-year K-BB% (current if no prior)
+era,k_bb_pct_w3,outcome,skill,True,evaluated,,False,1.0,IP-weighted 3-year K-BB%
+era,k_bb_pct_yoy,outcome,skill,True,evaluated,,False,0.826,Year-over-year K-BB% change
+era,k_bb_pct_z,outcome,skill,True,evaluated,,False,1.0,League-year standardized K-BB%
+era,k_bb_x_age,outcome,skill,True,evaluated,,False,1.0,Current K-BB% × (age − 27)
+era,k_bb_x_role,outcome,skill,True,evaluated,,False,1.0,K-BB% × starter flag
+era,babip,outcome,skill,True,evaluated,,False,1.0,BABIP allowed
+era,hr_pct,outcome,skill,True,evaluated,,False,1.0,Home-run rate
+era,k_pct,k_bb_skill,skill,True,evaluated,,False,1.0,Strikeout rate
+era,bb_pct,k_bb_skill,skill,True,evaluated,,False,1.0,Walk rate
+era,xwoba_against,contact_suppression,skill,True,evaluated,,False,1.0,Expected wOBA allowed
+era,xba,contact_suppression,skill,True,evaluated,,False,1.0,Expected batting average allowed
+era,xslg,contact_suppression,skill,True,evaluated,,False,1.0,Expected slugging allowed
+era,z_contact_pct,contact_suppression,skill,True,evaluated,,False,1.0,In-zone contact rate allowed
+era,gb_pct,batted_ball,skill,True,evaluated,,False,1.0,Ground-ball rate
+era,fb_pct,batted_ball,skill,True,evaluated,,False,1.0,Fly-ball rate
+era,ev_against,batted_ball,skill,True,evaluated,,False,1.0,Average exit velocity allowed
+era,barrel_against,batted_ball,skill,True,evaluated,,False,1.0,Barrel rate allowed
+era,hard_hit_against,batted_ball,skill,True,evaluated,,False,1.0,Hard-hit rate allowed
+era,avg_velo,velocity,skill,True,evaluated,,False,1.0,Average fastball velocity (all FB types)
+era,ff_velo,velocity,skill,True,evaluated,,False,0.958,Four-seam fastball velocity
+era,velo_w2,velocity,skill,True,evaluated,,False,1.0,IP-weighted 2-year fastball velocity
+era,breaking_velo,velocity,skill,True,evaluated,,False,0.989,Average breaking-ball velocity
+era,offspeed_velo,velocity,skill,True,evaluated,,False,0.867,Average offspeed velocity
+era,primary_fb_velo,velocity,skill,True,evaluated,,False,0.998,Primary fastball velocity (FF or SI by usage)
+era,avg_ivb,movement,skill,True,evaluated,,False,1.0,Average induced vertical break
+era,avg_hb,movement,skill,True,evaluated,,False,1.0,Average horizontal break
+era,avg_spin,spin,skill,True,evaluated,,False,1.0,Average fastball spin rate
+era,extension,release,skill,True,evaluated,,False,1.0,Release extension (pitch-type weighted)
+era,arm_angle,release,skill,True,evaluated,,False,0.557,Arm angle
+era,whiff_rate,whiff_chase,skill,True,evaluated,,False,1.0,Whiff rate
+era,o_swing_pct,whiff_chase,skill,True,evaluated,,False,1.0,Chase rate induced
+era,csw_rate,whiff_chase,skill,True,evaluated,,False,1.0,Called-strike plus whiff rate
+era,whiff_rate_w2,whiff_chase,skill,True,evaluated,,False,1.0,IP-weighted 2-year whiff rate
+era,whiff_fb,whiff_chase,skill,True,evaluated,,False,0.997,Fastball-family whiff rate
+era,whiff_brk,whiff_chase,skill,True,evaluated,,False,0.986,Breaking-ball whiff rate
+era,strike_pct,command,skill,True,evaluated,,False,1.0,Strike percentage (MLB Stats API)
+era,fb_usage,pitch_mix,skill,True,evaluated,,False,1.0,Fastball usage
+era,brk_usage,pitch_mix,skill,True,evaluated,,False,1.0,Breaking-ball usage
+era,off_usage,pitch_mix,skill,True,evaluated,,False,0.999,Offspeed usage
+era,arsenal_depth,pitch_mix,skill,True,evaluated,,False,1.0,Count of pitch groups with ≥50 pitches
+era,stuff_plus,stuff,skill,True,evaluated,,False,1.0,"Pitch-quality score: expected-whiff model from velocity, movement, spin, extension, and location, scaled so 100 is average"
+era,stuff_fb,stuff,skill,True,evaluated,,False,0.998,Fastball-family Stuff+
+era,stuff_brk,stuff,skill,True,evaluated,,False,0.988,Breaking-ball Stuff+
+era,stuff_off,stuff,skill,True,evaluated,,False,0.866,Offspeed Stuff+
+era,age,demographic,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Season age
+era,throws_left,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Throws left-handed
+era,height_in,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Height in inches
+era,ip,workload,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Innings pitched / workload
+era,gs_share,role,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Share of appearances that were starts
+era,starter_role,role,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Starter vs reliever flag
+era,park_factor,environment,environment,False,excluded_baseline_member,already in the category-history baseline,False,1.0,MLB park run environment
+era,lg_k_bb,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year K-BB% environment
+era,lg_fip,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year FIP environment
+era,covid_season,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,2020 short-season flag
+era,k_bb_vs_lhb,platoon,skill,True,evaluated,,False,0.953,K-BB% versus left-handed batters
+era,k_bb_vs_rhb,platoon,skill,True,evaluated,,False,0.981,K-BB% versus right-handed batters
+era,platoon_kbb_diff,platoon,skill,True,evaluated,,False,0.951,K-BB% vs LHB minus vs RHB
+era,xfip,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
+era,siera,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
+whip,era,outcome,skill,False,evaluated,,False,1.0,Earned run average
+whip,fip,outcome,skill,False,evaluated,,False,1.0,Fielding-independent pitching
+whip,fip_lag1,outcome,skill,False,evaluated,,False,0.826,Prior-season FIP
+whip,fip_w2,outcome,skill,False,evaluated,,False,1.0,IP-weighted 2-year FIP (current if no prior)
+whip,fip_w3,outcome,skill,False,evaluated,,False,1.0,IP-weighted 3-year FIP
+whip,fip_yoy,outcome,skill,False,evaluated,,False,0.826,Year-over-year FIP change
+whip,fip_z,outcome,skill,False,evaluated,,False,1.0,League-year standardized FIP
+whip,fip_minus,outcome,skill,False,evaluated,,False,1.0,Park/league-adjusted FIP (FIP- equivalent; 100 is average)
+whip,whip,outcome,skill,False,excluded_target_alias,the target's own history in another form (baseline information),False,1.0,Walks plus hits per inning
+whip,k_bb_pct,outcome,skill,True,evaluated,,False,1.0,Current-season strikeout minus walk rate
+whip,k_bb_pct_lag1,outcome,skill,True,evaluated,,False,0.826,Prior-season K-BB%
+whip,k_bb_pct_w2,outcome,skill,True,evaluated,,False,1.0,IP-weighted 2-year K-BB% (current if no prior)
+whip,k_bb_pct_w3,outcome,skill,True,evaluated,,False,1.0,IP-weighted 3-year K-BB%
+whip,k_bb_pct_yoy,outcome,skill,True,evaluated,,False,0.826,Year-over-year K-BB% change
+whip,k_bb_pct_z,outcome,skill,True,evaluated,,False,1.0,League-year standardized K-BB%
+whip,k_bb_x_age,outcome,skill,True,evaluated,,False,1.0,Current K-BB% × (age − 27)
+whip,k_bb_x_role,outcome,skill,True,evaluated,,False,1.0,K-BB% × starter flag
+whip,babip,outcome,skill,True,evaluated,,False,1.0,BABIP allowed
+whip,hr_pct,outcome,skill,True,evaluated,,False,1.0,Home-run rate
+whip,k_pct,k_bb_skill,skill,True,evaluated,,False,1.0,Strikeout rate
+whip,bb_pct,k_bb_skill,skill,True,evaluated,,False,1.0,Walk rate
+whip,xwoba_against,contact_suppression,skill,True,evaluated,,False,1.0,Expected wOBA allowed
+whip,xba,contact_suppression,skill,True,evaluated,,False,1.0,Expected batting average allowed
+whip,xslg,contact_suppression,skill,True,evaluated,,False,1.0,Expected slugging allowed
+whip,z_contact_pct,contact_suppression,skill,True,evaluated,,False,1.0,In-zone contact rate allowed
+whip,gb_pct,batted_ball,skill,True,evaluated,,False,1.0,Ground-ball rate
+whip,fb_pct,batted_ball,skill,True,evaluated,,False,1.0,Fly-ball rate
+whip,ev_against,batted_ball,skill,True,evaluated,,False,1.0,Average exit velocity allowed
+whip,barrel_against,batted_ball,skill,True,evaluated,,False,1.0,Barrel rate allowed
+whip,hard_hit_against,batted_ball,skill,True,evaluated,,False,1.0,Hard-hit rate allowed
+whip,avg_velo,velocity,skill,True,evaluated,,False,1.0,Average fastball velocity (all FB types)
+whip,ff_velo,velocity,skill,True,evaluated,,False,0.958,Four-seam fastball velocity
+whip,velo_w2,velocity,skill,True,evaluated,,False,1.0,IP-weighted 2-year fastball velocity
+whip,breaking_velo,velocity,skill,True,evaluated,,False,0.989,Average breaking-ball velocity
+whip,offspeed_velo,velocity,skill,True,evaluated,,False,0.867,Average offspeed velocity
+whip,primary_fb_velo,velocity,skill,True,evaluated,,False,0.998,Primary fastball velocity (FF or SI by usage)
+whip,avg_ivb,movement,skill,True,evaluated,,False,1.0,Average induced vertical break
+whip,avg_hb,movement,skill,True,evaluated,,False,1.0,Average horizontal break
+whip,avg_spin,spin,skill,True,evaluated,,False,1.0,Average fastball spin rate
+whip,extension,release,skill,True,evaluated,,False,1.0,Release extension (pitch-type weighted)
+whip,arm_angle,release,skill,True,evaluated,,False,0.557,Arm angle
+whip,whiff_rate,whiff_chase,skill,True,evaluated,,False,1.0,Whiff rate
+whip,o_swing_pct,whiff_chase,skill,True,evaluated,,False,1.0,Chase rate induced
+whip,csw_rate,whiff_chase,skill,True,evaluated,,False,1.0,Called-strike plus whiff rate
+whip,whiff_rate_w2,whiff_chase,skill,True,evaluated,,False,1.0,IP-weighted 2-year whiff rate
+whip,whiff_fb,whiff_chase,skill,True,evaluated,,False,0.997,Fastball-family whiff rate
+whip,whiff_brk,whiff_chase,skill,True,evaluated,,False,0.986,Breaking-ball whiff rate
+whip,strike_pct,command,skill,True,evaluated,,False,1.0,Strike percentage (MLB Stats API)
+whip,fb_usage,pitch_mix,skill,True,evaluated,,False,1.0,Fastball usage
+whip,brk_usage,pitch_mix,skill,True,evaluated,,False,1.0,Breaking-ball usage
+whip,off_usage,pitch_mix,skill,True,evaluated,,False,0.999,Offspeed usage
+whip,arsenal_depth,pitch_mix,skill,True,evaluated,,False,1.0,Count of pitch groups with ≥50 pitches
+whip,stuff_plus,stuff,skill,True,evaluated,,False,1.0,"Pitch-quality score: expected-whiff model from velocity, movement, spin, extension, and location, scaled so 100 is average"
+whip,stuff_fb,stuff,skill,True,evaluated,,False,0.998,Fastball-family Stuff+
+whip,stuff_brk,stuff,skill,True,evaluated,,False,0.988,Breaking-ball Stuff+
+whip,stuff_off,stuff,skill,True,evaluated,,False,0.866,Offspeed Stuff+
+whip,age,demographic,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Season age
+whip,throws_left,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Throws left-handed
+whip,height_in,demographic,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Height in inches
+whip,ip,workload,demographic,False,excluded_context_role,demographic role: the original engine labels it Context regardless of evidence,False,1.0,Innings pitched / workload
+whip,gs_share,role,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Share of appearances that were starts
+whip,starter_role,role,demographic,False,excluded_baseline_member,already in the category-history baseline,False,1.0,Starter vs reliever flag
+whip,park_factor,environment,environment,False,excluded_baseline_member,already in the category-history baseline,False,1.0,MLB park run environment
+whip,lg_k_bb,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year K-BB% environment
+whip,lg_fip,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,League-year FIP environment
+whip,covid_season,environment,environment,False,excluded_context_role,environment role: the original engine labels it Context regardless of evidence,False,1.0,2020 short-season flag
+whip,k_bb_vs_lhb,platoon,skill,True,evaluated,,False,0.953,K-BB% versus left-handed batters
+whip,k_bb_vs_rhb,platoon,skill,True,evaluated,,False,0.981,K-BB% versus right-handed batters
+whip,platoon_kbb_diff,platoon,skill,True,evaluated,,False,0.951,K-BB% vs LHB minus vs RHB
+whip,xfip,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
+whip,siera,outcome,skill,False,excluded_infeasible,domain addition considered; column present but 100% missing in the pool,False,0.0,domain addition (not in original catalog)
