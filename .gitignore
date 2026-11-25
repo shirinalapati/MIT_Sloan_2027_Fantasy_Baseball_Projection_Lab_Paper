@@ -17,3 +17,6 @@ app/playwright-report/
 
 # Full-size screenshots stay local; compressed copies are committed
 app/screenshots/*.png
+
+# named (author-identifying) manuscript copies for the two-question paper
+sloan2027_fantasy/two_question/paper/*named*
