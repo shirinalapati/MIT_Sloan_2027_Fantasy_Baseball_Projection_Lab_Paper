@@ -36,3 +36,9 @@ cd ../.. && python -m pytest sloan2027_fantasy/tests -q   # 8 tests; data-depend
 ## 4. Proof rendering
 Microsoft Word was not available. Proofs were made with LibreOffice 26.8.2 using the Caladea font (metric-compatible with Cambria), loaded from a private profile:
 `soffice -env:UserInstallation=file:///tmp/lo-profile --headless --convert-to pdf <docx>`, with the Caladea TTFs in `<profile>/user/fonts/`.
+
+## 5. Two-question extension (direct fantasy targets)
+After steps 1–2 above (in particular `fb02_upstream.py`), run the direct-target pipeline described in
+[`sloan2027_fantasy/two_question/REPRODUCING_two_question.md`](sloan2027_fantasy/two_question/REPRODUCING_two_question.md)
+(`tq01_build.py` … `tq10_export_app.py`), then build the manuscript with
+`python sloan2027_fantasy/two_question/paper/build_two_question.py` (same Python environment and `SSAC_TEMPLATE` as above).

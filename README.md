@@ -6,6 +6,13 @@ The paper asks which public baseball metrics deserve to change a next-season for
 
 This repository extends the original study in [Projection-Signal-Lab](https://github.com/shirinalapati/Projection-Signal-Lab). That repository, and its research companion site, are unchanged.
 
+## Two-question extension (branch `research/sloan27-two-question-fantasy`, 2026-11-25)
+The full paper now asks two separate questions with the same admission rule:
+1. **Question 1 (original, preserved):** which public metrics add next-season information for six *performance* targets (208 evaluations, unchanged).
+2. **Question 2 (new, registered before fitting):** does the same procedure help forecast four fantasy categories directly (HR, SB, ERA, WHIP), compared with a Marcel-style category-history baseline and with a selection-honest bridge from the Question 1 forecasts (201 new evaluations)?
+
+Everything for the extension is in [`sloan2027_fantasy/two_question/`](sloan2027_fantasy/two_question/): the registered protocol and amendments, experiments (`tq01`–`tq10`), results, audits (leakage checks, claims ledger, page QA, referee report), the blind manuscript and proof, and [`FINAL_REPORT.md`](sloan2027_fantasy/two_question/FINAL_REPORT.md). Reproduction: [`REPRODUCING_two_question.md`](sloan2027_fantasy/two_question/REPRODUCING_two_question.md). The earlier material below is kept unchanged as the historical record.
+
 ## What is here
 | Path | Contents |
 |---|---|
