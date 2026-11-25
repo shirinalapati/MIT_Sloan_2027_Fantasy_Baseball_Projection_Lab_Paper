@@ -1,0 +1,14 @@
+hypothesis_id,target,comparison,family,expected_direction,baseball_rationale,prior_evidence_seen,decision_rule
+H01,HR,C vs A,primary (Holm 12),C better (small),"Contact quality (barrel rate, exit velocity, xSLG) measures power skill with less noise than HR counts",none for direct HR; bridge wOBA->HR was a non-robust -1.0%,Holm p<0.05 and delta<0 = adds information
+H02,HR,B vs A,primary (Holm 12),no detectable difference,wOBA mixes on-base and power; HR history already carries the power signal,bridge wOBA->HR -1.0% not multiplicity-robust (old baseline),as above
+H03,HR,C vs B,primary (Holm 12),C better or equal,predicting the counted thing directly should use power-specific inputs,none,as above
+H04,SB,C vs A,primary (Holm 12),C better,"Sprint speed and attempt behaviour decompose steals into ability and willingness, beyond SB history",raw sprint speed showed tentative direct SB value in post hoc check,as above
+H05,SB,B vs A,primary (Holm 12),no detectable difference,baserunning run value rate is not stolen-base volume,bridge baserunning->SB showed no detectable gain,as above
+H06,SB,C vs B,primary (Holm 12),C better,direct target uses steal-specific inputs,none,as above
+H07,ERA,C vs A,primary (Holm 12),C better,"FIP-type skill (K, BB, HR) and contact suppression are less noisy than ERA history",scoped ERA admission check about -5% vs two-year ERA baseline,as above
+H08,ERA,B vs A,primary (Holm 12),B better,the FIP forecast summarises the same skills,bridge FIP->ERA about -1.2% beyond category history,as above
+H09,ERA,C vs B,primary (Holm 12),no detectable difference,both routes carry the same K/BB/HR skill,ERA check: ERA-specific vs FIP-transfer selection not different,as above
+H10,WHIP,C vs A,primary (Holm 12),C better,walk rate and contact suppression are WHIP components,none for direct WHIP,as above
+H11,WHIP,B vs A,primary (Holm 12),B better (small),FIP carries walk and strikeout skill,bridge FIP->WHIP about -1.3%,as above
+H12,WHIP,C vs B,primary (Holm 12),uncertain,"WHIP depends on hits allowed (BABIP), which FIP ignores; direct candidates can include contact metrics",none,as above
+H13,all,decision value (C vs A selections),descriptive,no detectable realised improvement,small RMSE gains rarely change who is selected,old draft backtest showed no detectable pick improvement,report per-season realised value and overlap; no p-value claims
