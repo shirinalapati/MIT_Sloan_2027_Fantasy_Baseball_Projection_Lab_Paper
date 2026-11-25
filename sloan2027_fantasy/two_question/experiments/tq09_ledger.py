@@ -68,6 +68,19 @@ def main():
                      "source_artifact": src["path"] if src else "", "result_id": f"app:{key}", "query": "all rows exported by tq10_export_app.py",
                      "tier": "4-7 as labelled per record", "validation_status": f"exported programmatically; source sha256 {src['sha256'][:12]}…" if src else "exported programmatically",
                      "question": "Q2 (direct fantasy targets)"})
+    # figures: every plotted point is written to a data CSV next to the figure
+    fig_src = {"fig_q_direct_forest": "results/nested_target_model_comparisons.csv + results/retrospective_2026.csv",
+               "fig_q_per_season": "results/uncertainty.csv + results/retrospective_2026.csv",
+               "fig_q_cases": "results/player_forecasts/direct_target_cases.csv", "fig_q_decision": "results/decision_value.csv"}
+    for f in sorted((Q.TQ / "figures" / "data").glob("*.csv")):
+        n = len(pd.read_csv(f))
+        rows.append({"deliverable": "manuscript figure", "section": f"figure data: {f.stem}", "value_as_printed": f"{n} plotted rows",
+                     "source_artifact": str(f.relative_to(Q.REPO)), "result_id": f"fig:{f.stem}", "query": f"derived from {fig_src.get(f.stem, 'see tq08_figures.py')}",
+                     "tier": "as in source rows", "validation_status": "written by tq08_figures.py from the source files at plot time", "question": "Q2 (direct fantasy targets)"})
+    for f in sorted((Q.REPO / "sloan2027_fantasy" / "figures" / "data").glob("*.csv")):
+        rows.append({"deliverable": "manuscript figure (Question 1 / earlier linkage)", "section": f"figure data: {f.stem}", "value_as_printed": f"{len(pd.read_csv(f))} plotted rows",
+                     "source_artifact": str(f.relative_to(Q.REPO)), "result_id": f"fig:{f.stem}", "query": "written by sloan2027_fantasy/figures/make_figures.py",
+                     "tier": "1-3 or 6 as labelled", "validation_status": "unchanged since 6299e9f (checksums in 00_inventories)", "question": "Q1 / earlier linkage"})
     # cross-check: app comparisons equal the source CSV
     jc = pd.DataFrame(J["comparisons"]).set_index(["target", "comparison", "variant"])
     cc = cmp_.set_index(["target", "comparison", "variant"])
