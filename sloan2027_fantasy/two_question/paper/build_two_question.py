@@ -80,7 +80,7 @@ TN = {k: i + 1 for i, k in enumerate(TAB_ORDER)}
 SEC = {"prior": "2", "projections": "2.1", "beliefs": "2.2", "novelty": "2.3",
        "q1design": "3", "six": "3.1", "data": "3.2", "baseline": "3.3", "labels": "3.4", "nested": "3.5",
        "q1res": "4", "flagships": "4.1", "nestedres": "4.2", "broadq1": "4.3",
-       "q2design": "5", "four": "5.1", "cohorts": "5.2", "models": "5.3",
+       "q2design": "5", "formats": "5.1", "four": "5.2", "cohorts": "5.3", "models": "5.4",
        "q2res": "6", "primary": "6.1", "reality": "6.2", "admitted": "6.3", "players": "6.4", "decision": "6.5",
        "disc": "7", "answers": "7.1", "moreless": "7.2", "wisdom": "7.3", "small": "7.4", "conditional": "7.5", "frontoffice": "7.6",
        "compress": "7.7", "alt": "7.8", "limits": "8", "conclusion": "9"}
@@ -275,6 +275,9 @@ LIT = {
     "lit:R31": "MLB.com. (n.d.). *Earned run average (ERA)*. MLB glossary. Retrieved November 25, 2026, from https://www.mlb.com/glossary/standard-stats/earned-run-average",
     "lit:R32": "MLB.com. (n.d.). *Walks and hits per inning pitched (WHIP)*. MLB glossary. Retrieved November 25, 2026, from https://www.mlb.com/glossary/standard-stats/walks-and-hits-per-inning-pitched",
     "lit:R33": "Zimmerman, J. (2014, February 13). *Fantasy rankings prep (2 of 3)*. FanGraphs (RotoGraphs). Retrieved November 25, 2026, from https://fantasy.fangraphs.com/fantasy-rankings-prep-2-of-3/",
+    # format definitions, verified 2026-11-30 (Section 5.1)
+    "lit:F01": "ESPN Fan Support. (n.d.; updated 2026, November 9). *Scoring formats* [Fantasy baseball]. Retrieved November 30, 2026, from https://support.espn.com/hc/en-us/articles/360003913632-Scoring-Formats",
+    "lit:F02": "Yahoo Help. (n.d.). *Head-to-Head scoring in Yahoo Fantasy*. Retrieved November 30, 2026, from https://help.yahoo.com/kb/head-to-head-scoring-yahoo-fantasy-sln6212.html",
     "lit:R05": "Reader comment (2026, May 12, 10:36 a.m.) on M. Podhorzer, *Hitter pull FB% gainers & decliners — May 12, 2026*. FanGraphs (RotoGraphs). Retrieved November 25, 2026, from https://fantasy.fangraphs.com/hitter-pull-fb-gainers-decliners-may-12-2026/#comment-992682",
     "lit:R14": "Reader comment (2018, November 27, 12:50 p.m.) on A. Chamberlain, *How sprint speed relates to stolen bases*. FanGraphs (RotoGraphs). Retrieved November 25, 2026, from https://fantasy.fangraphs.com/how-sprint-speed-relates-to-stolen-bases#comment-951726",
     "lit:R25": "Reader comment (2023, March 10, 10:25 a.m.) and reply on D. Appelman, *PitchingBot and Stuff+ pitch modeling is now on FanGraphs!* FanGraphs. Retrieved November 25, 2026, from https://blogs.fangraphs.com/pitchingbot-and-stuff-pitch-modeling-are-now-on-fangraphs/#comment-5408494",
@@ -543,8 +546,8 @@ def build(blind: bool) -> TQBuilder:
         "and hitter WAR, and targets that should not respond to the same inputs, such as baserunning versus wOBA, or fielding versus anything a hitter does at the "
         "plate. All six are *rates*: they measure performance per opportunity and deliberately leave out playing time.")
     b.para(
-        "None of the six is a standard fantasy scoring category. Default rotisserie formats score runs, home runs, RBI, stolen bases and batting average for hitters, "
-        f"and wins, saves, strikeouts, ERA and WHIP for pitchers {c('fa:S01')}. The six can matter to a fantasy manager only as *intermediate* indicators, which is why "
+        f"None of the six is a standard fantasy scoring category (Section {S_['formats']} lists the categories and explains how leagues score them). The six can "
+        "matter to a fantasy manager only as *intermediate* indicators, which is why "
         "Question 2 tests them as bridge inputs instead of assuming they help. Table 1 states, for each target, what it measures, why it was used, its hypothesized "
         "fantasy link, and what it does not establish; Box 2 defines the summary statistics involved. Appendix B.3 summarizes each target's results in brief.")
     run_block("six_table", ns)
@@ -578,7 +581,30 @@ def build(blind: bool) -> TQBuilder:
 
     # ============================================================================ 5 Question 2 design
     b.h1("5. Question 2 design: four fantasy categories")
-    b.h2("5.1 Why HR, SB, ERA and WHIP")
+    b.h2("5.1 How fantasy leagues score players")
+    b.para(f"Three season-long formats offered by both Yahoo and ESPN reward a forecast differently {c('fa:S01', 'lit:F01')}:", keep_next=True)
+    b.bullets([
+        f"**Rotisserie.** Teams accumulate season totals in a fixed set of categories. Yahoo's default 5×5 set is runs, home runs, RBI, stolen bases and batting "
+        f"average for hitters, and wins, saves, strikeouts, ERA and WHIP for pitchers {c('fa:S01')}. Teams are ranked in each category and the rank points are "
+        f"added up {c('lit:F01')}; in a 10-team league, first place in a category earns 10 points and last place 1 {c('fa:S07')}.",
+        f"**Head-to-head categories.** The same categories are compared each week against one opponent. Each category counts as a separate win, loss or tie, so a "
+        f"week can end 6–3–1 {c('lit:F01', 'lit:F02')}.",
+        f"**Head-to-head points.** Every scored event earns a fixed number of points, and the team with more points that week wins {c('lit:F01', 'lit:F02')}. "
+        f"Yahoo's defaults, for example, give 10.4 points for a home run, 4.2 for a stolen base and −3 for an earned run allowed {c('fa:S01')}. ERA and WHIP do not "
+        "appear in the default points tables: earned runs, hits, walks and outs are scored one by one, so a pitcher's innings count directly.",
+    ])
+    b.para(
+        f"Platform defaults differ. Yahoo made head-to-head points the default for newly created leagues in 2026 {c('fa:S02')}, while ESPN's help page calls "
+        f"rotisserie and head-to-head each-category \"the most commonly used scoring formats\" {c('lit:F01')}. Neither reports how many leagues use each format, so "
+        "this paper does not rank the formats by popularity.")
+    b.para(
+        f"Home runs, stolen bases, ERA and WHIP are four of the ten 5×5 categories, chosen for the baseball reasons in Section {S_['four']}. Together they cover "
+        "counted and ratio outcomes for hitters and pitchers. Home runs and stolen bases score in all three formats; ERA and WHIP count in the category formats and "
+        "enter points leagues only through their parts. The four are therefore not a complete projection or valuation system. A complete system would also forecast "
+        "runs, RBI, batting average, wins, saves and strikeouts (and variants such as OBP, quality starts or holds), forecast playing time separately, and turn the "
+        "forecasts into one player value that reflects league size, positions, replacement level and draft prices. Points leagues would need every scored event under "
+        f"their own weights, and weekly matchups add variation that season totals do not capture. This paper attempts none of these steps (Section {S_['limits']}).")
+    b.h2("5.2 Why HR, SB, ERA and WHIP")
     b.para(
         "Question 2 needs outcomes that a fantasy league actually scores. Home runs, stolen bases, ERA and WHIP were fixed before any direct-target model was fit "
         "because each maps onto one of the strongest Question 1 tests, not because their effects were known to be positive. Home runs test whether contact quality "
@@ -594,8 +620,7 @@ def build(blind: bool) -> TQBuilder:
     b.table(t2, "The four direct fantasy targets of Question 2 (registered protocol §2). Season t is the feature season and t+1 the outcome season. Counting totals "
             "in the 60-game 2020 season are scaled by 162/60.", widths=[0.55, 1.45, 1.55, 1.75, 1.25], font=18)
     b.para(
-        "These are four of the ten standard 5×5 categories. Runs, RBI, batting average, wins, saves and strikeouts, and formats such as OBP, quality starts, holds or "
-        "points, are outside the direct extension. Two design rules follow from fantasy use. First, **playing time is part of the outcome** for counting categories: "
+        "Two design rules follow from fantasy use. First, **playing time is part of the outcome** for counting categories: "
         "the forecast must cover players who get hurt, demoted or released, so HR and SB use pools defined only by season t and score genuine zeros. Second, **ratios "
         "need innings**: ERA and WHIP are undefined for a pitcher who does not pitch, so their accuracy is scored on pitchers with at least 20 innings in t+1, and the "
         f"attrition this causes is measured rather than hidden (Section {S_['cohorts']}). The registered protocol records the four targets, cohorts, baselines, "
@@ -627,7 +652,7 @@ def build(blind: bool) -> TQBuilder:
         f"{Q.logv(f'{a21.mean_A_forecast_era_attrited:.2f}', Q.F_ATT, S_['cohorts'], 'att:2021:era_attrited')} against "
         f"{Q.logv(f'{a21.mean_A_forecast_era_retained:.2f}', Q.F_ATT, S_['cohorts'], 'att:2021:era_retained')}) and were more often relievers, so ERA and WHIP "
         "accuracy describes a selected group of pitchers who kept their jobs. Rookies and players below the season-t thresholds are outside every pool.")
-    b.h2("5.3 Three ways to forecast a category")
+    b.h2("5.4 Three ways to forecast a category")
     b.para(
         "**Category-history baseline (A).** Each direct target has a baseline built only from the category's own history, opportunity, age, role and park. Its core "
         f"is a Marcel-style rate {c('marcel')} (Equation 5): a three-season, recency-weighted rate regressed toward the league rate λ, where X is the counted event, D "

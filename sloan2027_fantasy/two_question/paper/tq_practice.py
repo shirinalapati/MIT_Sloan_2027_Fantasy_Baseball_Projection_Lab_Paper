@@ -16,23 +16,22 @@ def section_practice(b, D):
     """Main-text prior work (projection systems, popular beliefs, prior research). Formats are in formats_appendix (Appendix I)."""
     c = b.cite
     b.para(
-        "Fantasy formats differ in what they reward, and the formats and scoring weights relevant here are summarized in Appendix I. None of the six original study "
-        "targets appears in any standard scoring system, while home runs, stolen bases, ERA and WHIP, the four direct targets of Question 2, appear in every "
-        f"category format {c('fa:S01', 'fa:S02')}.")
+        "Fantasy formats differ in what they reward: Section 5.1 explains how rotisserie, head-to-head category and head-to-head points leagues score players, and "
+        "Appendix I lists scoring weights. None of the six original study targets appears in any standard scoring system, while home runs, stolen bases, ERA and "
+        f"WHIP, the four direct targets of Question 2, are among the standard 5×5 categories {c('fa:S01', 'fa:S02')}.")
     _projections_beliefs_prior(b, D)
 
 
 def formats_appendix(b, D):
-    """Formats and scoring weights (moved from the main text to Appendix I in the final revision; text unchanged apart from the run-in heading)."""
+    """Formats and scoring weights (Appendix I.1). The format definitions moved to main-text Section 5.1 on 2026-11-30; this keeps the platform details,
+    the declared formats and the points weights."""
     c = b.cite
     b.para("**I.1 Formats decide what a forecast is for.**", keep_next=True, space_after=4)
     b.para(
-        "Fantasy formats differ in what they reward. Yahoo made head-to-head points the default for newly created leagues in 2026. Its "
-        f"rotisserie and category formats score runs, home runs, RBI, stolen bases and batting average for hitters, and wins, saves, strikeouts, ERA and WHIP for pitchers "
-        f"{c('fa:S01', 'fa:S02')}. ESPN's standard rotisserie adds holds (\"5×6\") {c('fa:S04')}. The high-stakes NFBC Main Event uses 15-team 5×5 rotisserie leagues with 23 "
-        f"active players {c('fa:S06')}. Points systems weight events very differently. Measured against an inning pitched, which earns 3 points on all three "
-        f"platforms, a strikeout is worth 3 points on Yahoo, 1 on ESPN and half a point on CBS {c('fa:S01', 'fa:S03', 'fa:S07')}. The same strikeout skill therefore "
-        "matters several times more in one league than in another. None of the six original study targets appears in any of these scoring systems; HR, SB, ERA and WHIP, the four direct targets of Question 2, appear in all of the category formats.")
+        "Section 5.1 describes the three formats. Category leagues vary in their details: ESPN's standard rotisserie adds holds (\"5×6\") "
+        f"{c('fa:S04')}, and the high-stakes NFBC Main Event uses 15-team 5×5 rotisserie leagues with 23 active players {c('fa:S06')}. Points systems weight the same "
+        f"event very differently. Measured against an inning pitched, which earns 3 points on Yahoo, ESPN and CBS, a strikeout is worth 3 points on Yahoo, 1 on ESPN "
+        f"and half a point on CBS {c('fa:S01', 'fa:S03', 'fa:S07')}. The same strikeout skill therefore matters several times more in one league than in another.")
     b.para(
         "This paper therefore declares its formats instead of assuming one:")
     b.bullets([
