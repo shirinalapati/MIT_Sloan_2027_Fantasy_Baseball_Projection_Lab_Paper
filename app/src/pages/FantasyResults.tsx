@@ -141,7 +141,7 @@ function CategoryCard({ dt, t, selected }: { dt: DirectTargets; t: DtTarget; sel
           <span className="cat-card-sub">
             typical miss {r.rmse_b.toFixed(c.digits)} → {r.rmse_a.toFixed(c.digits)} {c.unit}
           </span>
-          <span className="cat-card-line">{plainVerdict(r.verdict).text} (2021–2025)</span>
+          <span className="cat-card-line">{plainVerdict(r.verdict, r.p_adj).text} (2021–2025)</span>
           {y ? <span className="cat-card-line muted">2026 check: {intervalSide(y.ci_low_pct, y.ci_high_pct) === 'includes' ? 'inconclusive' : 'directional only'}</span> : null}
         </>
       ) : (
@@ -169,7 +169,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
   const kase = dt.cases.find((x) => x.target === t.id && /median/i.test(x.selection));
   if (!ca) return <p>Not evaluated yet.</p>;
   const e = nativeEffect(ca);
-  const v = plainVerdict(ca.verdict);
+  const v = plainVerdict(ca.verdict, ca.p_adj);
   const groupWord = t.group === 'pitcher' ? 'pitcher' : 'hitter';
 
   const cbText = cb
@@ -206,7 +206,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
           : `We couldn't establish a reliable improvement for ${c.name}: the typical miss went from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}.`}
       </p>
       <p className="muted">
-        That is the size of the average forecast error across {fmtInt(ca.n_rows)} {groupWord}-seasons, not extra {c.name} for any player
+        That is a change in the typical size of forecast errors across {fmtInt(ca.n_rows)} {groupWord}-seasons, not extra {c.name} for any player
         {c.kind === 'count' && e.shrink < 0.1 ? '. In practical terms the gain is tiny' : ''}.
       </p>
       <p>
@@ -230,7 +230,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             {ba ? (
               <li>
                 The performance-forecast route also beat past performance alone ({fmtPctAbs(ba.delta_pct)} less error;{' '}
-                {plainVerdict(ba.verdict).text.toLowerCase()}).
+                {plainVerdict(ba.verdict, ba.p_adj).text.toLowerCase()}).
               </li>
             ) : null}
             {cbText ? <li>{cbText}</li> : null}
@@ -309,7 +309,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
               ? ([
                   [
                     'Bridge + screened stats together',
-                    `Combining routes B and C: ${fmtPct(hy.delta_pct)} versus C alone (${plainVerdict(hy.verdict).text.toLowerCase()}).`,
+                    `Combining routes B and C: ${fmtPct(hy.delta_pct)} versus C alone (${plainVerdict(hy.verdict, hy.p_adj).text.toLowerCase()}).`,
                   ],
                 ] as Array<[string, string]>)
               : []),
@@ -317,7 +317,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
               ? ([
                   [
                     'Why the baseline matters',
-                    `A simpler two-year history baseline was ${fmtPctAbs(a2.delta_pct)} ${a2.delta_pct > 0 ? 'less' : 'more'} accurate than the one used here (${plainVerdict(a2.verdict).text.toLowerCase()}). A weak baseline would have made the added stats look better than they are.`,
+                    `A simpler two-year history baseline was ${fmtPctAbs(a2.delta_pct)} ${a2.delta_pct > 0 ? 'less' : 'more'} accurate than the one used here (${plainVerdict(a2.verdict, a2.p_adj).text.toLowerCase()}). A weak baseline would have made the added stats look better than they are.`,
                   ],
                 ] as Array<[string, string]>)
               : []),

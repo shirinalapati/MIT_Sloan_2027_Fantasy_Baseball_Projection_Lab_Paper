@@ -136,11 +136,25 @@ export function nativeEffect(row: Pick<DtComparison, 'rmse_a' | 'rmse_b' | 'delt
   return { before: row.rmse_b, after: row.rmse_a, shrink: row.rmse_b - row.rmse_a, pct: row.delta_pct };
 }
 
-/** Plain verdict for a registered Question 2 comparison. Null results are "no reliable difference", never "harmful". */
-export function plainVerdict(verdict: string): { text: string; tone: 'gain' | 'null' | 'harm' } {
+/**
+ * Adjusted p-values in this band pass the 0.05 rule but sit close to it. The independent check
+ * (final_review/independent_check/claims_check.csv, row P-MC) found that verdicts with adjusted p = 0.036
+ * flip for about 1 in 20 bootstrap seeds at 2,000 draws, while those at 0.012 never did.
+ */
+export const NEAR_LINE_P: readonly [number, number] = [0.02, 0.05];
+
+export function isNearLine(pAdj: number | null | undefined): boolean {
+  return pAdj !== null && pAdj !== undefined && pAdj > NEAR_LINE_P[0] && pAdj < NEAR_LINE_P[1];
+}
+
+/**
+ * Plain verdict for a registered Question 2 comparison. Null results are "no reliable difference", never "harmful".
+ * Pass the row's adjusted p-value so that supported results close to the 0.05 line are labelled as such.
+ */
+export function plainVerdict(verdict: string, pAdj?: number | null): { text: string; tone: 'gain' | 'null' | 'harm' } {
   switch (verdict) {
     case 'adds information (player level)':
-      return { text: 'Reliable improvement', tone: 'gain' };
+      return { text: isNearLine(pAdj) ? 'Supported, but close to the line' : 'Reliable improvement', tone: 'gain' };
     case 'worse (player level)':
       return { text: 'Less accurate', tone: 'harm' };
     case 'no detectable difference':
@@ -204,7 +218,7 @@ export const NOT_TESTED_TEXT: Record<string, string> = {
  * Derived from each row's own adjusted p; null when no primary verdict is that close to the line.
  */
 export function nearThresholdNote(rows: Array<Pick<DtComparison, 'comparison' | 'p_adj' | 'verdict'>>): string | null {
-  const close = rows.filter((r) => r.verdict === 'adds information (player level)' && r.p_adj !== null && r.p_adj > 0.02 && r.p_adj < 0.05);
+  const close = rows.filter((r) => r.verdict === 'adds information (player level)' && isNearLine(r.p_adj));
   if (!close.length) return null;
   const list = close.map((r) => `${r.comparison} (adjusted p ${(r.p_adj as number).toFixed(3)})`);
   const joined = list.length === 1 ? list[0] : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;

@@ -9,7 +9,8 @@
  * estimate and interval from the canonical multiplicity file.
  *
  * Source (read-only): $PSL_ROOT/sloan2027/results/multiplicity/canonical_208_tests_cluster_bh.csv
- * PSL_ROOT defaults to the author's research worktree, as in sloan2027_fantasy/experiments/fb_lib.py.
+ * Set PSL_ROOT to the original study's research worktree; by default it is looked for next to this repository
+ * (../Future_Predictor/.worktrees/sloan-2027), the layout used for the paper.
  * Nothing under PSL_ROOT is modified. Percentages are 100 × ΔRMSE / pooled baseline RMSE, where the
  * pooled baseline RMSE of each row is recovered from the file's own ΔRMSE and pct_of_base columns.
  *
@@ -22,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..');
-const PSL_ROOT = path.resolve(process.env.PSL_ROOT ?? '/Users/Shirin/Future_Predictor/.worktrees/sloan-2027');
+const PSL_ROOT = path.resolve(process.env.PSL_ROOT ?? path.join(APP, '..', '..', 'Future_Predictor', '.worktrees', 'sloan-2027'));
 const REL = 'sloan2027/results/multiplicity/canonical_208_tests_cluster_bh.csv';
 const SRC = path.join(PSL_ROOT, REL);
 

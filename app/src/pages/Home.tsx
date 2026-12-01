@@ -180,7 +180,7 @@ function StoryFantasy({ dt }: { dt: DirectTargets }) {
         })}
       </ul>
       <p className="muted small">
-        This is the size of the average forecast error, not extra home runs or steals for anyone. ERA and WHIP are scored only for pitchers who threw
+        Each number is a change in the typical size of forecast errors, not extra home runs or steals for anyone. ERA and WHIP are scored only for pitchers who threw
         at least 20 innings the next season.
         {all26Inconclusive ? ' In the single, already-played 2026 season, none of the four gains could be confirmed.' : ''}
       </p>
@@ -276,8 +276,8 @@ function MiniCase({ dt }: { dt: DirectTargets }) {
           </p>
           {v ? (
             <p>
-              <PlainBadge tone={plainVerdict(v.verdict).tone === 'gain' ? 'gain' : 'null'}>
-                Across all {group}s: {plainVerdict(v.verdict).text.toLowerCase()}
+              <PlainBadge tone={plainVerdict(v.verdict, v.p_adj).tone === 'gain' ? 'gain' : 'null'}>
+                Across all {group}s: {plainVerdict(v.verdict, v.p_adj).text.toLowerCase()}
               </PlainBadge>
             </p>
           ) : null}
