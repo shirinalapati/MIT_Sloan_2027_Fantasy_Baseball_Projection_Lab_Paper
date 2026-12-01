@@ -40,5 +40,42 @@ Microsoft Word was not available. Proofs were made with LibreOffice 26.8.2 using
 ## 5. Two-question extension (direct fantasy targets)
 After steps 1–2 above (in particular `fb02_upstream.py`), run the direct-target pipeline described in
 [`sloan2027_fantasy/two_question/REPRODUCING_two_question.md`](sloan2027_fantasy/two_question/REPRODUCING_two_question.md)
-(`tq01_build.py` … `tq10_export_app.py`), then build the manuscript with
-`python sloan2027_fantasy/two_question/paper/build_two_question.py` (same Python environment and `SSAC_TEMPLATE` as above).
+(`tq01_build.py` … `tq10_export_app.py`), then build the manuscript as in section 6.
+
+## 6. Final submission manuscript, audits and app (2026-11-30)
+These steps read the committed result files. None of them refits a model.
+
+```bash
+export PSL_ROOT=/path/to/Projection-Signal-Lab-research-worktree   # the sloan-2027 worktree of the original study
+export SSAC_TEMPLATE=/path/to/SSAC_Paper_Template_official.docx
+
+# 1. Main-text Figures 5-6 (data written to two_question/figures/data/)
+python sloan2027_fantasy/two_question/paper/make_final_figures.py
+
+# 2. Blind and named DOCX, plus the printed-number ledger (audits/claims_to_evidence_paper.csv)
+#    Needs python-docx 1.2; the author's builds used Python 3.13 with python-docx 1.2.0.
+PYTHONDONTWRITEBYTECODE=1 python sloan2027_fantasy/two_question/paper/build_two_question.py
+#    -> FINAL_SUBMISSION_BLIND.docx (13 figures, 20 tables, 7 equations, 93 references) and FINAL_SUBMISSION_named.docx (git-ignored)
+
+# 3. Claims ledger: merges the printed numbers, re-derives Question 2 values, fails on any mismatch
+(cd sloan2027_fantasy/two_question/experiments && python tq09_ledger.py)
+
+# 4. Independent numeric check (separate code; reads the git-ignored local/ player-level files; needs pyarrow and scipy)
+python -B final_review/independent_check/independent_check.py   # writes final_review/independent_check/claims_check.csv
+
+# 5. Python tests
+python -m pytest sloan2027_fantasy/tests -q                      # 16 tests
+
+# 6. Proof PDF from the exact DOCX (LibreOffice with Caladea in a private profile; see section 4)
+soffice -env:UserInstallation=file:///path/to/lo-profile --headless --convert-to pdf \
+  sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.docx
+```
+
+**App data.** `app/public/data/direct_targets.json` comes from `tq10_export_app.py`. The new `app/public/data/q1_pooled.json` (the 208 pooled Question 1 estimates with their own player-cluster intervals) comes from:
+
+```bash
+cd app && PSL_ROOT=/path/to/research-worktree npm run export-q1-pooled   # reads sloan2027/results/multiplicity/canonical_208_tests_cluster_bh.csv
+npm ci && npm run validate-data && npm run typecheck && npm test && npm run build && npx playwright test
+```
+
+The end-to-end suite builds the production bundle and serves it on port 4180 (`E2E_PORT` overrides this). It also rewrites the screenshots in `final_review/ui/`.

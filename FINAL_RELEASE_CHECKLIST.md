@@ -1,0 +1,63 @@
+# Final release checklist (author-approved steps only)
+
+Written for: the author, releasing and submitting Paper ID 18. Deadline: **Tuesday 1 December 2026, 11:59 p.m. Eastern / 8:59 p.m. Pacific.**
+
+Everything up to step 0 has been done locally. **Steps 2–6 are public actions.** Claude Code does none of them unless you explicitly say so for that step.
+
+## 0. Where things stand (local, verified 2026-11-30)
+- **Branch:** `final/sloan27-submission` holds the final manuscript, audits, documentation and the merged app redesign.
+  - Its history contains **no** Co-Authored-By trailers.
+  - `main` (`6299e9f`) is its ancestor, so publishing is a fast-forward.
+- **Never push `backup-before-trailer-removal`.** It still contains the old trailers.
+- **Checks passed on the final code:**
+  - Python tests 16/16.
+  - Claims ledger: 0 mismatches.
+  - Independent check: 0 mismatches.
+  - App: validate-data OK, typecheck clean, Vitest 172/172, build OK, Playwright 24/24.
+
+## 1. Read the paper in Microsoft Word (required)
+- [ ] Follow `sloan2027_fantasy/two_question/paper/AUTHOR_READ_THROUGH_GUIDE.md`: title and subtitle, abstract, Box 1, the results pages, equations, page breaks.
+- [ ] Before the final save, remove personal information:
+  - **Windows:** File → Info → Inspect Document → Document Properties and Personal Information.
+  - **Mac:** Review → Protect Document → tick "Remove personal information from this file on save".
+- [ ] For a wording change, either edit in Word (fine for prose) or ask Claude to change the builder, so the claims ledger stays in sync. **Change numbers only through the builder.**
+
+## 2. Decide the two compliance questions (P0; see `final_review/REMAINING_BLOCKERS.md`)
+- [ ] **Data rights.** Accept the "code + checksums + rebuild scripts + aggregates" approach, or ask first.
+- [ ] **Anonymity.** Put the repository link only in the submission form. Optionally remove the two GitHub links from the app's technical page (`app/src/lib/links.ts`).
+- [ ] **Optional:** send `sloan2027_fantasy/two_question/paper/organizer_questions_unsent.md` from your own address to researchpapers@sloansportsconference.com.
+
+## 3. Publish the repository (public; needs your go-ahead)
+```bash
+cd ~/MIT_Sloan_2027_Fantasy_Baseball_Projection_Lab_Paper
+git switch main
+git merge --ff-only final/sloan27-submission
+git push origin main          # push main only; never `git push --all`
+```
+- [ ] On github.com, check:
+  - README renders, and the manuscript links open.
+  - `final_review/` is present.
+  - Commits show no co-author.
+
+## 4. Deploy the web app (optional; public; needs your go-ahead and a Vercel login)
+`vercel.json` at the repository root builds `app/` (`npm ci --prefix app`, `npm run build --prefix app`, output `app/dist`).
+- [ ] Create a **new** Vercel project for this repository, for example `fantasy-projection-lab`. **Do not** link the existing future-predictor project or touch future-predictor-green.vercel.app.
+  - **Dashboard:** Add New → Project → import this repository → Deploy.
+  - **CLI from the repository root:** `npx vercel login`, then `npx vercel link` (choose "create a new project"), then `npx vercel --prod`.
+- [ ] In a private window, open each route and refresh:
+  - `/#/`, `/#/explore`, `/#/fantasy-results?category=sb`, `/#/players`, `/#/how-it-works`, `/#/how-it-works/technical`;
+  - an old link, `/#/targets?target=whip`, which should redirect to Fantasy Results.
+- [ ] Optional: add the app URL to the README and the app footer, then push again.
+
+## 5. Submit (only you can do this)
+- [ ] Form for Paper ID 18: https://forms.gle/nVY938fRkfgMJ2tb9 (sign in as yourself).
+- [ ] Upload the blind DOCX, plus a PDF exported from Word if the form asks for one.
+- [ ] Paste the repository URL (and the app URL, if deployed) **in the form only**.
+- [ ] Keep the confirmation e-mail or screenshot.
+
+## 6. After submitting (optional)
+```bash
+git tag -a sloan2027-submission -m "Version submitted for SSAC 2027 Paper ID 18"
+git push origin sloan2027-submission
+```
+- [ ] GitHub "Contributors" box still shows "claude": see `final_review/GITHUB_CONTRIBUTOR_FIX.md`. For this repository, file a GitHub Support request (draft text included).

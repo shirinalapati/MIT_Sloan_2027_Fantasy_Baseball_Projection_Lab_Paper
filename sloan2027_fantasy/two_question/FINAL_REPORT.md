@@ -1,5 +1,7 @@
 # FINAL REPORT — two-question revision of Paper ID 18 (2026-11-25)
 
+> **Superseded on 2026-11-30 by the final submission revision.** The manuscript is now `paper/FINAL_SUBMISSION_BLIND.docx` (the 2026-11-25 version is archived in `paper/archive_2026-11-25/`). Readiness, audits and open blockers are in the repository-level `final_review/` folder (start with `final_review/REMAINING_BLOCKERS.md`). This report is kept unchanged below as the historical record.
+
 **Disposition: READY WITH DECLARED LIMITATIONS.** The research, manuscript, audits and app are complete and consistent. Before submitting, the author must open the DOCX in Microsoft Word, read the paper, decide how to handle anonymity and data rights, and decide whether to publish the branch. **Nothing was submitted, emailed, pushed or deployed.**
 
 Deadline: Tuesday, 1 December 2026, 11:59 p.m. ET = **8:59 p.m. PT**. Form: https://forms.gle/nVY938fRkfgMJ2tb9 (Paper ID 18).

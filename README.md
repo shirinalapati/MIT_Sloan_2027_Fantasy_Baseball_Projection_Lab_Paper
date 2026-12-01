@@ -1,66 +1,79 @@
-# Fantasy Projection Lab — MIT Sloan SSAC 2027, Baseball track (Paper ID 18)
+# One Metric, Different Jobs: Target-Specific Feature Admission for Major League Baseball Player Projection
 
-**One Metric, Different Jobs: Target-Specific Feature Admission for Major League Baseball Player Projection**, revised for the full-paper stage with a fantasy-baseball application.
+Research repository for **Paper ID 18**, MIT Sloan Sports Analytics Conference 2027, Baseball track. It includes the **Fantasy Projection Lab**, a web companion that explains the study for fans and keeps every number available to researchers.
 
-The paper asks which public baseball metrics deserve to change a next-season forecast, and for which target. The same statistic can do different jobs: sprint speed improves baserunning forecasts and adds nothing to wOBA. The revision also tests whether forecasts of the study's six targets carry information about real fantasy categories.
+## In 60 seconds
+A statistic that describes a player well is not automatically a useful input for next season's forecast. A better forecast is not automatically a fantasy advantage either. The study tests both claims with one auditable rule. A public metric earns a place in a forecast only if it makes the forecast more accurate on **later seasons the model had not seen**, beyond what the player's own history already says.
 
-This repository extends the original study in [Projection-Signal-Lab](https://github.com/shirinalapati/Projection-Signal-Lab). That repository, and its research companion site, are unchanged.
+- **Question 1 (the original, accepted study).** For six next-season performance targets (wOBA, FIP, baserunning value, fielding value, hitter WAR and pitcher WAR), which of 163 public metrics help? This covers **208 metric × target tests**; it is not a full 163 × 6 grid.
+  - **The same stat does different jobs.** Sprint speed improved baserunning forecasts (pooled 2019–2025: −3.99% forecast error) but added nothing to wOBA.
+  - **Five of six targets improved.** Admitted metrics improved five targets under nested selection (1.0–7.5% lower error), but not hitter WAR.
+- **Question 2 (the fantasy extension).** Does the same rule help forecast four of the ten standard 5×5 categories directly: home runs, stolen bases, ERA and WHIP? This adds **201 separate tests**.
+  - **Design.** The protocol was registered before any model was fit. The seasons had already been studied, so the evidence is retrospective.
+  - **Results.** Adding the screened metrics shrank the typical forecast miss for all four categories (outcome seasons 2021–2025, identical players):
+    - **ERA:** 1.298 → 1.238 (−4.6%).
+    - **WHIP:** 0.214 → 0.202 (−5.4%).
+    - **Home runs:** 7.89 → 7.74 (−1.9%). The error got 0.15 HR smaller; no player was projected to hit more home runs.
+    - **Stolen bases:** 6.24 → 6.21 (−0.56%). That is only 0.035 steals: detectable, but practically tiny.
+  - **What it did not show.**
+    - Going direct **tied** the two-stage route through the Question 1 forecasts, except for WHIP.
+    - A **tuned elastic net using every candidate was more accurate** for ERA and WHIP.
+    - In the already-played **2026 season, no primary interval excluded zero**.
+    - In an illustrative selection exercise, better hitter forecasts **did not pick better hitters**.
+- **No 2027 forecasts, rankings or draft advice** are made anywhere in this repository.
 
-## Two-question extension (branch `research/sloan27-two-question-fantasy`, 2026-11-25)
-The full paper now asks two separate questions with the same admission rule:
-1. **Question 1 (original, preserved):** which public metrics add next-season information for six *performance* targets (208 evaluations, unchanged).
-2. **Question 2 (new, registered before fitting):** does the same procedure help forecast four fantasy categories directly (HR, SB, ERA, WHIP), compared with a Marcel-style category-history baseline and with a selection-honest bridge from the Question 1 forecasts (201 new evaluations)?
-
-Everything for the extension is in [`sloan2027_fantasy/two_question/`](sloan2027_fantasy/two_question/): the registered protocol and amendments, experiments (`tq01`–`tq10`), results, audits (leakage checks, claims ledger, page QA, referee report), the blind manuscript and proof, and [`FINAL_REPORT.md`](sloan2027_fantasy/two_question/FINAL_REPORT.md). Reproduction: [`REPRODUCING_two_question.md`](sloan2027_fantasy/two_question/REPRODUCING_two_question.md). The earlier material below is kept unchanged as the historical record.
-
-## What is here
-| Path | Contents |
+## Status (2026-11-30)
+| Item | State |
 |---|---|
-| `sloan2027_fantasy/paper/` | Revised manuscript: blind DOCX in the official SSAC template, a 28-page proof PDF, the builder scripts, a claims-to-evidence log (every printed value with its source), verified references, metric definitions, and an original-versus-revised claims table |
-| `sloan2027_fantasy/fantasy/` | The fantasy bridge. It contains: the protocol (pushed before any fantasy model was fit); scoring conventions and projection-system research (55 dated sources); the practice audit and hypotheses; all results (`results_by_target_category.csv`, `by_year.csv`, `paired_uncertainty.csv`, `level1_correlations.csv`, `ranking_value_sensitivity.csv`); the ERA generalization check; a summary and negative findings |
-| `sloan2027_fantasy/experiments/` | `fb01`–`fb05`, `fbg_era_admission.py`, `export_app_data.py` |
-| `sloan2027_fantasy/figures/` | Figures 1–7 (PNG/PDF/SVG) with the data behind each |
-| `sloan2027_fantasy/tests/` | Leakage, ratio-category and result-integrity tests |
-| `sloan2027_fantasy/00_…04_*.md` | Inventory and preservation; Meredith Wills / Phil Birnbaum feedback crosswalk; referee issue tracker; experiment decisions; manuscript plan |
-| `sloan2027_fantasy/FINAL_REPORT.md`, `REVIEWER_PACKET.md` | Status report and a short packet for reviewers |
-| `app/` | **Fantasy Projection Lab** web app (Vite + React + TypeScript). Static and evidence-first, built from the audited JSON in `app/public/data/` |
-| `vercel.json` | Zero-configuration Vercel deployment of `app/` (not deployed) |
+| Manuscript | Final blind version built and checked: [`FINAL_SUBMISSION_BLIND.docx`](sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.docx) and a 48-page LibreOffice proof, [`FINAL_SUBMISSION_BLIND.pdf`](sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.pdf). **Not yet submitted.** The Word layout still needs the author's check. |
+| Web app | Redesigned around five destinations; builds and passes its tests. **Not deployed.** Run it locally (below). |
+| Publication | The final revision is on the branch `final/sloan27-submission`. Until the author pushes it, GitHub `main` shows the 2026-11-25 state. |
+| Open questions | Data rights under the conference's open-data rule, and blind review against this public repository: see [`final_review/REMAINING_BLOCKERS.md`](final_review/REMAINING_BLOCKERS.md). |
 
-## Main results (details, intervals and caveats in the paper)
-- **The original study reproduces exactly:** 55 of 55 checks, re-run 2026-11-13.
-- **Nested selection lift:** with the selection repeated inside each training window, admitted metrics lowered out-of-time RMSE against a history-only baseline for 5 of 6 targets (1.0–7.5%). Hitter WAR was the exception.
-- **Selective versus broad models depends on the comparison:**
-  - selective beats an all-metric ridge model for wOBA and FIP;
-  - it ties a tuned elastic net;
-  - it loses for both WAR targets;
-  - it lost for FIP in the 2026 check, which was frozen in the workflow.
-- **Fantasy bridge (exploratory):**
-  - the FIP forecast improves ERA and WHIP forecasts by about 1% beyond category history;
-  - wOBA, baserunning, fielding and WAR forecasts show no multiplicity-robust gain for their pre-specified categories;
-  - raw sprint speed helps stolen-base forecasts, and Barrel% and xwOBA help home-run forecasts;
-  - in an illustrative draft backtest, the picks were not detectably better.
-- **ERA (new target):** the procedure selects a sensible metric set, but re-selecting for ERA adds nothing beyond reusing FIP's selections.
+## Where things are
+| Path | What it is |
+|---|---|
+| [`sloan2027_fantasy/two_question/paper/`](sloan2027_fantasy/two_question/paper/) | The final manuscript, its builder (`build_two_question.py`), main-figure script (`make_final_figures.py`), [changelog](sloan2027_fantasy/two_question/paper/FINAL_MANUSCRIPT_CHANGELOG.md), [author read-through guide](sloan2027_fantasy/two_question/paper/AUTHOR_READ_THROUGH_GUIDE.md), the accepted abstract (verbatim) and the archived 2026-11-25 version |
+| [`sloan2027_fantasy/two_question/`](sloan2027_fantasy/two_question/) | Question 2: registered protocol and amendments, pipeline `experiments/tq01`–`tq10`, results, figures, audits (leakage checks, claims ledger), literature audit |
+| [`sloan2027_fantasy/`](sloan2027_fantasy/) | The Question 1 reanalysis manuscript builder and the earlier exploratory fantasy linkage (`fantasy/`), kept as the historical record |
+| [`app/`](app/) | Fantasy Projection Lab (Vite + React + TypeScript). Static; every number comes from the audited JSON in `app/public/data/` |
+| [`final_review/`](final_review/) | Final-revision audits: [scientific claims](final_review/SCIENTIFIC_CLAIMS_AUDIT.md), [independent numeric check](final_review/independent_check/SUMMARY.md), [web-app claims](final_review/WEBAPP_CLAIMS_AUDIT.md), [35-page UI audit](final_review/UI_AUDIT_35_PAGES.md), [app test log](final_review/APP_TEST_LOG.md), [figure and PDF QC](final_review/FIGURE_AND_PDF_QC.md), [blockers](final_review/REMAINING_BLOCKERS.md), screenshots (`ui/`) |
+| [`REPRODUCING.md`](REPRODUCING.md) · [`FINAL_RELEASE_CHECKLIST.md`](FINAL_RELEASE_CHECKLIST.md) | How to rebuild everything; the author-approved release steps |
 
-## Reproduce
-See [REPRODUCING.md](REPRODUCING.md). The research code needs a local Projection-Signal-Lab checkout with rebuilt data panels (`PSL_ROOT`). MLB Advanced Media and Sports Reference data are not redistributed.
+The original study's code and its companion site live in [Projection-Signal-Lab](https://github.com/shirinalapati/Projection-Signal-Lab), which this work does not modify.
 
-## Run the app
+## The web app
+Its five destinations:
+- **Home**: the two questions, three findings and one real example.
+- **Explore Metrics**: pick an outcome and a stat; get a plain answer in native units, with an honest "not evaluated" state when a pair was never tested.
+- **Fantasy Results**: home runs, steals, ERA and WHIP, comparing the history-only, bridge and direct routes and a tuned broad model, with 2026 shown separately.
+- **Player Stories**: real historical forecasts that got better or worse.
+- **How It Works**: the method, glossary, FAQ and limitations.
+
+Research views (all model comparisons, every case, the earlier exploratory bridge, technical documentation with checksums) are linked from How It Works and the footer. Old bookmarks redirect.
+
 ```bash
-cd app && npm ci && npm run dev      # local development
-npm test && npm run build            # unit/integration tests, data validation, production build
+cd app
+npm ci
+npm run dev            # local development server (Vite prints the URL)
+npm run validate-data  # schema and integrity checks on app/public/data
+npm test               # Vitest (172 tests)
+npm run build          # production build (validates data first)
+npx playwright test    # end-to-end on a production build at port 4180 (24 tests)
 ```
-See `app/README.md` for end-to-end tests and the Vercel steps. The app has **not** been deployed.
 
-## Status
-- Nothing has been submitted to the conference.
-- Nothing has been emailed.
-- The app has not been deployed.
-- The submission (Google form, Paper ID 18) is due **December 1, 2026, 8:59 p.m. Pacific**, and requires the author's sign-in.
+## Data and rights: what is in this repository
+| Category | Contents | In this repository? |
+|---|---|---|
+| **Public and redistributable** | All code (pipelines, manuscript builders, app); registered protocol and amendments; aggregate result tables; data behind every figure; claims ledgers; the blind manuscript and proof; app JSON (aggregates) | **Yes** |
+| **Rebuild from source only** | Raw MLB Advanced Media tables (MLB Stats API, Baseball Savant), raw Baseball-Reference/Sports Reference tables, player-season panels and player-level predictions | **No.** Their terms restrict redistribution, and Sports Reference also restricts automated collection without permission. Fetch and build scripts are in Projection-Signal-Lab and in `sloan2027_fantasy/experiments` and `two_question/experiments`; SHA-256 manifests (`two_question/data/input_hashes.csv`, `sloan2027_fantasy/fantasy/player_level_manifest.json`) verify a rebuild. |
+| **Author decision pending** | Named player examples: 20 declared Question 2 cases and a 420-row Question 1 casebook (public season statistics plus this study's forecasts), used in the paper and app | Currently included; see `final_review/REMAINING_BLOCKERS.md` (P0-1b) |
 
-## Data and rights
-- Raw tables and player-season panels from MLB Advanced Media (Baseball Savant, MLB Stats API) and Sports Reference (Baseball-Reference) are **not** included. Their terms restrict redistribution, and Sports Reference asks for written permission for automated access.
-- The repository includes:
-  - code that rebuilds every dataset;
-  - SHA-256 manifests;
-  - aggregate results;
-  - a curated set of player examples (the study's own forecasts plus public season outcomes) used in the paper and app.
+The conference asks for a repository "with the data used to conduct the research". Whether rebuild scripts and checksums satisfy that rule for rights-restricted sources has **not** been confirmed with the organizers.
+
+## Limitations
+- All evidence is retrospective. The 2026 check covers one already-played season and was inconclusive.
+- Four of ten fantasy categories were tested, and no points formats.
+- Playing time is not modelled separately. ERA and WHIP accuracy covers only pitchers who threw at least 20 innings the next season.
+- There are no external projections, ADP or roster positions, so the selection exercise is illustrative only.
+- Role, process and family labels are human choices. Stuff+ is this study's own model, not FanGraphs'. WAR is Baseball-Reference's (bWAR).
