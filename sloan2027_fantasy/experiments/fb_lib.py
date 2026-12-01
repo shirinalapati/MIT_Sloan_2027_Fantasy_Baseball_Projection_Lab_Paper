@@ -28,7 +28,7 @@ AUDITS = FB / "audits"
 LOCAL = REPO / "local" / "fantasy"
 LOCAL.mkdir(parents=True, exist_ok=True)
 
-PSL_ROOT = Path(os.environ.get("PSL_ROOT", "/Users/Shirin/Future_Predictor/.worktrees/sloan-2027")).resolve()
+PSL_ROOT = Path(os.environ.get("PSL_ROOT", Path(__file__).resolve().parents[3] / "Future_Predictor" / ".worktrees" / "sloan-2027")).resolve()
 if not (PSL_ROOT / "src" / "psl").exists():
     raise SystemExit(f"PSL_ROOT={PSL_ROOT} does not contain src/psl — see REPRODUCING.md")
 sys.path.insert(0, str(PSL_ROOT / "src"))

@@ -1,0 +1,35 @@
+{
+  "study_id": "hitting_woba",
+  "outer_year": 2022,
+  "tag": "alpha0.1",
+  "inner_years": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "train_seasons": [
+    2015,
+    2020
+  ],
+  "n_train": 1593,
+  "baseline": [
+    "age",
+    "pa",
+    "woba_w2",
+    "park_factor"
+  ],
+  "selected": [
+    "woba_w3",
+    "xwoba_w2",
+    "ev"
+  ],
+  "n_selected": 3,
+  "verdict_counts": {
+    "Diagnostic": 39,
+    "Exclude": 10,
+    "Context": 9,
+    "Projection": 4
+  },
+  "seconds": 41.1
+}

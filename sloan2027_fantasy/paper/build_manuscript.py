@@ -23,7 +23,7 @@ from docx.shared import Inches, Pt
 REPO = Path(__file__).resolve().parents[2]
 PAPER = REPO / "sloan2027_fantasy" / "paper"
 FIGS = REPO / "sloan2027_fantasy" / "figures"
-PSL_ROOT = Path(os.environ.get("PSL_ROOT", "/Users/Shirin/Future_Predictor/.worktrees/sloan-2027"))
+PSL_ROOT = Path(os.environ.get("PSL_ROOT", Path(__file__).resolve().parents[3] / "Future_Predictor" / ".worktrees" / "sloan-2027"))
 TEMPLATE = Path(os.environ.get("SSAC_TEMPLATE", PSL_ROOT / "sloan2027/paper/SSAC_Paper_Template_official.docx"))
 MINUS = "−"
 CLAIMS: list[dict] = []

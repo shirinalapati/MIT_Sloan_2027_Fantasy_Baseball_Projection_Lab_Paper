@@ -1,0 +1,34 @@
+{
+  "study_id": "defense_rv",
+  "outer_year": 2021,
+  "tag": "inner2017",
+  "inner_years": [
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "train_seasons": [
+    2015,
+    2019
+  ],
+  "n_train": 1493,
+  "baseline": [
+    "age",
+    "def_inn",
+    "pos_group_if",
+    "pos_group_of",
+    "pos_group_c",
+    "def_rv_rate_w2"
+  ],
+  "selected": [],
+  "n_selected": 0,
+  "verdict_counts": {
+    "Diagnostic": 11,
+    "Context": 10,
+    "Exclude": 5,
+    "Projection": 1,
+    "Augmented Projection": 1
+  },
+  "seconds": 16.1
+}

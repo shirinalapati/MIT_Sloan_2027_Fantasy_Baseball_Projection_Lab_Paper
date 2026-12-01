@@ -1,0 +1,209 @@
+study_id,feature,verdict,reason_code,oos_rmse_delta,folds_improved,family_redundant
+hitting_woba,avg,Exclude,Exclude — no material incremental lift,-2.6210788482678676e-05,0.5714285714285714,False
+hitting_woba,obp,Exclude,Exclude — no material incremental lift,-8.8087314851344e-06,0.5714285714285714,False
+hitting_woba,slg,Exclude,Exclude — no material incremental lift,-7.916167471143971e-05,0.8571428571428571,False
+hitting_woba,ops,Exclude,Exclude — no material incremental lift,-8.779612962021347e-05,0.8571428571428571,False
+hitting_woba,woba,Exclude,Exclude — no material incremental lift,-5.063527903193572e-05,0.7142857142857143,False
+hitting_woba,woba_lag1,Exclude,Exclude — no material incremental lift,-5.742472559317123e-06,0.7142857142857143,False
+hitting_woba,woba_w2,Projection,Projection,-0.004405096645762039,1.0,False
+hitting_woba,woba_w3,Projection,Projection,-0.00027482190134020735,0.8571428571428571,False
+hitting_woba,woba_yoy,Exclude,Exclude — no material incremental lift,-2.083394314229032e-05,0.7142857142857143,False
+hitting_woba,woba_z,Exclude,Exclude — no material incremental lift,7.386255603456753e-05,0.5714285714285714,False
+hitting_woba,woba_x_age,Exclude,Exclude — no material incremental lift,-8.217920324704189e-07,0.5714285714285714,False
+hitting_woba,wrc_plus,Exclude,Exclude — no material incremental lift,-3.234589082368673e-05,0.7142857142857143,False
+hitting_woba,babip,Diagnostic,Diagnostic — no material incremental lift,-0.0001112207638904243,0.7142857142857143,False
+hitting_woba,xwoba,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0008184907166335706,1.0,True
+hitting_woba,xba,Diagnostic,Diagnostic — no material incremental lift,-0.00012046463412909615,0.8571428571428571,False
+hitting_woba,xslg,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.000756701389834727,1.0,True
+hitting_woba,xwobacon,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.00033623589931402374,0.8571428571428571,True
+hitting_woba,xiso,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0005750135808329801,0.8571428571428571,True
+hitting_woba,xwoba_w2,Projection,Projection,-0.0009312175578689133,1.0,False
+hitting_woba,o_swing_pct,Diagnostic,Diagnostic — no material incremental lift,-7.184401259582961e-05,0.7142857142857143,False
+hitting_woba,z_swing_pct,Diagnostic,Diagnostic — no material incremental lift,1.104618960503472e-05,0.2857142857142857,False
+hitting_woba,swing_pct,Diagnostic,Diagnostic — no material incremental lift,-5.2497922064742575e-05,0.8571428571428571,False
+hitting_woba,meatball_swing_pct,Diagnostic,Diagnostic — no material incremental lift,-8.637141459445179e-07,0.8571428571428571,False
+hitting_woba,edge_pct,Diagnostic,Diagnostic — no material incremental lift,4.884513517752764e-06,0.5714285714285714,False
+hitting_woba,bb_pct,Diagnostic,Diagnostic — no material incremental lift,-0.0001567222201253158,0.7142857142857143,False
+hitting_woba,bb_pct_w2,Diagnostic,Diagnostic — no material incremental lift,-0.0001263147477308548,0.7142857142857143,False
+hitting_woba,z_contact_pct,Diagnostic,Diagnostic — no material incremental lift,9.91533997260188e-06,0.2857142857142857,False
+hitting_woba,o_contact_pct,Diagnostic,Diagnostic — no material incremental lift,1.8992748209708888e-05,0.2857142857142857,False
+hitting_woba,swstr_pct,Diagnostic,Diagnostic — no material incremental lift,1.0344853378275215e-05,0.42857142857142855,False
+hitting_woba,k_pct,Diagnostic,Diagnostic — no material incremental lift,1.387935065505695e-05,0.2857142857142857,False
+hitting_woba,k_pct_w2,Diagnostic,Diagnostic — no material incremental lift,1.3072223357299803e-05,0.42857142857142855,False
+hitting_woba,ev,Projection,Projection,-0.0005691192842401938,1.0,False
+hitting_woba,avg_best_speed,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0003900227198410338,0.8571428571428571,True
+hitting_woba,hard_hit_pct,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0003357694082727372,0.7142857142857143,True
+hitting_woba,barrel_pct,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0003203766837665674,0.8571428571428571,True
+hitting_woba,sweet_spot_pct,Diagnostic,Diagnostic — no material incremental lift,1.0401953136122768e-05,0.5714285714285714,False
+hitting_woba,la,Diagnostic,Diagnostic — no material incremental lift,1.7974726905431648e-05,0.5714285714285714,False
+hitting_woba,barrel_pct_w2,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.00022621951926971227,0.8571428571428571,True
+hitting_woba,ev_w2,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0004931636627433422,1.0,True
+hitting_woba,iso,Diagnostic,Diagnostic — no material incremental lift,-0.00017525541949514264,0.8571428571428571,False
+hitting_woba,gb_pct,Diagnostic,Diagnostic — no material incremental lift,2.856083537293937e-05,0.42857142857142855,False
+hitting_woba,fb_pct,Diagnostic,Diagnostic — no material incremental lift,3.4403259551822806e-05,0.5714285714285714,False
+hitting_woba,ld_pct,Diagnostic,Diagnostic — no material incremental lift,6.504207915587657e-05,0.2857142857142857,False
+hitting_woba,pull_pct,Diagnostic,Diagnostic — no material incremental lift,5.141565470556465e-06,0.2857142857142857,False
+hitting_woba,cent_pct,Diagnostic,Diagnostic — no material incremental lift,4.8686729589721145e-05,0.14285714285714285,False
+hitting_woba,oppo_pct,Diagnostic,Diagnostic — no material incremental lift,2.7530229003354785e-05,0.42857142857142855,False
+hitting_woba,sprint_speed,Diagnostic,Diagnostic — no material incremental lift,2.7528391065277263e-05,0.42857142857142855,False
+hitting_woba,hp_to_1b,Diagnostic,Diagnostic — no material incremental lift,5.978224794036e-05,0.14285714285714285,False
+hitting_woba,sb_rate,Diagnostic,Diagnostic — no material incremental lift,-7.828314462459447e-07,0.7142857142857143,False
+hitting_woba,sb_pct,Diagnostic,Diagnostic — no material incremental lift,4.027942257289752e-06,0.5714285714285714,False
+hitting_woba,ops_vs_lhp,Diagnostic,Diagnostic — no material incremental lift,7.515862496890973e-06,0.5714285714285714,False
+hitting_woba,ops_vs_rhp,Diagnostic,Diagnostic — no material incremental lift,-2.9826561558650433e-05,0.7142857142857143,False
+hitting_woba,platoon_ops_diff,Diagnostic,Diagnostic — no material incremental lift,2.1464901620848226e-05,0.2857142857142857,False
+hitting_woba,age,Context,Context (role/environment),-0.0002518481305778669,0.7142857142857143,False
+hitting_woba,bats_left,Context,Context (role/environment),1.912736721514295e-05,0.5714285714285714,False
+hitting_woba,bats_switch,Context,Context (role/environment),1.910440287461655e-05,0.5714285714285714,False
+hitting_woba,pa,Context,Context (role/environment),-0.00017414220160250567,0.8571428571428571,False
+hitting_woba,is_catcher,Context,Context (role/environment),-3.8182167443300986e-05,1.0,False
+hitting_woba,seasons_since_debut,Context,Context (role/environment),-0.00014061435686869056,0.8571428571428571,False
+hitting_woba,park_factor,Context,Context (role/environment),2.4943707804291853e-05,0.2857142857142857,False
+hitting_woba,lg_woba,Context,Context (role/environment),0.00016252365438798995,0.14285714285714285,False
+hitting_woba,covid_season,Context,Context (role/environment),-3.293001317201354e-05,0.42857142857142855,False
+pitching_fip,era,Exclude,Exclude — no material incremental lift,-0.0005183965527773956,0.5714285714285714,False
+pitching_fip,fip,Exclude,Exclude — no material incremental lift,-0.0026211823419202457,0.5714285714285714,False
+pitching_fip,fip_lag1,Exclude,Exclude — no material incremental lift,-0.002877253117442532,0.5714285714285714,False
+pitching_fip,fip_w2,Projection,Projection,-0.06403117935122671,1.0,False
+pitching_fip,fip_w3,Exclude,Exclude — no material incremental lift,0.0015962780581895153,0.5714285714285714,False
+pitching_fip,fip_yoy,Exclude,Exclude — no material incremental lift,-0.004154527864053649,0.5714285714285714,False
+pitching_fip,fip_z,Exclude,Exclude — no material incremental lift,-0.006426514358428289,0.5714285714285714,False
+pitching_fip,fip_minus,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.007334547587055794,0.7142857142857143,True
+pitching_fip,whip,Exclude,Exclude — no material incremental lift,-0.004613488966261602,0.42857142857142855,False
+pitching_fip,k_bb_pct,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.03055963915839577,0.8571428571428571,True
+pitching_fip,k_bb_pct_lag1,Diagnostic,Diagnostic — no material incremental lift,-0.004162276341436225,0.5714285714285714,False
+pitching_fip,k_bb_pct_w2,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.033727799663537596,0.8571428571428571,True
+pitching_fip,k_bb_pct_w3,Projection,Projection,-0.0348903823688692,0.8571428571428571,False
+pitching_fip,k_bb_pct_yoy,Diagnostic,Diagnostic — no material incremental lift,-0.001620958627358861,0.7142857142857143,False
+pitching_fip,k_bb_pct_z,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.026910966768862492,0.8571428571428571,True
+pitching_fip,k_bb_x_age,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.007078776151909137,0.7142857142857143,True
+pitching_fip,k_bb_x_role,Projection,Projection,-0.02899549940422955,0.8571428571428571,False
+pitching_fip,babip,Diagnostic,Diagnostic — no material incremental lift,0.0001239327222146385,0.42857142857142855,False
+pitching_fip,hr_pct,Diagnostic,Diagnostic — no material incremental lift,0.0015162165909233963,0.5714285714285714,False
+pitching_fip,k_pct,Projection,Projection,-0.03128902071130002,0.8571428571428571,False
+pitching_fip,bb_pct,Diagnostic,Diagnostic — no material incremental lift,0.0002164292584411674,0.5714285714285714,False
+pitching_fip,xwoba_against,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.006518179090559184,0.7142857142857143,True
+pitching_fip,xba,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.012674050758755526,0.5714285714285714,True
+pitching_fip,xslg,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.00659232665783706,0.8571428571428571,True
+pitching_fip,z_contact_pct,Projection,Projection,-0.017442773574832957,0.8571428571428571,False
+pitching_fip,gb_pct,Diagnostic,Diagnostic — no material incremental lift,0.000225675895465722,0.5714285714285714,False
+pitching_fip,fb_pct,Diagnostic,Diagnostic — no material incremental lift,0.003011176280417852,0.2857142857142857,False
+pitching_fip,ev_against,Diagnostic,Diagnostic — no material incremental lift,0.006770223195187465,0.14285714285714285,False
+pitching_fip,barrel_against,Diagnostic,Diagnostic — no material incremental lift,-0.0004667164669164122,0.8571428571428571,False
+pitching_fip,hard_hit_against,Diagnostic,Diagnostic — no material incremental lift,0.004290876182524629,0.42857142857142855,False
+pitching_fip,avg_velo,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0184817758849579,0.8571428571428571,True
+pitching_fip,ff_velo,Projection,Projection,-0.021026102098679833,0.8571428571428571,False
+pitching_fip,velo_w2,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.016024530538801214,0.8571428571428571,True
+pitching_fip,breaking_velo,Diagnostic,Diagnostic — no material incremental lift,-0.002170332200173803,0.8571428571428571,False
+pitching_fip,offspeed_velo,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.009891221081136952,0.7142857142857143,True
+pitching_fip,primary_fb_velo,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.020043613143643273,0.8571428571428571,True
+pitching_fip,avg_ivb,Diagnostic,Diagnostic — no material incremental lift,-0.002079982566238568,0.8571428571428571,False
+pitching_fip,avg_hb,Diagnostic,Diagnostic — no material incremental lift,0.00025641694677393446,0.5714285714285714,False
+pitching_fip,avg_spin,Diagnostic,Diagnostic — no material incremental lift,-0.006674859479605904,0.5714285714285714,False
+pitching_fip,extension,Projection,Projection,-0.009616174318294313,0.7142857142857143,False
+pitching_fip,arm_angle,Diagnostic,Diagnostic — no material incremental lift,0.0023980408520316576,0.25,False
+pitching_fip,whiff_rate,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.020842473732535862,0.7142857142857143,True
+pitching_fip,o_swing_pct,Diagnostic,Diagnostic — no material incremental lift,-0.0009698449498266434,0.7142857142857143,False
+pitching_fip,csw_rate,Projection,Projection,-0.026118784839755143,0.8571428571428571,False
+pitching_fip,whiff_rate_w2,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.02007256761136868,0.8571428571428571,True
+pitching_fip,whiff_fb,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.009775510282415903,0.8571428571428571,True
+pitching_fip,whiff_brk,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.0049642841291395335,0.8571428571428571,True
+pitching_fip,strike_pct,Diagnostic,Diagnostic — no material incremental lift,-0.0031754587892303754,0.5714285714285714,False
+pitching_fip,fb_usage,Diagnostic,Diagnostic — no material incremental lift,0.00036304052421523965,0.2857142857142857,False
+pitching_fip,brk_usage,Diagnostic,Diagnostic — no material incremental lift,-0.0003306261855341124,0.5714285714285714,False
+pitching_fip,off_usage,Diagnostic,Diagnostic — no material incremental lift,0.0019159072994920287,0.42857142857142855,False
+pitching_fip,arsenal_depth,Diagnostic,Diagnostic — no material incremental lift,0.0007588934129836934,0.2857142857142857,False
+pitching_fip,stuff_plus,Projection,Projection,-0.007298529052839072,0.7142857142857143,False
+pitching_fip,stuff_fb,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.006548462478899334,0.7142857142857143,True
+pitching_fip,stuff_brk,Diagnostic,Diagnostic — no material incremental lift,-0.0001995518461976875,0.5714285714285714,False
+pitching_fip,stuff_off,Diagnostic,Diagnostic — no material incremental lift,0.00019824792170040708,0.42857142857142855,False
+pitching_fip,age,Context,Context (role/environment),0.002564562990976262,0.42857142857142855,False
+pitching_fip,throws_left,Context,Context (role/environment),0.00045243086577573255,0.14285714285714285,False
+pitching_fip,height_in,Context,Context (role/environment),-0.00013937050189267403,0.5714285714285714,False
+pitching_fip,ip,Context,Context (role/environment),0.0024261887036160106,0.5714285714285714,False
+pitching_fip,gs_share,Context,Context (role/environment),0.00539763763468591,0.42857142857142855,False
+pitching_fip,starter_role,Context,Context (role/environment),0.004176811180899583,0.42857142857142855,False
+pitching_fip,park_factor,Context,Context (role/environment),0.000787881824437564,0.7142857142857143,False
+pitching_fip,lg_k_bb,Context,Context (role/environment),0.04100781339156873,0.2857142857142857,False
+pitching_fip,lg_fip,Context,Context (role/environment),-0.0035726599590010866,0.42857142857142855,False
+pitching_fip,covid_season,Context,Context (role/environment),0.004408578484319954,0.0,False
+pitching_fip,k_bb_vs_lhb,Projection,Projection,-0.01548277467487653,0.8571428571428571,False
+pitching_fip,k_bb_vs_rhb,Projection,Projection,-0.018845442884253032,0.8571428571428571,False
+pitching_fip,platoon_kbb_diff,Diagnostic,Diagnostic — no material incremental lift,0.0003196347234301543,0.14285714285714285,False
+baserunning_rv,br_rv_rate,Exclude,Exclude — no material incremental lift,-0.001231642907234923,0.8571428571428571,False
+baserunning_rv,br_rv_rate_lag1,Exclude,Exclude — no material incremental lift,-0.004599214867553706,0.5714285714285714,False
+baserunning_rv,br_rv_rate_w2,Projection,Projection,-0.12150475468219961,1.0,False
+baserunning_rv,br_rv_rate_w3,Projection,Projection,-0.01064846234086092,0.8571428571428571,False
+baserunning_rv,br_rv,Projection,Projection,-0.007313331730617323,0.8571428571428571,False
+baserunning_rv,sprint_speed,Projection,Projection,-0.05986710595185528,1.0,False
+baserunning_rv,hp_to_1b,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.04964546912123916,1.0,True
+baserunning_rv,sprint_speed_yoy,Diagnostic,Diagnostic — no material incremental lift,-0.0002956448045022343,0.7142857142857143,False
+baserunning_rv,sb,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.018196498911753536,0.8571428571428571,True
+baserunning_rv,cs,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.02048206609280569,1.0,True
+baserunning_rv,sb_pct,Diagnostic,Diagnostic — no material incremental lift,-0.00019613880503307639,0.8571428571428571,False
+baserunning_rv,sb_rate,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.023151960712332307,1.0,True
+baserunning_rv,sb_attempts,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.021870658275080817,0.8571428571428571,True
+baserunning_rv,attempt_rate,Projection,Projection,-0.030764278049527322,1.0,False
+baserunning_rv,steal_rv_rate,Diagnostic,Diagnostic — no material incremental lift,0.0001140991908160162,0.42857142857142855,False
+baserunning_rv,adv_rv_rate,Diagnostic,Diagnostic — no material incremental lift,-0.006564645357593443,0.7142857142857143,False
+baserunning_rv,xbt_rate,Diagnostic,Diagnostic — no material incremental lift,-0.002561910143748815,0.7142857142857143,False
+baserunning_rv,first_to_third_rate,Diagnostic,Diagnostic — no material incremental lift,-0.002561910143748815,0.7142857142857143,False
+baserunning_rv,second_to_home_rate,Projection,Projection,-0.013449525962970619,1.0,False
+baserunning_rv,outs_on_bases_rate,Diagnostic,Diagnostic — no material incremental lift,0.00012155997111633938,0.5714285714285714,False
+baserunning_rv,age,Context,Context (role/environment),-0.005477799682779664,0.5714285714285714,False
+baserunning_rv,bats_left,Context,Context (role/environment),0.00015148666183792007,0.5714285714285714,False
+baserunning_rv,pa,Context,Context (role/environment),-0.0003758581098545528,0.5714285714285714,False
+baserunning_rv,tob,Context,Context (role/environment),0.00012767032889003462,0.5714285714285714,False
+baserunning_rv,park_factor,Context,Context (role/environment),0.0007298586559790289,0.5714285714285714,False
+baserunning_rv,covid_season,Context,Context (role/environment),-3.5434623161943535e-05,0.14285714285714285,False
+defense_rv,def_rv_rate,Exclude,Exclude — no material incremental lift,0.00015530518658340192,0.42857142857142855,False
+defense_rv,def_rv_rate_lag1,Exclude,Exclude — no material incremental lift,0.001928670455563061,0.7142857142857143,False
+defense_rv,def_rv_rate_w2,Projection,Projection,-0.5644586694366227,1.0,False
+defense_rv,def_rv_rate_w3,Projection,Projection,-0.07328598891709324,1.0,False
+defense_rv,def_rv,Exclude,Exclude — no material incremental lift,-0.012412247996953825,0.7142857142857143,False
+defense_rv,epcaa,Diagnostic,Diagnostic — no material incremental lift,0.004223255374299383,0.2857142857142857,False
+defense_rv,epcaa_rate,Diagnostic,Diagnostic — no material incremental lift,0.0034824516791150473,0.42857142857142855,False
+defense_rv,epcaa_w2,Diagnostic,Diagnostic — no material incremental lift,0.003550676185238696,0.2857142857142857,False
+defense_rv,oaa,Diagnostic,Diagnostic — no material incremental lift,-0.030832922927432196,0.8571428571428571,False
+defense_rv,oaa_rate,Diagnostic,Diagnostic — no material incremental lift,-0.011540761293362298,0.5714285714285714,False
+defense_rv,sprint_speed,Diagnostic,Diagnostic — no material incremental lift,-0.005302438993780483,0.7142857142857143,False
+defense_rv,errors,Diagnostic,Diagnostic — no material incremental lift,0.003166463711573491,0.5714285714285714,False
+defense_rv,assists,Diagnostic,Diagnostic — no material incremental lift,0.0029519328464342465,0.14285714285714285,False
+defense_rv,putouts,Diagnostic,Diagnostic — no material incremental lift,0.0,0.0,False
+defense_rv,fielding_pct,Exclude,Exclude — no material incremental lift,0.0065570453388496775,0.5714285714285714,False
+defense_rv,double_plays,Diagnostic,Diagnostic — no material incremental lift,0.0015949167179863469,0.2857142857142857,False
+defense_rv,cs_pct_catcher,Diagnostic,Diagnostic — no material incremental lift,-0.0027639833100010186,0.42857142857142855,False
+defense_rv,runs_catcher,Diagnostic,Diagnostic — no material incremental lift,0.0023588591809386677,0.5714285714285714,False
+defense_rv,age,Context,Context (role/environment),0.010063990163140397,0.42857142857142855,False
+defense_rv,def_inn,Context,Context (role/environment),-0.007209410606556459,0.7142857142857143,False
+defense_rv,def_opp,Context,Context (role/environment),-0.0010464103469927416,0.5714285714285714,False
+defense_rv,pos_group_if,Context,Context (role/environment),1.2747777436824696e-09,0.2857142857142857,False
+defense_rv,pos_group_of,Context,Context (role/environment),4.8932275374470785e-09,0.14285714285714285,False
+defense_rv,pos_group_c,Context,Context (role/environment),5.95947113879447e-09,0.2857142857142857,False
+defense_rv,is_cf,Context,Context (role/environment),-0.0007923831821146722,0.7142857142857143,False
+defense_rv,is_corner_of,Context,Context (role/environment),0.005966065306449941,0.42857142857142855,False
+defense_rv,park_factor,Context,Context (role/environment),0.015168772530007781,0.0,False
+defense_rv,covid_season,Context,Context (role/environment),0.00037047327963054703,0.14285714285714285,False
+overall_war,war_rate,Exclude,Exclude — no material incremental lift,-0.001067627500625041,0.5714285714285714,False
+overall_war,war_rate_w2,Projection,Projection,-0.19782982456519713,1.0,False
+overall_war,war,Exclude,Exclude — no material incremental lift,-0.0032202712800964506,0.7142857142857143,False
+overall_war,woba_w2,Diagnostic,Diagnostic — no material incremental lift,0.0014077793851358259,0.5714285714285714,False
+overall_war,xwoba_w2,Diagnostic,Diagnostic — no material incremental lift,-0.005143564548470536,1.0,False
+overall_war,ev,Projection,Projection,-0.012685096494170489,0.8571428571428571,False
+overall_war,br_rv_rate_w2,Diagnostic,Diagnostic — no material incremental lift,-0.002719983266567131,0.7142857142857143,False
+overall_war,sprint_speed,Diagnostic,Diagnostic — no material incremental lift,-0.003144076671795361,0.5714285714285714,False
+overall_war,def_rv_rate_w2,Diagnostic,Diagnostic — no material incremental lift,0.0028220377175399874,0.5714285714285714,False
+overall_war,age,Context,Context (role/environment),-0.029570117600138834,0.7142857142857143,False
+overall_war,pa,Context,Context (role/environment),-0.007430598466742528,0.7142857142857143,False
+overall_war,park_factor,Context,Context (role/environment),0.0005733971538742301,0.42857142857142855,False
+overall_war,covid_season,Context,Context (role/environment),-0.001421256281262265,0.2857142857142857,False
+pitcher_war,war_rate,Exclude,Exclude — no material incremental lift,0.00341956014305416,0.42857142857142855,False
+pitcher_war,war_rate_w2,Projection,Projection,-0.06618964199735407,1.0,False
+pitcher_war,war,Exclude,Exclude — no material incremental lift,-0.012932107330059037,0.7142857142857143,False
+pitcher_war,fip_w2,Diagnostic,"Diagnostic — predictive alone, redundant with a kept family member",-0.04377054798576158,1.0,True
+pitcher_war,k_bb_pct_w2,Projection,Projection,-0.08394264904764359,0.8571428571428571,False
+pitcher_war,age,Context,Context (role/environment),0.0029442763967391728,0.42857142857142855,False
+pitcher_war,ip,Context,Context (role/environment),0.00440959707517966,0.7142857142857143,False
+pitcher_war,starter_role,Context,Context (role/environment),0.01114207393880941,0.2857142857142857,False
+pitcher_war,park_factor,Context,Context (role/environment),-0.00042085502649439173,0.7142857142857143,False
+pitcher_war,covid_season,Context,Context (role/environment),0.0037678587160125637,0.0,False

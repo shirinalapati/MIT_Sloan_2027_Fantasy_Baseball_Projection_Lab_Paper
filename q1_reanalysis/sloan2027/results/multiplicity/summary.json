@@ -1,0 +1,8 @@
+{
+  "tests":208,
+  "canonical_Projection_rows":27,
+  "projection_rows_q_bh_all_lt_0.05":23,
+  "projection_rows_q_bh_all_lt_0.10":27,
+  "all_rows_q_bh_all_lt_0.05":55,
+  "canonical_points_outside_own_ci":7
+}

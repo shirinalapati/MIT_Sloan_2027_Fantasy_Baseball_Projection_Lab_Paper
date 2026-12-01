@@ -1,0 +1,2773 @@
+{
+ "note": "SHA-256 of every Sloan-2027 file (results, tables, figures, paper, code). Raw/derived source tables in holdout2026/iso_* and raw_2026 are excluded (not redistributable). Player-level files are listed by hash only (kept private, not committed).",
+ "canonical_bundle_manifest": "sloan2027/BUNDLE_MANIFEST_at_freeze.json",
+ "protocol_sha256": "18b2c229c7fd20e2f011ae2532f62fe6233888d41a3bd19cd13680f1ec1e3720",
+ "frozen_2026_predictions_sha256": "af61b2b8c506a53bef7085fc2b3f4d684d37ed3e159775993828e0dd886de855",
+ "files": [
+  {
+   "path": "sloan2027/00_environment.txt",
+   "bytes": 1346,
+   "sha256": "589a76d89bd5538e1e91905ca7c9fa437fb343a51c72b7c81e8ebc6f878271a0"
+  },
+  {
+   "path": "sloan2027/00_immutable_baseline_manifest.json",
+   "bytes": 188941,
+   "sha256": "34c2843fcd0886823e6fb2f5158c24a7df65bd246c0a2f2a4145c5dcc0b7758a"
+  },
+  {
+   "path": "sloan2027/00_inventory.md",
+   "bytes": 7808,
+   "sha256": "adf04a9676d1abf2b642d9c537e568a76339b7f085826b0fa562dbb274439504"
+  },
+  {
+   "path": "sloan2027/00_reproduction_diff.csv",
+   "bytes": 6355,
+   "sha256": "7e8b33cef3ca68e59a7e171fbf8671130c80926d3ff66b6c0a46dd8f42fd068e"
+  },
+  {
+   "path": "sloan2027/00_source_data_provenance.csv",
+   "bytes": 5454,
+   "sha256": "70b56b024d541fd15419c710630829af0028c132f3976dd18e2ca65bf533c07b"
+  },
+  {
+   "path": "sloan2027/00_validation_risks.md",
+   "bytes": 5667,
+   "sha256": "a0f9c5125accfcd77f5ce4a7bd4e8bb99b62811f78a373a7e0c487cc3a18db9d"
+  },
+  {
+   "path": "sloan2027/BUNDLE_MANIFEST_at_freeze.json",
+   "bytes": 147380,
+   "sha256": "823fb69f49a5635d399a06b80f11ccc202b3b50d52f47f0ba5d3c134388a4dbe"
+  },
+  {
+   "path": "sloan2027/FINAL_REPORT.md",
+   "bytes": 8829,
+   "sha256": "2069c5e59fc945c264d8cfbe0620c5e5d171f5c71bddb4469ce4da2fa61bd25b"
+  },
+  {
+   "path": "sloan2027/README.md",
+   "bytes": 3188,
+   "sha256": "d0134662d46ffdbab34790feb8809b718563c80f9afc124e411f483a99b6e35f"
+  },
+  {
+   "path": "sloan2027/audits/companion_site_audit.md",
+   "bytes": 34303,
+   "sha256": "a2395358f153c3d027134b4d8211db30ce05fb2617d8294865be0be03c1e12d1"
+  },
+  {
+   "path": "sloan2027/audits/data_rights_research.md",
+   "bytes": 29934,
+   "sha256": "416f489827a47e0dfcd180cce6a1d009abe7dcdd4d1871e6927001929872bc04"
+  },
+  {
+   "path": "sloan2027/audits/e2_label_validation_2025.csv",
+   "bytes": 241,
+   "sha256": "b46d4d0914d5b4c8ae9e22debcf562323dd6f614e81345d995fffc83cfce5c46"
+  },
+  {
+   "path": "sloan2027/audits/final_gate.md",
+   "bytes": 1656,
+   "sha256": "6b79a6d6215730e205587167ce09c5d1f8bf0f5eedffea48340d8a42f4934b76"
+  },
+  {
+   "path": "sloan2027/audits/harness_canonical_equivalence.csv",
+   "bytes": 155,
+   "sha256": "7565c730d1fb42ddc5b92c18d7c189f315cf3dd7e8e824925197a4afc9e2f1d6"
+  },
+  {
+   "path": "sloan2027/audits/kitchen_sink_population_check.csv",
+   "bytes": 469,
+   "sha256": "3645a7f6bc491d32dc7478a3c1cfbdb5ea10da05c3e4b31eb23ea88e02ec2a1e"
+  },
+  {
+   "path": "sloan2027/audits/label_2026_audit.csv",
+   "bytes": 147,
+   "sha256": "748d6cabdc4a4bb99626d6d9597def717f9ede9ae7aed13517c0a518cb3f0eb8"
+  },
+  {
+   "path": "sloan2027/audits/leakage_audit.md",
+   "bytes": 3656,
+   "sha256": "758b946cdf6ea1b02c0010422d1229ec003bde39e666f6c284c5f53e5e2d3258"
+  },
+  {
+   "path": "sloan2027/audits/leakage_audit_checks.csv",
+   "bytes": 2538,
+   "sha256": "298c25f86c8e61a274b1c8f7495630efc313f945b698d6fe0b5c815254f22238"
+  },
+  {
+   "path": "sloan2027/experiments/e10_placebo.py",
+   "bytes": 3586,
+   "sha256": "9bc72a1ff5254dae223122d6e4b39cc0b1cfe2c718fd44d09429f22ff18ac788"
+  },
+  {
+   "path": "sloan2027/experiments/e11_e12_players.py",
+   "bytes": 5789,
+   "sha256": "87eaf0066d15c4b5a76d674555173627a10b180d509c80e8ec99d48c8d9a02f7"
+  },
+  {
+   "path": "sloan2027/experiments/e1_evaluate.py",
+   "bytes": 3745,
+   "sha256": "b61b799e64117f4be38fcd4d130bfdfda42d0c1382d6a6afb3777e05ca373281"
+  },
+  {
+   "path": "sloan2027/experiments/e1_predict.py",
+   "bytes": 5130,
+   "sha256": "d62fb4caf403404d774bad4c6de91c485bba6a69b14488ce665cf258b394f311"
+  },
+  {
+   "path": "sloan2027/experiments/e1_run_admission.py",
+   "bytes": 1396,
+   "sha256": "8b1c31d638324081adfd9a58c968950181417ed5839a77c7c31e96887c83e79c"
+  },
+  {
+   "path": "sloan2027/experiments/e2_fetch_2026.py",
+   "bytes": 1552,
+   "sha256": "ae7d0f62bb361ce3049e26527a6bec79a7b2522fcc7ab97a394583162b9e392a"
+  },
+  {
+   "path": "sloan2027/experiments/e2_frozen_predictions.py",
+   "bytes": 3870,
+   "sha256": "6d11cc708afa00e7cd3a4937355fa9316ee0f0a3fa1664cfc244fa0deb56097c"
+  },
+  {
+   "path": "sloan2027/experiments/e2_labels.py",
+   "bytes": 5477,
+   "sha256": "a9473a424e57dbf5f970be09f16a256a9ff6a8b0d10db86106fc23e352b0b6c5"
+  },
+  {
+   "path": "sloan2027/experiments/e2_score_2026.py",
+   "bytes": 4452,
+   "sha256": "91b26ac0aa659f23947564981c20a6d26651e0988f5c56d51932cd49b79adb09"
+  },
+  {
+   "path": "sloan2027/experiments/e2_validate_labels.py",
+   "bytes": 1504,
+   "sha256": "6e140d412e9b47ef1ca8a4ee66c5a4af330ad50d5f5dd2c4ae4976ae414f473a"
+  },
+  {
+   "path": "sloan2027/experiments/e3_audit.py",
+   "bytes": 3910,
+   "sha256": "f70863caf2827fcf0f9b58ebd6c9ba591ae3fa994e929ff463bf0ab72203c69d"
+  },
+  {
+   "path": "sloan2027/experiments/e5_e6_evaluate.py",
+   "bytes": 2561,
+   "sha256": "a5c47a9e47b1186b4141dbd47f003a0f2c04a1e0a231eac772acb6b697067918"
+  },
+  {
+   "path": "sloan2027/experiments/e5_e6_gates.py",
+   "bytes": 8803,
+   "sha256": "42ef8705ae54077e1cf1ceacb50463e1c8b2b4366a6a985eabdac616666a2732"
+  },
+  {
+   "path": "sloan2027/experiments/e7_multiplicity.py",
+   "bytes": 5059,
+   "sha256": "5b0205c52e98145c7080fc70154216d2f77f39cd12443e8f4e082c3d2c291444"
+  },
+  {
+   "path": "sloan2027/experiments/e8_e10_strata_regime.py",
+   "bytes": 4121,
+   "sha256": "ff470f9744e125b03f5a980904cc37e42f47047d378dce83e7b06077ad4a0f28"
+  },
+  {
+   "path": "sloan2027/experiments/e8_e9_e11.py",
+   "bytes": 7507,
+   "sha256": "c3b307643d2adef853ddb2a598edd3a44abdace9228d19759a0c19335d2bd141"
+  },
+  {
+   "path": "sloan2027/experiments/lib_nested.py",
+   "bytes": 11113,
+   "sha256": "8f2c694e58a3f9c86240987016a674db03bdd889b316b76c1a2e4642ea730d7d"
+  },
+  {
+   "path": "sloan2027/experiments/make_ledger.py",
+   "bytes": 10078,
+   "sha256": "ad1b401712e3f73383e15e6ee9ebdc5dae7c03f7e5d243959ead2ce4bc826ac2"
+  },
+  {
+   "path": "sloan2027/experiments/p0_diff.py",
+   "bytes": 6189,
+   "sha256": "b8f90f64f5cba148cc6960e8e45c7b3bdd1ff03612c33f7a84ad1691ba903d4f"
+  },
+  {
+   "path": "sloan2027/experiments/p0_inventory.py",
+   "bytes": 5424,
+   "sha256": "f67f24a184af080974984c2d41ab42aa82105f4883e32143acb2fb7020c966be"
+  },
+  {
+   "path": "sloan2027/experiments/p0_kitchen_population_check.py",
+   "bytes": 1855,
+   "sha256": "97df17e72c02d2a64781687bd3ef3c9ee5e5ee04e00ccc4590721476731f63e4"
+  },
+  {
+   "path": "sloan2027/experiments/p0_reproduce.py",
+   "bytes": 1396,
+   "sha256": "054a89e928717a0acc3b80ef15c6bc5758f64d5d4ade47916b1877a3fdf7b22a"
+  },
+  {
+   "path": "sloan2027/figures/data/fig2_flagship_contrasts.csv",
+   "bytes": 2505,
+   "sha256": "54b58f8eba2bbc2162b8b371340a2fb922b7e57a01aefff682c53e2db45d00c1"
+  },
+  {
+   "path": "sloan2027/figures/data/fig3_model_comparisons.csv",
+   "bytes": 5790,
+   "sha256": "91bb06be441a8e7f6080184136baeca3336dc2b27be54dff1d648f56c68113b3"
+  },
+  {
+   "path": "sloan2027/figures/data/fig4_decile_adjustments.csv",
+   "bytes": 2860,
+   "sha256": "f54b5680d3649f9b56785a445ceb6e41eb70c7c9a8b97016f1a656bcc64e703a"
+  },
+  {
+   "path": "sloan2027/figures/data/fig5_selection_stability.csv",
+   "bytes": 4716,
+   "sha256": "db529434499897f04303c55786ec5ce6c96c7a61b4661499ca21f557372485c8"
+  },
+  {
+   "path": "sloan2027/figures/fig1_framework.pdf",
+   "bytes": 37095,
+   "sha256": "abd5dcabbb8a3270c3fa0d858f34da1a3af3979ea7b6b235ce8fb61a0c26a69c"
+  },
+  {
+   "path": "sloan2027/figures/fig1_framework.png",
+   "bytes": 139209,
+   "sha256": "afa53d766a9b4c887a67a654a11361094228b59154bf96b8cc552e2bea30dce1"
+  },
+  {
+   "path": "sloan2027/figures/fig1_framework.svg",
+   "bytes": 88649,
+   "sha256": "f1c4e50785e1ba55017a73335ffb6a2c6e4e30d5644afe9e7b403f1a5379deb1"
+  },
+  {
+   "path": "sloan2027/figures/fig2_target_dependence_flagships.pdf",
+   "bytes": 23548,
+   "sha256": "5df2f0566112989393f83a11b0384d72a716fe1c029d1c84ab70cbdceeecfefd"
+  },
+  {
+   "path": "sloan2027/figures/fig2_target_dependence_flagships.png",
+   "bytes": 133049,
+   "sha256": "9386048a7220b8a41bc45437e97bfd2f05b526a5e90c4841e5079f5a52a010c8"
+  },
+  {
+   "path": "sloan2027/figures/fig2_target_dependence_flagships.svg",
+   "bytes": 65828,
+   "sha256": "b2a249fc1505152f40c38398798f7de64b64529f5a2e52d6f9d77d71b28ca862"
+  },
+  {
+   "path": "sloan2027/figures/fig3_model_comparisons.pdf",
+   "bytes": 27735,
+   "sha256": "188a0f4d592cffcb6254bfaf1e63648113112905fa3005bf88591290090cf2c4"
+  },
+  {
+   "path": "sloan2027/figures/fig3_model_comparisons.png",
+   "bytes": 132226,
+   "sha256": "4bff069956d830bb1b03c518b172aeed0275fd298e307c5242197046b6fef0be"
+  },
+  {
+   "path": "sloan2027/figures/fig3_model_comparisons.svg",
+   "bytes": 95248,
+   "sha256": "ffad79ea9017e5dae4014ea54cdf63ba3ae3f2e8da6dfddcffaafae804e4f1a9"
+  },
+  {
+   "path": "sloan2027/figures/fig4_player_deciles.pdf",
+   "bytes": 24649,
+   "sha256": "ab38fbd5ad019ae3ac49567d833546daf29924087df05b1ebaf0195f881b13ee"
+  },
+  {
+   "path": "sloan2027/figures/fig4_player_deciles.png",
+   "bytes": 192063,
+   "sha256": "ef844439f983c6569bc5efa87aa64cd1df8f1387ff159f22317ebd706317aa95"
+  },
+  {
+   "path": "sloan2027/figures/fig4_player_deciles.svg",
+   "bytes": 80480,
+   "sha256": "f05292ded6b026641aedf7db45459388da9fd4685b019c6944d0b5f321e456aa"
+  },
+  {
+   "path": "sloan2027/figures/fig5_selection_stability.pdf",
+   "bytes": 23214,
+   "sha256": "ec7fc7d92962a940ecc8c92ed59187045a3713d1983417891a49e0180bac83c6"
+  },
+  {
+   "path": "sloan2027/figures/fig5_selection_stability.png",
+   "bytes": 161904,
+   "sha256": "61528b836bbecb1cd8d435131303c84a2954d8ed70b09bf1958fe30c80f624c5"
+  },
+  {
+   "path": "sloan2027/figures/fig5_selection_stability.svg",
+   "bytes": 108946,
+   "sha256": "2c89814989bf40de2f8de844e0994af9177035fae6b2eb008465f01dec6504dc"
+  },
+  {
+   "path": "sloan2027/figures/make_figures.py",
+   "bytes": 13655,
+   "sha256": "fa31b720f2140b47286c5b96e0114ce190b10f2974610655b535b47ee1875b4e"
+  },
+  {
+   "path": "sloan2027/paper/SSAC_Paper_Template_official.docx",
+   "bytes": 64200,
+   "sha256": "59650546738e667251c8014721e5b9dabc3c27e889f158902ebf1502ab6d1218"
+  },
+  {
+   "path": "sloan2027/paper/SUBMISSION_PACKET.md",
+   "bytes": 1768,
+   "sha256": "db27d0e30b323b128b7c3fd06c3f0bf6dc8daf873b3e0f0b28643f8fcf63cfad"
+  },
+  {
+   "path": "sloan2027/paper/build_content.py",
+   "bytes": 50315,
+   "sha256": "0977e3bb3b8e1648ba7755e3410021b24df125a6b424386ac9486607c0d1edad"
+  },
+  {
+   "path": "sloan2027/paper/build_manuscript.py",
+   "bytes": 22219,
+   "sha256": "e284d3e5b5114aa227174c64a4c1606a55fe4f050ccc86275c6d670ebcee9e82"
+  },
+  {
+   "path": "sloan2027/paper/claims_to_evidence.csv",
+   "bytes": 11245,
+   "sha256": "15ad63e2c02756bf860da5fad6fbc3e1dbd27f11c12e48657b1d319147c4fa81"
+  },
+  {
+   "path": "sloan2027/paper/claims_to_evidence_named.csv",
+   "bytes": 11245,
+   "sha256": "15ad63e2c02756bf860da5fad6fbc3e1dbd27f11c12e48657b1d319147c4fa81"
+  },
+  {
+   "path": "sloan2027/paper/figure_map.md",
+   "bytes": 2628,
+   "sha256": "7492b3f9af57d2254bd3c06a34ff80526100481f703334215bab0663d4f7874a"
+  },
+  {
+   "path": "sloan2027/paper/organizer_email_draft.md",
+   "bytes": 1641,
+   "sha256": "097ad76102dcb7a32d256d5dd89de2d9a33c7c0a4fd7a9dc0d37bd7608c5bdc0"
+  },
+  {
+   "path": "sloan2027/paper/references.md",
+   "bytes": 5806,
+   "sha256": "3ec60395cf8bd0f09ac23bb1446c20cf18a5c41dc3b5265552b8ee605440dd24"
+  },
+  {
+   "path": "sloan2027/paper/references_verified.md",
+   "bytes": 14004,
+   "sha256": "0323503df1872884ebdb0c6eea473d5d16a5979c713a6d6b5c0655e6ca76eb64"
+  },
+  {
+   "path": "sloan2027/paper/sloan_2027_manuscript.docx",
+   "bytes": 776897,
+   "sha256": "28b8de3afc82cbc4a105971c0e37db6a6848158114cf7a1efde44a31732fc867"
+  },
+  {
+   "path": "sloan2027/paper/sloan_2027_manuscript_named.docx",
+   "bytes": 777098,
+   "sha256": "b7de4e14c55ff3382ab8f5c972bc2167f939ec77d0384cf96d96f987c0cf2caa"
+  },
+  {
+   "path": "sloan2027/paper/sloan_2027_manuscript_named_proof.pdf",
+   "bytes": 1183404,
+   "sha256": "f024cf12cd4f7febe488c9da821f36e15c1696c57e53702968cd6e4ff16eea9a"
+  },
+  {
+   "path": "sloan2027/paper/sloan_2027_manuscript_proof.pdf",
+   "bytes": 1181885,
+   "sha256": "aa00882b3df22c2ee82cc5f9209c32d905ee96671a25fc97dc22b600c1ad5304"
+  },
+  {
+   "path": "sloan2027/protocol.md",
+   "bytes": 10408,
+   "sha256": "18b2c229c7fd20e2f011ae2532f62fe6233888d41a3bd19cd13680f1ec1e3720"
+  },
+  {
+   "path": "sloan2027/reproducibility/README.md",
+   "bytes": 1946,
+   "sha256": "de5258239f236fe06f1a7a7acfc416bc711b2c799fe63fb41178ae1896e8abe0"
+  },
+  {
+   "path": "sloan2027/reproducibility/licenses_and_rights.md",
+   "bytes": 1457,
+   "sha256": "32c6c598e79ef76d9b591ce4283aca84e36bf156ee3dc1eb49f373b008a8fdfd"
+  },
+  {
+   "path": "sloan2027/reproducibility/public_release_plan.md",
+   "bytes": 2315,
+   "sha256": "d51c379c7887b232ebc83726fe7c71365302831407ded8fc45c74c6ff34d6d11"
+  },
+  {
+   "path": "sloan2027/reproducibility/requirements-sloan-lock.txt",
+   "bytes": 995,
+   "sha256": "0a2ffb53a70f1236cd7218961f035094717749227c955f61292be24c61159656"
+  },
+  {
+   "path": "sloan2027/reproducibility/run_all.sh",
+   "bytes": 2036,
+   "sha256": "0e81e9c897a763377394aecdb212e4e71c8dcb52824d74ce6d53cb50438f1413"
+  },
+  {
+   "path": "sloan2027/results/e10_placebo.log",
+   "bytes": 912,
+   "sha256": "873cac501965452446d425a8acd13c82dff058037d6ebdabbdd30aa21c97945c"
+  },
+  {
+   "path": "sloan2027/results/e1_inner2017.log",
+   "bytes": 3702,
+   "sha256": "c76c0247775a1fffc0f0c5a81d38341ad4c5935f9b9d565cae9856726bb38425"
+  },
+  {
+   "path": "sloan2027/results/e1_inner2017_eval.log",
+   "bytes": 6875,
+   "sha256": "d3a24a7a4e5e09c565b33c152c279c403094a69f2eeedd7e92778525c5917544"
+  },
+  {
+   "path": "sloan2027/results/e1_inner2017_predict.log",
+   "bytes": 72604,
+   "sha256": "515c1d25a6f69de583cec75e813841fbe84da2a2ee31a043a99ef0dd01b67354"
+  },
+  {
+   "path": "sloan2027/results/e1_primary.log",
+   "bytes": 3729,
+   "sha256": "19fd01bd17f0fa2abd29e9db72b5b750690a290d145475a9d35acb86d4b2fcb0"
+  },
+  {
+   "path": "sloan2027/results/e5_variants.log",
+   "bytes": 25,
+   "sha256": "e6b32ec170faa6963d6a82d6f8c0ac521f4bade46861644e7d1b21231b7d9291"
+  },
+  {
+   "path": "sloan2027/results/e6_alpha.log",
+   "bytes": 10868,
+   "sha256": "36a4d222f93ddc41dacc4433a1f1aca350fb559e146314dce64d251ac0c56f57"
+  },
+  {
+   "path": "sloan2027/results/e8_e9.log",
+   "bytes": 22035,
+   "sha256": "63b5ebe0760e5d9eaa5e9ec552eae62cb0ce52222311bd1239dc929c31cae5fa"
+  },
+  {
+   "path": "sloan2027/results/experiment_ledger.csv",
+   "bytes": 9827,
+   "sha256": "edca317af07be579608a27817a2cb3bf5c8cb6c104319b1bd129467b920ef1de"
+  },
+  {
+   "path": "sloan2027/results/gates/gate_variant_summary.csv",
+   "bytes": 18320,
+   "sha256": "5f72ac61b7d04a0c66b5023d64d1211d48acaef24078da6b4d87052577140b88"
+  },
+  {
+   "path": "sloan2027/results/gates/predictions_alpha.parquet",
+   "bytes": 372223,
+   "sha256": "b7471c6b53f918e49241edb734c4e89b4d7ef28ca10a9a5a51e9228c900119da"
+  },
+  {
+   "path": "sloan2027/results/gates/predictions_variants.parquet",
+   "bytes": 1848290,
+   "sha256": "2484404bf158e989cdb70ad78474750c48564850c33b7521568a88a69d33d833"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/cohort_attrition_2026.csv",
+   "bytes": 323,
+   "sha256": "0feac74e789224668c6e626fdd26ac701e27445372f018b38b785afe83e4d987"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/comparisons_2026.csv",
+   "bytes": 22206,
+   "sha256": "ca6ff4c595d7757919fa31d8dd4b557a95de18ff3d3c669abbf669273c716414"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/fetch_log_2026.json",
+   "bytes": 902,
+   "sha256": "59bebc1f3858140c07fb4e30d2dcf61ce5eda08eb108e9a0e5b63bdc4e3f5f7f"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/frozen_models_2026.csv",
+   "bytes": 8227,
+   "sha256": "006b684bd57433b7c02511f5b7341114836b20cea8e18a2b24ba12421c0dbf09"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/frozen_predictions_2026.parquet",
+   "bytes": 230404,
+   "sha256": "af61b2b8c506a53bef7085fc2b3f4d684d37ed3e159775993828e0dd886de855"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/frozen_predictions_2026.sha256",
+   "bytes": 98,
+   "sha256": "a5be83e68f1d0f0dd191257a9751e9e863da93af51490c17398cf404f82052f1"
+  },
+  {
+   "path": "sloan2027/results/holdout2026/scores_2026.csv",
+   "bytes": 10699,
+   "sha256": "5b591a5d4bf74951e21952f6b4ccd3f8914d5d80ba9e2814ce9e1c774307b227"
+  },
+  {
+   "path": "sloan2027/results/multiplicity/canonical_208_tests_cluster_bh.csv",
+   "bytes": 61755,
+   "sha256": "650d41efab835a2b02a3ff989c7ec212a7d07c6b80814c5a59a22e7aca071d60"
+  },
+  {
+   "path": "sloan2027/results/multiplicity/summary.json",
+   "bytes": 206,
+   "sha256": "e3b7f6e6bc3449b175ab9cfdd9b2490aad3a2322064bf83004e3eaae24863348"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2020_inner2017_final.parquet",
+   "bytes": 49140,
+   "sha256": "dce6b8258ddae1d821f95ef962197af3911d720597710d2fb1879f3a92b2f34a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2020_inner2017_meta.json",
+   "bytes": 538,
+   "sha256": "62089d1e9f84676cf89c501937e0d95ad075e23b46707dcb2cae94ef50761e17"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2020_inner2017_raw.parquet",
+   "bytes": 47960,
+   "sha256": "9c7f5e7d580a451a0bfe833b2d338cd8998224ea79d41c7d1f0669bf41c17ab1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_alpha0.1_final.parquet",
+   "bytes": 49766,
+   "sha256": "c370701492d4090b03dddfc716c4e79ce8df6e73ebb1b96ff61df9076078a729"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_alpha0.1_meta.json",
+   "bytes": 526,
+   "sha256": "01e8a79dbd2e8ac81026c73102cbe8cc75dce2387219b9b3ad89dc57a4eb696d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_alpha0.1_raw.parquet",
+   "bytes": 48588,
+   "sha256": "15adb39f213b000d73351d45e27e932eb6f2527cc43e34270c465a432e0fe3b1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_alpha10_final.parquet",
+   "bytes": 49815,
+   "sha256": "7a80aab0eeb50607e3d89ba0afc4a64bb535c5d06d9c51f8823ddebdfb93f222"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_alpha10_meta.json",
+   "bytes": 525,
+   "sha256": "0513d2548cf0d6584967652fd7f655917b68088930a45d71264bec77271c4f52"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_alpha10_raw.parquet",
+   "bytes": 48637,
+   "sha256": "87b493190de98d490fe7cae2b0182409820c5c79133ad8ae59df54060bc35c3d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_default_final.parquet",
+   "bytes": 49855,
+   "sha256": "9fadfb8bb66a33b14280887463bdebe4b7613dd5074830e943eaf3a91b219847"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_default_meta.json",
+   "bytes": 525,
+   "sha256": "678a116b24a52efc6c2f95fda3ea7cb46b2ffd7a3656e309c4f8feac692385ea"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_default_raw.parquet",
+   "bytes": 48677,
+   "sha256": "f111a0d9493321cd10c249e376eec50d47ae9d1da1ad5f24c01414eba66b1eb1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_inner2017_final.parquet",
+   "bytes": 52107,
+   "sha256": "6ab9378ad94fa9e9e03e591d2608bcc6064b851287756a4b182d979469a3e2d5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_inner2017_meta.json",
+   "bytes": 537,
+   "sha256": "d374bdeb84b9fc37ebc9ce209673afd5beffbd1472d6a4428d6482e6744b3384"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2021_inner2017_raw.parquet",
+   "bytes": 50929,
+   "sha256": "1630e59033ad9c4d5ad6697d9be8e132ba46db0afc8b2f4116585ba503a272dc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_alpha0.1_final.parquet",
+   "bytes": 52758,
+   "sha256": "2d0d6328d8d24c30701965ef0a586d3830357df9c3d03dd6450311da6e0c7e18"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_alpha0.1_meta.json",
+   "bytes": 536,
+   "sha256": "272f04ec7bd96142e313df27179abda32fdb9e1402bfca85a90d220e7c3e6533"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_alpha0.1_raw.parquet",
+   "bytes": 51577,
+   "sha256": "69f3b8411ecf213d722fcb3768fd25c979d11ef84d5c461713cefa3f22cdfc5a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_alpha10_final.parquet",
+   "bytes": 52761,
+   "sha256": "4ea943762630f07d175631532fa20564d20c4b84ce810ff99ea86d01b7b6e953"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_alpha10_meta.json",
+   "bytes": 535,
+   "sha256": "8e3e65339ec8ff1f73a76da6256951aea0b8d0270d132732fe86fa5e03e9edd7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_alpha10_raw.parquet",
+   "bytes": 51580,
+   "sha256": "b56814fe3226509d2e75e6b3e7250c8d38961334ac7bcbbfe65a8ab28dc19c82"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_default_final.parquet",
+   "bytes": 52822,
+   "sha256": "ea042cf97ff1c7a3ae9b854de54b6c69f2c46c84802141348029d075d48a7a78"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_default_meta.json",
+   "bytes": 535,
+   "sha256": "6b0d598b8c7b808ded13b3735bd4a7065023a8a7f4a8fd40986546b37e55d612"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_default_raw.parquet",
+   "bytes": 51641,
+   "sha256": "24451ad9e0145cf4a7d9f8810b6f1ad1560c1f8f69fcfd7bf1004c413d3f3f14"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_inner2017_final.parquet",
+   "bytes": 55303,
+   "sha256": "02b5e23240a16278b9579e232eab0e7ebfd6eb206b5188089c684f7e49e70873"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_inner2017_meta.json",
+   "bytes": 547,
+   "sha256": "cb7f658682d822c46d2c2caa2a9065a1a21829a386d2a2a9906da422429e9ccc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2022_inner2017_raw.parquet",
+   "bytes": 54122,
+   "sha256": "253754b76f18adf6f0145c87b1f98e88c748305f11755cd8b6ad5bb582f182c1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_alpha0.1_final.parquet",
+   "bytes": 56902,
+   "sha256": "d5653701e4caaeede03db867c5260ea76c00073167567b339c3fc9306377729c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_alpha0.1_meta.json",
+   "bytes": 546,
+   "sha256": "e668a48fc9f03e70eb1efe44b76e2e36282a6aa72b5eec8bfb8eb9f7c9c5b49d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_alpha0.1_raw.parquet",
+   "bytes": 55721,
+   "sha256": "40c4d29a05890ab96d6dc8a34bd4eabb3e294dc7d5b7f701679738014fb10ba8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_alpha10_final.parquet",
+   "bytes": 56871,
+   "sha256": "a257b4714e33b3e95c58ee58d8832e49071ee80829d45dbd3c8b3972ed752e17"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_alpha10_meta.json",
+   "bytes": 545,
+   "sha256": "57fed0f0b737b45a0147d5855293be7fd18564ea0d63056007e4f77ae3cf7f4e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_alpha10_raw.parquet",
+   "bytes": 55690,
+   "sha256": "fc3d0b7123ec5828a9070f68cafd022293c182162a4d4a6112aa6025d5482c6e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_default_final.parquet",
+   "bytes": 56971,
+   "sha256": "0765706e334d188c8df87ea35f4aa72648b556737fb6d8a1094a9d08edcd80b7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_default_meta.json",
+   "bytes": 545,
+   "sha256": "902da4eb5a564542e168365ea9f5fa98bb56cdcedfdcc911cffead12cf319c23"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_default_raw.parquet",
+   "bytes": 55790,
+   "sha256": "41e67729841b920fe377905ae3c5130bc7a271a5a94a49e950bae1b0fcf79a04"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_inner2017_final.parquet",
+   "bytes": 59847,
+   "sha256": "b67393a233211801465e3f76aa6a7a48cfe63ac4fdc6d0d880afd3ade0a9792d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_inner2017_meta.json",
+   "bytes": 557,
+   "sha256": "1f1d1fd8542e7096b8fcf2af77455e785c3d45aae9b5911d6359181621e600e7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2023_inner2017_raw.parquet",
+   "bytes": 58666,
+   "sha256": "afd92cdca4e2aee2c8980bbc15e2a6ae986ab4f71e858d1627526e606778694d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_alpha0.1_final.parquet",
+   "bytes": 60745,
+   "sha256": "0aa635e6880b991793d4b960bdda049f49d653e923ec904d2c3cd9854c6fa3da"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_alpha0.1_meta.json",
+   "bytes": 556,
+   "sha256": "97ad49523a080016e343359343d01424932c74f7350191c25a596ce7303fa8d7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_alpha0.1_raw.parquet",
+   "bytes": 59564,
+   "sha256": "7c45febffa07d920cacbbcdf52f9e969c5483b92073ba49251f0b323483ecdfd"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_alpha10_final.parquet",
+   "bytes": 60717,
+   "sha256": "3441ff6063f9746617c9a207c3f0b8359b5faf792791be35025e089a9e6a3e7d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_alpha10_meta.json",
+   "bytes": 555,
+   "sha256": "657115bc5a74e7a4d8f78007dba8e85d80ec08b78800f714918950732b4dd71e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_alpha10_raw.parquet",
+   "bytes": 59536,
+   "sha256": "05bf02a79af31fdcafb67020715b697148a8cf8aba2d463516c5ddfa4288fbf0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_default_final.parquet",
+   "bytes": 60792,
+   "sha256": "e1378dd798e4c152bde95f045c4ab94d36a72a6f99941f25eeff551e0536ca39"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_default_meta.json",
+   "bytes": 555,
+   "sha256": "8ebafe1801a0dc498139c88207a7a830e911bf3c6fa505a74faff5c9cc2940b6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_default_raw.parquet",
+   "bytes": 59611,
+   "sha256": "0a614036bcd044fc99fbf1a7d0c8d759a6d5cd4b3dd57881526744edddf2075c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_inner2017_final.parquet",
+   "bytes": 63599,
+   "sha256": "e5273378e346d2757b6b0da79f64e13aed588765add2de20529661b7bbfb5435"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_inner2017_meta.json",
+   "bytes": 567,
+   "sha256": "605c7b14a219f68d0dd18e71a14059417bacd37ba0e37c5757a21fb84e62a183"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2024_inner2017_raw.parquet",
+   "bytes": 62418,
+   "sha256": "de9ae54de1863206f1fe72bb97151096ce0a3268d901aa1028e6c812735305ec"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_alpha0.1_final.parquet",
+   "bytes": 64490,
+   "sha256": "ceb5d64c2feac821bfad7e8d5670d056634ed79c8f439501da64eca3a5685b1a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_alpha0.1_meta.json",
+   "bytes": 566,
+   "sha256": "1ac4695de592994ce3568464ca6686c2adc5a11d50fdce0b4edd0d43fe43198b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_alpha0.1_raw.parquet",
+   "bytes": 63309,
+   "sha256": "e56986cc6ed05736f945ad1fa7c4a3375ea14df8c11fedd158e6e8e2457c8e1c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_alpha10_final.parquet",
+   "bytes": 64491,
+   "sha256": "3757674673f75c48375520e08a214bdc3407c4ff3e8aca64ee40a4b5f1d70c70"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_alpha10_meta.json",
+   "bytes": 565,
+   "sha256": "d62483ccc45d1850d64c8e9fdc249d9960b2de443e0fe37a1f64e11943d9340f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_alpha10_raw.parquet",
+   "bytes": 63310,
+   "sha256": "28227a34bbb584083c47c9c842af3c600c5163e2d9594f4ff681a8bf82116a28"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_default_final.parquet",
+   "bytes": 64580,
+   "sha256": "b11027e67884a39a6cd2821f39401ff942aedff3d6bfe9667f94edb92d2efae1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_default_meta.json",
+   "bytes": 565,
+   "sha256": "c864c9a60e75f7991f29bdfdd440b255f03a258294e0548621adb07cc83e8fe0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_default_raw.parquet",
+   "bytes": 63399,
+   "sha256": "2a7622ee8ddf69891a6da0cba6d75137da481caa4fe11c58c46c43015a9bf93f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_inner2017_final.parquet",
+   "bytes": 66596,
+   "sha256": "413d837e7573d25ec01a6ba5c12bf2a85620ea0e02cd1eba496a337e93e0a1cb"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_inner2017_meta.json",
+   "bytes": 577,
+   "sha256": "179bdb362041db051538adbda3deb228bccf08d6fa12ab20c0d8bb1b2b9daa45"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2025_inner2017_raw.parquet",
+   "bytes": 65415,
+   "sha256": "e3277acf3d415024a8b9d7368fbc342992c31b51d3fb9f7fd9e2546607114e95"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2026_canonequiv_final.parquet",
+   "bytes": 64647,
+   "sha256": "383402dd5e34c81f4bf3d1c1ba46527f980e38ba7354eff98d597e7f99742881"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2026_canonequiv_meta.json",
+   "bytes": 581,
+   "sha256": "e493905b645dae31aef20c11cdb4dfb42a4d3fa5ca64ba88ff826055996d2c01"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2026_canonequiv_raw.parquet",
+   "bytes": 63466,
+   "sha256": "b0362d56c9bb298a32705e565f2ff4dac2be6231b76347e1ebb4be4c3b55275f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2026_default_final.parquet",
+   "bytes": 66981,
+   "sha256": "d02edcf17e1704699100e75aede4e7b21978dd2f85742638236c939d914c9dc8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2026_default_meta.json",
+   "bytes": 575,
+   "sha256": "d6e82aa2ffc240bb51c72984122a50fe52fdccc3b863fa1523f3faffbafb3df9"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/baserunning_rv_T2026_default_raw.parquet",
+   "bytes": 65800,
+   "sha256": "05f7dd6d864ee2dd5e1856717b54a3f5cc2ad183dbff88598542da9d5cbf4201"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2020_inner2017_final.parquet",
+   "bytes": 48288,
+   "sha256": "4bc503c4ef55ee5a7ad8af296f506644db505bf7d889aa62c4928cf6c6395778"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2020_inner2017_meta.json",
+   "bytes": 512,
+   "sha256": "5eeb0147459ab604e99c74931879b1b19211ee0db371ecdc61ff0a68540fa9ee"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2020_inner2017_raw.parquet",
+   "bytes": 47210,
+   "sha256": "1e28d092a973e89f52d77a7810bf4d63ac69e8a692f95b1fe80cedfcaf34dc4c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_alpha0.1_final.parquet",
+   "bytes": 48803,
+   "sha256": "faf7ef6bde3324419530bbdfdfea86f25c73a9b07ded3fc761ece49e9288c3cf"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_alpha0.1_meta.json",
+   "bytes": 510,
+   "sha256": "12c4fb319a2e5e807a9f977cd4e7ff9c0c1e9845661099521a903314fb8cf10f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_alpha0.1_raw.parquet",
+   "bytes": 47725,
+   "sha256": "0ddba3acde6359bce7d9c09fbb00505c1b63b3f2c8ba8eadc11670d6edfbe193"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_alpha10_final.parquet",
+   "bytes": 48803,
+   "sha256": "af8c6bb37ecb516cc3e582a9068023127dcd208acab46a98d0db32fee5395191"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_alpha10_meta.json",
+   "bytes": 509,
+   "sha256": "2bc28509ae21912e435f1bcdd76d998bc95766c137471ff3979178bac56c27a1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_alpha10_raw.parquet",
+   "bytes": 47725,
+   "sha256": "1dee25d82cbbb222a439410e2b3baae9bf430c3d86d5dc2da4ff865622d76a15"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_default_final.parquet",
+   "bytes": 48872,
+   "sha256": "f663bc5a051b9fdf0ed084ed4ee607a4a393c98265894c7e33630295bfe4cf54"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_default_meta.json",
+   "bytes": 509,
+   "sha256": "5ed09ae02f41de7fab8948cc80e3d7d6d763594669b7b785441a593140979e6a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_default_raw.parquet",
+   "bytes": 47794,
+   "sha256": "cfa11bbd2bbbf221d95b589779f9bb35777f253f16c6e2f4fbabdf7cee07a029"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_inner2017_final.parquet",
+   "bytes": 50933,
+   "sha256": "5009397d22fb39baad64de3cd67366a851e5131ceec9f8f0b2f998c6d363fae7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_inner2017_meta.json",
+   "bytes": 521,
+   "sha256": "3810cd7f0a5996083fcfcad3bea3db02dc50ddf8479b82a85843221b91231986"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2021_inner2017_raw.parquet",
+   "bytes": 49855,
+   "sha256": "53f3ff79dc37c4e2f0c63742b797e8581f8ed81e95acaf7b125187e905cbb743"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_alpha0.1_final.parquet",
+   "bytes": 51852,
+   "sha256": "2d6d93e970fb93daa4018af03641ff6fe73f1a9ddd2f6207fcd3bbd3f2078b41"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_alpha0.1_meta.json",
+   "bytes": 513,
+   "sha256": "a7bc4a2222106630623287076baca8955fb1911d95d4e1cf991900419bb08ca8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_alpha0.1_raw.parquet",
+   "bytes": 50774,
+   "sha256": "545923a201e1753d57906092f3b100d4254ea77d6b050a07f7f33d94dca2e169"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_alpha10_final.parquet",
+   "bytes": 51911,
+   "sha256": "0789f685baa8c874bbb30be9e688c872de0b7739c9800fc222a6909e71f79b64"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_alpha10_meta.json",
+   "bytes": 512,
+   "sha256": "53aeb5c265ab55f88ae6eeed1118f7c8cd142fc660982391118a3713f5dc6566"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_alpha10_raw.parquet",
+   "bytes": 50833,
+   "sha256": "3d5fadd54bfb1eabc4cf066cb5f139bfb060c26a15a5ed932167bec89bce43f0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_default_final.parquet",
+   "bytes": 52047,
+   "sha256": "fa2172a70d144668e767221a4fe2e8733f998ed72dcef329bf4cde665d2aaf9e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_default_meta.json",
+   "bytes": 512,
+   "sha256": "17e5aa132dc65a70fadebd194e3e52e3f81c19d49cb9d6c3377eadeae518ba0c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_default_raw.parquet",
+   "bytes": 50969,
+   "sha256": "3c74425ecf1ab33973f13596c7429bee30801134efbf3cb786b60a7295b03218"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_inner2017_final.parquet",
+   "bytes": 54579,
+   "sha256": "feb85267a33ffb33629f0919dab1dff8bd4998dd8d827f81d864a2bbf762f234"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_inner2017_meta.json",
+   "bytes": 524,
+   "sha256": "81aafa2fe0690029000bb3c72d9334a11eb479e6e6793e005036f72468ff4f6f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2022_inner2017_raw.parquet",
+   "bytes": 53501,
+   "sha256": "9a94c2c21975a895a6181ba6e41b621e6edb9398b9d06aa8318d11e7c4f5ca44"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_alpha0.1_final.parquet",
+   "bytes": 55578,
+   "sha256": "96c223d7b3d21d4c6fdb45fc2b891a3b8e55b8c33ce631b08722aa3114643649"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_alpha0.1_meta.json",
+   "bytes": 523,
+   "sha256": "84297de96f198176710d1b9f98207eb05628eba1ca6ca90abb1398c7fc6a56d6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_alpha0.1_raw.parquet",
+   "bytes": 54500,
+   "sha256": "092ebf232da1ff50cf59a292d766e071a89678d3963e6c54db78d57d3ecd1044"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_alpha10_final.parquet",
+   "bytes": 55743,
+   "sha256": "07e7fe07bbfdae1c832f3f6f3ea7b04b3d99c64309dfbc0d1f1832ebebdae3d4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_alpha10_meta.json",
+   "bytes": 522,
+   "sha256": "7c7b52e9598fa7b0e193abacfaf0dd99644d9028968b111c10f8bf57ed3e5f29"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_alpha10_raw.parquet",
+   "bytes": 54665,
+   "sha256": "0ac43d5988a2b4f5e3c086973e8f6869b30b39858e8b3a009830cd099072575e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_default_final.parquet",
+   "bytes": 55862,
+   "sha256": "f983c1695612e95276acb826bdc39d1ba11b91eb271b20514af8c82539c57a77"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_default_meta.json",
+   "bytes": 522,
+   "sha256": "b24b391758b5f5bf9ac3f9981572d778d3e7059ffa7bccdfdd9a9be629b9628e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_default_raw.parquet",
+   "bytes": 54784,
+   "sha256": "f2a9cd3e7b56926fa3048b2dd2f45d29bbab65807ca223a49e6740dbae55024e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_inner2017_final.parquet",
+   "bytes": 58741,
+   "sha256": "b6fe1a6c1782f5b4ee8689c232d6351305b2fc743e7e94e5616d4166f9ba1e7d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_inner2017_meta.json",
+   "bytes": 534,
+   "sha256": "9f536aa3ec33d8dab7fa14dd6540250fccbf6f9777cec34098f309721e504aaa"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2023_inner2017_raw.parquet",
+   "bytes": 57663,
+   "sha256": "17b0755e0fc0a211be5527949f64c9b593bf090b59bee7721389a5f35cba3faf"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_alpha0.1_final.parquet",
+   "bytes": 59901,
+   "sha256": "3d583630da4efaf0c08ea85d4683f4d4ed65073047d29d2c060e8ddc24bbc31b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_alpha0.1_meta.json",
+   "bytes": 564,
+   "sha256": "80271876f24d030d2e48d2cc557fb4c53b63803e3383941276b5dca7bdce63d7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_alpha0.1_raw.parquet",
+   "bytes": 58823,
+   "sha256": "688b217e390721f34263d1cbdcf76734c881f077f015d420cb7e0359e040e2e5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_alpha10_final.parquet",
+   "bytes": 60032,
+   "sha256": "01e7e7478c3917971a8fccb7ee624667d57d3ea2d0d7fd235d7b30005663e18d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_alpha10_meta.json",
+   "bytes": 563,
+   "sha256": "b67f70f6b9d8a6026cfe9f4e644cf2eec706320c4ee20a7c4dedcadc6c8e7e34"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_alpha10_raw.parquet",
+   "bytes": 58954,
+   "sha256": "98b726898ef71b65fb62b9b4ecc413e5c7b576c6bd0460a0020c114b93841a71"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_default_final.parquet",
+   "bytes": 60025,
+   "sha256": "144af20d32a3e676b9659d2e6aeb44da6b2096346fe8926f39909050fcf0a58b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_default_meta.json",
+   "bytes": 563,
+   "sha256": "71eb7f8eba9504e1f609654523319fabfdd9598d93bdd7f4c196bda1383f46e0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_default_raw.parquet",
+   "bytes": 58947,
+   "sha256": "db793e2b1ece211333b3f6546d2086fa4abc80c98e7b418647107e1872c72e6f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_inner2017_final.parquet",
+   "bytes": 62938,
+   "sha256": "25e276ae96c59c39611dd6f68810f309590b97cda4ebf4d8247d6cda622c63c4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_inner2017_meta.json",
+   "bytes": 575,
+   "sha256": "fe225b1224ece29d7922946dde6fe7cd16a1fe650f15aff3341b208fa22f635c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2024_inner2017_raw.parquet",
+   "bytes": 61860,
+   "sha256": "557b589772d987bb51a50ff31b089761bcfaca070efdd3ce85e8de3c4013e5f9"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_alpha0.1_final.parquet",
+   "bytes": 63766,
+   "sha256": "57dc64c7e9562b97d8bd02c73e20d30b91e46ff328be3b97c1503954deddf082"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_alpha0.1_meta.json",
+   "bytes": 574,
+   "sha256": "6a36403b6efd1af0091302fbdec00a5c2966735637ff7910d0ecfdf0a3b3bbba"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_alpha0.1_raw.parquet",
+   "bytes": 62688,
+   "sha256": "4a3722679a42a84f12beb03c8fcd9cad399c18867071dad127ff20789e8e56c9"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_alpha10_final.parquet",
+   "bytes": 63801,
+   "sha256": "30edcc95345e516f862e1369b1aacff4fb3528efaf1708ac46e7620e8d5b0c14"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_alpha10_meta.json",
+   "bytes": 573,
+   "sha256": "205888a1a91437d59013f0ff17eec274b31420300e51268d27b905b41bd598d3"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_alpha10_raw.parquet",
+   "bytes": 62723,
+   "sha256": "63bbfe13c370d8d313691f18dbdb1f54e3e0957f1aebaf8cd3c16394b4b6f32e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_default_final.parquet",
+   "bytes": 63842,
+   "sha256": "cbc7857bf3616f1681623b92150e01582873c85e2e5ad6736a084aa2f83d957f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_default_meta.json",
+   "bytes": 573,
+   "sha256": "651d23d23278c0ca05542cf5b927c0fa354f9316abe1882455c5c99e38f7773d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_default_raw.parquet",
+   "bytes": 62764,
+   "sha256": "24c4e690948a03a80ce81fdf088c6093418a318c5a15f57223a3a3071eeee580"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_inner2017_final.parquet",
+   "bytes": 65626,
+   "sha256": "b179bca76dd24d719c2ac4689164b93b17de0b8f1477d69251d806b0e86c0031"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_inner2017_meta.json",
+   "bytes": 585,
+   "sha256": "31f64492a7690457771c5c7f95e42a76754d4c9ec479ba3ff1b4a355520334f2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2025_inner2017_raw.parquet",
+   "bytes": 64548,
+   "sha256": "30d7f5b5fa4ad6e51cdb44a604547fc6fc05ba95d2e58c5ab6b7c4af96fbf004"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2026_canonequiv_final.parquet",
+   "bytes": 63991,
+   "sha256": "c27ca88d0c84c325a05ab56c7b9e9ad51affaa41ff433890db66c91a2cc9a75a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2026_canonequiv_meta.json",
+   "bytes": 545,
+   "sha256": "de2cf2ed6d650c54c07039dddbefa1e3a6ad97a7c8e60db46e7c68d2ca1f4ff2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2026_canonequiv_raw.parquet",
+   "bytes": 62913,
+   "sha256": "775c483d37cf1d479cad65e369bfba7932bec725bcd59d99a8587caa8dedb406"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2026_default_final.parquet",
+   "bytes": 66378,
+   "sha256": "97f569505dcc87902608cf98c488b78c01215f0c06655ea7c26057cd110af541"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2026_default_meta.json",
+   "bytes": 552,
+   "sha256": "fb58a93f6f5e8f369754cd959d37aea2da2ab148882b9f8a4120f8d5d3bb41c0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/defense_rv_T2026_default_raw.parquet",
+   "bytes": 65300,
+   "sha256": "9e9b151be03a95d860d4db024efac3dbcba34d60787fc0709e2e7477292a7ad5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2020_inner2017_final.parquet",
+   "bytes": 71808,
+   "sha256": "2d3eb7999141352070e3ac152ea8beec27255f2477e39dc5e46d52e006f60fd5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2020_inner2017_meta.json",
+   "bytes": 504,
+   "sha256": "a05215e4e13c88aca8e8091f205c764d1dc2aa166c538506170294cedd1f4d06"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2020_inner2017_raw.parquet",
+   "bytes": 70625,
+   "sha256": "a76cc7970c855f3832bab01b48102d98ca2e38e57db3b01a63c329661cbf18a4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_alpha0.1_final.parquet",
+   "bytes": 72803,
+   "sha256": "4268c95867aed5027b63e3da26cb97d178a1c8f2ab7e8878ce92b20ebf291a22"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_alpha0.1_meta.json",
+   "bytes": 472,
+   "sha256": "2f81b3cb6903858b857cf65c61d63d359dd087e70a1981b8eb03fd81c8da4327"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_alpha0.1_raw.parquet",
+   "bytes": 71618,
+   "sha256": "902c901cf931135fb610c16237f03653753d8e872a1ab63e9aaa13e6693b03a4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_alpha10_final.parquet",
+   "bytes": 72668,
+   "sha256": "dc696cc1e0ba4107bcc7d7c4b43c3227004090a41fe52d6b5a23433101388123"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_alpha10_meta.json",
+   "bytes": 471,
+   "sha256": "7ec9a35f1c8d4d1ec878b8c38ab3e3e3ce64ba8688e2d9ad0840daa288405094"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_alpha10_raw.parquet",
+   "bytes": 71483,
+   "sha256": "7a1e1a20a30b390dae765559a94837ed907c6ea0079772b4019eb4633c87b92b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_default_final.parquet",
+   "bytes": 72795,
+   "sha256": "bec2326e9f5aee8fe1bb112ef248dbf4f6f909520f2b63590b82d270efcf2423"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_default_meta.json",
+   "bytes": 471,
+   "sha256": "f0fd3519cb0ab54b86f402e07b0e088e110da952694a029c99260423259cc220"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_default_raw.parquet",
+   "bytes": 71610,
+   "sha256": "fbe01fdd1ab5d509607273d2c6548f827cb796c8a7ec3187d0352bda16fa2c83"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_inner2017_final.parquet",
+   "bytes": 77360,
+   "sha256": "524b17626a5ea148b02c90a96388f45e11600f07c8666a4073065ae02afb804c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_inner2017_meta.json",
+   "bytes": 483,
+   "sha256": "d73f0c716f0bacf541a7be4b3bab0f868170c8370ca004ef2fd58441c0bfa007"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2021_inner2017_raw.parquet",
+   "bytes": 76165,
+   "sha256": "93159fcafaa31d6847594e310565e457427714ff44fa6752099d6c64ffb65a2c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_alpha0.1_final.parquet",
+   "bytes": 78074,
+   "sha256": "e8e60c16ed64e127c1d8833ba1ee85cb8d342200754f3f3ec16f86752a3de575"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_alpha0.1_meta.json",
+   "bytes": 482,
+   "sha256": "37d36426f260b2a6243938943126ed77adba30f390227139c4ab8a689d7874c6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_alpha0.1_raw.parquet",
+   "bytes": 76879,
+   "sha256": "a7047fccfebca3c0d6db39e9aa9698d58d9a253e1dc9cd2a59d2dc5eebcfaf63"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_alpha10_final.parquet",
+   "bytes": 78012,
+   "sha256": "badb0a392d74d659bfe2dca198718bdab001d624c1b82987937838a2c36696d8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_alpha10_meta.json",
+   "bytes": 481,
+   "sha256": "933cfcbb5bcca99c24ea069fc6670f5eda6119d66411a7b8111fa517be6d1958"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_alpha10_raw.parquet",
+   "bytes": 76817,
+   "sha256": "57f7fca5f2afc82852b4d10ade536eae0e6a8cfdc1d4e1352fff48fc651772bf"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_default_final.parquet",
+   "bytes": 77982,
+   "sha256": "6f00da11d3822d6cf56127a1fc2a048bb0995999437fd4b94e74381e9db4ffe1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_default_meta.json",
+   "bytes": 481,
+   "sha256": "8a570a1ada877ba05647aebb99d7403502209d0a407c39dd2e243cd452124736"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_default_raw.parquet",
+   "bytes": 76787,
+   "sha256": "8ba7d87f8c5e02a5d2c8810e2f5147ad24d9a268a0676e5afacef142f5a2ea2a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_inner2017_final.parquet",
+   "bytes": 83283,
+   "sha256": "044da5deb36f87cc651d6c708fa5ab3a8cd3da76fb8f4413f0e96237159657b4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_inner2017_meta.json",
+   "bytes": 493,
+   "sha256": "5d06817430c92e2cd0d3de3b591c801c803975df4a1568e6ddbbd5d9c7c77fef"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2022_inner2017_raw.parquet",
+   "bytes": 82088,
+   "sha256": "dd91975ec77125172c614d9e64bb5785c88b29beb924f7c947822510c1dd7186"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_alpha0.1_final.parquet",
+   "bytes": 86086,
+   "sha256": "49beb4faddff90fe66cc5155f7f679523f8ff35dd82b55f63b07d6ac9e9cb4d4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_alpha0.1_meta.json",
+   "bytes": 492,
+   "sha256": "78a9e5b8fc16e45b97105fc3a8a4452622fcd60cb5d712f1d41cb58cd9466e3e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_alpha0.1_raw.parquet",
+   "bytes": 84891,
+   "sha256": "3abb4f6fae22b13199e8e16df32ae560a29842b47607656411d0412bb265438f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_alpha10_final.parquet",
+   "bytes": 86025,
+   "sha256": "151206a040bcee8197371c6c62fa14e482efaf9bb9d1f8d52be3833b7486ee7b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_alpha10_meta.json",
+   "bytes": 491,
+   "sha256": "8b6be45a167e48198bd43a2eda7bccc51173523615c0c82b26a234757ddfcff0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_alpha10_raw.parquet",
+   "bytes": 84830,
+   "sha256": "dd67e54a4bc621e038e05de6e5b5c431f93dc235898755aaada78a9b22d47097"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_default_final.parquet",
+   "bytes": 86214,
+   "sha256": "9fc5b00cada78bd61bd54dc6960068ee2d01776948b54f0356c3eb833d9b7f84"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_default_meta.json",
+   "bytes": 491,
+   "sha256": "9099a8a31fa679b504f1f54ab37a140424fddf6035afcc7e000bc0866f5d9cc0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_default_raw.parquet",
+   "bytes": 85019,
+   "sha256": "46dfef94ac82c0c0f7acbd5b116b7a98117a3466bf8b1260f28a844294023a18"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_inner2017_final.parquet",
+   "bytes": 92371,
+   "sha256": "be6392c65c557225226d45d11425b6c614a58dd632f221511fb3f166326004de"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_inner2017_meta.json",
+   "bytes": 503,
+   "sha256": "1201fe3d7afcda162b1852d25fc2f5497c942d7483aeb9810e1a1dc70b4257c6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2023_inner2017_raw.parquet",
+   "bytes": 91176,
+   "sha256": "2de75c278fee14a2d07916aa50a26c77658db5864abbb7201b60591642ebdf4c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_alpha0.1_final.parquet",
+   "bytes": 93363,
+   "sha256": "8e341bb2683e8a1cf8457c1521b41afca3af97b25416e1dc2d1a7ff05a7a99e8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_alpha0.1_meta.json",
+   "bytes": 502,
+   "sha256": "2e985df137da7a406e224b7dc464f42939504163c8843d9880e2c3a49302f0b3"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_alpha0.1_raw.parquet",
+   "bytes": 92168,
+   "sha256": "4c5ad090260b300163b5ca45dbc7784fb9f367eb9720cae11b3d9ac62c6b5a57"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_alpha10_final.parquet",
+   "bytes": 93196,
+   "sha256": "d461483e9997339de6a68afa3a41f9e1d9e8164cc6e71d8f8405b8a2a1d26d44"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_alpha10_meta.json",
+   "bytes": 501,
+   "sha256": "e29d5482e5665a4469431f6b8b18901a74f8b5bcf2e6f4682f714387c5cb2fd1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_alpha10_raw.parquet",
+   "bytes": 92001,
+   "sha256": "1d06937511f4c45717cf6f112f0f9efd6e00c089a675cdb52518664c7c1f3d17"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_default_final.parquet",
+   "bytes": 93392,
+   "sha256": "01b81ef90e9fb824c661c1fad07abedb221ae4f7fc5573e6aee822a0253926fe"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_default_meta.json",
+   "bytes": 501,
+   "sha256": "a6820bb3695190452be596b0c78ec200b6f40d0608e65aeaa6ee21daac9a05df"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_default_raw.parquet",
+   "bytes": 92197,
+   "sha256": "692b20de0a3e4960cac062b3986f4ec1a59a4afbb0e2d44e3fef65a24a81b0c1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_inner2017_final.parquet",
+   "bytes": 100327,
+   "sha256": "d0f8ebd5df06154437d9f13d740dae094d776cc73b33a353e1400e8492896835"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_inner2017_meta.json",
+   "bytes": 513,
+   "sha256": "06c200f5466e2dd6b112ff865754f85f2e56dfe7c830ab2bdc6ca837fb4f9976"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2024_inner2017_raw.parquet",
+   "bytes": 99132,
+   "sha256": "f55debf9deb565ac55c25cbc90f18c3a861f7853788d2b280156281633d0ba93"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_alpha0.1_final.parquet",
+   "bytes": 101142,
+   "sha256": "1fe85a952de8e8f116f38676e264868433230a0389a4f2131e614801af5bcd1b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_alpha0.1_meta.json",
+   "bytes": 512,
+   "sha256": "8b4883b35d35c72ee2a402fba6bf238765e28fba2e26524b7b7d268a836c3839"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_alpha0.1_raw.parquet",
+   "bytes": 99947,
+   "sha256": "0ac200e7260eafdc3d74946841d3ca8e08278c9eb82890fb9a4c81cdb5c0c793"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_alpha10_final.parquet",
+   "bytes": 101030,
+   "sha256": "8ec0ede4485b7fe98d033029fe3324b8eb9ba46f44c948e2ea8d514a76b4e188"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_alpha10_meta.json",
+   "bytes": 511,
+   "sha256": "2eb0873b3ebcd2f712112018d2d4bbe493ca7fa0382cd3e8a3e4e3427b256167"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_alpha10_raw.parquet",
+   "bytes": 99835,
+   "sha256": "5761c9ab271aae69502289ced0bf04c91a11b0c889323000534efab18e400222"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_default_final.parquet",
+   "bytes": 101283,
+   "sha256": "e7e301fc3eef7bda823e920db0f2981e37e3a22100ab08041c2fecb2ad987d40"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_default_meta.json",
+   "bytes": 511,
+   "sha256": "cf809493fac4051d218f1ae94f3a7f1c8f6d49658ac9873e7647c0e2c236180b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_default_raw.parquet",
+   "bytes": 100088,
+   "sha256": "020b0f42db6ba8ba25570873f45f1f9c8b9141bd283edcdb4a5257d84fc39776"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_inner2017_final.parquet",
+   "bytes": 106123,
+   "sha256": "26c28a72cee0096944ae20f9c6d6b6e67e85708d6d593eb36f26bf915a57d198"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_inner2017_meta.json",
+   "bytes": 523,
+   "sha256": "2458ee064a000a9a5ca4c96c9059f3f92eb6d4fa0005da75f22147740b996163"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2025_inner2017_raw.parquet",
+   "bytes": 104936,
+   "sha256": "a0c6ac5899a703a0f244091d20bed9bec89235b4ec5ce2ff43f5aec32c4fa533"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2026_canonequiv_final.parquet",
+   "bytes": 101585,
+   "sha256": "6c2b54528d0d9a4d4f9613478740f223cbef8604e530dfe0be53410ba0514a05"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2026_canonequiv_meta.json",
+   "bytes": 514,
+   "sha256": "3f33c69cb358d68e8173d180dee809ee2ea090e9a64d8a5ec4392e4209a8c8f5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2026_canonequiv_raw.parquet",
+   "bytes": 100390,
+   "sha256": "0bc069216ef778a4879ea0ea76da4e45a6299cfcb6c1de9a30385505718e4025"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2026_default_final.parquet",
+   "bytes": 106451,
+   "sha256": "7d6f7aa8cc6fd334bef6fc99f6c717b5719c54dfaa9f317c0f64429f044be4f7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2026_default_meta.json",
+   "bytes": 521,
+   "sha256": "72c94cf8b25260cceced6140619017b565444d45b1fc9c6b57b096d758076801"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/hitting_woba_T2026_default_raw.parquet",
+   "bytes": 105256,
+   "sha256": "28b49b48210e2ef803e78040f8e5386a96065b8796c739a7c9a634b857d358b3"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2020_inner2017_final.parquet",
+   "bytes": 40981,
+   "sha256": "fc78bb6d70bf5a55ff2112cd22e84c3c1a29aa40766918c2dc7244f67feca721"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2020_inner2017_meta.json",
+   "bytes": 430,
+   "sha256": "8fad85661e2eba6e21d399c56a9aa6eac59a8ae45cb2f22d2e7183996da31bb5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2020_inner2017_raw.parquet",
+   "bytes": 39907,
+   "sha256": "6c042569a88e983dfbc27b9c515eb2be4d5e74c75147ca339ce1fef61252beed"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_alpha0.1_final.parquet",
+   "bytes": 40943,
+   "sha256": "58be7cf1fc8936ff72838c8230b39af043b70fc564275de87847c7c581db4abe"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_alpha0.1_meta.json",
+   "bytes": 429,
+   "sha256": "8613d2c5686d23e32bf6f5d2d97d9b78fe81239363bff3dadb59f884223b659d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_alpha0.1_raw.parquet",
+   "bytes": 39869,
+   "sha256": "b51d68ccaf07dc518b85d4ae74aba38f5533bdfb11a76245a21ebc0fa31a6e53"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_alpha10_final.parquet",
+   "bytes": 40878,
+   "sha256": "de2ada3f7a6aa2cf7019f51f2e065f744bce15f7bb7df7544d169a8df7842ddd"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_alpha10_meta.json",
+   "bytes": 428,
+   "sha256": "d855fc6c6d6eccd46070b476a8f91069c73b5c4b7bd9d7329d80612f9cb8f854"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_alpha10_raw.parquet",
+   "bytes": 39804,
+   "sha256": "3ec9301b8c221fdab8e02d306cba22e355a9f98e7e8356ab842e2bb6875a1e5e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_default_final.parquet",
+   "bytes": 40896,
+   "sha256": "4c6ac11b91809e7ab646f63d2c8e58715b6a700c7190916f470b656d9e6be3e5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_default_meta.json",
+   "bytes": 428,
+   "sha256": "42fb5b1ca960bddae66d81d5848699fc1f392fb50029f5cf79c1cbeeb05340e3"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_default_raw.parquet",
+   "bytes": 39822,
+   "sha256": "b6bf9fb7fa5c030738823415c87611abd770f556b819dc57dca348cfbd065de7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_inner2017_final.parquet",
+   "bytes": 42452,
+   "sha256": "e26f88c063f38f5a612096946a19807e03dd33ac346fa932eeb34c9aeeea9ccb"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_inner2017_meta.json",
+   "bytes": 440,
+   "sha256": "5228e944c8c7161f7a95ff2152a5e788b2dc878315803a3bc44d7d1eaff3ed6d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2021_inner2017_raw.parquet",
+   "bytes": 41378,
+   "sha256": "8f5b412091dbf22dd581666e68b7674455d18598b7712ce9cad2c3f2ca6a7a46"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_alpha0.1_final.parquet",
+   "bytes": 42657,
+   "sha256": "82bfc5ae71f9a65910414ead0a5e3bbcced7d871166ee3a4732b8e4fed0d3d88"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_alpha0.1_meta.json",
+   "bytes": 451,
+   "sha256": "ab9a53b4d78759b8d6fda643c7b5f39b6f626cfe964a003618c6deb6f1fe9299"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_alpha0.1_raw.parquet",
+   "bytes": 41583,
+   "sha256": "af6cb2564c9a94e9845a811a6dcee8f2657f0f033f82d6eee90243f9bbeae2dc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_alpha10_final.parquet",
+   "bytes": 42663,
+   "sha256": "dfdfaa15b648e647d7e972674f59f3e08f304f5ff4615e8c4f19aea3f2a3a79a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_alpha10_meta.json",
+   "bytes": 450,
+   "sha256": "33adf58949cdb963a9d4c6f43127a5b62a00e035d6b708e8f59df25b06d83c62"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_alpha10_raw.parquet",
+   "bytes": 41589,
+   "sha256": "746e67999b1ce2e7caa49e92763aff246097d36bb2a94cd4c40c726e20e90db3"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_default_final.parquet",
+   "bytes": 42625,
+   "sha256": "134785f820d540f4a156ac25caa1868d4871b10628b25bc95fd4525fcf5cfc08"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_default_meta.json",
+   "bytes": 450,
+   "sha256": "cbfdceb25d76f8c4304a6d3c6cef9a2131b92b69cfdefdafb7120515b8c0cb2b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_default_raw.parquet",
+   "bytes": 41551,
+   "sha256": "a05e42da4de519c686face0fdcf0b867f57f720bcc9f1f202e667626f9dda18b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_inner2017_final.parquet",
+   "bytes": 44561,
+   "sha256": "805a0c7b2e01d0b9512c31de751922cfea7da2dd85e16191e6b8c7e9442b991b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_inner2017_meta.json",
+   "bytes": 450,
+   "sha256": "84bb7573ca2f48c8f35dba53e5feabcfd505c7581eb5372003e1e84d0857d313"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2022_inner2017_raw.parquet",
+   "bytes": 43487,
+   "sha256": "f33dd8d92c2aff8e56c26b1903cee2e83eee047d86060f300cb5afb3247ccb40"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_alpha0.1_final.parquet",
+   "bytes": 45322,
+   "sha256": "8b7ab3d70d8cc23a1c2e05207b77c6466648caf5f96bec6ee9f89877a618ee10"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_alpha0.1_meta.json",
+   "bytes": 450,
+   "sha256": "52d0ab5fa75d760602637d114e0f24b43f9aa6e2917a43641de576363c1fa439"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_alpha0.1_raw.parquet",
+   "bytes": 44248,
+   "sha256": "ec6f67d27ec1edcc6c9af943b8158fa98d7e0f4af665d9b45843b5093168619e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_alpha10_final.parquet",
+   "bytes": 45436,
+   "sha256": "184e3c51f3a86f6ff120e428855ce383162ee79c1aaf75e8172f273e05fc0577"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_alpha10_meta.json",
+   "bytes": 449,
+   "sha256": "f6e52b398ee08f63b58078206a9984a74aa6cdd143841aedc93b267bc1a6605d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_alpha10_raw.parquet",
+   "bytes": 44362,
+   "sha256": "981386d98ade596bbe6b309ea04468aa4842fb4f685dedb628cb912d37317630"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_default_final.parquet",
+   "bytes": 45345,
+   "sha256": "967772d3d41532dc4543a9d613ed555e2911deb7e58eee166dcac3b7a8d8b61b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_default_meta.json",
+   "bytes": 449,
+   "sha256": "a7e13fb21906ab6e4b0ed32b4a86c0b4f2e824b7129417658722224f1a1432cb"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_default_raw.parquet",
+   "bytes": 44271,
+   "sha256": "e33823d604ac6556c9409c2f34793b65c24917f4c5eae48c780289c9df0ac196"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_inner2017_final.parquet",
+   "bytes": 47726,
+   "sha256": "001b393bf4c8bec2c12781644b7daf3e68786857a9b267cbc77b0ec61f6ee29e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_inner2017_meta.json",
+   "bytes": 461,
+   "sha256": "cc57250187b479b39f24d57fd56fd54aa30b8319faaf70226a363504279036da"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2023_inner2017_raw.parquet",
+   "bytes": 46652,
+   "sha256": "483687c75750f0ca1e413d8bf205c860e9eb68d5407b059a91deaf08b0fe4158"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_alpha0.1_final.parquet",
+   "bytes": 48036,
+   "sha256": "5821e2121cfa7d6a997e020f327ff3f8a17766adaa84be7fcd50ddf2fa2c0da4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_alpha0.1_meta.json",
+   "bytes": 472,
+   "sha256": "6f1c40d4996e4fc401294e05ec7abc81f7c40ff3ac6b3a3f0752578fbf9a77e1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_alpha0.1_raw.parquet",
+   "bytes": 46962,
+   "sha256": "c8b6ccaec56af3245665d76cee7438f822d9ae1971159c8c9aa1d37948476ad6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_alpha10_final.parquet",
+   "bytes": 48110,
+   "sha256": "f79a1899d70a71ae788a541208a5dbff14c013c2c03aa686ba23de2048fe6a5b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_alpha10_meta.json",
+   "bytes": 471,
+   "sha256": "4498315859dc61affacc40a952a8aa7d64cf7e48b46b5d3262ae15042e63c45e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_alpha10_raw.parquet",
+   "bytes": 47036,
+   "sha256": "e5c08f5762f098f4492950fba77d4ccb7b652d64732c0b5f0ab0be0bb75201a4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_default_final.parquet",
+   "bytes": 48117,
+   "sha256": "228ecd3454502fc38bde50aa669e02b2ef4d094234f5b8b8aee88956b54b8d3d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_default_meta.json",
+   "bytes": 471,
+   "sha256": "4157696ece753ce7a26ad280c5fe8c5c9c6c0613bc0d9f4186f204e5048c25fd"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_default_raw.parquet",
+   "bytes": 47043,
+   "sha256": "d5cc373fb0e622e44affce6a0448cc36be298381e9b64f98cb788f1161a7b75f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_inner2017_final.parquet",
+   "bytes": 50411,
+   "sha256": "44545d898e5e1296f87b217c7d2076243ab9c5d00b48e90f63e934b2962d5b42"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_inner2017_meta.json",
+   "bytes": 471,
+   "sha256": "b9039a6ea2daa81499f29934a4aef4b2cffbb62422d38fb1d88e1463e3fd6210"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2024_inner2017_raw.parquet",
+   "bytes": 49337,
+   "sha256": "fb08f85af1a2e9caf387c3a9910c52234636fb41f4ad05ccd263bf47a6cc28f2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_alpha0.1_final.parquet",
+   "bytes": 50521,
+   "sha256": "796947f2522a35ffb6a12e870a7bc319197e397b7c845ede26b863f88d3d85bf"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_alpha0.1_meta.json",
+   "bytes": 482,
+   "sha256": "6a2bf562dea3b25408de5414d47bf4e23028d8d6c77a779c518b9abda4326057"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_alpha0.1_raw.parquet",
+   "bytes": 49447,
+   "sha256": "e3488a590a6dfda9369d81513a5e6a2fb3f93d8a12621c552753395957b1dc47"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_alpha10_final.parquet",
+   "bytes": 50666,
+   "sha256": "72e870e490896aa7268570245b6892afc17dfc2c1e79f953ed13fde02500b391"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_alpha10_meta.json",
+   "bytes": 481,
+   "sha256": "239aa8ec1f451c4182f5454dd4e9090527a79b5fd4b2e0495eec4f9f509fe0c5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_alpha10_raw.parquet",
+   "bytes": 49592,
+   "sha256": "8319d61737d0d6e3ba00d5a31d3e8177a151e9d95aa816311bc465c4c104874e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_default_final.parquet",
+   "bytes": 50573,
+   "sha256": "dbff6e7f4055600af8306b59d71ecd0b4112f8db72518f445a58cc686364f180"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_default_meta.json",
+   "bytes": 481,
+   "sha256": "f3598ba1a3beb8fe691360c2975cb9afc98c78556b4f7fcc5938a684cb6a293f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_default_raw.parquet",
+   "bytes": 49499,
+   "sha256": "05a3ad479be3965fcc5a8959d55dfbb4ea4c4cddc4162bfac886785d32ffc7bc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_inner2017_final.parquet",
+   "bytes": 51915,
+   "sha256": "c53c90aaa67e745184832dc0343e8ad58aa4b409ccc54aeb134b37c510697102"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_inner2017_meta.json",
+   "bytes": 481,
+   "sha256": "76ce25ecadb1abad764fc642dc71e7a51ee02a89eede011d206ea071fc40e05b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2025_inner2017_raw.parquet",
+   "bytes": 50841,
+   "sha256": "b5a55a45169cade0bce9b6a89911dbcd69adbd606eed5698fac0e299ab981068"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2026_canonequiv_final.parquet",
+   "bytes": 50718,
+   "sha256": "0fa7a4b9be64debb9b3b9e8e000375f20e3bf95c3a2ccb25ab26002832127362"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2026_canonequiv_meta.json",
+   "bytes": 484,
+   "sha256": "e267691dff630b73a24fc419af34b83a46f8f2a607df215d92aefcc43dc23897"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2026_canonequiv_raw.parquet",
+   "bytes": 49644,
+   "sha256": "d9be6dec21dbb0740ce9180fa0cdd59366341a1473475f0503f4201ab78c1f86"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2026_default_final.parquet",
+   "bytes": 52116,
+   "sha256": "78d0751be57ba0e23d4144be9242fa8fa314b2b014e904e29b6e9de71a9df7dc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2026_default_meta.json",
+   "bytes": 491,
+   "sha256": "7f86eb60f753533063e2cddfec4b18c411086c232b628ed8a7c5c8032d694b87"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/overall_war_T2026_default_raw.parquet",
+   "bytes": 51042,
+   "sha256": "17ce70aff50892073d2bd5c1505ae36ed360e66e03f927c760836b257753afe1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2020_inner2017_final.parquet",
+   "bytes": 38257,
+   "sha256": "5816477413c68c065009a3fbf8ebcd917e93ec7524f9bab46cf5c6741fefd48f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2020_inner2017_meta.json",
+   "bytes": 471,
+   "sha256": "81e8ddcc68e07df47778ff0933cef9776ae0bb0f32afa842982ea1fcc994c96f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2020_inner2017_raw.parquet",
+   "bytes": 36357,
+   "sha256": "62e122cb51ad9c027612654a31133476629b6ec537d7fb8428b3a1c3ddee635a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_alpha0.1_final.parquet",
+   "bytes": 38213,
+   "sha256": "5acb4efef9b155d6e69f7295d92c8bc62f5d40d67c986aba0c4d3a74f6d690fa"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_alpha0.1_meta.json",
+   "bytes": 465,
+   "sha256": "3dbd6cea938ee0fbfb1be7275bee5f64991fb4b0a15cfedc963ad3a1caa5a8c8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_alpha0.1_raw.parquet",
+   "bytes": 36443,
+   "sha256": "b62c7f0edc1b0cca4b8da15d5c2114c783435b6bbee516c90ecf5fa6d5247325"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_alpha10_final.parquet",
+   "bytes": 38219,
+   "sha256": "459834a07df5deec25c670be0bd7f48f6d281774e6d4e64b44e3e461c99dde30"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_alpha10_meta.json",
+   "bytes": 464,
+   "sha256": "f35a33a484597a953def2b01b5e495367e58ad5acf97891bbd809ee00d36ca8a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_alpha10_raw.parquet",
+   "bytes": 36449,
+   "sha256": "1f87f28488771cbba2f1a811b40cbd5998bb8a17a5a02a2b52c67f304a41ed3d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_default_final.parquet",
+   "bytes": 38219,
+   "sha256": "45e7e3a33dcf5720a04aeeee4f28f4a254a86f477bd1741240ea1cf2741e8a9c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_default_meta.json",
+   "bytes": 464,
+   "sha256": "4ebe96a00264dca71f438bd2e4923cd9633226df868522e54687d972c344211a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_default_raw.parquet",
+   "bytes": 36449,
+   "sha256": "ec6f6d0191ed91eb1b49e1fde5e908e7000cf011b8834f657c0a6c738836808e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_inner2017_final.parquet",
+   "bytes": 39671,
+   "sha256": "04f1ec0402f97cb3828f14dbc360136cb563e15e472f5579e4a1f31a93fec3af"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_inner2017_meta.json",
+   "bytes": 481,
+   "sha256": "024dd7432b0eec59e78c3af27893362387cbb0e1522621648f4ab738f799e26b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2021_inner2017_raw.parquet",
+   "bytes": 37771,
+   "sha256": "a2896fc73c7e59c905948ca20dd17c37c9cf4085f9e4aa4e894a9b6b9ea988e7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_alpha0.1_final.parquet",
+   "bytes": 39683,
+   "sha256": "987e48f3a802e0194ea205d3d587ade541fd4cf41e73d0f36ac9a1b5b03ac35f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_alpha0.1_meta.json",
+   "bytes": 480,
+   "sha256": "553747ca28ce741d22f41f0ef5ef13078f82c55fc3f82b714e52aaac2041f9c7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_alpha0.1_raw.parquet",
+   "bytes": 37663,
+   "sha256": "95cace685e8d1504a7497f669135ac5b93c13f67bd8e252a3cd4669e6e62c350"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_alpha10_final.parquet",
+   "bytes": 39716,
+   "sha256": "f00fc82f28f0241b648e28ad56ee03f26b54c4410b962552efaa262afce3af17"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_alpha10_meta.json",
+   "bytes": 479,
+   "sha256": "95f80aecf7b7f2752ddd65537e11ec229a29313d18a6d0daf56d5b166584872a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_alpha10_raw.parquet",
+   "bytes": 37696,
+   "sha256": "8b351c2e03e8e77aeb4cba1facca0f8bd5c7fac63bdaa2177200ad4d249af252"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_default_final.parquet",
+   "bytes": 39363,
+   "sha256": "285a00cff662d7e19a159c120a4efc274a3533b46bbd1eb8e2f7226028a26b36"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_default_meta.json",
+   "bytes": 479,
+   "sha256": "659b28b09d66cc7b8f4aacd1607dba4bd49df6903b13e820df7592079b8bf6b4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_default_raw.parquet",
+   "bytes": 37343,
+   "sha256": "a5f2ea3cf66a38880418c1e2ab566881a2367dd9c0bb5bf1e179e7cc6439a849"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_inner2017_final.parquet",
+   "bytes": 41087,
+   "sha256": "7f85add1e490dfe6795af25b81489f991bbd20451646c8d1276cc75b3b455c02"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_inner2017_meta.json",
+   "bytes": 491,
+   "sha256": "a5a972cb533d7f5c0cbef26d32ae8aaed82239d3ca27a6a4477beb9585e2de5f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2022_inner2017_raw.parquet",
+   "bytes": 39067,
+   "sha256": "b46bfe2178a172b024728e4344e508b6555ee55fa650c691678c0709be95ad70"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_alpha0.1_final.parquet",
+   "bytes": 41531,
+   "sha256": "28fa81b5cc8dbf82c2f13fa2db66fa0f9cc81c6816239f59b12080ef4253e689"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_alpha0.1_meta.json",
+   "bytes": 490,
+   "sha256": "0b1bb2c4374b4e886521ba3ef152e8aa5a14f8a6442ab0f9df77ca8f43d51ffe"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_alpha0.1_raw.parquet",
+   "bytes": 39511,
+   "sha256": "edda1491417d2b5602ad537a09b2cd2341bdf5624ee1e26c44ec72beea66424c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_alpha10_final.parquet",
+   "bytes": 41557,
+   "sha256": "0f1594aae0277343c4120fb183d496621c3d25c0f1948c147ed442757dd270f6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_alpha10_meta.json",
+   "bytes": 489,
+   "sha256": "fdb6b2c06d7ae6e6bbd4d48b97231cd696429bbe0234e4a99c380c97f2f65e86"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_alpha10_raw.parquet",
+   "bytes": 39537,
+   "sha256": "04946810b13c25f15232cc6f485202de67a8a7ea984e926ee0a05bfa35c8fddb"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_default_final.parquet",
+   "bytes": 41532,
+   "sha256": "7ff465c350a0c037f2a42850184be5dd8a33cb081dc1330c2d79be96f229622a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_default_meta.json",
+   "bytes": 489,
+   "sha256": "abd516adeb41618fbd951cc5f3f676632daaf529a23994baeee420be3ecbbe79"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_default_raw.parquet",
+   "bytes": 39512,
+   "sha256": "0baef6b3d920dfbf50e45ebe76484104be407335d731cfd6e4c4b4e01aef230c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_inner2017_final.parquet",
+   "bytes": 43849,
+   "sha256": "c6f39f1d878800c7861a0f01162a604bcf35f339a8fb978b5e8e4f17d3d64939"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_inner2017_meta.json",
+   "bytes": 501,
+   "sha256": "edc5ce9fa3fbe6548472b846c8a8b2f40906da0c458bcf1b559905c3a9b09c56"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_inner2017_raw.parquet",
+   "bytes": 41949,
+   "sha256": "a3b91b7f0decd3ffc7dfe7fa52c94c69ace6637dfea9d32f1e4c5de24343da83"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_leaktest_a_final.parquet",
+   "bytes": 41532,
+   "sha256": "7ff465c350a0c037f2a42850184be5dd8a33cb081dc1330c2d79be96f229622a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_leaktest_a_meta.json",
+   "bytes": 492,
+   "sha256": "bf2ce27aebba152ea417d97f58efd6404330fbecea531813d05d07bbc90008fb"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_leaktest_a_raw.parquet",
+   "bytes": 39512,
+   "sha256": "0baef6b3d920dfbf50e45ebe76484104be407335d731cfd6e4c4b4e01aef230c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_leaktest_b_final.parquet",
+   "bytes": 41532,
+   "sha256": "7ff465c350a0c037f2a42850184be5dd8a33cb081dc1330c2d79be96f229622a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_leaktest_b_meta.json",
+   "bytes": 493,
+   "sha256": "27c8f328fdaa911535cf3e9265675f9d768de10580bb6963e3bc8846954ba474"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2023_leaktest_b_raw.parquet",
+   "bytes": 39512,
+   "sha256": "0baef6b3d920dfbf50e45ebe76484104be407335d731cfd6e4c4b4e01aef230c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_alpha0.1_final.parquet",
+   "bytes": 43873,
+   "sha256": "43189958231c9120bfca94d51a5652caa8fff8ff87b6a1cdee79fba0f8beb37d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_alpha0.1_meta.json",
+   "bytes": 501,
+   "sha256": "4a54628fbbac25ab04a7591405770c2ef2a72f2eb4fd66587dd1de828168e6f2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_alpha0.1_raw.parquet",
+   "bytes": 41853,
+   "sha256": "c3bf640ebfc68b6ff915f5a5b3702c185f0c67ca7ee8c04ad41e79c8ad2cfd0b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_alpha10_final.parquet",
+   "bytes": 43885,
+   "sha256": "7f08e13e6f4371c5f805356aee4ccf69a2dafb37a6c0a838d03362992ca1b730"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_alpha10_meta.json",
+   "bytes": 499,
+   "sha256": "16ad94eb90cbebb6dd8a660d872ed96b7feff103357e650cf90c7a3a1a2772ab"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_alpha10_raw.parquet",
+   "bytes": 41865,
+   "sha256": "0d8bd80e2f9d1fa3be9d176b7260b8183ee53cf4415a9c6e4dfe0f7f9b8e695b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_default_final.parquet",
+   "bytes": 43717,
+   "sha256": "7e3dd870d202d527d24e02a35a0e92cd9607cd20625fd532c81acc90e3c4ed29"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_default_meta.json",
+   "bytes": 499,
+   "sha256": "8bb2709e1cb12c18b56101a69ac03724e7f0cf4afa45e6d581109765717cafef"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_default_raw.parquet",
+   "bytes": 41697,
+   "sha256": "12de8cfd8838a36a83919e419b0c3a832df38ac9c4587970469070c8580ef4f3"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_inner2017_final.parquet",
+   "bytes": 45735,
+   "sha256": "8ebc0771023b8a679a03cdac2c122e19900e7b77267b164476c4fe2e3484fb2d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_inner2017_meta.json",
+   "bytes": 512,
+   "sha256": "f4487fadd6d84ad270f04e5ae57e73e7db3d3d1cfa9526ed806b2492ce175607"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2024_inner2017_raw.parquet",
+   "bytes": 43715,
+   "sha256": "bf3702bf040b85b41967d32c1d127b67c3cfb0076553e3cb5213227124e9d4e2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_alpha0.1_final.parquet",
+   "bytes": 45842,
+   "sha256": "6d18c710d150b94b5433411f7be5f88a3c7adb824584b7bfe33160bd5761d27d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_alpha0.1_meta.json",
+   "bytes": 511,
+   "sha256": "440adb4a463156d2451e0b4f220a719a1a86fd2f8f2604b96f7123091e7b2ae5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_alpha0.1_raw.parquet",
+   "bytes": 43822,
+   "sha256": "bd267ebe22d090d19cd53a9d00ecc67fca20bac768e985f07e04f098767cc459"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_alpha10_final.parquet",
+   "bytes": 45790,
+   "sha256": "a710052f3d9bffdc1c735c956405a093897f1df099f34dadb5a8ac0688b93ea0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_alpha10_meta.json",
+   "bytes": 509,
+   "sha256": "c88c39d144ab681463dedb242e7266552ae9cc7c62967505b61f63dee744d192"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_alpha10_raw.parquet",
+   "bytes": 43770,
+   "sha256": "74b717f9330969cd30562a46fd93825d1f5e7e869cb67508a1f2fc836e735df4"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_default_final.parquet",
+   "bytes": 45725,
+   "sha256": "7ba5bb0d7f6f51a93fc2e8dd793eac56b661c8f01df80348679b1d3a45fbff68"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_default_meta.json",
+   "bytes": 510,
+   "sha256": "d06f41ef8c84d255f09afa65bd5475b19365dc7eff9d92f4f200266611877551"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_default_raw.parquet",
+   "bytes": 43705,
+   "sha256": "da7522d5bdbae70814bbc00793bb4ca4662e8c213af63dc57d09ddb4e27b9314"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_inner2017_final.parquet",
+   "bytes": 47089,
+   "sha256": "5fe78c2f3718d9a10e00a1bfae8b03c243b80d715bfd2b4800fcef6a8830f97d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_inner2017_meta.json",
+   "bytes": 522,
+   "sha256": "279584083f01622eceea0122958103b94bc9cf68369180d327e140ffb55ea4da"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2025_inner2017_raw.parquet",
+   "bytes": 45069,
+   "sha256": "d2d73efd76136ff8287ec1d7cb7445b017f9b389761df05dfb07d602d0a8b695"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2026_canonequiv_final.parquet",
+   "bytes": 45878,
+   "sha256": "e9bc64babbd291337152795a61902244934eb3c24d5fc39499760550f527b1f9"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2026_canonequiv_meta.json",
+   "bytes": 512,
+   "sha256": "63b422b1d909cb7037019c75a23c144697e74ca6b5a7451e66bbb9be3769bf14"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2026_canonequiv_raw.parquet",
+   "bytes": 43858,
+   "sha256": "61f4d4436208bcc95ea397fd73ece98bd462959759b68fcb39eb33de52b31507"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2026_default_final.parquet",
+   "bytes": 47139,
+   "sha256": "a9c0a598afe2dabe19cbafe5e2244449985d78af7fb87d4fdbc9495c0fb1cc14"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2026_default_meta.json",
+   "bytes": 520,
+   "sha256": "0e0399b36a4d19408110108e1ca2c4fb524ee00755908ce43bae6d1a198fb459"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitcher_war_T2026_default_raw.parquet",
+   "bytes": 45119,
+   "sha256": "e1f0a77745512cdf96fa9456c7b1c32ed0ef01551a865745a83be34b1dfe2b51"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2020_inner2017_final.parquet",
+   "bytes": 72684,
+   "sha256": "86e3af0d0afe9d0ede363d09ff8f66bbb9160db9a22792b8f6bdecee8334a455"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2020_inner2017_meta.json",
+   "bytes": 660,
+   "sha256": "f43e9fd22ba54c7e2c6b4caeceaa1b3da4703c739e5c673191bc73e60eafda5c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2020_inner2017_raw.parquet",
+   "bytes": 70843,
+   "sha256": "d137a8a44aa0e9d9fc45acf27bba2f28f9435c5cd2ad7c536e8971bcaed17360"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_alpha0.1_final.parquet",
+   "bytes": 74177,
+   "sha256": "5bda8b3408229973313cec51fd4c17a40898880c03dfe9b5aeaa6a6be8cd348d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_alpha0.1_meta.json",
+   "bytes": 622,
+   "sha256": "fac2b5dce7631973ec72b8f4208a77b4b3976eaea0332d3c298b2dfa0754a2ae"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_alpha0.1_raw.parquet",
+   "bytes": 72370,
+   "sha256": "02f30ed408121481c4b4cf481cdd7f3d78ee39ff8ac4e36ff18e79d2a1c23d8c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_alpha10_final.parquet",
+   "bytes": 74741,
+   "sha256": "9ddb7f5da10ae6715496ff9080d5ca59c46930434d7e4a67cf6687e5f1d7f793"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_alpha10_meta.json",
+   "bytes": 621,
+   "sha256": "78eda96f2ba055099f8f08cd31c39db91c9b13b79fd98f8ae84f3be63b3a8a2a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_alpha10_raw.parquet",
+   "bytes": 72934,
+   "sha256": "a1e2ebffecd50025e7937cf9e9cc3bb5a4bc582508ba17babd8b50b334f408d1"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_default_final.parquet",
+   "bytes": 74386,
+   "sha256": "bcd5059a4f01cff7a77194a018dc68387b8330ea6f3f1ab7d3ad29b60e288318"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_default_meta.json",
+   "bytes": 621,
+   "sha256": "2a01f244c2f1a7cefbc33e013ae551a57e3c217950de004f9880e07e2d5fbfd8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_default_raw.parquet",
+   "bytes": 72579,
+   "sha256": "e95c2e5850be3a2b762fd6dd2ce15487701490ed189f0db656bb12fbb470be40"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_inner2017_final.parquet",
+   "bytes": 79046,
+   "sha256": "0c56e22161e833fa1282fdea6f32111d1f62f5f467a70c528c6a0dd788ac87e2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_inner2017_meta.json",
+   "bytes": 615,
+   "sha256": "3bbb3b5b6c265e3e4cadadf161cc5d958dbe2e96f2cf8b19bb64da0c138229c2"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2021_inner2017_raw.parquet",
+   "bytes": 77246,
+   "sha256": "14472c997e16cfa90ea865aa02aeb2f15b87da9e908b3980c1fe8576c6fdc9a7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_alpha0.1_final.parquet",
+   "bytes": 81403,
+   "sha256": "0e8b6bc5bffccfcbb1ae4553167adf89bbe3e4183ef6233395a0d2169bac5cfa"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_alpha0.1_meta.json",
+   "bytes": 707,
+   "sha256": "ccc2a9630e6584674fc2576ef73ca96d7a0a9a6ce38ca117c2e7891e3311985a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_alpha0.1_raw.parquet",
+   "bytes": 79575,
+   "sha256": "a87ce7f99e3c0a86458ca895735c913cedf6122ccec26b3e9e6419fd03d7ac3f"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_alpha10_final.parquet",
+   "bytes": 81543,
+   "sha256": "d0cf54ea8e82febb1927d6672bac568cb52167c820ace511d8248c6dbc03786a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_alpha10_meta.json",
+   "bytes": 706,
+   "sha256": "ae89e9514db22f109b62ee7487d1984113a145489cfbe768cbe5fbe528861117"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_alpha10_raw.parquet",
+   "bytes": 79715,
+   "sha256": "5c1578f8a279cac4b9919a3b695bcdb4de5a6e17c7b562bc71908f5509a8b233"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_default_final.parquet",
+   "bytes": 81400,
+   "sha256": "8e441699a5baf91e11ed14998d4b0eb8cdd531ce9d2bab2b927da7efce5a255b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_default_meta.json",
+   "bytes": 706,
+   "sha256": "e651710304d7e1d721419340db67dde09f8c6867e33b33b02e02f92723d8bbd6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_default_raw.parquet",
+   "bytes": 79572,
+   "sha256": "028787f7e077f0bc727708dd24735312017ae7ad18048d454fed28460e8dbed0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_inner2017_final.parquet",
+   "bytes": 86812,
+   "sha256": "8009da1fe0793c44dfa17ca330769e310cda040cacddec24d5dab0793812e6ca"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_inner2017_meta.json",
+   "bytes": 701,
+   "sha256": "ed42a741d8593b0aef289a8d0ee52ceb857fa1fc8d8feb70226025f2a43fc0d0"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2022_inner2017_raw.parquet",
+   "bytes": 84981,
+   "sha256": "e3ce238953e5d30f3122477b57407ed93c5f096c09631b2806ee441e70a680af"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_alpha0.1_final.parquet",
+   "bytes": 87576,
+   "sha256": "cde619e42facbeefa97f6587638e7eee269cce12edf32ba0b3b481ade23137fd"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_alpha0.1_meta.json",
+   "bytes": 696,
+   "sha256": "f3647198d750097600f5f577d54ac4a911427bf0a9eb71ed3752e571f50af8fd"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_alpha0.1_raw.parquet",
+   "bytes": 85746,
+   "sha256": "741238cb0c504151e69e73e2d96a9d19444a8b20b9809c6fec57e279b0e28579"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_alpha10_final.parquet",
+   "bytes": 87532,
+   "sha256": "451912424684e3755f6cf3f3788433d3263cc9c45aa0813db0d2067d6f9409bf"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_alpha10_meta.json",
+   "bytes": 695,
+   "sha256": "67fccb3db653a2899b52a00a047de7c97434ef25c3c9886f53adf33d5b53cbe5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_alpha10_raw.parquet",
+   "bytes": 85702,
+   "sha256": "daf6ddb2eae28a653b7142be483eacf95822477971d8b4d8efd68574650c3743"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_default_final.parquet",
+   "bytes": 87362,
+   "sha256": "857be67b56d4ed716a0463a4c4e278c16558390ee14a8e497d705fb37ae3ed0b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_default_meta.json",
+   "bytes": 695,
+   "sha256": "88fbb058a001198ae95880a6c450a38bc7e314af7cf05096626414b980bcb288"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_default_raw.parquet",
+   "bytes": 85532,
+   "sha256": "5307431b832f30936d91405fa2dd1f5d5d3fdaa721fbe7263fd0ae0686b0e1a6"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_inner2017_final.parquet",
+   "bytes": 94241,
+   "sha256": "b823665688c5cea0612b3499e34852c402f44cd5c8926784834530775ce0e671"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_inner2017_meta.json",
+   "bytes": 707,
+   "sha256": "1cdfac0b0fcec823b1c794ac534144a83290233ee7c1de5d306eecd3c061d094"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2023_inner2017_raw.parquet",
+   "bytes": 92411,
+   "sha256": "e3140a1574859ecab5fc7360f99abdeea0adab855e318c4fd1c5632f9da51751"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_alpha0.1_final.parquet",
+   "bytes": 95889,
+   "sha256": "d1cc2cd460289334435f143794ae008a351f529db251a28204199b3d7007ff10"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_alpha0.1_meta.json",
+   "bytes": 706,
+   "sha256": "4f94295639be014b424f24058d4cf452b13d2b54b1cfd49bc534c76e02ff914a"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_alpha0.1_raw.parquet",
+   "bytes": 94054,
+   "sha256": "2b86fbd7d6fd98ec91e474530e0963a3dc0e246cf96f604950271a12fd96068b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_alpha10_final.parquet",
+   "bytes": 95602,
+   "sha256": "a0f1c9484c1dedc4b15fbd8046414328aeded5ba605a51a4805d80029e81f2e8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_alpha10_meta.json",
+   "bytes": 705,
+   "sha256": "65fbb6e8a308a76d09b413b43a0f31fef07f8c01973ea153466ec93c56bdad7e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_alpha10_raw.parquet",
+   "bytes": 93767,
+   "sha256": "723b458ded81701e75d915e7c3bf8e4490a3813acec73955530ba1ba79b5597c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_default_final.parquet",
+   "bytes": 95670,
+   "sha256": "641a2a062c6eb45478c08a7ad63ec06080967c4cf25a51055e55960156ef7be8"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_default_meta.json",
+   "bytes": 705,
+   "sha256": "1f26a8eb6280435b1a97a262fc50b8ebeec03106b58c0509c9adac11b14088cb"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_default_raw.parquet",
+   "bytes": 93835,
+   "sha256": "bf33dc78b02ff1991ff9d9469ba7d4239e982290f96afc1d8292a517bf1e96af"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_inner2017_final.parquet",
+   "bytes": 102517,
+   "sha256": "da6710728b8562dd682293f5769accd65662c2bb15cc4cf24c6b6fd28c81cf4c"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_inner2017_meta.json",
+   "bytes": 699,
+   "sha256": "8f0ed77e857f4a3d0cd23fc7a4e7b160c14a238568c0157c152bb67312233e7b"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2024_inner2017_raw.parquet",
+   "bytes": 100676,
+   "sha256": "964087593df4f6345a5975f883dfab36b5be9fe8ba35b80021786f6e66067489"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_alpha0.1_final.parquet",
+   "bytes": 103745,
+   "sha256": "1225c47a87e03a7fe55550a6eb2589fad139aea2608620e3093e735759345c05"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_alpha0.1_meta.json",
+   "bytes": 684,
+   "sha256": "8ca6d31deff6cff92002bced14dccf4b2eaa0a6234d5bb2e6da92aed6be5c352"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_alpha0.1_raw.parquet",
+   "bytes": 101915,
+   "sha256": "3c080155ae70b379425e54ff6eafe70eccf58f926601fda33b7462139075f210"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_alpha10_final.parquet",
+   "bytes": 103822,
+   "sha256": "c7b65cfd7e2d3d8f48e97154cb68ec3ed5976546960f15313555d20f1eaefccc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_alpha10_meta.json",
+   "bytes": 683,
+   "sha256": "74c715922a81154566511ef8a76767e8f9c09d31fd076fe5ea97ef7fb6a6d94e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_alpha10_raw.parquet",
+   "bytes": 101992,
+   "sha256": "37efbd4ec0b3c68f061af1f10bf80a56b2d156efcc766b0757ac935c0f817cc7"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_default_final.parquet",
+   "bytes": 103641,
+   "sha256": "1c0d71e14599bb1c8ae8bb1473b880ae00beff76981dd83643b88908db1ced3e"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_default_meta.json",
+   "bytes": 683,
+   "sha256": "f83ed02d46ae9369d7801f24820db66c04c1193cae050319837d59f62045fadc"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_default_raw.parquet",
+   "bytes": 101811,
+   "sha256": "ccdf5dd19f08f0650006010528991fab545075c3262b78a50bb4ff4c427b2a5d"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_inner2017_final.parquet",
+   "bytes": 108659,
+   "sha256": "3bab5d17d46d173e14b5eb2ca7943a68031f1dead15b99b04b736bfb643ddcb5"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_inner2017_meta.json",
+   "bytes": 695,
+   "sha256": "a3d6381f746b1db8b3f764767f076a6ca2f59db2d594340f54e4cd6790958f91"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2025_inner2017_raw.parquet",
+   "bytes": 106829,
+   "sha256": "1b3ff84880b18debb8f551f360501703ffdfce570f80620cac3362a78ca12069"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2026_canonequiv_final.parquet",
+   "bytes": 104592,
+   "sha256": "ea360c8895a61f81e5cd06a27fe83637a273f314d4d66c48f07badf24fef5f81"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2026_canonequiv_meta.json",
+   "bytes": 670,
+   "sha256": "d4537d25c71786496f780b4b58966a70b63e7d7d315cf4f07723e3bbab046a44"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2026_canonequiv_raw.parquet",
+   "bytes": 102714,
+   "sha256": "4909152860bced2d4ac8f94e6b90dd85cfe96a3ea162ba67c624a19858f36093"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2026_default_final.parquet",
+   "bytes": 109606,
+   "sha256": "d196c55162b5837cf1650ef168356f34b20cdf93396c1cc3063f47dd038c3d14"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2026_default_meta.json",
+   "bytes": 693,
+   "sha256": "80c9f004787b1b85a2fcefaf92a32b39260a06493f16b011e4745fe68eb473be"
+  },
+  {
+   "path": "sloan2027/results/nested/admission/pitching_fip_T2026_default_raw.parquet",
+   "bytes": 107728,
+   "sha256": "543d1ad9955cb9d716ef5dc024707cf3a7c18c745da14c2ee7d2a146c0b19ed9"
+  },
+  {
+   "path": "sloan2027/results/nested/comparisons_default.csv",
+   "bytes": 37353,
+   "sha256": "627c74348803e092722347dbf0d7254ff5c0e0fd42e4ae37a740993ab65f38d5"
+  },
+  {
+   "path": "sloan2027/results/nested/comparisons_inner2017.csv",
+   "bytes": 38406,
+   "sha256": "c618cfa7445584ef5c01c514844b92d46b652695a36bf6e6a40168454b4f65ef"
+  },
+  {
+   "path": "sloan2027/results/nested/model_info_default.csv",
+   "bytes": 113953,
+   "sha256": "51b2111fd99c2a60d21d87be151436c5ed2b67876c9cd9bcddacafa91c8f4f0a"
+  },
+  {
+   "path": "sloan2027/results/nested/model_info_inner2017.csv",
+   "bytes": 135913,
+   "sha256": "ef0cf3e141f72d1776790000e601eabdac533d36d147422fd4cafc571f978feb"
+  },
+  {
+   "path": "sloan2027/results/nested/per_year_default.csv",
+   "bytes": 50114,
+   "sha256": "42f5b77a3dd6996ec77ec71e06c3660ab105a18d986fbea19c5947785bf3e072"
+  },
+  {
+   "path": "sloan2027/results/nested/per_year_inner2017.csv",
+   "bytes": 60070,
+   "sha256": "c4822beb67f067c60a8da717a2bccb2e04788ce5c74ec4a4cc42be2764d58eac"
+  },
+  {
+   "path": "sloan2027/results/nested/predictions_default.parquet",
+   "bytes": 2168240,
+   "sha256": "75d7251ff3102c937ab5e46e37bee455348b558408488f1dc09d54f5f4b95af2"
+  },
+  {
+   "path": "sloan2027/results/nested/predictions_inner2017.parquet",
+   "bytes": 2429224,
+   "sha256": "0bc8ee4c9be66dff4d69661475f154e58ff092f30d1735fc30375c13bc036633"
+  },
+  {
+   "path": "sloan2027/results/nested/summary_models_default.csv",
+   "bytes": 12547,
+   "sha256": "448100cca266fd088dbcc552dc961308b8d1d6f6ea0e07aff720ac41e634326e"
+  },
+  {
+   "path": "sloan2027/results/nested/summary_models_inner2017.csv",
+   "bytes": 12856,
+   "sha256": "fc2c71707ae1d21abed0638d68f932587e1b613e5c83fb01e2a77a2b156d145d"
+  },
+  {
+   "path": "sloan2027/results/p0_repro/run_log.json",
+   "bytes": 365,
+   "sha256": "3fb7669ffdd9388edf1e025c877a28c5587e56163f6d1bdb8650e7697b8c2452"
+  },
+  {
+   "path": "sloan2027/results/p0_repro_stdout.log",
+   "bytes": 10092,
+   "sha256": "f0860b21811c2e7c4c789b9a8857b73440fe9a0343f427dceb53bb0610c3871f"
+  },
+  {
+   "path": "sloan2027/results/placebo/placebo_verdicts.csv",
+   "bytes": 123219,
+   "sha256": "fc22833e27e097eb0c1769411cb757935ef544812989b7b455c33d5a5ae7b12b"
+  },
+  {
+   "path": "sloan2027/results/players/cohort_effects.csv",
+   "bytes": 4021,
+   "sha256": "32e2e4e312210e6a71cecdbf640e0fae3f22be5ad08473827b5cbf81f88ab3b8"
+  },
+  {
+   "path": "sloan2027/results/players/forecast_changes.parquet",
+   "bytes": 466343,
+   "sha256": "9cbe2e58761d4c516c90f6044a594cb20bcc1b9a48a8d4cf24ff09bba697303c"
+  },
+  {
+   "path": "sloan2027/results/players/illustrative_cases.csv",
+   "bytes": 22099,
+   "sha256": "4d62c1590021750cb1d841aada6cae636d55272662f7f3f2390ceadfcc811ba9"
+  },
+  {
+   "path": "sloan2027/results/players/unit_translation.csv",
+   "bytes": 2094,
+   "sha256": "4891a98be453b500a86e4e7e153b52315e8963e65d6880baf502fdf9dbbaf16a"
+  },
+  {
+   "path": "sloan2027/results/robustness/predictions_robustness.parquet",
+   "bytes": 3676898,
+   "sha256": "4bb464a945ba6752bec8da2c78cd0de75fd4221e1361af10c85af0672c38a4f3"
+  },
+  {
+   "path": "sloan2027/results/robustness/regime_per_year.csv",
+   "bytes": 5923,
+   "sha256": "fc6bdb530bd5be97000df7b3cda90284cb3cbcc3bfbd7f5edf6385193b3b0a72"
+  },
+  {
+   "path": "sloan2027/results/robustness/robustness_comparisons.csv",
+   "bytes": 30675,
+   "sha256": "8fc5f6ba0498511c5ca188b2358a1fb3c35eec32f4099c6a70761402c1bb3685"
+  },
+  {
+   "path": "sloan2027/results/robustness/strata_comparisons.csv",
+   "bytes": 8940,
+   "sha256": "47135ecc3cff4af13335613de1533001670eaf2ac0f5b2697bd55b26ad0c8e81"
+  },
+  {
+   "path": "sloan2027/tables/make_tables.py",
+   "bytes": 7932,
+   "sha256": "67b76ba25c8b729a96f59b28af6c141e4e9f80e06ecf6a2af23fcac45561eb6b"
+  },
+  {
+   "path": "sloan2027/tables/table1_targets_populations.csv",
+   "bytes": 980,
+   "sha256": "1de04b2a28373e30406ad460cc37bf89e5b3578ccd5f02a0e79c6c760eec259c"
+  },
+  {
+   "path": "sloan2027/tables/table2_nested_and_2026_model_comparison.csv",
+   "bytes": 1441,
+   "sha256": "9534e3ee8aa828a213e3c265079dd73f43f3f7aa55557e243b9b3cd7f2e444ff"
+  },
+  {
+   "path": "sloan2027/tables/table3_flagship_contrasts.csv",
+   "bytes": 1031,
+   "sha256": "dfb644f580fa1e0cf4e8f4352441be221c915de8f2d244f9cf610c6b3a53c32e"
+  },
+  {
+   "path": "sloan2027/tables/table4_2026_cohort_attrition.csv",
+   "bytes": 409,
+   "sha256": "e4b3ccba89227d0b6bde5e97a8d566cdbddc739f632334feea181f5f385d3e97"
+  },
+  {
+   "path": "sloan2027/tables/table5_gate_ablation_threshold_sensitivity.csv",
+   "bytes": 1557,
+   "sha256": "959b4bfcc07ea85af31caca5566a58928bdf103bc84d9e3bdda6c18ea9cf7181"
+  },
+  {
+   "path": "sloan2027/tables/table6_player_cohorts.csv",
+   "bytes": 3837,
+   "sha256": "b53585bd6993cfac9ef00bb98c728301f15247f9e71f13dc5af645019d73004b"
+  },
+  {
+   "path": "sloan2027/tables/table6b_unit_translation.csv",
+   "bytes": 2017,
+   "sha256": "c1c42cb3271ca5aa69f5c3aa7663e53f7f3a607af2bd513ba99dfef5994eb683"
+  },
+  {
+   "path": "sloan2027/tables/table7_reason_codes_208.csv",
+   "bytes": 24569,
+   "sha256": "2e0bd681239f14a8a2ffdfe270ffa781a191a1c6698732fc49e9438dcddeb613"
+  },
+  {
+   "path": "sloan2027/tables/table7b_reason_code_counts.csv",
+   "bytes": 226,
+   "sha256": "f25e810ab3373a36a154eb38b0e2d2ff0384d8d2d916fa1a792c15d4fb462b71"
+  },
+  {
+   "path": "sloan2027/tests/test_temporal_leakage.py",
+   "bytes": 5373,
+   "sha256": "4dbdd92f2000aed724a8125659fcacc6311a7279ddf71dcae0089f71997551a5"
+  }
+ ]
+}

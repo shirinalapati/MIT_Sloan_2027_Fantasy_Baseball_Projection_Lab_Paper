@@ -1,7 +1,7 @@
 # App test log: five-destination redesign (2026-11-30)
 
 **Where:**
-- Worktree: `/Users/Shirin/MIT_Sloan_app_redesign`, branch `final/app-redesign`.
+- Worktree: `~/MIT_Sloan_app_redesign`, branch `final/app-redesign`.
 - Branched from `final/sloan27-submission` at `82a447d`.
 - Commits: `d51bd1c` (redesign) and `d2e1565` (audit follow-ups, PDF fixes, tests, screenshots), plus the docs/final commit on top.
 
@@ -145,7 +145,7 @@ production build.
   in the main worktree and still needs a line for it.
 
 ## Independent re-run by the parent session (2026-11-30, same day)
-Run in `/Users/Shirin/MIT_Sloan_app_redesign/app` on the final code. Run a second time after the verdict-label and wording follow-up.
+Run in `~/MIT_Sloan_app_redesign/app` on the final code. Run a second time after the verdict-label and wording follow-up.
 
 | Command | Result |
 |---|---|

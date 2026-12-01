@@ -1,0 +1,5246 @@
+{
+ "created_at": "2026-11-12T06:23:33+00:00",
+ "purpose": "Hashes of canonical/historical files that Sloan-2027 work must not modify. Re-verify at final gate.",
+ "main_checkout_head": "1571d2848355a452bf89e866ab93caa29d048715",
+ "canonical_study_commit": "17da742b3160f2944498a7a889e8bdb7db6f8738",
+ "files": [
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_baserunning_y_br_rv_rate.csv",
+   "bytes": 107659,
+   "sha256": "1d990689474619d65604e23bbc290f140ecd1225e7ad1eb93993857ab9e13f13"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_baserunning_y_br_rv_rate.parquet",
+   "bytes": 66365,
+   "sha256": "8a5e62ee02a59d99583b454b9776bed4ba59029d6d17e98dfb63e44292c687a9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_defense_y_def_rv_rate.csv",
+   "bytes": 109847,
+   "sha256": "eacb7627db5d957593f745e66ae9bc4af9124c7804f9ab91650c20fd8b20bdd0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_defense_y_def_rv_rate.parquet",
+   "bytes": 65640,
+   "sha256": "e062c9f187b4986d5392482316f80c68c9930d2d23a7c77d9e5a9e48d7720225"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_hitter.csv",
+   "bytes": 253532,
+   "sha256": "cd4735dcd41f5e2468a3f1b006aa5e817c01ef2e66b9cdf4e9ca816c0214e350"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_hitter.parquet",
+   "bytes": 104338,
+   "sha256": "58ab2bf36bbcc53844f801d78e8d5e3d7470263a2edd3bdf2ea2d8118e999716"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_hitting_y_woba.csv",
+   "bytes": 254853,
+   "sha256": "a8fabecfd6b4d361fea49bfc02d16ccebb1da8b955baab8364b9820715090e57"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_hitting_y_woba.parquet",
+   "bytes": 104338,
+   "sha256": "58ab2bf36bbcc53844f801d78e8d5e3d7470263a2edd3bdf2ea2d8118e999716"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_overall_y_war_rate.csv",
+   "bytes": 53360,
+   "sha256": "97635df38f853f98fe48258c2df3133ba7efa5b899f4afd196b7e291416b639d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_overall_y_war_rate.parquet",
+   "bytes": 52423,
+   "sha256": "2de7408a6008d0bf6c5b64d0d316c64a72af63122a46e0e341e0f8685a2b6314"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_pitcher.csv",
+   "bytes": 273214,
+   "sha256": "80188829237f60dfc98a1825107385d8edc2da9bbd4a16e9b197dbba6909174e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_pitcher.parquet",
+   "bytes": 107064,
+   "sha256": "0d37f39ad1c33a24a1195bfe5478234e855a7f967bd48bb1713d0ec049c139df"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_pitcher_overall_y_war_rate.csv",
+   "bytes": 38998,
+   "sha256": "dc64669e494214b9295df657040354025cbdbc16f6a0fdc9fee6ae644f52e02e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_pitcher_overall_y_war_rate.parquet",
+   "bytes": 47188,
+   "sha256": "97e9df6d27a14d51a57a8fbefb2e6a5d64b443fddcaf580414957ed2eb4fd047"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_pitching_y_fip.csv",
+   "bytes": 273214,
+   "sha256": "80188829237f60dfc98a1825107385d8edc2da9bbd4a16e9b197dbba6909174e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_pitching_y_fip.parquet",
+   "bytes": 107064,
+   "sha256": "0d37f39ad1c33a24a1195bfe5478234e855a7f967bd48bb1713d0ec049c139df"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_summary.json",
+   "bytes": 2977,
+   "sha256": "2127d9b7517ae14d3506305e32b60ca7592db610431eb4c87388dee7194d213e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_table.csv",
+   "bytes": 1127707,
+   "sha256": "5801961568f951a8d4e4f9ab2b537d0ded52c1cef7fde86137bf670963b7b27b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_table.json",
+   "bytes": 1038212,
+   "sha256": "cc09587658ca338dd670dba9948278e5cbc7f34b827787236bd273e4e5b66e8b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/admission_table.parquet",
+   "bytes": 360940,
+   "sha256": "d35f1abea4df3d63533d58156066c476dfe43fe5c9741cec38babc8a88c97610"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/audit_summary.json",
+   "bytes": 54500,
+   "sha256": "c30251bf382ce88b77f18456f9c0b96e8f4cd9367a2e0482a252ce2f37691958"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/audit_verdicts.csv",
+   "bytes": 60319,
+   "sha256": "bad871682e176d43e6a384f01c4ce9340ddf3e4ca1404bd95c372e6836a2628c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/covid_sensitivity.json",
+   "bytes": 3987,
+   "sha256": "62905b5de4c9fd692ed60c18dfb74c15a901e5a608c1f047f49c00ce59e2c44e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/elasticnet_path_hitter_admitted.csv",
+   "bytes": 871,
+   "sha256": "5ab23cfb28aebc30e19f8d0d3a8a0911e1a2a6013047cf1df1221599daa891ef"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/elasticnet_path_hitter_contact.csv",
+   "bytes": 864,
+   "sha256": "385944fd7ba77978b2643791f173be032677561f0f8b094e8cf3d725fe45a2fa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/elasticnet_path_pitcher_kbb.csv",
+   "bytes": 1018,
+   "sha256": "673c7b10ca59ef311e01d2fb8365b3437de433411b7a55fccadccbd520425ea9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/folds_hitter.csv",
+   "bytes": 576,
+   "sha256": "c06e80ad7ef8f883401eeeede8632bf6c6c08d05afe4d9927272e385c15fc863"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/folds_pitcher.csv",
+   "bytes": 583,
+   "sha256": "63cd35d7307d946a3b7d8bd28dd3d84238539c2ee07d55bec2a095568eea6624"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/hitter_contact_corr.csv",
+   "bytes": 695,
+   "sha256": "bb9011e55bf349f7ed5fd855e13547e47b3bd6b60bb578ace73987fe3c71c642"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/hitter_contact_corr_by_year.csv",
+   "bytes": 1055,
+   "sha256": "b6d6ff76e9d855e456abc5fc89d8114be59fd85f16740d5533cb8f47292c4cd4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/kitchen_vs_admitted_hitter_folds.csv",
+   "bytes": 557,
+   "sha256": "b16db9e3a5dded4ab8334cf752ec7c7af220cb74daac338a9a8ac56de92bcb98"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/kitchen_vs_admitted_imputed_hitter_folds.csv",
+   "bytes": 565,
+   "sha256": "06540e468cc9b9b8a5170f71b74f4b5787038b7f3c42a33891e96f7cf35b1127"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/kitchen_vs_admitted_imputed_pitcher_folds.csv",
+   "bytes": 533,
+   "sha256": "a867190d97f71de82c0794924d3be112df8cf0a32d773f1d24b313787fa41efe"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/kitchen_vs_admitted_pitcher_folds.csv",
+   "bytes": 526,
+   "sha256": "94c0449504ee7a1848f48c7416219c60878d5d873430af5c74c5afac8a90eb45"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/leakage_feature_target_corr.csv",
+   "bytes": 1484,
+   "sha256": "7a4f671aaab4d879dc2689057b80e77abaa4cfb4cefb1b0b9144bd96883fee3d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_bb_vs_strong.csv",
+   "bytes": 799,
+   "sha256": "e79fefcdda055e00fd9487a8881a47116a688961bb66232fb06fd642ee3a0cfc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_bb_vs_strong.json",
+   "bytes": 566,
+   "sha256": "4c5dec8034a395894b8c2530c41427f796b7e05098644c0e3bba376f0959fbef"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_k_and_bb_vs_strong.csv",
+   "bytes": 939,
+   "sha256": "c133bbbcc1837673682a8357506acae0a8f5e6d44cdedc4a218fd18313a03ae1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_k_and_bb_vs_strong.json",
+   "bytes": 578,
+   "sha256": "9199f23b0e2bd0c6b2eb9ef4f1ff33d39bb574f008121aaef21b0fba3fc49171"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_k_bb_pct_z_recompute.csv",
+   "bytes": 833,
+   "sha256": "3b5262c30b19c0fcd3929ed891386f7689926c9df7e626126828fda5935720aa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_k_bb_pct_z_recompute.json",
+   "bytes": 555,
+   "sha256": "cf8c8a1c8ce25e2181994d19430f0726e0396de7b6ed954f5487e026ce6be883"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_k_vs_strong.csv",
+   "bytes": 770,
+   "sha256": "9c5a406122ffbe70e67e1153f7093cdb11c1778c562d079e22db67bb1e2ccbef"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_k_vs_strong.json",
+   "bytes": 558,
+   "sha256": "10ee044a414db54406178f628c40968d47c053e3a998d4fb217f0e511fc339d2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_kbb_vs_strong.csv",
+   "bytes": 780,
+   "sha256": "64cf93beb50bad6c8cbe5f007dea91f097ed6d117ee1eec3d8b5dde5108ab9c1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_kbb_vs_strong.json",
+   "bytes": 563,
+   "sha256": "aee35a88349a5b781d40e46d2ab4fa2576385a4496a8d37517bcdf4877970ef8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_admitted_non_xwoba.csv",
+   "bytes": 1000,
+   "sha256": "2a53c8b50e3694119d1a23da76d3731fd027f666f5eb85f7be45075a56f739c6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_admitted_non_xwoba.json",
+   "bytes": 581,
+   "sha256": "1506ad624ac46ee203bde8f30e254239ff0d78c8e2b01f49641b8c0786585f46"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_barrel.csv",
+   "bytes": 908,
+   "sha256": "43cac1f554b0712a9334bc6890a5d9b32a0b1431106520a8e7b2606bad306523"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_barrel.json",
+   "bytes": 559,
+   "sha256": "112dcc19315ac0d82a6524f77e869d56ee2582d1af143463054507621783c9c1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_ev.csv",
+   "bytes": 891,
+   "sha256": "ebca9c11228d836f12a04a773b7d93636f1616d654dbc179882721eadb124c41"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_ev.json",
+   "bytes": 549,
+   "sha256": "a74f87a364772fdaaefc2e2fdb690291f5774847deeba5a54202587251f642dc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_ev_barrel_hardhit.csv",
+   "bytes": 995,
+   "sha256": "8fdd657356c7cd9f7991b6a97907635b952cbefd13737c9adb3fea69f77f46cd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_ev_barrel_hardhit.json",
+   "bytes": 602,
+   "sha256": "3f155b2f09e776f4be3df2bf29ad2eca77591caf0d2f0e5656966f765bdf8320"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_hardhit.csv",
+   "bytes": 922,
+   "sha256": "6ef13ad8cc7c10a00ceee800e4d1643cc84fb3b8bd037b9a30fc04526ad779a9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_base_plus_hardhit.json",
+   "bytes": 564,
+   "sha256": "254916004a90f221b3b97caf9263a4ae0d2138d2f755a9e6dea0b41f3974bad9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_strong_baseline.csv",
+   "bytes": 895,
+   "sha256": "4366ee4ff955f9522e9d4dd83e42e8626c7d56c487f478c21345b5ec78d2f8e2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_strong_baseline.json",
+   "bytes": 536,
+   "sha256": "2145fc6e2791ee6bddddf00c0639d343ac7d93d82ff6e8360de6bd8650a4d688"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_weak_baseline.csv",
+   "bytes": 883,
+   "sha256": "f1da39196fda9e761a601731d9e16732dfcdc04e17f7a7f634fdbbb0dfe095e5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_vs_weak_baseline.json",
+   "bytes": 529,
+   "sha256": "f20339f1c4e57096c6ea3f8301ca4843e1991dc07b5b64160314d59f5e066a4d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_w2_vs_other_admitted.csv",
+   "bytes": 918,
+   "sha256": "9a73012f12a943eaaaac41f5252fc488db57467a3c25c45f4add8e2e05d8e052"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_w2_vs_other_admitted.json",
+   "bytes": 594,
+   "sha256": "0f8fd0cb1a72fda29044497c09aca6cb5a7d118cabb898cd22c8a799ced4f9c7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_w2_vs_strong_baseline.csv",
+   "bytes": 921,
+   "sha256": "60128575e039422a399719a85fa9f834c71fb80d90004aecf9d45538cd89dd60"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/oos_xwoba_w2_vs_strong_baseline.json",
+   "bytes": 542,
+   "sha256": "02f8708ea395cad96eb21ca7f761f25171c0df587dacc21fdcb44a6c65fa42da"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/permutation_hitter_admitted.csv",
+   "bytes": 260,
+   "sha256": "77dd4075fd783a0f41babb8f24db3bc406f5f571266239037fdde5191f92323e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/permutation_hitter_contact.csv",
+   "bytes": 325,
+   "sha256": "c51b867e1c2a574e364df23772f5cf22d83e3c1f78b5b139299fce1e3f534151"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/pitcher_kbb_identity_specs.csv",
+   "bytes": 629,
+   "sha256": "06746bffb7802b0cf4a65eb9d65811ba674d97e75bb9b7e235c68fe11f28a09c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/sample_identity.csv",
+   "bytes": 1450,
+   "sha256": "ed1eef101120abf65e9c6dfccf66e88469715b50554dd085d15e3cdcc797c2fb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/subgroup_oos_recompute.csv",
+   "bytes": 6354,
+   "sha256": "6858375f07c49445bd9449a510b758ed915fc380fc3af8e03dd36f1f134a50b5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/vif_hitter_admitted.csv",
+   "bytes": 179,
+   "sha256": "465390c3dd116648289d4299bf28297b34a660f85041aab0b978ffc37ca1fbc4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/vif_hitter_contact.csv",
+   "bytes": 230,
+   "sha256": "28a36f50dbe8d90e0dec5fd921fae29c94be68b7db4563f1b7c80846ea394e4b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit/vif_pitcher_kbb.csv",
+   "bytes": 95,
+   "sha256": "a3e2cc81e8b6d90f8ece509a642285b55387c6e562d0003648aa95e17c50bff4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/audit_verdicts.csv",
+   "bytes": 60319,
+   "sha256": "bad871682e176d43e6a384f01c4ce9340ddf3e4ca1404bd95c372e6836a2628c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baseline_audit_hitter.csv",
+   "bytes": 317,
+   "sha256": "1d4d079e1debac6878c31c99f85e70979468b5b0a582dffc8ba7496d34fc5c6d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baseline_audit_hitter.json",
+   "bytes": 832,
+   "sha256": "5e0bbb48f5d4bb0d1275da1e087b795ba66522224f0085baeb7f7da3c1a45a37"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baseline_audit_hitter.parquet",
+   "bytes": 3641,
+   "sha256": "3bb4fa81e155ce3a86c0106ffee40511488d4625a210768bf1fdcb25950f6b69"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baseline_audit_pitcher.csv",
+   "bytes": 300,
+   "sha256": "2d5b1b5dafdb88ea7b95b1ae2d2b9decc2380f7a89b1398febd65f489c91e872"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baseline_audit_pitcher.json",
+   "bytes": 809,
+   "sha256": "d21e78694e5cecc2abae4542a92d0e5b95c5f1c0583b34a499cad09deecc1249"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baseline_audit_pitcher.parquet",
+   "bytes": 3628,
+   "sha256": "93b974230045a798e66447cee48f2d90c7a2105a22162c857e482dcf5de5b1a3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/baserunning_source_audit.csv",
+   "bytes": 2958,
+   "sha256": "c8adf0deb351339edfa040a4bb8f122e01387625eaf4917e07d017fa1536ae91"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/cross_family_kbb_demotion.csv",
+   "bytes": 231,
+   "sha256": "223a039bd8dc6ef1146c002f9fad499bb1418f50a0420d6df7bec232a5714c3c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/data_manifest.json",
+   "bytes": 3100250,
+   "sha256": "84e1bf5281e8b7fc8fab67af5cca7b6548a067d6506ded5554ab414ef8aa63c0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/defense_source_audit.csv",
+   "bytes": 2958,
+   "sha256": "c8adf0deb351339edfa040a4bb8f122e01387625eaf4917e07d017fa1536ae91"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/essay_audit.json",
+   "bytes": 122,
+   "sha256": "e192b9c2c56b417b856cdc0f4f8db40b200330f4a6dae128c192bb8d58b404d3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_baserunning_rv.csv",
+   "bytes": 1312,
+   "sha256": "b7c0530fa917278aee25dadd3fae3d9f762d022dc7575f9d7cacdff3b192e2a2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_defense_rv.csv",
+   "bytes": 1312,
+   "sha256": "0870c7d5bc36118e25052bc93cf1c6a0456bd67d7f62559c0d6d91f17021b949"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_hitter.csv",
+   "bytes": 1312,
+   "sha256": "b7c0530fa917278aee25dadd3fae3d9f762d022dc7575f9d7cacdff3b192e2a2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_overall_war.csv",
+   "bytes": 1312,
+   "sha256": "b7c0530fa917278aee25dadd3fae3d9f762d022dc7575f9d7cacdff3b192e2a2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_pitcher.csv",
+   "bytes": 1543,
+   "sha256": "368f5f9970fa9d42dac2b85028a6e5a2a7ba7f02281aba21bc1580fc9b4fb25e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_pitcher_war.csv",
+   "bytes": 1543,
+   "sha256": "64fa022a6c17861cc46ba5f3b6be193a481222837611e6eb63dd32212336c120"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/exact_redundancy_pitching_fip.csv",
+   "bytes": 1543,
+   "sha256": "368f5f9970fa9d42dac2b85028a6e5a2a7ba7f02281aba21bc1580fc9b4fb25e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/excluded_features.csv",
+   "bytes": 50856,
+   "sha256": "b09cddedd714e981bb1ba51bc1569d0a48f5a57a9ab29d79b0c1cdab37843c35"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_baserunning_rv.json",
+   "bytes": 3692,
+   "sha256": "44e5289ffe549f276222bb9ca9932b2f0c33a3ab38fa8dbb9b964226e3a43425"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_defense_rv.json",
+   "bytes": 5383,
+   "sha256": "4528f018e41cce46582ad4706e0575f4c162fae8b6cf767dcccada730ae1566b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_hitter.json",
+   "bytes": 4771,
+   "sha256": "92cd21e9f34e2336397674ca8cca2d281f28d75635486a53ce4eabe67e06a1cb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_overall_war.json",
+   "bytes": 2027,
+   "sha256": "f8f52d9a4962e8fb15fe911f1dbfc87ac9215ade714ff3747c2b1b7a547524bd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_pitcher.json",
+   "bytes": 3630,
+   "sha256": "bf8df756b658ce450fda3a8fa2f05723c1756c2a8d2b9c25964319af626459ee"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_pitcher_war.json",
+   "bytes": 1787,
+   "sha256": "980d64309e0f36d1bb2d2ad23033d2d2997a29e2923194bc51a821e633ff22e8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/extras_pitching_fip.json",
+   "bytes": 7365,
+   "sha256": "cd5466759affa837d66c3f3d9e91d627bc9108ba0215c7db0afb7f8c5406d34f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_baserunning_rv.csv",
+   "bytes": 4962,
+   "sha256": "1c433d4c7f394d046016edea3c808cf928fd47427110090cab45abe055c7f570"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_baserunning_rv.parquet",
+   "bytes": 7224,
+   "sha256": "08513f3487ca10d075feabcaf46fa10f9e1ee4f3fe7c68d06b6b6c60ba68b4aa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_defense_rv.csv",
+   "bytes": 4890,
+   "sha256": "f9c7e45e9a4fe3b68096c56392941a67ba88dd9364d403edd14732655fca286c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_defense_rv.parquet",
+   "bytes": 7025,
+   "sha256": "3a469ad46692c3f4362ecf5568a63e9deaa7130b744b0fea2a5fb5ab20c93420"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_hitter.csv",
+   "bytes": 11889,
+   "sha256": "86624ffa3e36e28b6460675422e87a5e93d5ac04d366763d77e2258ac9637393"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_hitter.parquet",
+   "bytes": 8913,
+   "sha256": "bbe93303b4daefa9ba8cc8a313925c0b7938f94acd6d59dc1fb396f459d6f94e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_overall_war.csv",
+   "bytes": 2074,
+   "sha256": "3358584041c86b60ed1ec756f19a73f18ca5f05d92ef0e762cdc2e311cd45670"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_overall_war.parquet",
+   "bytes": 6215,
+   "sha256": "5a6f1e8a2b93e827ba8e325c99899848eb9038946b388f358ca7a1274fcf5449"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_pitcher.csv",
+   "bytes": 12209,
+   "sha256": "7be1546c24ad89fc1a3a5b3ac2b0bc3e6ebc71c091659c49c94e9727a7479200"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_pitcher.parquet",
+   "bytes": 9089,
+   "sha256": "c0fc00a62c9bd5d18fbc1068f7c024ff32a71c4935c2d192226f4173750e0ca3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_pitcher_war.csv",
+   "bytes": 1529,
+   "sha256": "8a8d800cccd54328db032c9c291a2f3001e3963bb65d2ae1a00562d6f12c1163"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_pitcher_war.parquet",
+   "bytes": 6009,
+   "sha256": "ddb0bb3a90b4f33578a623fc634a754c11e955522479ae2a347188e770415f69"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_pitching_fip.csv",
+   "bytes": 14386,
+   "sha256": "31f474f3d4107ab4f712f4609d5b0f78708cfcdc45f25e036e3b0888bf8bfca6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_ablation_pitching_fip.parquet",
+   "bytes": 9502,
+   "sha256": "24694c810a864b283f4f8067ea8659c1de3935bddacf360162fc85af50381d88"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_representatives_hitter.csv",
+   "bytes": 88,
+   "sha256": "4f66bf2527f378182d7e9fe60dea17f4dfd1c7f806649081d1a9f773c330a926"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/family_representatives_pitcher.csv",
+   "bytes": 1419,
+   "sha256": "91c98d062dd46a4ab54d2f8f272c452c14bdcfa5522a893a533545265b315862"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/feature_registry.csv",
+   "bytes": 124221,
+   "sha256": "9301d40b7d6520e80a693982051e7a55dceb752b606c9a0036702a2a753e6a69"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/feature_registry.parquet",
+   "bytes": 24685,
+   "sha256": "5916013d59260fe2380264d37fe4abad3cfd7bd6fa878e43afe6287f633e6bd3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_baserunning.html",
+   "bytes": 21577,
+   "sha256": "178c68ac6d7750e2d209e450bb15ae8c8450a947beb5166ac1994c65b18a5822"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_baserunning_all.html",
+   "bytes": 5130,
+   "sha256": "5e08804fb418d3f785b622aa9ab725e64625948dfdec7364acb16ce1b2db7d16"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_defense.html",
+   "bytes": 19891,
+   "sha256": "39866ca386843bf4f3f2f45c632d3f1537e6973b034d6519a65fbed987a035d2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_defense_all.html",
+   "bytes": 5369,
+   "sha256": "e2b639cb479bf10f6e31efe4259f6dbb1e43adb5dfd256533ef78bea6c7dc88a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_hitter.html",
+   "bytes": 24113,
+   "sha256": "45eb9a8771144c758a7c489614c82183ca0787ea3e365cd881a4b78d50d1e9c0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_hitter_all.html",
+   "bytes": 10596,
+   "sha256": "92a8bc1e5e51a723b9f00826095a5d2905df2b5c3231a318b898d3064b0afea7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_overall.html",
+   "bytes": 21339,
+   "sha256": "6abbca026be72a802aa9081e79b4b874c2eaf8b1eb02f9bd0cb0ea2b9c310277"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_overall_all.html",
+   "bytes": 2988,
+   "sha256": "809e0de89ad118bb40867c25ac84c1e6ff32866b6a6134a349b69a76f6a64c47"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_pitcher.html",
+   "bytes": 22792,
+   "sha256": "a7b2e5de35582af255a4a73bd956e889b35d331b3be843813c72dde07c6c25b9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_pitcher_all.html",
+   "bytes": 11761,
+   "sha256": "21a77eefbdfdeb8d39ad7ddc65589b4e7700daedc4ec3d5d9671013ebbd71d8e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_pitcher_war.html",
+   "bytes": 19569,
+   "sha256": "ac867515f0b56d55b34d51e49279f26dc4373e47821f62b2882964ac43e0762e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coef_paths_pitcher_war_all.html",
+   "bytes": 2490,
+   "sha256": "bb0148e7aa5e72d625237b871191de18a278fd5b8028086301d005f92ca2fb9d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_baserunning.html",
+   "bytes": 19593,
+   "sha256": "b978cfdae18c04482506cb21bbcdd8b6e0de5f8c1f01da9dfb9ddd0b964d18a0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_baserunning_all.html",
+   "bytes": 47344,
+   "sha256": "0b08f90a249980bc8b27ae370df6c6f43bf0d73fc6521362e293bcd05058a285"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_defense.html",
+   "bytes": 17862,
+   "sha256": "2a090cd433c89e70d278c2f471efa158d0f6b70836e9b6168f0cfc66dfb1928b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_defense_all.html",
+   "bytes": 49492,
+   "sha256": "78c7b217c839e9eb1abd3f8606e2617255b8331eedaadd217d167ef4f2808e00"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_hitter.html",
+   "bytes": 22695,
+   "sha256": "99eeb60042f10788449c2460284bc99a512549e1091542b50f455e40b586ad34"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_hitter_all.html",
+   "bytes": 97452,
+   "sha256": "d0f5438a3aa401e92c7f4173ad05d0de2b0aa78d291bb2d25ed534b7f8fdf0b5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_overall.html",
+   "bytes": 19155,
+   "sha256": "ed7b40309beea66ee91806926bd1c2fca7110266272c75a2b5cb4c745394f523"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_overall_all.html",
+   "bytes": 27225,
+   "sha256": "dc745822da86fea067a309689da91870224cb76b54e2a14cfb0b0e789c32bb41"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_pitcher.html",
+   "bytes": 22950,
+   "sha256": "6319bc6cc194925e2a9b543fdb57dbd75346699f45c276a175fb51e5e90eaa0f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_pitcher_all.html",
+   "bytes": 109416,
+   "sha256": "6616b2489db790e3171f7553a09a2b8cbb08932eb3cdafade95987a2e1d0aa84"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_pitcher_war.html",
+   "bytes": 17288,
+   "sha256": "7b40a27737204222e3893a302aa389d158f48a3fff9792b22c8eeeecf97f57bd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/coverage_pitcher_war_all.html",
+   "bytes": 22664,
+   "sha256": "6843040979e3b4474f430a5f814cab0efeb60b86fd7f9d9ea948efc0cff5541a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/dropone_hitter.html",
+   "bytes": 9318,
+   "sha256": "39f5e5e0b5938294e6de84bcf77522aa677555d80bb90fba130b3d4a6ebdd5e3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/heatmap_baserunning.html",
+   "bytes": 31065,
+   "sha256": "72bd0df451336088d607e6e1a981d44ba288d437415bec2e02069a85baa2d6d4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/heatmap_defense.html",
+   "bytes": 32268,
+   "sha256": "d52992b032d9a9749c9c4e17552f8f1aae583d1f2763790211bf7233a6becc1d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/heatmap_hitter.html",
+   "bytes": 59861,
+   "sha256": "c4c92b91015634921dc3f27d7388def6f02731e0089af66e0c13cfe794d56a22"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/heatmap_overall.html",
+   "bytes": 19749,
+   "sha256": "52bd3b40b089747b672b80f3ff635c0c69328639d1844aadd83e029bad34fd36"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/heatmap_pitcher.html",
+   "bytes": 66124,
+   "sha256": "b26aea664cff6aa4e6c0023d502985567e99036e87cd42266713c5e1efbc55c0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/heatmap_pitcher_war.html",
+   "bytes": 17220,
+   "sha256": "473fd1ab6381bfb5d7deb5d519c39a826c5b72e663f076365975cd5897f1d8fa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_baserunning.html",
+   "bytes": 9428,
+   "sha256": "8b748c7a02ce5ec3cfd7728d485219f059e029da42a7fb02a3fa4bb10e8876c9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_defense.html",
+   "bytes": 9414,
+   "sha256": "c789a5b22a56c85397e57b28e2f92319727505c4b25dce904a3a1d0eaf90226c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_hitter.html",
+   "bytes": 9424,
+   "sha256": "79a1ea6883d2402f6a7a502e6d011f4071e623d56a99f73e90c5cb0b7bbefbbf"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_overall.html",
+   "bytes": 9431,
+   "sha256": "41f8d295d22109df4f03a13be02283f36736155b6b5e083af6fc24bb47d74de5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_pitcher.html",
+   "bytes": 9421,
+   "sha256": "dba8091eeb56e58af265d174163f4ffa4c3b7279c87cd62a85ac4c1fb7ac98f7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_pitcher_war.html",
+   "bytes": 9412,
+   "sha256": "e60cc5a35ab26c1f64969986f6dd75dc185ae3b5333a6346822a23f2c786ba46"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/models_pitching_fip.html",
+   "bytes": 9427,
+   "sha256": "a97d5a39117b92f933b2a46cda62c5e41a8d99ab3aec8d8c7154b2d8e75ab517"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/one_metric_jobs.html",
+   "bytes": 12891,
+   "sha256": "56d9321b7dc4051da5fb9f39e6ce9608dd3604cb980c3dfae7419a42688a2b38"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map.html",
+   "bytes": 88326,
+   "sha256": "56ec98686871d42869e5d16893403c8c3ded2e58d412cd150b5d5fbb0e330b63"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_baserunning.html",
+   "bytes": 21785,
+   "sha256": "54c90105944f9d7ba268626ae5239cdfbde7a43cf9600ce9b1f31dae8fcc2e68"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_defense.html",
+   "bytes": 22311,
+   "sha256": "0715ae401df41044bd7fa88ea756ed46cbdc4e275c4f154fb85cdc3da4a0eb63"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_hitter.html",
+   "bytes": 34288,
+   "sha256": "1b03000d8a46cb63d129761a773657443d1a9db6a5505d13b5a37057b97e2565"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_hitting.html",
+   "bytes": 34288,
+   "sha256": "92b69e4ddf2a248de4b04bab989ebfa498dc924b6d6285abaeb5a1f896821626"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_overall.html",
+   "bytes": 20396,
+   "sha256": "5b664d6a1d6dd522525859a6dc5fdfa9011d9e72ae2372b46684b58bd0d362fd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_pitcher.html",
+   "bytes": 37341,
+   "sha256": "dfa59436a6c74810e9584cc0517eac51b27ed72ad8d99e9ff54d197a322ac71f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/reliability_map_pitching.html",
+   "bytes": 37341,
+   "sha256": "64482ea22cd61115cf3a49827d1ad9b62084bb8cbcd57ce0405090fe5f9d9bad"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/target_dependence_hitter.html",
+   "bytes": 12723,
+   "sha256": "298051815ea91f7cea91ed0016409c828e048e40a0c8cab1c31b37940efeaee8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/figures/target_dependence_pitcher.html",
+   "bytes": 9478,
+   "sha256": "e14b4baf50504f7fdefd44851d49ffb1baf5c7fecc8d200219388a82cc38b678"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/future_relationships.csv",
+   "bytes": 302411,
+   "sha256": "4deea667542dfce821ee0a32fbd449733effe70ca9e60a01e9a758c9f242844a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/future_relationships_method.json",
+   "bytes": 690,
+   "sha256": "0bf4042befc0540075d25d22c515a7302e97e7d6efd632adf2287b468eb3face"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/historical/README.md",
+   "bytes": 161,
+   "sha256": "fd111d5e707a9249f75cf0b4fba15dfeb4f05f7e13a346c4e3750058cdd2200b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/historical/admission_pitching_y_k_bb_pct.csv",
+   "bytes": 247429,
+   "sha256": "778cb4504e66f20aa75d6963c3e0bf3fb02aaf8aab94086cfc309cb8368793f1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/historical/admission_pitching_y_k_bb_pct.parquet",
+   "bytes": 103380,
+   "sha256": "f24600b3ddbbc35459ce2d7341d2765084b13bcde88497fdc537e2ae052d65df"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/historical/extras_pitching_fip_y_k_bb_pct_secondary.json",
+   "bytes": 2107,
+   "sha256": "85c48a5dbef0f25be6fa706b2740c77c847c37a07cb629603660d6183da920a8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/historical/kitchen_sink_comparison_pitcher_y_k_bb_pct.json",
+   "bytes": 840,
+   "sha256": "38194946d3c27132734665fbeae2a9d125a13da808d17c74c9af3655e093aabe"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_baserunning_rv.json",
+   "bytes": 748,
+   "sha256": "6fb498e38dc1f995ed4c133c254988a1e0235afa7b60a57c5ab4a1e67c2940dc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_defense_rv.json",
+   "bytes": 712,
+   "sha256": "1af4c43838d561362f1b2bca7663c71c9687a0f7079f5965ea221c366550826f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_hitter.json",
+   "bytes": 689,
+   "sha256": "7d73f53c4333a0787d4b8aae5b693ca289f59c57819d4d4a458238458a3e0872"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_overall_war.json",
+   "bytes": 658,
+   "sha256": "d532625cbabbc884bf7b9aa3a0f6b5c8eb16b0a7ffe46bd9a4222fadfc996f1c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_pitcher.json",
+   "bytes": 900,
+   "sha256": "8425edc9f3aa8f91a51f9d87debaf77ce7226f09c1c9adfc55ba8c7093001227"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_pitcher_war.json",
+   "bytes": 747,
+   "sha256": "ce9b73cc0e5bbf5309982e6a7baaa63f61e93335980f30a9ec1cdece1d54deff"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/kitchen_sink_comparison_pitching_fip.json",
+   "bytes": 900,
+   "sha256": "8425edc9f3aa8f91a51f9d87debaf77ce7226f09c1c9adfc55ba8c7093001227"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_cards.json",
+   "bytes": 4829,
+   "sha256": "62325fdffd6d145421304fa2eb00302599f0420be2c67ec70f74cbd9896cb2f8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_baserunning_rv.csv",
+   "bytes": 1654,
+   "sha256": "f52c689125790b9cd1ca30ac74af864586ba0d8f9fb7166848b1cc0a43118b2d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_baserunning_rv.parquet",
+   "bytes": 4550,
+   "sha256": "303ace9997aaa66fe58240b17d01a15599f7226943afd9676f5656d9c4fc739e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_defense_rv.csv",
+   "bytes": 1606,
+   "sha256": "ff0dac6cddee6b56fc8f07686cf85adfbb2e8a20c0dc14123d9a78002271de40"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_defense_rv.parquet",
+   "bytes": 4604,
+   "sha256": "e9c408f723b90701ec4bf617eb649aa0d5272558a501f8e5816f8e244790e345"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_hitter.csv",
+   "bytes": 1917,
+   "sha256": "5fa5ab78661e371a90768fff0916277a12a96c3f28a5d4de7f41d31198d248cc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_hitter.parquet",
+   "bytes": 4705,
+   "sha256": "baa2fc83c4ab2e0e94d3fbe5674cd96c344ef916e30c25aef25993d5abfd760c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_overall_war.csv",
+   "bytes": 1088,
+   "sha256": "93d0c15e585080ea2fc01a85f451ae3ebd3b831e2ff87811552d94bfa5e6ee94"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_overall_war.parquet",
+   "bytes": 4423,
+   "sha256": "7a4c03641b76915b749f675ea6f783ff54bd1e7187280ecc3458f702a388284f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_pitcher.csv",
+   "bytes": 2573,
+   "sha256": "a83b4ae1f3fdcd9927489df00ea1b559ae863cfeb76aab84e39c6b8f497c03c7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_pitcher.parquet",
+   "bytes": 4823,
+   "sha256": "3998bba92569fe1e995d148e97e51e107277a917bbdc3cde28845fd2e5f4a023"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_pitcher_war.csv",
+   "bytes": 1127,
+   "sha256": "b38eecfb2280f30266d3d5ffb866804df2dfb28923c2fdde37c08c166647ec1a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_pitcher_war.parquet",
+   "bytes": 4436,
+   "sha256": "ae2a528fadff1c1adaa5a4730c618074e80a4d24ce310e952138ffd48b72c083"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_pitching_fip.csv",
+   "bytes": 2573,
+   "sha256": "a83b4ae1f3fdcd9927489df00ea1b559ae863cfeb76aab84e39c6b8f497c03c7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/model_comparison_pitching_fip.parquet",
+   "bytes": 4823,
+   "sha256": "3998bba92569fe1e995d148e97e51e107277a917bbdc3cde28845fd2e5f4a023"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_adv_rv_rate.json",
+   "bytes": 8963,
+   "sha256": "df19ece0e70160244f1d6217ddbad33fb7d160a55305a6f229656bb203755a61"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_adv_rv_rate.md",
+   "bytes": 1247,
+   "sha256": "ab4e84019d2535f875ec7e8eed51601141d713fea045a4faa55910b8663aece1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_age.json",
+   "bytes": 34937,
+   "sha256": "5ae7161959a0f712924633eb1aaa47216a4dabd57965f0ed6303db3a435c42df"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_age.md",
+   "bytes": 1951,
+   "sha256": "6583b7aaa511be6db0c84a1e1b58111475fb1bbc329a783d1fa2c49a5bcc2be7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_assists.json",
+   "bytes": 8720,
+   "sha256": "74384e63142a7c0d190b77c7ef7a5e01fe568e9dd9721e19367e52de9a1a241a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_assists.md",
+   "bytes": 946,
+   "sha256": "2b32916d77aac5eb6ed27543c6e656a72f93e6730de8660397f6048965db2758"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_attempt_rate.json",
+   "bytes": 8838,
+   "sha256": "6df6c15507a353ce0104f3abdf94d849f7678a1a695a55d3b782aa2b06d90d87"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_attempt_rate.md",
+   "bytes": 1240,
+   "sha256": "d798ac8f0e5e9a3127ab5feac92d02a75448bb2ebfba51ea82b1ce8c661735fd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_avg.json",
+   "bytes": 8768,
+   "sha256": "c70e2454292aeb00f42c3a7d81426e859bcb5b773d8e93f5f85129d23e67e320"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_avg.md",
+   "bytes": 988,
+   "sha256": "55243127bdaa435f25d65b15dea01a68ddbed4018551e139b6d562ef2399ff5c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_avg_best_speed.json",
+   "bytes": 8928,
+   "sha256": "ac1101182f71853d51fff4cde301f41a9dc8c7f0eed0536ce1c87d3541fd8444"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_avg_best_speed.md",
+   "bytes": 1140,
+   "sha256": "466a64b85fb71238eda3e82815fd4f996c4fdd75ce3a63d6462c49731f87d26a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_babip.json",
+   "bytes": 8851,
+   "sha256": "3d1dd999ac4c87ae27db01ac70ade94f68f5f18773e49ddce4fc512335fe19d4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_babip.md",
+   "bytes": 849,
+   "sha256": "44470932c7a3ca0f082d4ed2a28b2145f640723ddaa712e64ee7894446f09ecf"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_barrel_pct.json",
+   "bytes": 8932,
+   "sha256": "4aa1a0fb7675b2e6c479cf7def916e0766c5b8b057a353d710848432e3e64872"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_barrel_pct.md",
+   "bytes": 978,
+   "sha256": "d1fd5e5486406c2ce13f2fce4539e152675a2b38c67a76c40360c430117dc29a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_barrel_pct_w2.json",
+   "bytes": 8931,
+   "sha256": "8259bb37b5776b53d15a9c0839781abe0972d4d8862ff06311f9b102f70231d0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_barrel_pct_w2.md",
+   "bytes": 1006,
+   "sha256": "239fc7ab644887510ca7f1d885900bcd099d3978df94934587cce4f554960c80"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bats_left.json",
+   "bytes": 17458,
+   "sha256": "06e680b83a6df7ec24cc7ca8f2e841c2871af82ed83e8f5a5b8a1d2e489f83b6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bats_left.md",
+   "bytes": 1099,
+   "sha256": "84ef322130a00201da686504a5554fb1a829f0c6849e2fae035ce8f1813a559c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bats_switch.json",
+   "bytes": 8775,
+   "sha256": "5aa4181f51e61d4555e5be2640e4ede4c7c64b066d2524b2d7a8bf59d3a3927d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bats_switch.md",
+   "bytes": 633,
+   "sha256": "e23f8194a5f4e045f582569e0e4c1b1eb62907c2e4dec8cffa90961b98862296"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bb_pct.json",
+   "bytes": 8826,
+   "sha256": "737cc1a863dd0b54720c03cf27ea386fb5848a5142ddd38ebb80b38b8eaeeba8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bb_pct.md",
+   "bytes": 1116,
+   "sha256": "50e0891746b1f6f08c1981fa1d32e95710a7512b7e313368813f434a23eb5808"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bb_pct_w2.json",
+   "bytes": 8825,
+   "sha256": "24934319f86606203c6a635f6d812c5325aa29987b214a67c6cde20fe0f0e918"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_bb_pct_w2.md",
+   "bytes": 1137,
+   "sha256": "c728b5f3c5997957cc93a61c6441d62fb71eb36223f8a900d9334961d3ab8ec3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv.json",
+   "bytes": 8906,
+   "sha256": "c77a132903f3d37ae6b4c48ba2ba9208e21bd1f5bbbc136d8fc2c2212e89208e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv.md",
+   "bytes": 1245,
+   "sha256": "7c833cfc142c0bd8fbc141c25d62ef28857fc838333983632fe6fcffd8499db6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate.json",
+   "bytes": 8876,
+   "sha256": "7ebb566827a607add6bddb066957dcd135cbff801efe6e4b7cc115aa65e9f813"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate.md",
+   "bytes": 1124,
+   "sha256": "cc4db4b043f1bc2a0de8e7209862d3d541e0c7ae1406dd8fb4b5daa1357f834d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate_lag1.json",
+   "bytes": 9100,
+   "sha256": "5c314ac1f336abf7af7fc1893bc011058fb6fa8fc07628980109692233e8069a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate_lag1.md",
+   "bytes": 1152,
+   "sha256": "08d73bbf1c84e5ac3ebd4d4457163615d25de346fcff2a3d9f798b10d98f8d95"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate_w2.json",
+   "bytes": 17560,
+   "sha256": "b6dd1f3d4e94fcfdb6f9d99ccfd46e2a077f18692480b0c82365364b35821a41"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate_w2.md",
+   "bytes": 1960,
+   "sha256": "48cd870fc146eb45c9f0180443551463b71c69b8acf446a3c7b993d7b4c37f23"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate_w3.json",
+   "bytes": 8891,
+   "sha256": "246e5d255b41b61fe5ac13695d1798cee2c27ae63798241c5a304ce60cac5abf"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_br_rv_rate_w3.md",
+   "bytes": 1251,
+   "sha256": "696f2d1e5eed5a8a92121ee2d29b46ddcab74fa421d278c14bb0e7d9f265af8d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_cent_pct.json",
+   "bytes": 8880,
+   "sha256": "fca05dd68e1cf8d98a928ba8f4e7e4e484514d0c4552d1ed07a3c28e4805b84c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_cent_pct.md",
+   "bytes": 885,
+   "sha256": "1c078c650333562e6e90e4aab3e09536389a112fdb853697cc6c7e5aa20290ad"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_covid_season.json",
+   "bytes": 33283,
+   "sha256": "ca0d4a3b9a533c8a690473da42f9ef5ceb94fa65d07cc96864171d3c6034cb26"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_covid_season.md",
+   "bytes": 2068,
+   "sha256": "eac3b502a53b8ead33f11490cb50841228bd48615e21b0b3216fd3f3f96c6b49"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_cs.json",
+   "bytes": 8929,
+   "sha256": "d4c5bfcd1fc541c16fe558b46bd711eb7a4967265731cea65f26810524340409"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_cs.md",
+   "bytes": 1211,
+   "sha256": "fe554a25c4f7bc852293d7c390895b788e7973a244adff71a308d972c013293c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_cs_pct_catcher.json",
+   "bytes": 8545,
+   "sha256": "cee92113fc0006f5a4c20884a3b4fc21de04d67b6837931b277f12a4b3a0eb89"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_cs_pct_catcher.md",
+   "bytes": 1038,
+   "sha256": "5e8ffdd6d1cc0859937f0a2a3165bf412d80820684330608bb5f8152364bb981"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_inn.json",
+   "bytes": 8640,
+   "sha256": "610cf708a0e9efb2da8f60926d6cdedd12167c1c1165b8da780eb66cc73b0a3e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_inn.md",
+   "bytes": 687,
+   "sha256": "96136c66b863fa5fadab8956ba04c795e637e3ba542a634edf434de1db021ec4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_opp.json",
+   "bytes": 8650,
+   "sha256": "43de4defac88885824a867f5371712f81a7ccacd409bb1b311f5fb7e546d6507"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_opp.md",
+   "bytes": 705,
+   "sha256": "71f0bd607a073fc89d84f3b30263c289654bf447abcb38c699aaebbbfd3b24c4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv.json",
+   "bytes": 8643,
+   "sha256": "87396d1fe5dad324c5da2d385c5967b546b98c1c6cdc5dca76e5b7a700e58536"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv.md",
+   "bytes": 1074,
+   "sha256": "6292384a56462f983d91398a5ff084106659faeb0fbc0102abb48f57945ccaab"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate.json",
+   "bytes": 8682,
+   "sha256": "2951fd2ea574d6383e50d0333afebaeda0da971fdcafe76a8192407080b1e58a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate.md",
+   "bytes": 1094,
+   "sha256": "c5e9b45b6e7d66055ece2d7030228e876226eae9daaa77169a8f9c5e731b1cea"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate_lag1.json",
+   "bytes": 8905,
+   "sha256": "95d6e26b882e5d32aa821ea115985ce9475a668e06f48f562b89a7c527981f3a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate_lag1.md",
+   "bytes": 1102,
+   "sha256": "d6a1d9d40d63f86a21e13f0a7b2279ba5db67c84193e2690966085173236f235"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate_w2.json",
+   "bytes": 17349,
+   "sha256": "cdf1ccb1285ce16768818d6c4ff35b48f60aebe3919a2e86c631b2d4b48ef924"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate_w2.md",
+   "bytes": 1987,
+   "sha256": "87a39498d01e9f01f5d62218c21d470144f7b6345f0ce200e1f4a382934069a7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate_w3.json",
+   "bytes": 8657,
+   "sha256": "3abaa6662f9c08aa29d7cf2b73c9935169a102f5ced56a50c0d8c3f7a3808451"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_def_rv_rate_w3.md",
+   "bytes": 1232,
+   "sha256": "2ca4ba7a1b149db4fdb280902fb58fda5da9a14e2518a59064cbb9e905cfef33"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_double_plays.json",
+   "bytes": 8739,
+   "sha256": "63ae560f83cba5a6479ad65803a7e5510f38c00e0a521d0840e80de038481f0e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_double_plays.md",
+   "bytes": 966,
+   "sha256": "9ec646793e21ad06ad1f18ff20eae15bda8ad423c30df4bd1aac1e99e9563a8d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_edge_pct.json",
+   "bytes": 8885,
+   "sha256": "637719c6147299269665d24e1587c2da5212014b3a626a83fd3451af2cd2c63a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_edge_pct.md",
+   "bytes": 885,
+   "sha256": "ca90c4bb76e147631ab8af2ea46bf09d5974ca2ee6588f075ba6e1e27d996e56"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_epcaa.json",
+   "bytes": 8695,
+   "sha256": "85684caa1acb65fb3a982d9b6d60517a51b03d41c3a25bedce96353c35877eb5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_epcaa.md",
+   "bytes": 1035,
+   "sha256": "16b5d1505c99d12eae5f0b4fa51b6a183df6c20951f6cbbaf56f52d0bfcc4c7c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_epcaa_rate.json",
+   "bytes": 8687,
+   "sha256": "cc64bc663e53f847f55d691b64b4de862f19cbdbdd9c5d4f0cb9f7d3d304d09f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_epcaa_rate.md",
+   "bytes": 999,
+   "sha256": "c5ee6b55138abb8efce1a06f96611f09aeddd95899b8dedd556565d5a0df479e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_epcaa_w2.json",
+   "bytes": 8717,
+   "sha256": "fbdb7865f1237a34bb1ee3ee84860597483b320bcde71c33ca6c37736df498a4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_epcaa_w2.md",
+   "bytes": 1007,
+   "sha256": "e2428cc09355485936efaab947259d11d2005943a9cda640557593d71a910c87"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_errors.json",
+   "bytes": 8718,
+   "sha256": "fb4c2cf130e5a9f8aa39f9e61a6b705d7578f1b567712d13b5d7f676f7ee73fc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_errors.md",
+   "bytes": 952,
+   "sha256": "3b43c60c7b83877d52fc23c0019d52243882b907025ea08958a747563c768a0a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ev.json",
+   "bytes": 17565,
+   "sha256": "79ba007fe8487b2d381b232abb170a7ef49f7c8294b984e1e5943e9934fb11c5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ev.md",
+   "bytes": 2143,
+   "sha256": "2c983960198aeceada71649b22caf088a5ad611ac69286b12d5f4369def6d6f2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ev_w2.json",
+   "bytes": 8882,
+   "sha256": "2f9d504374eb293fd762a9f8b00c02c80a4e0aad53465fe268a65aeba53c0bbe"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ev_w2.md",
+   "bytes": 1014,
+   "sha256": "5ea4b9b44ad70b6da5677fa5d07236cd583be2ef2e0737afbb405281b942f5ca"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_fb_pct.json",
+   "bytes": 8803,
+   "sha256": "dbd706873bdb775fc4ff87ac5f5622e212bb213a25a4004845c25264491dcac5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_fb_pct.md",
+   "bytes": 937,
+   "sha256": "a389e5ee78cf73d19f7e4c878f8e91ef942023ac02da2ed1b976baf8617d8e23"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_fielding_pct.json",
+   "bytes": 8636,
+   "sha256": "e7c99a011a06e5a15be27d2a7f45f8e1dd53443a303b5e133b69234cb730c4dd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_fielding_pct.md",
+   "bytes": 1012,
+   "sha256": "b5dbd5ece29911ad8fcf572a0febf50480affe37f837b84e27320ccb2c063269"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_first_to_third_rate.json",
+   "bytes": 8973,
+   "sha256": "31c688eafe5bd774c9151dbf5a682cab3e65cc6741ae5ad5f8fe8fb9555c51d2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_first_to_third_rate.md",
+   "bytes": 1035,
+   "sha256": "c4419b79d0de49d57ff829e7f45b04ca20f2e769d9cba00d0bd63abfacf05cf8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_gb_pct.json",
+   "bytes": 9213,
+   "sha256": "47b22688c9eefbaabe84aab13c570f909fe047b9bbefd3aa61d73bc567acc436"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_gb_pct.md",
+   "bytes": 882,
+   "sha256": "30a4ca20eb153ae71cc0ed2bc5b5d254f9d49be9d174a89f0a49a344fbebee5c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_hard_hit_pct.json",
+   "bytes": 8909,
+   "sha256": "46f6e80aa54a432b8d8aac3edb3c8de7cb41d05828297fd8453e28df2096e808"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_hard_hit_pct.md",
+   "bytes": 1125,
+   "sha256": "29edd957f59df13236cecfde138896cad10451790c85c3674b4467eb274d49bc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_hp_to_1b.json",
+   "bytes": 17847,
+   "sha256": "9f042a20a06eb7d24d3b60ef876b3a32b8f3edddb8d8add0842c2891226bc6bf"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_hp_to_1b.md",
+   "bytes": 1773,
+   "sha256": "ae6961f96d0e78229816f75f842c2d1f17b69e90b4012927e2ed50446091699c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_is_catcher.json",
+   "bytes": 8707,
+   "sha256": "ef8c3b14a1831b051c38891cc8e3c6788cd22f5bb2833da593ac553dbbc024da"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_is_catcher.md",
+   "bytes": 615,
+   "sha256": "e095abcfd4aa6e691f28178c55f39c5454d00c14068b728c6eb1dad6b56fa8f1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_is_cf.json",
+   "bytes": 8620,
+   "sha256": "2ab0f8a325a9d8ac2d46fd38accda90de89514cbeb42db3e5a9c7da62e4aafbc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_is_cf.md",
+   "bytes": 672,
+   "sha256": "7c7f34f928bcf5916645efafda302875ac2ea101fb6a066d1076cdbaef58db82"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_is_corner_of.json",
+   "bytes": 8634,
+   "sha256": "203220578b196600c0aed8f91280ea3797d9057f3a05a22d02c448471bd2c2dd"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_is_corner_of.md",
+   "bytes": 681,
+   "sha256": "8b7661c461cb42600d381283ac2fead21a2597e1e64292a5195b63d3f8741a67"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_iso.json",
+   "bytes": 9223,
+   "sha256": "9cf219af3b6c00706f9db1f26b1e799aa9eb888288fdf44734ae90f712e4d7ce"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_iso.md",
+   "bytes": 990,
+   "sha256": "de76211e3ce4d8dc29c3004d422434575b3d097f8ddb79a0d07cdb77242457b1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_k_pct.json",
+   "bytes": 8829,
+   "sha256": "3b65c8b0a1fc5455ecb76883ded8fd292afc2b8d807cec06a60e53ff5ec68736"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_k_pct.md",
+   "bytes": 840,
+   "sha256": "6975ec24ba4261ce29b98ad7f3b6cd3652adf97c7a52571316dce7a840e1cff0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_k_pct_w2.json",
+   "bytes": 8848,
+   "sha256": "ffa966edc15b704129e3c11033906541e42b746d295bde07d3efb3950dc8647e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_k_pct_w2.md",
+   "bytes": 861,
+   "sha256": "dbe9e661910a5c54f6ab288121bafc0e113ad866dc5755860d5f1ed6d35b045c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_la.json",
+   "bytes": 8817,
+   "sha256": "5ddb446438742a71161d0be6ff9abdc07f8773894c85af47cd035c76f366f3d6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_la.md",
+   "bytes": 870,
+   "sha256": "247813f385e42c492e9888e8833d3d6afd3ec8ca480a3d46e3f4910a379f8bbb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ld_pct.json",
+   "bytes": 8845,
+   "sha256": "5b4ad2038c5ea9006188b1145de03a0384c1b5f4fc5852180e2b333f8fd996ee"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ld_pct.md",
+   "bytes": 879,
+   "sha256": "07a2594c7c556f4a3ef776b89da1a0eb1f5dc02a9fc860b4319be3ec1e9d1163"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_lg_woba.json",
+   "bytes": 8667,
+   "sha256": "45f8f1b33135576c8d5d7f1d4316b7d6bd1426289a7310ab9b6437e43517460d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_lg_woba.md",
+   "bytes": 663,
+   "sha256": "2bd252d349720c60c84c36a83ccdb87d185721287b6d3466368ff90715b39f58"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_meatball_swing_pct.json",
+   "bytes": 8866,
+   "sha256": "b19187782ce2067002a3a148c9d3e0cfee314a4e2ef5278a9a137e6e6ae1abc3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_meatball_swing_pct.md",
+   "bytes": 891,
+   "sha256": "3bf9179186c2e7d4461a7ca6559bee9f0ba28c2e5746140996fcac563c3a118a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_o_contact_pct.json",
+   "bytes": 8859,
+   "sha256": "2cf0e9e688133723d2cc6e5c8095057d15f8d980791bc41067b40cda7e7a1a03"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_o_contact_pct.md",
+   "bytes": 888,
+   "sha256": "2f25a9fe43d259d69e5fd6d328bb075192b5c38a7c643344f63401495ccc3e69"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_o_swing_pct.json",
+   "bytes": 8887,
+   "sha256": "ba3f0296b9c2c384a61cd463b16893301b2fe0e5cd9876dbf89c17e91965e78d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_o_swing_pct.md",
+   "bytes": 925,
+   "sha256": "9a6c9d93fbe750c273e20ad212ce90d21ea3db6c7df96e3a747885605b090733"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_oaa.json",
+   "bytes": 8821,
+   "sha256": "85995f8709a3e6d22a2af51c68d0a5e1f9bf0e9833cfe0fd781da2fdc22eb9fa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_oaa.md",
+   "bytes": 1068,
+   "sha256": "ebba6eebcd57ac4bf83cb292c071b322c68e738083a34a676c96f912e1dd215f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_oaa_rate.json",
+   "bytes": 8856,
+   "sha256": "54c02d8e44cccfc596861ed337403e516502490983b22c46d66612043be56cdf"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_oaa_rate.md",
+   "bytes": 1028,
+   "sha256": "d92969039dd22c999d0d4c9109918b863dc8124795c242065fc3f032cad6a24d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_obp.json",
+   "bytes": 8746,
+   "sha256": "4b07cf9fc5a70afb13fe0920e7acbd64cce93b13fed34e4588e26bb0cb865769"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_obp.md",
+   "bytes": 1004,
+   "sha256": "18a35f51d857ef4cc77adab54f7e40c9f5d2382b0b1ee1b1caa7fccabe90e9b8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_oppo_pct.json",
+   "bytes": 8885,
+   "sha256": "2545ddec0734ce7a3aea1c0dc49ed8c98f83bc3e036828a147bad2faee62e3a6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_oppo_pct.md",
+   "bytes": 891,
+   "sha256": "3fbfe4c2dd5b7c7dbc0350ab91e4135e2c8847607f39449a2297129c06b7f759"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ops.json",
+   "bytes": 9159,
+   "sha256": "f2d22278a85ee5496b6cecd83b227fd57e42b453411d9cf9fd228580aee0570a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ops.md",
+   "bytes": 944,
+   "sha256": "be1cae650135cac2cc2407c0606ee226335ff7349fbac7e7b48bdc6b8835347c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ops_vs_lhp.json",
+   "bytes": 9082,
+   "sha256": "9397be3c7e8aa0d9dbad6989154bfad1769cc098ce68953c1eaf233211aa907c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ops_vs_lhp.md",
+   "bytes": 928,
+   "sha256": "176cdaac680f637529fbc2212d786b35a1b1c574f3381967713d405c32f2308e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ops_vs_rhp.json",
+   "bytes": 8902,
+   "sha256": "fa17c7478beffdc4f878dfcc656168fa2049ffc0de777b47f123d4e67e491635"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_ops_vs_rhp.md",
+   "bytes": 974,
+   "sha256": "9f7128b74ec66e070f2e1a5283de43ae709538b91d4cc6571dba2c68a2fc8edc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_outs_on_bases_rate.json",
+   "bytes": 9005,
+   "sha256": "b63c50be66b77a13ef1756f44b2c8621a3e3f1ed5f0a014067c8d2bc8a9c3a0a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_outs_on_bases_rate.md",
+   "bytes": 968,
+   "sha256": "0f005da90814478ad022fb758b51d87dea56134618b9e192e4db27835979899d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pa.json",
+   "bytes": 26376,
+   "sha256": "dec4489e56701513e7cedad27f5d56ada4d59979f80a708ae55c4b8b674a9404"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pa.md",
+   "bytes": 1596,
+   "sha256": "93dd216c6d6786de62e6af0b4845f3df8eca22bc7535ad3bb8c6739b12634545"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_park_factor.json",
+   "bytes": 34950,
+   "sha256": "fb001024a2aa505b55dd0f2fe7519c974e4051d7dac1559eeef2a950bd9efc45"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_park_factor.md",
+   "bytes": 2023,
+   "sha256": "cd488806424054f91af8e048989513fa8d2e5eea465c2609d8f5280e1f3f2784"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_platoon_ops_diff.json",
+   "bytes": 9514,
+   "sha256": "c249deb78d166484250ac527fec600aefa405d5368b6bdf275288e01e241d8aa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_platoon_ops_diff.md",
+   "bytes": 885,
+   "sha256": "36943480037a354dc2af86f2b8a73767d6c20bc3f1899590d048559e85e9d9f5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pos_group_c.json",
+   "bytes": 8653,
+   "sha256": "11ed6dc7794d94dd9415e645931b97d14fa6969112d203d1607a1a7c9f32f756"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pos_group_c.md",
+   "bytes": 684,
+   "sha256": "5cc0193e8c2f0a77e8dc97b243796979156640ac24160802b4e35522f35a7b56"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pos_group_if.json",
+   "bytes": 8621,
+   "sha256": "18ef3541b5b78f07866ba8e44440b281a5033d8d6a65fdc3578dc3d3e2163a74"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pos_group_if.md",
+   "bytes": 657,
+   "sha256": "9fbf71e5de1416eb1b58023cc8fd1dd79300e430f1440107336d8a6607b2351d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pos_group_of.json",
+   "bytes": 8599,
+   "sha256": "831b56ce98187e1320b56c722fcd96ad3189ac40337bbcee13175bf5d8c79571"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pos_group_of.md",
+   "bytes": 660,
+   "sha256": "80f103bd1b36e2e6897c68643a4e3af870ce9841109fc3e13b833b86fbe063bb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pull_pct.json",
+   "bytes": 9229,
+   "sha256": "845b1a9c2c5125eb67f4e12372672d64ab616a5771343d5bb79b7f9fa8455055"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_pull_pct.md",
+   "bytes": 861,
+   "sha256": "6418879b405ff00211a04ca1ca807bb2f6915462abdd6f435fc5a7e4191bbb35"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_putouts.json",
+   "bytes": 7547,
+   "sha256": "58094b44014960dc6433c92c66ea05154f0b186a975356a13e729cbd5be14dc9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_putouts.md",
+   "bytes": 1124,
+   "sha256": "47a364f6b0d0bda0c44adb50ba1a0f07a6b78bec5e1d49de160ad124966e211a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_runs_catcher.json",
+   "bytes": 8752,
+   "sha256": "05ba30df95aa62160ea99cb41281a994ece04ba8a4ac27cd4bd41b910f8b6aab"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_runs_catcher.md",
+   "bytes": 956,
+   "sha256": "5a146b8afc4ad3431868e05269a68cbd7c798448200628cb329ec4af1f08664e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb.json",
+   "bytes": 8963,
+   "sha256": "6213e977bec335342b692c83cde936e0fff4939a8e4b8d60579bd6e661752fba"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb.md",
+   "bytes": 1074,
+   "sha256": "aa5eee6bab6d9bc587aded6751cc8145ad942c7d7bac9b8c6219033a9e0d504c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb_attempts.json",
+   "bytes": 8974,
+   "sha256": "42e687fe993e91b4620e8ecaddc69ae9911fec6daf1b0d7892d60ab91199c722"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb_attempts.md",
+   "bytes": 1082,
+   "sha256": "c886648b4baaea337676e23a5c9eb8261ecefce986203e88810a04c863b791e3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb_pct.json",
+   "bytes": 18223,
+   "sha256": "2f3277fd5774af9e76807e3e078d968527fe6cfac434ac6aaefeccc9ad69539d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb_pct.md",
+   "bytes": 1676,
+   "sha256": "fe132f043e3403a62bd666e576b493e37b764009fc19c7e1526a1722142bb226"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb_rate.json",
+   "bytes": 18457,
+   "sha256": "e6eebe8cdb67a7f11dde1c04736d9e7155b9ae73fa0f6bef0ea21a6eccb504fb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sb_rate.md",
+   "bytes": 1764,
+   "sha256": "d0f56136c2c684f01c7c2a2c9dcd7e319638446ca1f0a4e0443128e611a482ad"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_seasons_since_debut.json",
+   "bytes": 8808,
+   "sha256": "5c42dcd3bc10c43cd998c985d04cc2e5f10eedc9a90fa0effcf376890ccab8ca"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_seasons_since_debut.md",
+   "bytes": 651,
+   "sha256": "88fef6243dd385eedf89c48886986663657558547665a10c5b671ec76179c66c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_second_to_home_rate.json",
+   "bytes": 8961,
+   "sha256": "f866422dc6ae5e176ccb5cea0292af663ae3e062900baf0cbb55c8932a875802"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_second_to_home_rate.md",
+   "bytes": 1239,
+   "sha256": "138a57164660ceb7e347c5af1671cc946ccc96265ba92f394d4748b63b9a4f36"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_slg.json",
+   "bytes": 8775,
+   "sha256": "286e763829ce40c12eee3e726eee45dc35056caa31fcbce7fe8c81bcc335da10"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_slg.md",
+   "bytes": 1008,
+   "sha256": "934e1d73faad47ff72d9e4d036b9986e3d279541e1aef60233b714d27b5e72d5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sprint_speed.json",
+   "bytes": 34972,
+   "sha256": "9fb3c11c6f39769001042524591fe99489bd8a6ac288c5594b899ace662eb876"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sprint_speed.md",
+   "bytes": 3511,
+   "sha256": "7f89fa33ecd1089f35286002514d4058cccf56043a7c81b5b37fcc897115012d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sprint_speed_yoy.json",
+   "bytes": 9170,
+   "sha256": "80f119d5fa2b7a1168c3c3c7833fbd474caef42d42dc5aac78452d0ac0b4724e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sprint_speed_yoy.md",
+   "bytes": 995,
+   "sha256": "077d935e58ce635a6ccc31feffec412902ce742d5cb353a58196245e27dc583c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_steal_rv_rate.json",
+   "bytes": 8986,
+   "sha256": "2f6f47f87898a8b32fff892c13ba92501ef7b5c760be5c2457bec282341cb48e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_steal_rv_rate.md",
+   "bytes": 1102,
+   "sha256": "d7ff25306a1ec75aa611d3bde13e5a40be7495bd71d5a4d6e67f96c81769bb45"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sweet_spot_pct.json",
+   "bytes": 8891,
+   "sha256": "301809a584d211805dff85ab5266b1a5b49c9819dcc37e37dacaee6a81a4b40c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_sweet_spot_pct.md",
+   "bytes": 879,
+   "sha256": "c21fcefa7e021f9cbd45d4e4c95f3838b98f53b95d37960e561f6518e9241372"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_swing_pct.json",
+   "bytes": 8858,
+   "sha256": "19e0f262c34982f1c95168d064a5cf286dafd6f65e950847e1adc8e1650f824e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_swing_pct.md",
+   "bytes": 925,
+   "sha256": "6b75a2bb6811c51527d800466028bc2c58a0b94ac149ceabddf3fb836952a412"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_swstr_pct.json",
+   "bytes": 8862,
+   "sha256": "9d3ea2075edc89000e9e060b1ad7bb6ce5efaebebcb7ce22e03f58604fab59fa"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_swstr_pct.md",
+   "bytes": 864,
+   "sha256": "b2ce6f1cc2c0eca7297fe1a6dbd5e5425303d096936ce9b1df1175c7612c86e2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_tob.json",
+   "bytes": 8865,
+   "sha256": "88294ebe06fd75bab0abb3a7181fe188cae848609517bb6e6c9d44b358933878"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_tob.md",
+   "bytes": 688,
+   "sha256": "492f09f241b76366d568863381efac46c515734a6ac894ef2b8d3e6388dfcd7c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_war.json",
+   "bytes": 8807,
+   "sha256": "9cb51600de9ae458ac3f3bd493bdb823f1d7d39f4691f0d53e08dcce659ee699"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_war.md",
+   "bytes": 976,
+   "sha256": "6b9aa3a5066ffcc889924ff60a46546defb2ea9855defdd088792fbcf078fc01"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_war_rate.json",
+   "bytes": 8827,
+   "sha256": "baa013dfb0a5be333cfe74989fd1160e2eed0984a93c3345ab583cbf312a60cb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_war_rate.md",
+   "bytes": 996,
+   "sha256": "30f235fa241c4e31589ed29ae3a23a9546772852c427fb6199d5ad6cf4ddcac4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_war_rate_w2.json",
+   "bytes": 8727,
+   "sha256": "43e029b72f8b4b4003ad4dbbdfcb53b9426a01b1206ffaf0e7faec611be80a1b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_war_rate_w2.md",
+   "bytes": 1033,
+   "sha256": "dd9ba9d6bb84114d408355eab9a8379e51b7a3fb8e96718e80176a1783e4c3d8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba.json",
+   "bytes": 8757,
+   "sha256": "a3228e102bc81fedf16a0c719f01a0be64de8622e07f0b9a08ac435abcd26c97"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba.md",
+   "bytes": 948,
+   "sha256": "03ab78de39072ca5682d8020dab0125752a6ad22124b3997265069560957b701"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_lag1.json",
+   "bytes": 9001,
+   "sha256": "9abe94878fde0d5d7783aff6525ab72dd1de4409dc659f39e03450ca61dad39d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_lag1.md",
+   "bytes": 996,
+   "sha256": "0677ea67de4376e3642d5fa12de64d021905f82603a20aaa084eec9078454288"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_w2.json",
+   "bytes": 18272,
+   "sha256": "ff447b5d4336e9b32bf52c642453b70d33617e02f8adeb879f744aab556b2242"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_w2.md",
+   "bytes": 1871,
+   "sha256": "366152cb85bb98c58578ddc880bf6afb80ec65b89f23e0f13826b882ed7aae83"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_w3.json",
+   "bytes": 9222,
+   "sha256": "084ede4fe741ece1a504161322195974fd4936410235d7589f238ca363cadccc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_w3.md",
+   "bytes": 1156,
+   "sha256": "95e7b3c6e6c79d1be0b80c76c3df92152f5ee1d4ce7352367907f22eb522c989"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_x_age.json",
+   "bytes": 9122,
+   "sha256": "ad3629547615daf7e81a84fd358fe63d7f8eb9fd7e71f4146e20608029c56d7a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_x_age.md",
+   "bytes": 900,
+   "sha256": "299a0495571e51403b0d7e42d95344aca613440404b93558d14c74d496f56748"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_yoy.json",
+   "bytes": 9384,
+   "sha256": "b8d755e31fb08a50993c884528c53315d958987f486445dbd38c67f624641f52"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_yoy.md",
+   "bytes": 1002,
+   "sha256": "fabcb72fc26fa2537b47fab304428ec32e128cf115c099c6fddacd87febbf3ef"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_z.json",
+   "bytes": 8747,
+   "sha256": "d4e1ae3937cb5088e13ad0bd7650d09f1cdeb7487eb5b909685a822a71777a7b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_woba_z.md",
+   "bytes": 1012,
+   "sha256": "4828cae39da0179ae127f9ef97167c0f6316d0894e21922e252bd3d59f136ed0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_wrc_plus.json",
+   "bytes": 9158,
+   "sha256": "b41e91c51fc42fb8f2ebdc67a6c119cdef510805a20bc6f54d6f595754a073da"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_wrc_plus.md",
+   "bytes": 1040,
+   "sha256": "0a3448755ed81399c11d7457bf2bd6edb9c246bb09361c70028272f7bd51b266"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xba.json",
+   "bytes": 8791,
+   "sha256": "29d2d7d335e0a05796ac78eaf7edb43cec1aa70e30bc373dba3a2a44141c1548"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xba.md",
+   "bytes": 1026,
+   "sha256": "1afbcb4ea260771e1d83e848112353cfa4f14321d14aff79ed9f17bc7e43b1fb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xbt_rate.json",
+   "bytes": 8951,
+   "sha256": "dc5e18213ab67a4602f9bc39a65a8b573661364f566d71317da709f4028d268a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xbt_rate.md",
+   "bytes": 1041,
+   "sha256": "2799bbf907516b5dfdc148382fd9b342998b2900368109064a5ad32224ade33f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xiso.json",
+   "bytes": 8859,
+   "sha256": "c262916b378cffc05971c902d45fdb0777e20c70b9aa149e18b0abc21bdeeff9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xiso.md",
+   "bytes": 1026,
+   "sha256": "3ab382e0fb996772082ec01e10ca3a2b55d5adbd942c46ba35ec9268e7e97e52"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xslg.json",
+   "bytes": 8777,
+   "sha256": "715bac3cb31e55377c4dd01bd3b83fb5cb524baaa64e9d599ce83765cd0e1fa7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xslg.md",
+   "bytes": 1002,
+   "sha256": "fbb44b4be18ff32ec8212ed6577cfe0b16919eda81845760f8d2f619a5d4484e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xwoba.json",
+   "bytes": 8781,
+   "sha256": "14748311bffced71a27e7f7d3541f90f6d7715be14f0940eacffcfa0925bba05"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xwoba.md",
+   "bytes": 954,
+   "sha256": "10ba3120205c244dd66f5d44c02ad1b614bc2124ef5af3bd1b0201990c44bb9a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xwoba_w2.json",
+   "bytes": 17530,
+   "sha256": "b8909d1e9eb79b881ccb85879d66d5b172d1122f618eccd5358a237c4fb5d798"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xwoba_w2.md",
+   "bytes": 2044,
+   "sha256": "c05cf1cc7c654d74edb94853646985e077d422f02f4abc29f3b3611a56af21a3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xwobacon.json",
+   "bytes": 8882,
+   "sha256": "a15b593d4fe4e924a0255e506d89279b7cc5291e292f94dfdf7b698598946e61"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_xwobacon.md",
+   "bytes": 998,
+   "sha256": "73e10d03797756207958501edcb6b0899279e0fb378fb7fcda2513eb2cc30992"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_z_contact_pct.json",
+   "bytes": 8919,
+   "sha256": "4aee8dde780da763cc3fd9d5bd46b2b8d8c958f557075db3d0ea1402754db351"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_z_contact_pct.md",
+   "bytes": 894,
+   "sha256": "23c6acd9dbecf4b313da93b55029d06169ec3bba05a2fd24326afdcdf3cd9edf"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_z_swing_pct.json",
+   "bytes": 8890,
+   "sha256": "dc5d484e5ba93de40cb0ee3e5c78418415680fee89ff8d2a4af382cce2c31fc4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/hitter_z_swing_pct.md",
+   "bytes": 888,
+   "sha256": "7e8fbca2658460d6173de64f91d59a5b62344a196e5fbbbee6c88bb6fa5c39e1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/index.json",
+   "bytes": 60360,
+   "sha256": "fd6cf102961f03d026127d3a549fa7a4a71354b64d9601362c396060dd52a696"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_age.json",
+   "bytes": 16870,
+   "sha256": "5808dbae0eafe2f153a7be2bb8c6330168ba5eb748e1e1e1037498b6c4455ad4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_age.md",
+   "bytes": 1031,
+   "sha256": "2e69c12dee6ce7c4687efa3a9ed3c228862a11c40ab828c1954b4489a51a9a3a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_arm_angle.json",
+   "bytes": 7428,
+   "sha256": "0a4074700937871bb847816218724f0a4dd8294f434071a004f75655b6c67c66"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_arm_angle.md",
+   "bytes": 861,
+   "sha256": "638aa8d38e2de881907c70ebaaebef8f9f9d9a6bf4360c90c807a99248fd77d8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_arsenal_depth.json",
+   "bytes": 8511,
+   "sha256": "cc21f5ac8a31aceee4e03a96c0dbfe310ec10b3dc3ee7619ce3bff1fa78d82b1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_arsenal_depth.md",
+   "bytes": 922,
+   "sha256": "fcb3229ea9d9f6a524eb7de53e4738fec253ab29ba53306ba5031fd2523a2e3e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_hb.json",
+   "bytes": 8526,
+   "sha256": "f355c905ea244b60c752236d47e1e25697c3b4a0252a8804906678728de8496f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_hb.md",
+   "bytes": 882,
+   "sha256": "6bd3274d56495d354bda89db7e4384eaaca4b432ac110bde36b44d8fb1e17072"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_ivb.json",
+   "bytes": 8533,
+   "sha256": "d12d8275fad48bbb582f7348af23764f8cca99867c214a0f366e00dfc1a62494"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_ivb.md",
+   "bytes": 900,
+   "sha256": "1b19ab2a3278615f3aace0339f2e7ce47407f3fb677e665b52854f8b8d52535b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_spin.json",
+   "bytes": 8500,
+   "sha256": "5f9ca7f686df3b9430130d56cd4e8f1af69a02df41b2ecfefa90eec9c305e14c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_spin.md",
+   "bytes": 934,
+   "sha256": "d45b99b3f2656b088a8aae4a0ee0086080a77520ed4114ed1238c243ca4f221c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_velo.json",
+   "bytes": 8581,
+   "sha256": "62c6667094f0dbc01007488fbd4ff5e2418a4dde2d3e4f6a66079262f5902572"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_avg_velo.md",
+   "bytes": 1115,
+   "sha256": "8e8328ebe356c466b38a77a4aab4add6c31851ba1ee61ddcda30f46d8838852b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_babip.json",
+   "bytes": 8623,
+   "sha256": "b01f7279b7f6a3b3c1395fcf010e258c70c7d40ee31176da74536b0f44a4cab6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_babip.md",
+   "bytes": 873,
+   "sha256": "882c9e24aa1b5c26326a4a2ebff44dee384013843f6e1f36f152dc25d1fbe2f6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_barrel_against.json",
+   "bytes": 8553,
+   "sha256": "9eb06a3e4838a2228aa352d6af0c5d5708dc9e55880cef6f1cdc70f1bed4ead9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_barrel_against.md",
+   "bytes": 891,
+   "sha256": "a73d89e8d08ce57091b9f9279e17c867cd862894cb01dc1dbf846e4491d5679c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_bb_pct.json",
+   "bytes": 8987,
+   "sha256": "f2ded640df73c6dd9d4090bd65d207698945be2ceecea4f81c8592741840750f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_bb_pct.md",
+   "bytes": 861,
+   "sha256": "bb13d9380b1eb6f347d3b2d2dc9e77015a5b240bafa80306fc1e363e4a1a14c5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_breaking_velo.json",
+   "bytes": 8812,
+   "sha256": "3be7a0d6b99dcc25320d6eb577af9c1a43e273897fb5827b485de829c9faafc3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_breaking_velo.md",
+   "bytes": 949,
+   "sha256": "d28d5ad933d119bad7a9bcfc26ec1fae8a83a5260551d0a1bef2408651171e0d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_brk_usage.json",
+   "bytes": 8544,
+   "sha256": "0f57d5a8461791703ccb197d691b7d1d506f8fd9ba4c57545e5527bfc01dd0fb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_brk_usage.md",
+   "bytes": 891,
+   "sha256": "cb6517bebb71d6ba8fde2336e0e01b558885c9a1429a106a553a2fbe7e7e8197"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_covid_season.json",
+   "bytes": 16015,
+   "sha256": "124b4e4df0c7126b1cafc7e067dda130149025f56de0a8de6ada592c7846885c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_covid_season.md",
+   "bytes": 1096,
+   "sha256": "4c2af816add1c83c751932dca364dbb944a027832ece79216070aa12cfaee7e7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_csw_rate.json",
+   "bytes": 8511,
+   "sha256": "c3dd3e48418b60d35062717f3e3283a3cb48063ebe3de0153365e0270d1725d8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_csw_rate.md",
+   "bytes": 1195,
+   "sha256": "a187532aaa778806cf3e21c94a5f63b6490475163e47f32216db9a11ab0faf13"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_era.json",
+   "bytes": 8437,
+   "sha256": "da6d5ea989c5717e7f90233772bc7a97396ba71d08b97dc54072f7abe0f3ce57"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_era.md",
+   "bytes": 923,
+   "sha256": "0b1f9327877af613d007dea0c1a1108cf550bc33883c3aaea96316fd947ac0b5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_ev_against.json",
+   "bytes": 8494,
+   "sha256": "7b7821e34c5707f89ba22d3cac8732061f212470f44f4278351f6ca01c356c1d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_ev_against.md",
+   "bytes": 897,
+   "sha256": "818b07ef38834cd0f886e6028eccae1dc13200e5dea393c1e9c0b21a168f8e0b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_extension.json",
+   "bytes": 8792,
+   "sha256": "c604e61c73ef73f2eb318ebf2435aac38ca03a6f3b6867edc69a21b17f55d65f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_extension.md",
+   "bytes": 1160,
+   "sha256": "6bd051b78f2ac8fe69a1ba189e928d9e6e272dda0147320df1ff102b329d2ca3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fb_pct.json",
+   "bytes": 8524,
+   "sha256": "0d928da08e145ba44d8e150b7fcb3cfc3ffbd5a977fb42dfc63f0351ab385d9c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fb_pct.md",
+   "bytes": 922,
+   "sha256": "5d3abd5a06688600c896d482fd932dc621d4b578795cb81fe4f353944ebbc8c8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fb_usage.json",
+   "bytes": 8963,
+   "sha256": "d79199fb51f6052cce6fefb554b73e6a0b5c383e5d54c7e2da5d8f953afcdd0a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fb_usage.md",
+   "bytes": 876,
+   "sha256": "ec0c4050122d60d78e91fd96d8203b4791f79d564dda455a07798ce6fbdeb7a4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_ff_velo.json",
+   "bytes": 8762,
+   "sha256": "c8156896b4bab6ca799ea0b3af6c920631f474c0e900d4506a469e9c6c86c3a3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_ff_velo.md",
+   "bytes": 1157,
+   "sha256": "0d5798dd31067785841b12c72549a58fcdfc8993182206761f02574d4f1abbe4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip.json",
+   "bytes": 8416,
+   "sha256": "f55e4334ab775a596aba7b591cf9607b1d1ba5f41a0ad05fd1ffe3c822960bc5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip.md",
+   "bytes": 923,
+   "sha256": "1ce7589e393783e3118e42a79ec0e3fe6793d4e4f59bc746efe014fc755da327"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_lag1.json",
+   "bytes": 8721,
+   "sha256": "de05182dc727abf89df37ffbbf4a73ffc635b91f82dbcfb735fad8061098ea42"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_lag1.md",
+   "bytes": 975,
+   "sha256": "beeb2052d8fe0553a3f84f60c33881b48d8a2eefd573465f2fc7fc0df365595f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_minus.json",
+   "bytes": 8564,
+   "sha256": "d7c1c7a549d6237c8afb99454ea6a4fa96c92351dee03e79777854d5a60002b6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_minus.md",
+   "bytes": 982,
+   "sha256": "48a4d12a280348f413afb127f1fccd7ce780b140586c6e722d8c56083bb3417a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_w2.json",
+   "bytes": 16890,
+   "sha256": "f5414baedf98e6790377b19f3fb5e3b465c4222cc4eee72b661e4878f6fd0a82"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_w2.md",
+   "bytes": 1842,
+   "sha256": "500d987d994ce1a81a4108a28cc893bcbbfe15368c88d3d851b88c34acbea88f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_w3.json",
+   "bytes": 8411,
+   "sha256": "2e7237fc089c043a2586850bb4712f6c1115870b5e23aef56c67fa02bbe7fd64"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_w3.md",
+   "bytes": 955,
+   "sha256": "a123b3f466f6a0b81ced1949faf3784b53ece4d546a0edd95441ac1bf9851efb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_yoy.json",
+   "bytes": 8671,
+   "sha256": "07b6aa349d8b0e0cf866aa360d837fcc989dd9d8020165b75e7a7516bfe0236f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_yoy.md",
+   "bytes": 989,
+   "sha256": "61a687915d4128633c5456452acbb83b141f8b867f8ec7e665ae57abbffbc0b9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_z.json",
+   "bytes": 8414,
+   "sha256": "41ab0259870e00002cc152aed86fc53a26b30b3c2563e000e9ea450023451360"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_fip_z.md",
+   "bytes": 980,
+   "sha256": "b87bdaca00b766841e70e650426181a4fa712737cb65161da528cce894186929"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_gb_pct.json",
+   "bytes": 8527,
+   "sha256": "89e2ce761ddd771d710f8414f2f4eece68d345728b381727753db43601b80950"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_gb_pct.md",
+   "bytes": 931,
+   "sha256": "71c13e42e0ee88689eac8b12da7faef9a7e1aa5e4adf6ada4b07dba20f88e82b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_gs_share.json",
+   "bytes": 8443,
+   "sha256": "dfba1883f36dbbc30a2941593d12e20d0e7245278e2e350ffa8caed7e3b4d334"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_gs_share.md",
+   "bytes": 626,
+   "sha256": "eeadfed2a52f90d2fe164b8f8faec9180a2041daff54b4b3d4289349a41d51f3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_hard_hit_against.json",
+   "bytes": 8542,
+   "sha256": "ee0fdf6ba1e3c7c725235f414e7f913d73feceaf61bf7091ccff7b43c13f578d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_hard_hit_against.md",
+   "bytes": 897,
+   "sha256": "d4bc4d978c75a7a659792a666065b24c8ba8d918d339fe784d266546798e1b4b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_height_in.json",
+   "bytes": 8512,
+   "sha256": "5308b180a027f299d14f0c760d66d9969545d17ff838f54388a0c460dc2f7387"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_height_in.md",
+   "bytes": 611,
+   "sha256": "11af118175dd606ae0edddea5824b14bc58a385ed9e944a73d39097a7073c32e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_hr_pct.json",
+   "bytes": 8517,
+   "sha256": "b65d9335a9c1578ceb0a9e9ae628e3c43350a9f73f109ae5e71de2483f577ec4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_hr_pct.md",
+   "bytes": 966,
+   "sha256": "13530e4a047714448799b20f113aa3b3c5ef34dc16a6e8cf0d25ef27b493e81d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_ip.json",
+   "bytes": 16854,
+   "sha256": "9d890bec77f41af992cfbeca022eda713e90ae1c16b25a4afbe148178ff2916e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_ip.md",
+   "bytes": 1091,
+   "sha256": "440438aeaaaf62e93bf29bf233a3277c9baaff216a4590bcbc5f1a786afccd46"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct.json",
+   "bytes": 9382,
+   "sha256": "3bd8e4fcdcebc0d8b2760b980c5f52d9c9f4e0c0b3abe78071364f177fc7b9b0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct.md",
+   "bytes": 938,
+   "sha256": "a0801ec71bbd3ba57ff3fa17c59b2aec80d7cabb3ccf727f11f3bc47953e7653"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_lag1.json",
+   "bytes": 8774,
+   "sha256": "dbace245c26a8aac1bc76da1047294fddf7168041850a7133fda8b7a65a0cf40"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_lag1.md",
+   "bytes": 937,
+   "sha256": "41597ce59e33e32f29da9fee643734d3d54402079eda4c8271ee105c284f91d4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_w2.json",
+   "bytes": 18648,
+   "sha256": "817286b39fd4aae7bb365cab62d173e79a8e16d356faf33bf8cd0be8574cf250"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_w2.md",
+   "bytes": 2010,
+   "sha256": "bb4761a0e7bc5da70a470ef68d4da9a4fd857f54ca591da72cb129a5c23c2f8e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_w3.json",
+   "bytes": 8874,
+   "sha256": "e37ec9f292d174c45145052628468ae8eccac10262b9174a2885b0d999bc85ba"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_w3.md",
+   "bytes": 1144,
+   "sha256": "1917a7625043a078c5a1d8de53f8bafeb6933185727add4a4e087bed8240e23c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_yoy.json",
+   "bytes": 9211,
+   "sha256": "e21ea37200f2c21e5e762b4e28f8fdac46b96b57c36196f3789a8489059f0a47"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_yoy.md",
+   "bytes": 915,
+   "sha256": "482d9548e82a10f5acc2d6f1cf8d8cdc988fcbbdfdaabb118813f066f36bcaac"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_z.json",
+   "bytes": 8992,
+   "sha256": "b34b1986e4966de63e15548e09bd95e19e9ccc8c57b30916f8cb283ce776b11f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_pct_z.md",
+   "bytes": 1002,
+   "sha256": "467ded1f5070834850ef36fe6b180309b09f8ec0fd997a7477a68b98a13f16b8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_vs_lhb.json",
+   "bytes": 8670,
+   "sha256": "673fe9befd1d7593a3fc04731d659772c435f147a1a86ea5ae701c567623de5b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_vs_lhb.md",
+   "bytes": 1139,
+   "sha256": "36796f2e93abc90da2a44cc7aafa6429f34ec5d391f911fbeffc4f3c08f0faf2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_vs_rhb.json",
+   "bytes": 8583,
+   "sha256": "3a660904889b6c6024b4b4527da5183a282d7e1fd4ac89750dbfadd2e688452a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_vs_rhb.md",
+   "bytes": 1139,
+   "sha256": "2017c332e3600f06a60705125dc0858570fdcfc5dc414cfb45e8614c82d83b0c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_x_age.json",
+   "bytes": 8987,
+   "sha256": "ec156447a3d45782b0913be945137665e81457487ad349076764d0d948b4625f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_x_age.md",
+   "bytes": 906,
+   "sha256": "08b3375757bde91027580167df1df33e38acf873520ff357e2a3f958cb62a959"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_x_role.json",
+   "bytes": 8837,
+   "sha256": "dea7413493fb363c66fd094e064e601dc12093bb1566f2d412284e0283c08c14"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_bb_x_role.md",
+   "bytes": 1094,
+   "sha256": "10eeba9b4e5991fdd2ec4e07a03e0bc0dec01f3d886e2b77071b2d016138cf0b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_pct.json",
+   "bytes": 8896,
+   "sha256": "65a1c00356b512e6edd3658261deef0b9d3885da138578c46f1e51bb7aa3f155"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_k_pct.md",
+   "bytes": 1114,
+   "sha256": "956066338f3722345271b6be86d53dc8a5182c363b3f15e64aba7407d94e2ef4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_lg_fip.json",
+   "bytes": 8251,
+   "sha256": "f49658f1ccea7ffd5a079cfc703c407c50fd8069159749286e5f69d71161e093"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_lg_fip.md",
+   "bytes": 659,
+   "sha256": "8e41b60d4bc0e1d1f073e781ee031359149968be22686c175b3b13facd330b13"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_lg_k_bb.json",
+   "bytes": 8287,
+   "sha256": "ee2f119339d61cfb64b74b90a782d022f15c61276513f281c839bb77f6e0220c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_lg_k_bb.md",
+   "bytes": 665,
+   "sha256": "bfec19627d0f1b1badc3249fcc7e79175c29295fa6247754b810f0738f8046db"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_o_swing_pct.json",
+   "bytes": 8551,
+   "sha256": "cf71badcc8d3e13ed61e503f0710c33277755fb649e2ae8137b3cfa1a56156f9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_o_swing_pct.md",
+   "bytes": 937,
+   "sha256": "9907b9c17a43161379bb46305afb777283de3be7f3cead49c7fc318ac1c56be7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_off_usage.json",
+   "bytes": 8604,
+   "sha256": "55861fb32f2dda726b593e3e0fa1ca3b538a176a62145d172d14433f8f44e15c"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_off_usage.md",
+   "bytes": 876,
+   "sha256": "888a558aaf851d32f62e9aee1048fe648f941aca5d49d16dc4414025a9637fd9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_offspeed_velo.json",
+   "bytes": 8871,
+   "sha256": "98511274c1bbda994cec9d7c480d92427f616f4df9c35c0d6fb76fa1f5098d3f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_offspeed_velo.md",
+   "bytes": 1118,
+   "sha256": "5fb2df11fe8342337184840f979c13a8f642d37d4a417b38cb080d72dc5a9398"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_park_factor.json",
+   "bytes": 16918,
+   "sha256": "81701f694128b5e0e9b90799f766d1313a5a660ccebd42edd49a75c6a12c7215"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_park_factor.md",
+   "bytes": 1071,
+   "sha256": "db1ec8771775c3adc8c49120b672f2cc2fb2b2403a7ac7ada1628da9028cdcbc"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_platoon_kbb_diff.json",
+   "bytes": 9179,
+   "sha256": "b00285875443e9647b378a11a638e77e365cf2c4fc03a97ef94f589694f5e765"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_platoon_kbb_diff.md",
+   "bytes": 891,
+   "sha256": "b4c642ffef77a06e5173029fc219e37343fa3e7ddce89af46e309bcf781644fb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_primary_fb_velo.json",
+   "bytes": 8747,
+   "sha256": "8d70b26a8287d55e6609c408849a9b11e315cb551deff29a65d31158ee88c2b3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_primary_fb_velo.md",
+   "bytes": 1142,
+   "sha256": "69e951bc12ee089037cdba1f0b5b5cb11735fadfa0e596bb21a9f023151efc67"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_starter_role.json",
+   "bytes": 16714,
+   "sha256": "ebd70942615fde111012c658b9324263fee63764d72e1008d00d15fb5d820a0a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_starter_role.md",
+   "bytes": 1111,
+   "sha256": "fe244d70ebac10eec513469196f73cfabc9dbad5479332af497bf262058f917e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_strike_pct.json",
+   "bytes": 8477,
+   "sha256": "96a122005650af170741a0c342ad60ee27b2e2772182269c3a8fe23e3e596fdb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_strike_pct.md",
+   "bytes": 916,
+   "sha256": "81a936de771afef96e32dc5406bfe5ced92536a63218433891fbf8d7343d8626"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_brk.json",
+   "bytes": 8795,
+   "sha256": "d1300cf34f486acc28bee218fe29cc2758a53bb45656a3ef284fa3d299e9f331"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_brk.md",
+   "bytes": 894,
+   "sha256": "40e268d2492d64c048560051996f5f04056294408285f7183fa10a9e7089443e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_fb.json",
+   "bytes": 8751,
+   "sha256": "db52319b9cb75c97bbdbaf8915b9ab35ad852619ab16b13b2c636f5e500a9f06"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_fb.md",
+   "bytes": 1112,
+   "sha256": "62e76aa315bdba37332f11014a2366ef296d6d0218d19695862aa4f32cd11678"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_off.json",
+   "bytes": 8841,
+   "sha256": "c5915b4bc34033e2ef14cc94de286f1611f3b077c503f6b6c440e8ea09d394b4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_off.md",
+   "bytes": 879,
+   "sha256": "3ab22461ecaffe1b050bb4eb087389faf574f4d2c0455c8aad76e83dd45c70d0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_plus.json",
+   "bytes": 8780,
+   "sha256": "c3ddf6b6c56910ffbd5f36569faa28f149a9789c7b289225736d00af5c134125"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_stuff_plus.md",
+   "bytes": 1122,
+   "sha256": "229d77c76aa8760e321abf5eafde6030f92bcf1e64aff6b2fc6577fb19d1ad00"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_throws_left.json",
+   "bytes": 8483,
+   "sha256": "f7b53612b40d058e27792fe125b2da3ea0d55f2d35f8024d4b591359ab611607"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_throws_left.md",
+   "bytes": 626,
+   "sha256": "6268b573b2e6728fca2ac5470199e62edd4c276fb8e094b90765cf558b8d98bb"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_velo_w2.json",
+   "bytes": 8586,
+   "sha256": "24784b7896a66c2167f08637a29f5c06df70e1142b534510ef041ecc83d5d8ac"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_velo_w2.md",
+   "bytes": 1139,
+   "sha256": "169ecdee8032b696729693767c901f33020d244403c91a9d0781fa7dc675457f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_war.json",
+   "bytes": 8451,
+   "sha256": "b4d3d1020ebd03f19b8876e3415a42d0bada38f60ddd7dc159af6b600f04c286"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_war.md",
+   "bytes": 973,
+   "sha256": "323e406b5dab43b7c09fe86b7e882a9247bb811681ac18059dfe7cc9cfd4cac7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_war_rate.json",
+   "bytes": 8456,
+   "sha256": "f88bf511cd953b93492bab789e9d455fe88ff1c5df56372c97d5bdf7aae6ecc5"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_war_rate.md",
+   "bytes": 929,
+   "sha256": "56bef83f2ec698872320e4232a4a6ba2f1d6914e504f2cb762d0330b4177d262"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_war_rate_w2.json",
+   "bytes": 8418,
+   "sha256": "f7006937996882d3692bef67baf173079c73d32dc52e85806190554bc5514c23"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_war_rate_w2.md",
+   "bytes": 1031,
+   "sha256": "9869faee5079ae7fabdad101352967cab5986df3d352c897a71f60ff7ecde402"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_brk.json",
+   "bytes": 8865,
+   "sha256": "ee3aeef03f328ec4a120c730322557671d7c63183ab7ba7a33d379500f9716b6"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_brk.md",
+   "bytes": 955,
+   "sha256": "4d7bfa91031682f202e7506bdf48734a690b6c2830cafb0c9f7b155aa1205117"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_fb.json",
+   "bytes": 8778,
+   "sha256": "8fb42bdda233743030332c13fe77477639711fb0fa78d1fa8ad56528a57105fe"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_fb.md",
+   "bytes": 940,
+   "sha256": "9b2a7703ff2a2e9521eeb0522c116654a54614369f4438600e5626c9dba3d95f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_rate.json",
+   "bytes": 8592,
+   "sha256": "687d06a592abad73b946d570fef2a57923b88ed172eb4488b96f6be1bf0ed73d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_rate.md",
+   "bytes": 1097,
+   "sha256": "4426b31f4936f6eed755ba078b7e30afdae505badc363b36bb771e98fe7150ea"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_rate_w2.json",
+   "bytes": 8581,
+   "sha256": "79d4000f7e51957920df5cf0a73884e50ce3726bae98218dc6d6c8052763c351"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whiff_rate_w2.md",
+   "bytes": 1118,
+   "sha256": "0fc91f8cd67461e99d050dddbe76cdd15e9bbef3431cc01823f60effb9ae5e4f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whip.json",
+   "bytes": 8810,
+   "sha256": "1e12deb078a1b66517ac189cb869d64165878b162196cc27af30a1e3bea40a08"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_whip.md",
+   "bytes": 927,
+   "sha256": "6e59f73533e8979b5ed8c11b8a14a85e0a6388dbbe74efdf148eac96494a60a8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_xba.json",
+   "bytes": 8557,
+   "sha256": "711be5898db14d5fe1a88f08bb24175bb870c866bcd10a00c330e60ac0ffdd3d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_xba.md",
+   "bytes": 979,
+   "sha256": "c045226fa85d8c35aad4a5cd4072385c120e1b57a2798e67c79b80632532f940"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_xslg.json",
+   "bytes": 8558,
+   "sha256": "0f0ad667e0279a8b1e22fb0980bdcc9bfb74d16f2f2a90586c10d851d17cd72d"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_xslg.md",
+   "bytes": 1014,
+   "sha256": "ed6f12ca3937da04e533b5212933a97d4326606bae3a8f505b76eabb2ef82952"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_xwoba_against.json",
+   "bytes": 8584,
+   "sha256": "7e9a8f9afb0aab8d56d882a23fe6881935cfce285719da774a62d96496bd4808"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_xwoba_against.md",
+   "bytes": 966,
+   "sha256": "5fc034b76323bb34131d4a5d1e18232b2ea011e6a7d95957f5f9046998354bea"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_z_contact_pct.json",
+   "bytes": 8498,
+   "sha256": "25f6d9e5a18bf7e3705ba7f05ba6fba6d57a7600b9edfa599ed2d3f6cfe4b9b1"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/pitcher_z_contact_pct.md",
+   "bytes": 1164,
+   "sha256": "2fa200080d13de9c3fd385ecf071200db9dc0811043d8b6ea69ae134b85a1f9e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_barrel_pct_y_woba.svg",
+   "bytes": 52190,
+   "sha256": "2f4534a027d0b9ba5abe5bdc4e9d5674bd70ec56d51473ea3fb26d86fabdabf2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_br_rv_rate_w2_y_br_rv_rate.svg",
+   "bytes": 52344,
+   "sha256": "45e3b787b9649830682e9d4d775610b8414cf2a8e34c30b2659e31936415f5f3"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_br_rv_rate_w2_y_war_rate.svg",
+   "bytes": 52255,
+   "sha256": "f69654b2b6db28dba267311900f987a82786b5185a643150fedac073b3382b02"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_def_rv_rate_w2_y_def_rv_rate.svg",
+   "bytes": 52360,
+   "sha256": "8b5744ec541cc0421e3f0207a063944d825e91aa4f2f8474eabb9bae45a9c7f4"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_def_rv_rate_w2_y_war_rate.svg",
+   "bytes": 52282,
+   "sha256": "cffbc6efce73529908b4f07ad6b4081a16b93919f5b23c1dd70a4450a859f8a7"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_ev_y_war_rate.svg",
+   "bytes": 52241,
+   "sha256": "68a3f24cbc4f9ccc2324e206913cf16c078e941fb9ecc44a7268df1d70f2b91a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_ev_y_woba.svg",
+   "bytes": 52270,
+   "sha256": "a9559ae7019b546c5ef437f8357e8087b136505850b8da702790ba0a9ddcb4a9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_ops_y_woba.svg",
+   "bytes": 52237,
+   "sha256": "cba29d37847a5f6efdd55d12123f14c108b0e30fb4e6b4d6d25902ce16d3f92a"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_sprint_speed_y_br_rv_rate.svg",
+   "bytes": 52342,
+   "sha256": "4ba1040e7413246edc13a0b2f9204a06294c475e86f7033239ad5c762d79b60b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_sprint_speed_y_def_rv_rate.svg",
+   "bytes": 52352,
+   "sha256": "1ca0467f2a3f0c3a155b98ef52e732952c35c0a186f462c4cface2490e201de8"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_sprint_speed_y_war_rate.svg",
+   "bytes": 52254,
+   "sha256": "4a2a52b0a0aa2e0df41adff39e8e656b02643f464cf1a01ce711c901623aa54f"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_sprint_speed_y_woba.svg",
+   "bytes": 52284,
+   "sha256": "d93653c4e44f63a0f067bc09bb2df132a32eb997e750db2186ca6fb8a4144c58"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_woba_w2_y_war_rate.svg",
+   "bytes": 52222,
+   "sha256": "067d602d0960718d7eb9b18a743e79d1cdeea33faf202b5a7ef6e71a32c2fbe9"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_woba_w2_y_woba.svg",
+   "bytes": 52252,
+   "sha256": "6deaadb6a275b2899c27afe96fd8269dd4a05f1ba3f6c26c7459b903ba6a3009"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_xwoba_w2_y_war_rate.svg",
+   "bytes": 52220,
+   "sha256": "254767b7a78686f9ca0b0e7562b57afdca8ffa381245be4b6bd9c8e366d20552"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/hitter_xwoba_w2_y_woba.svg",
+   "bytes": 52250,
+   "sha256": "48d39b51c950b7daafae7f1e9bd2669c10956f73574558766bf134afc5142486"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/pitcher_avg_velo_y_fip.svg",
+   "bytes": 52361,
+   "sha256": "ee5e7d012b209ce7765ccaeab856860b7729d56269ed0da1cd05f7b42e05835e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/pitcher_fip_w2_y_fip.svg",
+   "bytes": 52339,
+   "sha256": "980dd74430a71d3d45a262b2b55f0ef88836b49e03fe662e6e48596a609b1224"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/pitcher_fip_w2_y_war_rate.svg",
+   "bytes": 51859,
+   "sha256": "ccef83df84651a754f88743c77c310004dd259973b82898ea5649d189ead648b"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/pitcher_k_bb_pct_w3_y_fip.svg",
+   "bytes": 52321,
+   "sha256": "7eb6d0bcfd91a8cd924e877e05795565c870cf82f3305e12e97f421131b2f89e"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/pitcher_k_pct_y_fip.svg",
+   "bytes": 52280,
+   "sha256": "b1d95dddc4d84c9d279f6892df644be61822569cafebcaa3195d101201dd14e0"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/passports/scatters/pitcher_stuff_plus_y_fip.svg",
+   "bytes": 52348,
+   "sha256": "4e721074f34c4beb166916099077b43d797ecf453c8b27777533d962b32fd7d2"
+  },
+  {
+   "group": "canonical_artifacts",
+   "path": "~/Future_Predictor/artifacts/universe_audit_summary.json",
+   "bytes": 1791,
+   "sha256": "16a090f3c820fbab9ba57d174240433a3de342962a5904b27c2af4bff98915bf"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/FINAL_PREPRINT_AUDIT.md",
+   "bytes": 4907,
+   "sha256": "53c23b9b92d24c671fcf5c34636f7fea41c214d36e521455b0d632ba61fb9c62"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/Projection_Signal_Lab_review_bundle.zip",
+   "bytes": 1431019,
+   "sha256": "62ce2dc21c1a2bb59d81354cf7eaf23336e7dd80d637aa87c4d3138a3e3730d6"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/README.md",
+   "bytes": 1310,
+   "sha256": "371fcff295e7a6f6b560329fe9dd12d3b95c8c14d55901f2142c403d0be41a38"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/manuscript.pdf",
+   "bytes": 289755,
+   "sha256": "aa2671eecf2df5b9edb3527568fa87f3314eef1e27d342e8bc53bf4b88143d21"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/manuscript.tex",
+   "bytes": 50613,
+   "sha256": "8f4ace5ced9a140f07c9ac3a5686d82a96c5fbfd7160dd9ac5d3fa4550f07663"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/references.bib",
+   "bytes": 9237,
+   "sha256": "1b5e507489316d99c8a7f66c847904cb90993a500639fcf9c962c8d2453f20b3"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig01_framework.pdf",
+   "bytes": 29843,
+   "sha256": "93c11c8f6afb22df6c134444ec347562c61e43f1b99c9f81971e2a79991befe2"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig01_framework.png",
+   "bytes": 137615,
+   "sha256": "be8ba44104196d56b83d115f97dd2077ab5c5433ee5ae3041e1ededfefd34050"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig02_expanding_window.pdf",
+   "bytes": 20906,
+   "sha256": "04321fd55f0c8698f61ec00718edacbb504b1503335cac5ba0bb9fc20c120846"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig02_expanding_window.png",
+   "bytes": 102624,
+   "sha256": "76d4506ecd58444681108418c2b40a3458f1ea6bc21adf5fda21c2ae46e959f4"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig03_target_dependence_sprint_speed.pdf",
+   "bytes": 33503,
+   "sha256": "1376eccefa841d61ad75f7c8acd2eb8c99521674a5f3e1d67ab682fc1b99e914"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig03_target_dependence_sprint_speed.png",
+   "bytes": 140695,
+   "sha256": "681cdb115e37179527cf5bc525ab22fc79a3c5e30a384a1e7f14f0fb47ce5fa8"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig04_hitting_admission.pdf",
+   "bytes": 22537,
+   "sha256": "4d6ca9bdca5e4b46c91607ef36c8c2f412f35adbf4cbb9f42fe336806210b93f"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig04_hitting_admission.png",
+   "bytes": 102420,
+   "sha256": "43dedbf0bf953666474a408808c3ccc0ec773e872b96e8175ee949c7cf62eda8"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig05_pitching_admission.pdf",
+   "bytes": 23709,
+   "sha256": "63319eec128fcabc62e2de15ef7d14bc3be65140be92bf9c229e6bba4e36e7e2"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig05_pitching_admission.png",
+   "bytes": 110671,
+   "sha256": "1332e89f262a3ac948c6d04d31bbae13712e2645eabf84488b5ddbc325ad0724"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig06_reliability_vs_prediction.pdf",
+   "bytes": 28614,
+   "sha256": "09f038cc8be8e272314d2bf718f47c7e4ee855d1512a58b89d25631da7101723"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig06_reliability_vs_prediction.png",
+   "bytes": 208355,
+   "sha256": "25b6015b0cddd47d90ffbb7445d2c2486c9217f45ca96f3e620f53562f8ceb7e"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig07_kitchen_sink.pdf",
+   "bytes": 23630,
+   "sha256": "32349a7ccf602b1d74242fbfed925db221e8eb3fa62ce92bdbf94de530d75812"
+  },
+  {
+   "group": "paper",
+   "path": "~/Future_Predictor/paper/figures/fig07_kitchen_sink.png",
+   "bytes": 99258,
+   "sha256": "831eaa9b4dc8c5aa2fd9d62c47966e84bbc2232d5278a974c6b204c5dc7c9e12"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/baserunning.html",
+   "bytes": 48004,
+   "sha256": "09eac7f93dd8c993c0b1be42beade19df56d0999a0b063b0c9c2daab7c5c2194"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/defense.html",
+   "bytes": 47771,
+   "sha256": "a1b128c90065b6d7ce3fb02549d0310385e56603becdefd734749cd1c79aa97a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/feature-audit.html",
+   "bytes": 266397,
+   "sha256": "e6418064a4c649a297160b291b8969e09e7215fbe02131683af472c6d4fc3f2b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_baserunning.html",
+   "bytes": 21577,
+   "sha256": "178c68ac6d7750e2d209e450bb15ae8c8450a947beb5166ac1994c65b18a5822"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_baserunning_all.html",
+   "bytes": 5130,
+   "sha256": "5e08804fb418d3f785b622aa9ab725e64625948dfdec7364acb16ce1b2db7d16"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_defense.html",
+   "bytes": 19891,
+   "sha256": "39866ca386843bf4f3f2f45c632d3f1537e6973b034d6519a65fbed987a035d2"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_defense_all.html",
+   "bytes": 5369,
+   "sha256": "e2b639cb479bf10f6e31efe4259f6dbb1e43adb5dfd256533ef78bea6c7dc88a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_hitter.html",
+   "bytes": 24113,
+   "sha256": "45eb9a8771144c758a7c489614c82183ca0787ea3e365cd881a4b78d50d1e9c0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_hitter_all.html",
+   "bytes": 10596,
+   "sha256": "92a8bc1e5e51a723b9f00826095a5d2905df2b5c3231a318b898d3064b0afea7"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_overall.html",
+   "bytes": 21339,
+   "sha256": "6abbca026be72a802aa9081e79b4b874c2eaf8b1eb02f9bd0cb0ea2b9c310277"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_overall_all.html",
+   "bytes": 2988,
+   "sha256": "809e0de89ad118bb40867c25ac84c1e6ff32866b6a6134a349b69a76f6a64c47"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_pitcher.html",
+   "bytes": 22792,
+   "sha256": "a7b2e5de35582af255a4a73bd956e889b35d331b3be843813c72dde07c6c25b9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_pitcher_all.html",
+   "bytes": 11761,
+   "sha256": "21a77eefbdfdeb8d39ad7ddc65589b4e7700daedc4ec3d5d9671013ebbd71d8e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_pitcher_war.html",
+   "bytes": 19569,
+   "sha256": "ac867515f0b56d55b34d51e49279f26dc4373e47821f62b2882964ac43e0762e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coef_paths_pitcher_war_all.html",
+   "bytes": 2490,
+   "sha256": "bb0148e7aa5e72d625237b871191de18a278fd5b8028086301d005f92ca2fb9d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_baserunning.html",
+   "bytes": 19593,
+   "sha256": "b978cfdae18c04482506cb21bbcdd8b6e0de5f8c1f01da9dfb9ddd0b964d18a0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_baserunning_all.html",
+   "bytes": 47344,
+   "sha256": "0b08f90a249980bc8b27ae370df6c6f43bf0d73fc6521362e293bcd05058a285"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_defense.html",
+   "bytes": 17862,
+   "sha256": "2a090cd433c89e70d278c2f471efa158d0f6b70836e9b6168f0cfc66dfb1928b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_defense_all.html",
+   "bytes": 49492,
+   "sha256": "78c7b217c839e9eb1abd3f8606e2617255b8331eedaadd217d167ef4f2808e00"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_hitter.html",
+   "bytes": 22695,
+   "sha256": "99eeb60042f10788449c2460284bc99a512549e1091542b50f455e40b586ad34"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_hitter_all.html",
+   "bytes": 97452,
+   "sha256": "d0f5438a3aa401e92c7f4173ad05d0de2b0aa78d291bb2d25ed534b7f8fdf0b5"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_overall.html",
+   "bytes": 19155,
+   "sha256": "ed7b40309beea66ee91806926bd1c2fca7110266272c75a2b5cb4c745394f523"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_overall_all.html",
+   "bytes": 27225,
+   "sha256": "dc745822da86fea067a309689da91870224cb76b54e2a14cfb0b0e789c32bb41"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_pitcher.html",
+   "bytes": 22950,
+   "sha256": "6319bc6cc194925e2a9b543fdb57dbd75346699f45c276a175fb51e5e90eaa0f"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_pitcher_all.html",
+   "bytes": 109416,
+   "sha256": "6616b2489db790e3171f7553a09a2b8cbb08932eb3cdafade95987a2e1d0aa84"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_pitcher_war.html",
+   "bytes": 17288,
+   "sha256": "7b40a27737204222e3893a302aa389d158f48a3fff9792b22c8eeeecf97f57bd"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/coverage_pitcher_war_all.html",
+   "bytes": 22664,
+   "sha256": "6843040979e3b4474f430a5f814cab0efeb60b86fd7f9d9ea948efc0cff5541a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/dropone_hitter.html",
+   "bytes": 9318,
+   "sha256": "39f5e5e0b5938294e6de84bcf77522aa677555d80bb90fba130b3d4a6ebdd5e3"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/heatmap_baserunning.html",
+   "bytes": 31065,
+   "sha256": "72bd0df451336088d607e6e1a981d44ba288d437415bec2e02069a85baa2d6d4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/heatmap_defense.html",
+   "bytes": 32268,
+   "sha256": "d52992b032d9a9749c9c4e17552f8f1aae583d1f2763790211bf7233a6becc1d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/heatmap_hitter.html",
+   "bytes": 59861,
+   "sha256": "c4c92b91015634921dc3f27d7388def6f02731e0089af66e0c13cfe794d56a22"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/heatmap_overall.html",
+   "bytes": 19749,
+   "sha256": "52bd3b40b089747b672b80f3ff635c0c69328639d1844aadd83e029bad34fd36"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/heatmap_pitcher.html",
+   "bytes": 66124,
+   "sha256": "b26aea664cff6aa4e6c0023d502985567e99036e87cd42266713c5e1efbc55c0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/heatmap_pitcher_war.html",
+   "bytes": 17220,
+   "sha256": "473fd1ab6381bfb5d7deb5d519c39a826c5b72e663f076365975cd5897f1d8fa"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_baserunning.html",
+   "bytes": 9428,
+   "sha256": "8b748c7a02ce5ec3cfd7728d485219f059e029da42a7fb02a3fa4bb10e8876c9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_defense.html",
+   "bytes": 9414,
+   "sha256": "c789a5b22a56c85397e57b28e2f92319727505c4b25dce904a3a1d0eaf90226c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_hitter.html",
+   "bytes": 9424,
+   "sha256": "79a1ea6883d2402f6a7a502e6d011f4071e623d56a99f73e90c5cb0b7bbefbbf"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_overall.html",
+   "bytes": 9431,
+   "sha256": "41f8d295d22109df4f03a13be02283f36736155b6b5e083af6fc24bb47d74de5"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_pitcher.html",
+   "bytes": 9421,
+   "sha256": "dba8091eeb56e58af265d174163f4ffa4c3b7279c87cd62a85ac4c1fb7ac98f7"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_pitcher_war.html",
+   "bytes": 9412,
+   "sha256": "e60cc5a35ab26c1f64969986f6dd75dc185ae3b5333a6346822a23f2c786ba46"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/models_pitching_fip.html",
+   "bytes": 9427,
+   "sha256": "a97d5a39117b92f933b2a46cda62c5e41a8d99ab3aec8d8c7154b2d8e75ab517"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/one_metric_jobs.html",
+   "bytes": 12891,
+   "sha256": "56d9321b7dc4051da5fb9f39e6ce9608dd3604cb980c3dfae7419a42688a2b38"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map.html",
+   "bytes": 88326,
+   "sha256": "56ec98686871d42869e5d16893403c8c3ded2e58d412cd150b5d5fbb0e330b63"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_baserunning.html",
+   "bytes": 21785,
+   "sha256": "54c90105944f9d7ba268626ae5239cdfbde7a43cf9600ce9b1f31dae8fcc2e68"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_defense.html",
+   "bytes": 22311,
+   "sha256": "0715ae401df41044bd7fa88ea756ed46cbdc4e275c4f154fb85cdc3da4a0eb63"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_hitter.html",
+   "bytes": 34288,
+   "sha256": "1b03000d8a46cb63d129761a773657443d1a9db6a5505d13b5a37057b97e2565"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_hitting.html",
+   "bytes": 34288,
+   "sha256": "92b69e4ddf2a248de4b04bab989ebfa498dc924b6d6285abaeb5a1f896821626"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_overall.html",
+   "bytes": 20396,
+   "sha256": "5b664d6a1d6dd522525859a6dc5fdfa9011d9e72ae2372b46684b58bd0d362fd"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_pitcher.html",
+   "bytes": 37341,
+   "sha256": "dfa59436a6c74810e9584cc0517eac51b27ed72ad8d99e9ff54d197a322ac71f"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/reliability_map_pitching.html",
+   "bytes": 37341,
+   "sha256": "64482ea22cd61115cf3a49827d1ad9b62084bb8cbcd57ce0405090fe5f9d9bad"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/target_dependence_hitter.html",
+   "bytes": 12723,
+   "sha256": "298051815ea91f7cea91ed0016409c828e048e40a0c8cab1c31b37940efeaee8"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/figures/target_dependence_pitcher.html",
+   "bytes": 9478,
+   "sha256": "e14b4baf50504f7fdefd44851d49ffb1baf5c7fecc8d200219388a82cc38b678"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/hitters.html",
+   "bytes": 54095,
+   "sha256": "fd183b9b391fb42bf9f0eeead79dbd0e9c3a402af8c9c46be24478726732c2a5"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/index.html",
+   "bytes": 157017,
+   "sha256": "d1d5813557a412bd81e2a372ba7d26a1bb0ef7420af7c570ba25da1e511ca28a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/map.html",
+   "bytes": 341,
+   "sha256": "080152c4726f1d59a6c7f75fb2a1c026c16955758324eea8b428613ff4179b42"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/methodology.html",
+   "bytes": 69158,
+   "sha256": "77138a7954f2a4d0a3514735669ba7efb7aa4d169e5cfe5dadf4810b45e1ab96"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/models.html",
+   "bytes": 37088,
+   "sha256": "9694414788e1edd518193ed22d05e391430ee1cd9bd99a072197ea3d888064dc"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/overall.html",
+   "bytes": 49002,
+   "sha256": "306ce3b9b54f9ab158d54a3f6891d71a0a5f86fb095833d457278f6020c356aa"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_adv_rv_rate.html",
+   "bytes": 39898,
+   "sha256": "d2f7caae6992686c265ad79dd9eb4c0ecbc432caa9ede843a8e105b8501b1b38"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_age.html",
+   "bytes": 49650,
+   "sha256": "d49193316104c3c64dc402338e2f7d2d555809fd5f3a481e51023d0c939aa1db"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_assists.html",
+   "bytes": 39442,
+   "sha256": "9236c0caddfcd7e43073a8fe5c89abea705d7662514f322ad4fcf454369f9f7e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_attempt_rate.html",
+   "bytes": 39893,
+   "sha256": "58451c95e5fa5f64dd8bbbd15da4d2f8a666b2a18d330d080f10ee487925b3f1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_avg.html",
+   "bytes": 39634,
+   "sha256": "39c82eed3e0a7444eac9afecbe09cd6ea51c1d1a4eb9dc85144a65d4bc0174d1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_avg_best_speed.html",
+   "bytes": 39804,
+   "sha256": "019c6ea059f655cfc5a330809b9f331729d07ce03224521cc37541af7b4bd4fc"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_babip.html",
+   "bytes": 39417,
+   "sha256": "a9623e9605608bb9f5bff05aa45326608d74a60f16ea176b72acc4eed23bdfe7"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_barrel_pct.html",
+   "bytes": 40786,
+   "sha256": "36ae5aaefd48c546a117c9fadb79637a6daf16825d269fd8d96891a4b307fa44"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_barrel_pct_w2.html",
+   "bytes": 39657,
+   "sha256": "3a4265771bcebd0a792d8462f232a401f1e34069b6462d71a63d778ae1b94cc1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_bats_left.html",
+   "bytes": 42721,
+   "sha256": "7c9a13621f0421203b499e5dbdeaa62dc9e49dcbbb10be6d0135a56bfa78032d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_bats_switch.html",
+   "bytes": 39255,
+   "sha256": "a7d3f8a9092f140a860c11a44f91c7503cb63e8798183f3933b0c097599d3cab"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_bb_pct.html",
+   "bytes": 39660,
+   "sha256": "f97fb12cf16dabebe5c05e5ceb248c55dcbf2eabf5481e76c9863cfd8ffdb879"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_bb_pct_w2.html",
+   "bytes": 39761,
+   "sha256": "f5a9fa04442a2899715d4ad970103232ffca2ceaff85110856d36de81272a135"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_br_rv.html",
+   "bytes": 39911,
+   "sha256": "99ccacd2b94256114bddaabee40a7207945321ea9437f265147e53eeebfa99db"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_br_rv_rate.html",
+   "bytes": 39785,
+   "sha256": "bd0ac2f5d6f63909a1eb9f3c6db622d52ee99450e319fcab9fe5590dbbe9ea36"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_br_rv_rate_lag1.html",
+   "bytes": 39827,
+   "sha256": "164fddeae5259e457e5f9a3c1d83c5d897964e2c956156d34241f670a09d6e4a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_br_rv_rate_w2.html",
+   "bytes": 46363,
+   "sha256": "c1370e0b2588961f5370d5af4e6cb52bf65d90dc360c343aa032704aa991c763"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_br_rv_rate_w3.html",
+   "bytes": 39935,
+   "sha256": "4fac1717e1a25e8b374144a8a3a9e0e0c65205765acd703ed8145b94fb6681bd"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_cent_pct.html",
+   "bytes": 39434,
+   "sha256": "ceb06d26c4d56ae8768c84a0246d64343879d00c152d622943cd40d6ef2637f4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_covid_season.html",
+   "bytes": 49725,
+   "sha256": "c5ff855c330fa93c91f62bcc9ddb3790a70b0f7084d19a382c91d05b9192c801"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_cs.html",
+   "bytes": 39824,
+   "sha256": "ab7f827233a41d397f3ea608e7ce553f2c7b201c8cc8eba4b456069f2f4c6fc8"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_cs_pct_catcher.html",
+   "bytes": 39728,
+   "sha256": "3dee4d2411d48b5d146bf9f46012d0b056b4b2a827adacaab57d3376a4015f96"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_inn.html",
+   "bytes": 39220,
+   "sha256": "37aec3b4cdacbe7afcfbd49902d2f7c80c614b63ea1425b0a6ecabfdac9564d0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_opp.html",
+   "bytes": 39237,
+   "sha256": "b37cc212d310b43a0c64e67e3da186817a6d65c0cafd35d97a71c87b95a28a58"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_rv.html",
+   "bytes": 39681,
+   "sha256": "a56318ae8726e48da63b29dc753d4fbd0676dab9bbf17889215ac128c2e4250d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_rv_rate.html",
+   "bytes": 39739,
+   "sha256": "96371d38063e84fb155698663a13ff1bb689075159e815dd3f34985e14f8b727"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_rv_rate_lag1.html",
+   "bytes": 39717,
+   "sha256": "4ce95e7db745e5903819d00161466ca64eb045276678c1c586e535766e2ca805"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_rv_rate_w2.html",
+   "bytes": 46333,
+   "sha256": "614c8d50a1e78d203b276f4d13bb25e9218be7fa0903b1e0605709a3c927f521"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_def_rv_rate_w3.html",
+   "bytes": 39884,
+   "sha256": "466a3704e4caeeee3491ee1e0e49b4b534315a04517cd3bfb239d8d0936239e5"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_double_plays.html",
+   "bytes": 39484,
+   "sha256": "fe7977d4f569c48f4de083de5b91ce8633439eb2983dce1b97bc543b38f84e0b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_edge_pct.html",
+   "bytes": 39501,
+   "sha256": "a5992907af2539be2222ac6c3a282a6f7204d45d30811b445fb8c9ef32b906b9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_epcaa.html",
+   "bytes": 39623,
+   "sha256": "43f0aa98d6bf6ed0e1db1057806f1dc1996f0398a287f270438cf82947f912f4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_epcaa_rate.html",
+   "bytes": 39561,
+   "sha256": "78f14ca7a8ecb1a5158b1e3d9c047e0bbe7fa225c0e6928e344f1a1ed60f2edf"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_epcaa_w2.html",
+   "bytes": 39569,
+   "sha256": "b801aa9879f9ce8f45dfb0bef10bcd3b9d50aa1eedeec6b5cccf19885331a987"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_errors.html",
+   "bytes": 39454,
+   "sha256": "32b55fdcc20e86af4118ddf4fafc9c68066351826ae284f6cf2ca0ec6698bd28"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_ev.html",
+   "bytes": 46297,
+   "sha256": "e7b2e67d507fbabdd2545b3a2bd12f0f4abbb5abdad298380c5d7b476a82d005"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_ev_w2.html",
+   "bytes": 39638,
+   "sha256": "dc692e8ba195bad54c16704e0546a4e0eb8cc7bca94e1082a3343d69b0fb1e81"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_fb_pct.html",
+   "bytes": 39527,
+   "sha256": "7d7bc15120f250a5601a3e830cf0d0a3276f2c97a39a439990a26e736bd49091"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_fielding_pct.html",
+   "bytes": 39560,
+   "sha256": "aba8c830b4ec05fce31eb3ed7b32dd5f50be3d5a8a0504dd311914b43dce2918"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_first_to_third_rate.html",
+   "bytes": 39698,
+   "sha256": "248cbabd422b16cf7c576159f60eefd2e0f7365b2929e5296a1fdea7e1b61c9c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_gb_pct.html",
+   "bytes": 39413,
+   "sha256": "9fd263d2d5aea43ec657a00297b5cc465d0c95d7b2f220108e7f5bebf057e73c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_hard_hit_pct.html",
+   "bytes": 39728,
+   "sha256": "5a5783975bc792c7961d2517027677f75567b31028bac00aa75b80a57bd94b54"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_hp_to_1b.html",
+   "bytes": 43352,
+   "sha256": "1b6912c2f9a0fa273d54abfba9cf9952281cfd107a77ad956e2eebc296ab6b0f"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_is_catcher.html",
+   "bytes": 39328,
+   "sha256": "dd65d73407d75ebd857b8ba5ecd91228918222123131fc87c51c02e061c1f2c1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_is_cf.html",
+   "bytes": 39263,
+   "sha256": "fff4de622387e8bcf0a9325e1110af24b08e235cb17ec4a1077e23d17398fe33"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_is_corner_of.html",
+   "bytes": 39194,
+   "sha256": "a8f0d5cdbca0f9de9dc7c3e16b38d4b1b5d064e2c4384943540b977c2be6e806"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_iso.html",
+   "bytes": 39636,
+   "sha256": "670b27466688f733d4853a8e1de869b21c3038b026c07ae3f57db7b358a255b1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_k_pct.html",
+   "bytes": 39368,
+   "sha256": "63c6c68383a93ab008df096f2e9a5cee8f0ee57edc3725c999bc39dce3afb89e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_k_pct_w2.html",
+   "bytes": 39434,
+   "sha256": "8b70fef96917e847fc36315b220888b260384d0faa7002099ecb9f451668991c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_la.html",
+   "bytes": 39510,
+   "sha256": "cad715d8d289ef6125b0a4dec651e4a865601ab1e02d938f3e2f5e08a002b4c0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_ld_pct.html",
+   "bytes": 39387,
+   "sha256": "7c54bb9e9838e4d364032b8cba6ffaf129810947fb8a38522154554d73b5e847"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_lg_woba.html",
+   "bytes": 39266,
+   "sha256": "09cb12e007babbd6370d271201861192e1e50d697f702dd1a72ad22c3796ae4d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_meatball_swing_pct.html",
+   "bytes": 39479,
+   "sha256": "b8bac1b9fb1d633bcfb89b530e615434cc520771660cc03d54fb643c0b0984f0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_o_contact_pct.html",
+   "bytes": 39458,
+   "sha256": "101e087b14fd6f0d4d3353f4d07a235d322b521bba6f72504b68453c6143984e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_o_swing_pct.html",
+   "bytes": 39601,
+   "sha256": "24f39321fd8c59bed8d80e679985b8a75aecfec685a5dbc7855bc5fd0c2cbc9b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_oaa.html",
+   "bytes": 39685,
+   "sha256": "27e692c6507fd4a0363e61b24f27f8d108206de5e16e703c3d81508d929cc85e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_oaa_rate.html",
+   "bytes": 39602,
+   "sha256": "3923ab3a2921cf03c70d72dffb0ddf54baa6e65ef893d9bf99c34ea1e5469be9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_obp.html",
+   "bytes": 39661,
+   "sha256": "918c741e9598584ef2f8dcda82bd9b7d45886f3612ae5bb5c6c1b3dd8ab9dc37"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_oppo_pct.html",
+   "bytes": 39418,
+   "sha256": "9e12f97c53f87e3d411b2191752e4894d8fff87ba51197724a208444a428b0e0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_ops.html",
+   "bytes": 40702,
+   "sha256": "a445ff7edf76e3c9770fbb7385ab4b5d887b74ee9c7056db629ba0ba5832466c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_ops_vs_lhp.html",
+   "bytes": 39471,
+   "sha256": "53928a10628682b63a5bbb16e787099abf112e81a0f3c3825e04e3bd79059d7c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_ops_vs_rhp.html",
+   "bytes": 39528,
+   "sha256": "7c2e93bf2b2e16cf480187591a6560274333e73d4dc73b14f1c0ef28a782f6d6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_outs_on_bases_rate.html",
+   "bytes": 39564,
+   "sha256": "6a5534f298958157e971a4ac88700a1a0f926c72d12423d2d969384e527351ca"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_pa.html",
+   "bytes": 46499,
+   "sha256": "f53a06f71d1686c43ddbc2c6379c22ea019eec70217cd359ac19c5968069eec9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_park_factor.html",
+   "bytes": 49864,
+   "sha256": "9d0805bad4f2403d0111d295ee614fa454600041d774dca9775bc6cb7b140d39"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_platoon_ops_diff.html",
+   "bytes": 39495,
+   "sha256": "f3e57d4b6ffd3557f3276bd10baccc934dfaceefc30c255c3e8ce097ef745bf6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_pos_group_c.html",
+   "bytes": 39209,
+   "sha256": "77fbfd8a8cc3e8c82eda245786f796924b0a2055f5d7141144e0ee8c93dacd07"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_pos_group_if.html",
+   "bytes": 39146,
+   "sha256": "924d4e8b3151e5a0feffa6ba5eef1725be239ea42484a7c38fcc0120fd96e2d3"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_pos_group_of.html",
+   "bytes": 39151,
+   "sha256": "a3ebb3ff04bc1e87136b762689e7b0a056da4fa108cc9cda8d45a13c24319c5b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_pull_pct.html",
+   "bytes": 39389,
+   "sha256": "d3782f6355f13137b34051998e769278d84d726d1fe20ffd07aaa15d0dad30b6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_putouts.html",
+   "bytes": 39488,
+   "sha256": "993dde0ed90032dc934d0b5e3c3aae469fc176765faad592ae8503a34255f64c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_runs_catcher.html",
+   "bytes": 39532,
+   "sha256": "f45f039a83c2402ecf2c86c77890709f445a7082a477f2d7a75232aa62881c11"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sb.html",
+   "bytes": 39665,
+   "sha256": "f361e18569902cc42ef9bf9ffb8c13576882ca248233d9aa425c5bf8610431c9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sb_attempts.html",
+   "bytes": 39693,
+   "sha256": "41b86ea1a94c4d9ed7e6a423614416d98bf31b8600e8d7910d79acd7ebc70986"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sb_pct.html",
+   "bytes": 43228,
+   "sha256": "fa2b3d9ed0da1b53781e7257c6c7f3dd4069b79fc7d291dedbec2b8c5fb3abe4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sb_rate.html",
+   "bytes": 43352,
+   "sha256": "b6968a012b8c636f1357f00be95c82454a9c441fe912f520d00357787006eaec"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_seasons_since_debut.html",
+   "bytes": 39221,
+   "sha256": "693e9d8656d1a01dbb17e9705d68315e1788e0b5e4e09435860a04dc98898c10"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_second_to_home_rate.html",
+   "bytes": 39902,
+   "sha256": "5068ba302bc886f7b1e6810990bb03620377f1af4ea8d6721fea2a06e4c58405"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_slg.html",
+   "bytes": 39641,
+   "sha256": "c4c3bbe766aa0476177938502f10ca3604351cda32033b85eb20a992d3b2d097"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sprint_speed.html",
+   "bytes": 56174,
+   "sha256": "a4e91823bb75a7747ccdf04dae9ed112177ba3f238c15de691f483ff858fbbb6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sprint_speed_yoy.html",
+   "bytes": 39593,
+   "sha256": "890332d8ddd2cc2709fc6c6b768a7f3df0c5631f5e77af090b48a2d40be0edde"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_steal_rv_rate.html",
+   "bytes": 39725,
+   "sha256": "39d423c7ec70798f5cc7b093fea0b8bd3f896eddbcc7af287f06d45bb2d39888"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_sweet_spot_pct.html",
+   "bytes": 39453,
+   "sha256": "506b1c2b6a513663ea91c34179ed1a129a80406e4c0e8c9a639696b88f56f557"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_swing_pct.html",
+   "bytes": 39577,
+   "sha256": "9f673112bc4634d1757d5fdf6f291d0876063b556157ee5a5317a7cd628ca196"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_swstr_pct.html",
+   "bytes": 39456,
+   "sha256": "077279233e3563edee7af33a9d08655d14eea0eb729eb3acefd00253d2c942d6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_tob.html",
+   "bytes": 39234,
+   "sha256": "915468314584f2a06dfd27af9157413eab0554394c86d3356c13854ebfb22b3e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_war.html",
+   "bytes": 39576,
+   "sha256": "c02505a5a2bdb94d4b6dc886bb017129584b092e34f43908890707144d484a49"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_war_rate.html",
+   "bytes": 39599,
+   "sha256": "25cd5b107c9434888650691d11a0555d0c0441f7dad8dea76b7000fe7e06c9d6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_war_rate_w2.html",
+   "bytes": 39708,
+   "sha256": "67ad879d85e0f881227a92e00c9bd9967acb04ae737f7c7e65dd59b9f7a6cd2a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba.html",
+   "bytes": 39638,
+   "sha256": "acd6f0e831a204121795118eee41164c493e6d9e7c0d80790dbcdec6112928d5"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba_lag1.html",
+   "bytes": 39563,
+   "sha256": "0dd4e5e0d787955918bdea83071de99e1ece1050ec37cfffa0bd10252e0c3921"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba_w2.html",
+   "bytes": 46112,
+   "sha256": "2b168eb721ba419f4897d068d2345ace552787e1905d219b401fe872017e69ca"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba_w3.html",
+   "bytes": 39765,
+   "sha256": "c795691c5081ff83670e62275492fdf56e4bd33364dd24fec5b7dcb80a711b7c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba_x_age.html",
+   "bytes": 39524,
+   "sha256": "8f9bcf360164146e7103a805481087925dca51777c9037b4072e8d16a6f8f8a6"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba_yoy.html",
+   "bytes": 39642,
+   "sha256": "59ea5b72298afe453b0b24a18919f9a220f509e4af22f18e16667ce69836c52d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_woba_z.html",
+   "bytes": 39708,
+   "sha256": "f194252ba933a713878a4dbfefd70e3423657ac23dafc7b5db2a164e124b4849"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_wrc_plus.html",
+   "bytes": 39745,
+   "sha256": "fd7c52fbd30e837f4a9f974a5acfc9fec83ea2fcdf1d725c45a0224f4cefcf0d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xba.html",
+   "bytes": 39733,
+   "sha256": "3db9d26865a3de3f53ece0378ddd1a4f1844502b26986b59c366b3862fefcea8"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xbt_rate.html",
+   "bytes": 39728,
+   "sha256": "fa7b3f02d03fe12f80037f5342fc549565abb7d7524ec5f44fe7a1498d019a56"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xiso.html",
+   "bytes": 39679,
+   "sha256": "e7e64c8331c529ec98b24e7690712ecd081a2d14490f0ed66ab9d6c8eaa77f1e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xslg.html",
+   "bytes": 39656,
+   "sha256": "e60517f3c3f966e2cf26f62e62bce3838b554931c7073c659387a54de101a2d5"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xwoba.html",
+   "bytes": 39630,
+   "sha256": "b12e300302eb49550153729b45303ab902cceb53825efec9dc142274542bd4d3"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xwoba_w2.html",
+   "bytes": 46295,
+   "sha256": "ac538b999d09ff7ae3ea40ea3f321fa2401b88afa7807e7a4a196b4f5384b590"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_xwobacon.html",
+   "bytes": 39645,
+   "sha256": "9a62e873bb1daad78dc4f0294ae5404d3bd2bc457127766ad52ec74efc0af8f8"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_z_contact_pct.html",
+   "bytes": 39474,
+   "sha256": "59ab71e351ccc90687185488172340c617c891b9296a5c46ebd1865f8ae1ec7e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/hitter_z_swing_pct.html",
+   "bytes": 39430,
+   "sha256": "e8d8c52f4d56230715400e2bbb477b205e24b73de77430caeae0e6772564d602"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_age.html",
+   "bytes": 42503,
+   "sha256": "c46697ff4adc85dc6d4d23d891e00a1ad4386b8d8a9f6f5fb5e34c31d4a92284"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_arm_angle.html",
+   "bytes": 39386,
+   "sha256": "9cdf31211e996b407ab3b28f73a1d88ba68e7fc090dad3770571061802dc143d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_arsenal_depth.html",
+   "bytes": 39394,
+   "sha256": "42506e7551e3137f5f31d0341d0ce84c8c6d60343d4db7f94219b77b66b9e84b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_avg_hb.html",
+   "bytes": 39390,
+   "sha256": "fed4e8d2720465048f1edfdbd90d00a1e5d76da78e0b2311d0b6305a06f218c4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_avg_ivb.html",
+   "bytes": 39426,
+   "sha256": "fa82659ab032809f991ee5023bfbe11fcab0e7a1e16d749d4eeaf8c0c4739c92"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_avg_spin.html",
+   "bytes": 39484,
+   "sha256": "70f651c2aff821e2283a998f4da9bafb739375aa40435fbdc8e2882d5f04095d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_avg_velo.html",
+   "bytes": 40818,
+   "sha256": "5a951520ab21481661cee610a9e557b1fb1d34082c411b22a08ed4c4acabea82"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_babip.html",
+   "bytes": 39339,
+   "sha256": "fef76453bc2fbbe8b441c64a7c4bdac16e7bc623a03b5afbd44dbd88f471ac8d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_barrel_against.html",
+   "bytes": 39359,
+   "sha256": "1654e885f989dae21762a550286c39947740f0b33db5d77cfb6b98ad2b999dc9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_bb_pct.html",
+   "bytes": 39324,
+   "sha256": "b244bc4fe5c17f44f80c107a93c1fe9411f3b608c64c8c6e353eae1f91c8ad75"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_breaking_velo.html",
+   "bytes": 39526,
+   "sha256": "d6aa782e6259fc41a01fe6d5b24f2c81765205f36ff9af9cc027505d4ce1cd8a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_brk_usage.html",
+   "bytes": 39397,
+   "sha256": "643dcc961b1eadddbbec45d22a636247aaf08ccf94513f00aab9f18f4e38e431"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_covid_season.html",
+   "bytes": 42588,
+   "sha256": "f5ebf30b3230d7160976ce4b727eed8aa24f6fb445412f648a615d933acbd0ba"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_csw_rate.html",
+   "bytes": 39784,
+   "sha256": "b5b28606f71014b2530a5d30a36a80eca7afbaac40f2f8d537fbdb61a685aa1a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_era.html",
+   "bytes": 39384,
+   "sha256": "715b1361e05f98182add3e7c650586a1604d08efabbf75d6de15e2b1009f136b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_ev_against.html",
+   "bytes": 39385,
+   "sha256": "e0a0f3421be06a67b0d0971f2b57536e53446c4a053d9e23c84e8c7b866153a1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_extension.html",
+   "bytes": 39750,
+   "sha256": "0c4f7be9e5869b2e6c8bd52268db3db9597106ecb57a49a4824332d6d4fbdd0e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fb_pct.html",
+   "bytes": 39454,
+   "sha256": "df0e47b802ddaefad632ccff78a31b6bf130035cc4b017ebc07eb4087be78f42"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fb_usage.html",
+   "bytes": 39371,
+   "sha256": "d505324595f1436de4905b4d1b82c4e15e325e7ccdf34fe1b42f5e426a03ee98"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_ff_velo.html",
+   "bytes": 39704,
+   "sha256": "7570773276d0fd7449a968e28d12be37a1f3136c15ae2375b1b5fa92c95fdc51"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip.html",
+   "bytes": 39390,
+   "sha256": "f56bc4173d8d925987e0da123ff9740eefaab0279839036ec7e236464f603406"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip_lag1.html",
+   "bytes": 39449,
+   "sha256": "4c050be4743d8e02d7a8b64139ae9def98536b0b8719ca6a4dd0968957e8b294"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip_minus.html",
+   "bytes": 39513,
+   "sha256": "5fe092e21280a74f8f43de25db322e2dd174087097a36e3a157a52351e69457d"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip_w2.html",
+   "bytes": 45866,
+   "sha256": "ff2447bedd7aca03ed5881a0bbe13fdd096eda97ddd593b666cfd495bca4b1c3"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip_w3.html",
+   "bytes": 39453,
+   "sha256": "57d47f8d13d5633b10bd8e721b1692dfe2bbc5b6036b08b0c73914c9985c4c22"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip_yoy.html",
+   "bytes": 39483,
+   "sha256": "267511e3dfd0179ecb9d93951f17625441e2b00c1052dc4bb5ad3d0be124b386"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_fip_z.html",
+   "bytes": 39476,
+   "sha256": "bd074e4662c0f9ec9ffc103e95d3215b9cf4d462d6718a0a61960eed23b3e6cf"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_gb_pct.html",
+   "bytes": 39472,
+   "sha256": "330f20f6cedb09bf7e3b10bf21284666a3b20794c72de6334d9d04773c72aa25"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_gs_share.html",
+   "bytes": 39093,
+   "sha256": "682f46a2a55c89476ddaa9a2304b72d9ca02b0b0142e4259d531b92cb0426cef"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_hard_hit_against.html",
+   "bytes": 39380,
+   "sha256": "2b516dcf1f81ade9a2f9eb7ff9236c90fa779e9343c447652141993db682e3c0"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_height_in.html",
+   "bytes": 39085,
+   "sha256": "714d970a2ed848ea1241e2d98d7d3a8ca692eeeadb165b638008380a5bc914ca"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_hr_pct.html",
+   "bytes": 39441,
+   "sha256": "446afa9800e054b381b83ecbdcdc7bf33ad9888d6edb83f0a33c88e66d7fb308"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_ip.html",
+   "bytes": 42611,
+   "sha256": "b7053f1111fd97ab56c5f7a7ea9bcfb456cc47aac6ebc005e51e8c92d1ba36c8"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_pct.html",
+   "bytes": 39434,
+   "sha256": "ad8cfe158db66e618c0328487a653fc41e3de6a0f374a5bcecdbc75b01fcfb9b"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_pct_lag1.html",
+   "bytes": 39470,
+   "sha256": "d2d5f3124df078807a6e225cbffad9a2a2525ba8f63adc5fdd55537d886bb648"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_pct_w2.html",
+   "bytes": 43706,
+   "sha256": "39330c835dab2697bef8c380c0460eb27ebb122fa67809b3f7d2bfc9f76a55d7"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_pct_w3.html",
+   "bytes": 40832,
+   "sha256": "d7025e54ec93b99299c3ae99b2d65a084b845a4f51893be0c64e047506a9f630"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_pct_yoy.html",
+   "bytes": 39424,
+   "sha256": "70a0ca3afa2c7994c8ec734b033df031387dc2a7dd65e236494ea83387c54a58"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_pct_z.html",
+   "bytes": 39520,
+   "sha256": "51f83dbcc5f4097a67d59c41d0379c5bed1d7906ad031d1694049857e6136735"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_vs_lhb.html",
+   "bytes": 39637,
+   "sha256": "df72bd9208c08384a35799db07396b700d452490cff7e4ee50f3c0c8a7e880e1"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_vs_rhb.html",
+   "bytes": 39638,
+   "sha256": "562a213acd35b47319849839fa2f1e15f9097f40875cb076f968693930f5b404"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_x_age.html",
+   "bytes": 39364,
+   "sha256": "130f88a81a918229c21582fe88a20af178aaa2f661a7ff96649b6c3007656d79"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_bb_x_role.html",
+   "bytes": 39570,
+   "sha256": "2592480e1018db47e06a20086b35b2fdcb43cfe27a1f55663667037d1f8ea95a"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_k_pct.html",
+   "bytes": 40755,
+   "sha256": "2d372b44c73e9fa36f020168e90ce95b0a5ed4480c393cc455b0aa6b97703382"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_lg_fip.html",
+   "bytes": 39156,
+   "sha256": "172c650b48714fdd69239a0b3aa13f246eb94c6a04f975c310aab81fc413bc52"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_lg_k_bb.html",
+   "bytes": 39181,
+   "sha256": "fee39cab6b953fd3569418237a054c1f67cafd07d18e00429934ec4be6e6c5b3"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_o_swing_pct.html",
+   "bytes": 39479,
+   "sha256": "b29b3d8ef7e6680aa6007c0cb701af8c1f60ad6d58851596ea813a17a09ab784"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_off_usage.html",
+   "bytes": 39371,
+   "sha256": "29ef0227ebb67713c327b3b374eea0ed1af93efa20a42f6a10f85f7ad4549762"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_offspeed_velo.html",
+   "bytes": 39651,
+   "sha256": "f1a0a937e3de7e1c5674657a35506f92e1585deeff1c50524bee3e9c25ce0c55"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_park_factor.html",
+   "bytes": 42516,
+   "sha256": "00cccf3886436394c5a851a7d1e0668825c57cadcf55c64158509540e15817a4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_platoon_kbb_diff.html",
+   "bytes": 39389,
+   "sha256": "2a3d8efc4f9a88694360bc0b02384436b8176e70de7ec0ad4690443adf335695"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_primary_fb_velo.html",
+   "bytes": 39703,
+   "sha256": "fb269984c23db565fecd1a8892c13fcc1cd971cbd428ce8313411eb37a23bb6c"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_starter_role.html",
+   "bytes": 42585,
+   "sha256": "30cd0488026ef2a15ae3da8220a0c02fdee01ef6b2ea4d6fcf66f1254868233f"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_strike_pct.html",
+   "bytes": 39451,
+   "sha256": "b5fcd8e0a9b155d7ee3852a343fbfce47a18248565ccfafc61c20ce01939fc54"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_stuff_brk.html",
+   "bytes": 39386,
+   "sha256": "c5c5ca05a9bc5f478d9b142adf422c4da53fe06248319ebdfcd1f2693cf3622f"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_stuff_fb.html",
+   "bytes": 39636,
+   "sha256": "1bc7f012001abd960a21313f69eb1c3ead9f02a4395793df62a13b5437a36e7e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_stuff_off.html",
+   "bytes": 39337,
+   "sha256": "efbf8c68c3970bf1bc2508d0750885bbdf555cb9c63808446d69624bc6e18f25"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_stuff_plus.html",
+   "bytes": 40843,
+   "sha256": "8fa6c9bc2bf69639cdd3cd4f516e33a45c0341622c991a8fd58e6a95c7e89302"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_throws_left.html",
+   "bytes": 39112,
+   "sha256": "937c7156c379ef2e84ec2db22283942511723574259cdd9384adbe1d3b38cfa4"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_velo_w2.html",
+   "bytes": 39698,
+   "sha256": "fa90ad80d6ad3da70c322e50338db74652f0e41d85bd7726458956ae9cf15eea"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_war.html",
+   "bytes": 39540,
+   "sha256": "bf7aa3374e0ed1dcfc8f5fa74a0948110d1a06e5293391089ec02f1fe179e620"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_war_rate.html",
+   "bytes": 39438,
+   "sha256": "278b0bf436567783534d186e14137aeb6b410ed3ce28a8087fb07c194ce672a9"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_war_rate_w2.html",
+   "bytes": 39643,
+   "sha256": "cbcba8305688eda7f7f92004db5d3cd23a8d15d74dfe0f1ee24bc0c27eafea78"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_whiff_brk.html",
+   "bytes": 39520,
+   "sha256": "cbd6d8d9d14a71561c6e1ddaf0a3c56f6d2e6bf7a52f330a315eb5af3d162aa3"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_whiff_fb.html",
+   "bytes": 39499,
+   "sha256": "ca598b292ee9512d823416a357ca744f6d76527d2b45a09ac1113018b95a8e74"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_whiff_rate.html",
+   "bytes": 39601,
+   "sha256": "dedc00dea8079f2ae2b61c7d2017792436a2565ebb94a5683ac937af075866ce"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_whiff_rate_w2.html",
+   "bytes": 39661,
+   "sha256": "45377636e8ba7a6d74dabb1c3797e9e7d736197e40be8852e88c8f191efd9a53"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_whip.html",
+   "bytes": 39388,
+   "sha256": "9d04337138a12fd2356c0b5934ac66d78d4af4b1f89a87e67b92506739629d4e"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_xba.html",
+   "bytes": 39545,
+   "sha256": "52b9f320ebd8770191aa990e041b76e584ad906a1ac16af6f8c29df17a7d69bc"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_xslg.html",
+   "bytes": 39535,
+   "sha256": "f82747351f37e231320927a3daf67988bcb593ae689df709e4eb202c85ffddfd"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_xwoba_against.html",
+   "bytes": 39459,
+   "sha256": "1a84e748e28a8223a5d2227f2b21a8c3e75b4c26cfd74bfac2888fb217a3e415"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports/pitcher_z_contact_pct.html",
+   "bytes": 39688,
+   "sha256": "8f570c8cbb48ea3bc2ada143fa1887438f1da2747873415e45528833b9b4dddb"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/passports.html",
+   "bytes": 129848,
+   "sha256": "43bece6307c86c70701152496a538d0b612d2ad206f883be830024736b852999"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/pitchers.html",
+   "bytes": 57548,
+   "sha256": "f20267817dbc0fa72a0c5b60c9f788fb8baa09cfa09a255cdfecafbb2c2d73bf"
+  },
+  {
+   "group": "public_site_pages",
+   "path": "~/Future_Predictor/research/universe.html",
+   "bytes": 313,
+   "sha256": "737ef5048829cfd1d816f12ca8cb0d413477ffa0d0090891492f9ab49ae397c4"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/baserunning_labeled.parquet",
+   "bytes": 3800130,
+   "sha256": "15c5197bc9240575488e40410b87ee885c5e5708f1f55bbf89d592c952df36d1"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/baserunning_sample.parquet",
+   "bytes": 1559042,
+   "sha256": "c5285c19be13b8d709cb87ed3c609523a5b3148d5887f1848b68702a98fb4347"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/baserunning_seasons.parquet",
+   "bytes": 3674163,
+   "sha256": "a1fdf7acf3858867b6f4187cdf81dfbf0e91f75730d6cc65ef9eed2f6c8d13e4"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/component_panel_notes.json",
+   "bytes": 521,
+   "sha256": "600d2f1d0e4e39ca47a6ce94d8b63843169acf7cc3131ba6aa84b32a21dcd9cd"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/data_manifest.json",
+   "bytes": 3100250,
+   "sha256": "84e1bf5281e8b7fc8fab67af5cca7b6548a067d6506ded5554ab414ef8aa63c0"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/defense_labeled.parquet",
+   "bytes": 3249494,
+   "sha256": "d1b4a21344962824e2f0a147d654eaed5b071a6411c01be8361643c712a1e7c8"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/defense_sample.parquet",
+   "bytes": 1724210,
+   "sha256": "489a1d5b922ddcb623f9f049995518149dcef14807110c50f6748dfcfeaf7b37"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/defense_seasons.parquet",
+   "bytes": 3115950,
+   "sha256": "b3a7ce5e9475a0b3d0127054328ce4fd439132b173fcfd401a4397bf4efb3575"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/hitter_labeled.parquet",
+   "bytes": 2558659,
+   "sha256": "e5f292e916e1cadc47580124d89ae721f852417dbd0c7a9df1929f239eb30584"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/hitter_sample_pa150.parquet",
+   "bytes": 1016640,
+   "sha256": "e9c16d60aad9970175fc05420d1d6baec797138fa752c42fcb54326f535d865a"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/hitter_seasons.parquet",
+   "bytes": 2446727,
+   "sha256": "bf058888053211da8f741b6ac4fd82326f0ea4f9f5121282f514687c486c55f9"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/panel_audit.json",
+   "bytes": 17056,
+   "sha256": "567a98cdbfc98135c2f7a761645ecf03b02e1d6f05d344d8486443d1c1e11121"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/pitcher_labeled.parquet",
+   "bytes": 3957337,
+   "sha256": "9cdf724875db7891c87813f154c8549cd5f8ab31be585b0a6486a1babaf2c10e"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/pitcher_sample_role_ip.parquet",
+   "bytes": 1516800,
+   "sha256": "d4a954188efc50aa20872b9b8d6a6c8494ca97782cdcc373ec13172f061909af"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/pitcher_seasons.parquet",
+   "bytes": 3747688,
+   "sha256": "5fec85f0e08cb3db00ed654813a5cb1ecaf03edd4d05d781a294fcb490ff727a"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/war_hitter_labeled.parquet",
+   "bytes": 3384838,
+   "sha256": "b0fbedde8503a41a9dbaf3f47026cbaa46f1dd720a161eef7e50a9ffd13d4c99"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/war_hitter_sample.parquet",
+   "bytes": 1370039,
+   "sha256": "7cf906687759e2a1d1b79eb5df83d969dafefe724db105e22898b3b77a4cd7cd"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/war_hitter_seasons.parquet",
+   "bytes": 3310214,
+   "sha256": "eaae5eb21a6d3bfa119cb1d934c303bc14874f5c3b6df9692fe890d81e8d76ab"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/war_pitcher_labeled.parquet",
+   "bytes": 4459458,
+   "sha256": "bc6427ef5635d49b3aadd57b65bd8673e4c9112bb467e8b6741c4a6c9a0314fd"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/war_pitcher_sample.parquet",
+   "bytes": 3109605,
+   "sha256": "a2b3e404fefce71e9f6ce9b727d4740419f0acfc9026a6ac7a02e64c36d1ca8f"
+  },
+  {
+   "group": "processed_panels",
+   "path": "~/Future_Predictor/data/processed/war_pitcher_seasons.parquet",
+   "bytes": 4383003,
+   "sha256": "f146638d8c8f18c7eb93504ace114ef0f7ca34bfd1cc254e58cb33259496f83a"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/frozen_arsenal_scores_2023_2025.meta.json",
+   "bytes": 268,
+   "sha256": "9b60ff91264842e106108153ece2a87c13b68c98e7bf62db90a6c9e5c7085521"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/frozen_arsenal_scores_2023_2025.parquet",
+   "bytes": 239841,
+   "sha256": "a9383609bbaa3d858644f024a98b2997b5aa1973201934aebeba45a420b8c909"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/park_factors.meta.json",
+   "bytes": 239,
+   "sha256": "a18c2a1bd3978f32993fb8cbfa74d5edde3190f2d8cbcebbd02df7a8e6196d2b"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/park_factors.parquet",
+   "bytes": 48383,
+   "sha256": "e3072208ccac52a5c622a3f636881ae5b901bd7f52d00a3ab755f6556e18885c"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/pitch_type_scores.meta.json",
+   "bytes": 240,
+   "sha256": "08961bde7b187278598555f3345d08887708f6d37e2d20af9d10f7de9070d0b4"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/pitch_type_scores.parquet",
+   "bytes": 1124756,
+   "sha256": "7c24814febb7d41f8fa2b2c5be61fc5838e6d172bde4cb00f684ef5fd7f53934"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/pitch_type_scores_expanding.parquet",
+   "bytes": 2702899,
+   "sha256": "5cf5c967ee2f3952dee6e08670282309a22887f6541f73ebc4dc227acf461588"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/players_canonical.meta.json",
+   "bytes": 241,
+   "sha256": "f5032b207322dfc30a0b893219c3739db8856a9dc82c75dd2f05157e5572e570"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/players_canonical.parquet",
+   "bytes": 1478393,
+   "sha256": "5f41edb6cb86640432f5807aa62303b5630c98f6b6303f10edebe79dedd725a4"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/stuff_plus_expanding.meta.json",
+   "bytes": 5188,
+   "sha256": "8e4423b553f1d2fadde8955f3249ec54735b6d10d44adc0871ded26e69d5a43c"
+  },
+  {
+   "group": "external_inputs",
+   "path": "~/Future_Predictor/data/external/stuff_plus_expanding.parquet",
+   "bytes": 752924,
+   "sha256": "c981bcdb4e0468a543cbac4b7d8fa7dad186580cdbec3ef96b1dde256e653e98"
+  },
+  {
+   "group": "evidence_docs",
+   "path": "~/Future_Predictor/docs/paper_packet.md",
+   "bytes": 32828,
+   "sha256": "6c054f997cc16412098a4ff7d00af29c2de7917feb08efb8808413b00254ec91"
+  },
+  {
+   "group": "evidence_docs",
+   "path": "~/Future_Predictor/docs/methodology_audit.md",
+   "bytes": 34870,
+   "sha256": "8cd1a04c8b186334a7836114e5954a03e3f294ba05e97757e40e9655c8fda7df"
+  },
+  {
+   "group": "evidence_docs",
+   "path": "~/Future_Predictor/STATUS.md",
+   "bytes": 2086,
+   "sha256": "903e5b55d533762c346839a247b5de179472585dbacc29ebc323db42510d4945"
+  },
+  {
+   "group": "evidence_docs",
+   "path": "~/Future_Predictor/README.md",
+   "bytes": 8500,
+   "sha256": "7149946e574950f60cd10eaf06300d7f768f8aff3bb675b1db79e780e5b317bc"
+  },
+  {
+   "group": "evidence_docs",
+   "path": "~/Future_Predictor/REPRODUCING.md",
+   "bytes": 11989,
+   "sha256": "6d66a238fdcd68606ff983f35a6080af6fb35ce6e99792ab8bb14d3c08d25c45"
+  },
+  {
+   "group": "supplied_documents",
+   "path": "~/Downloads/Paper Template.pdf",
+   "bytes": 117157,
+   "sha256": "8ac0e2417930767700e034c2b5b083f30ad673d6457972cb1ba225c86b0efb86"
+  },
+  {
+   "group": "supplied_documents",
+   "path": "~/Downloads/MIT SSAC 2027 Abstract \u2014 One Metric, Different Jobs.pdf",
+   "bytes": 62113,
+   "sha256": "73888f3a48fbaec2afa1e3d28d4b493470157f5f68d68a53212b232f631d857e"
+  },
+  {
+   "group": "supplied_documents",
+   "path": "~/Downloads/Claude_Code_Opus_Sloan_2027_Master_Prompt.md",
+   "bytes": 50641,
+   "sha256": "3f27fdf517dc6932e74a19610741e1eee6a65deed0578a6acd40966d5fe83cff"
+  }
+ ]
+}

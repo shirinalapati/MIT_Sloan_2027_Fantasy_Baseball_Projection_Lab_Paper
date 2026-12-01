@@ -1,0 +1,3 @@
+file,issue,n,max
+data/external/park_factors.parquet,season>=2026 rows,200,2026
+data/external/pitch_type_scores.parquet,season>=2026 rows,3558,2026

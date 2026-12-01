@@ -1,0 +1,26 @@
+{
+  "hitting_woba": {
+    "rows": 62,
+    "seconds": 57.1
+  },
+  "pitching_fip": {
+    "rows": 69,
+    "seconds": 57.4
+  },
+  "baserunning_rv": {
+    "rows": 26,
+    "seconds": 20.4
+  },
+  "defense_rv": {
+    "rows": 28,
+    "seconds": 22.0
+  },
+  "overall_war": {
+    "rows": 13,
+    "seconds": 9.7
+  },
+  "pitcher_war": {
+    "rows": 10,
+    "seconds": 10.2
+  }
+}

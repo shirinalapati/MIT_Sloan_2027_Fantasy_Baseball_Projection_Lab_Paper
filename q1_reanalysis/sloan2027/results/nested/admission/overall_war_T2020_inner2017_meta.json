@@ -1,0 +1,30 @@
+{
+  "study_id": "overall_war",
+  "outer_year": 2020,
+  "tag": "inner2017",
+  "inner_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "train_seasons": [
+    2015,
+    2018
+  ],
+  "n_train": 1216,
+  "baseline": [
+    "age",
+    "pa",
+    "war_rate_w2",
+    "park_factor"
+  ],
+  "selected": [],
+  "n_selected": 0,
+  "verdict_counts": {
+    "Diagnostic": 6,
+    "Context": 4,
+    "Exclude": 2,
+    "Projection": 1
+  },
+  "seconds": 6.1
+}

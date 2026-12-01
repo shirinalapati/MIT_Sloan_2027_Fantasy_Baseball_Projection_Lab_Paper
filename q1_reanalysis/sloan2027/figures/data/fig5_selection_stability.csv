@@ -1,0 +1,136 @@
+target,feature,window,selected,canonical_august
+wOBA,xwoba_w2,2021,True,True
+wOBA,woba_w3,2021,True,True
+wOBA,ev,2021,True,True
+wOBA,xwoba_w2,2022,True,True
+wOBA,woba_w3,2022,True,True
+wOBA,ev,2022,True,True
+wOBA,xwoba_w2,2023,True,True
+wOBA,woba_w3,2023,True,True
+wOBA,ev,2023,True,True
+wOBA,xwoba_w2,2024,True,True
+wOBA,woba_w3,2024,True,True
+wOBA,ev,2024,True,True
+wOBA,xwoba_w2,2025,True,True
+wOBA,woba_w3,2025,True,True
+wOBA,ev,2025,True,True
+wOBA,xwoba_w2,2026,True,True
+wOBA,woba_w3,2026,True,True
+wOBA,ev,2026,True,True
+FIP,xwoba_against,2021,True,False
+FIP,k_bb_pct_w3,2021,True,True
+FIP,k_bb_vs_lhb,2021,False,True
+FIP,csw_rate,2021,True,True
+FIP,k_bb_vs_rhb,2021,True,True
+FIP,extension,2021,False,True
+FIP,k_bb_x_role,2021,True,True
+FIP,k_pct,2021,True,True
+FIP,ff_velo,2021,True,True
+FIP,stuff_plus,2021,False,True
+FIP,z_contact_pct,2021,False,True
+FIP,ev_against,2021,True,False
+FIP,k_bb_vs_lhb,2022,True,True
+FIP,k_bb_pct_w3,2022,True,True
+FIP,csw_rate,2022,True,True
+FIP,ff_velo,2022,True,True
+FIP,stuff_plus,2022,True,True
+FIP,z_contact_pct,2022,True,True
+FIP,avg_spin,2022,True,False
+FIP,xwoba_against,2022,True,False
+FIP,k_bb_vs_rhb,2022,True,True
+FIP,k_bb_x_role,2022,True,True
+FIP,k_pct,2022,True,True
+FIP,extension,2022,True,True
+FIP,k_bb_vs_lhb,2023,True,True
+FIP,k_bb_pct_w3,2023,True,True
+FIP,csw_rate,2023,True,True
+FIP,ff_velo,2023,True,True
+FIP,stuff_plus,2023,True,True
+FIP,z_contact_pct,2023,True,True
+FIP,avg_spin,2023,True,False
+FIP,k_bb_vs_rhb,2023,True,True
+FIP,k_bb_x_role,2023,True,True
+FIP,k_pct,2023,True,True
+FIP,extension,2023,True,True
+FIP,k_bb_vs_lhb,2024,True,True
+FIP,k_bb_pct_w3,2024,True,True
+FIP,csw_rate,2024,True,True
+FIP,ff_velo,2024,True,True
+FIP,stuff_plus,2024,True,True
+FIP,z_contact_pct,2024,True,True
+FIP,avg_spin,2024,True,False
+FIP,k_bb_vs_rhb,2024,True,True
+FIP,k_bb_x_role,2024,True,True
+FIP,k_pct,2024,True,True
+FIP,extension,2024,True,True
+FIP,k_bb_vs_lhb,2025,True,True
+FIP,k_bb_pct_w3,2025,True,True
+FIP,csw_rate,2025,True,True
+FIP,ff_velo,2025,True,True
+FIP,stuff_plus,2025,True,True
+FIP,z_contact_pct,2025,True,True
+FIP,avg_spin,2025,True,False
+FIP,k_bb_vs_rhb,2025,True,True
+FIP,k_bb_x_role,2025,True,True
+FIP,k_pct,2025,True,True
+FIP,extension,2025,True,True
+FIP,k_bb_vs_lhb,2026,True,True
+FIP,k_bb_pct_w3,2026,True,True
+FIP,csw_rate,2026,True,True
+FIP,ff_velo,2026,True,True
+FIP,stuff_plus,2026,True,True
+FIP,z_contact_pct,2026,True,True
+FIP,avg_spin,2026,True,False
+FIP,k_bb_vs_rhb,2026,True,True
+FIP,k_bb_x_role,2026,True,True
+FIP,k_pct,2026,True,True
+FIP,extension,2026,True,True
+Baserunning rate,sprint_speed,2021,True,True
+Baserunning rate,second_to_home_rate,2021,True,True
+Baserunning rate,br_rv_rate_w3,2021,True,True
+Baserunning rate,br_rv,2021,False,True
+Baserunning rate,attempt_rate,2021,True,True
+Baserunning rate,sprint_speed,2022,True,True
+Baserunning rate,second_to_home_rate,2022,True,True
+Baserunning rate,br_rv_rate_w3,2022,True,True
+Baserunning rate,br_rv,2022,False,True
+Baserunning rate,attempt_rate,2022,True,True
+Baserunning rate,sprint_speed,2023,True,True
+Baserunning rate,second_to_home_rate,2023,True,True
+Baserunning rate,br_rv_rate_w3,2023,True,True
+Baserunning rate,br_rv,2023,False,True
+Baserunning rate,attempt_rate,2023,True,True
+Baserunning rate,sprint_speed,2024,True,True
+Baserunning rate,second_to_home_rate,2024,True,True
+Baserunning rate,br_rv_rate_w3,2024,True,True
+Baserunning rate,br_rv,2024,False,True
+Baserunning rate,attempt_rate,2024,True,True
+Baserunning rate,sprint_speed,2025,True,True
+Baserunning rate,second_to_home_rate,2025,True,True
+Baserunning rate,br_rv_rate_w3,2025,True,True
+Baserunning rate,br_rv,2025,False,True
+Baserunning rate,attempt_rate,2025,True,True
+Baserunning rate,sprint_speed,2026,True,True
+Baserunning rate,second_to_home_rate,2026,True,True
+Baserunning rate,br_rv_rate_w3,2026,True,True
+Baserunning rate,br_rv,2026,False,True
+Baserunning rate,attempt_rate,2026,True,True
+Fielding rate,def_rv_rate_w3,2021,False,True
+Fielding rate,def_rv_rate_w3,2022,True,True
+Fielding rate,def_rv_rate_w3,2023,True,True
+Fielding rate,def_rv_rate_w3,2024,True,True
+Fielding rate,def_rv_rate_w3,2025,True,True
+Fielding rate,def_rv_rate_w3,2026,True,True
+Hitter WAR/600 PA,ev,2021,False,True
+Hitter WAR/600 PA,ev,2022,True,True
+Hitter WAR/600 PA,ev,2023,False,True
+Hitter WAR/600 PA,ev,2024,True,True
+Hitter WAR/600 PA,ev,2025,True,True
+Hitter WAR/600 PA,ev,2026,True,True
+Pitcher WAR/200 IP,fip_w2,2021,True,False
+Pitcher WAR/200 IP,k_bb_pct_w2,2021,False,True
+Pitcher WAR/200 IP,k_bb_pct_w2,2022,True,True
+Pitcher WAR/200 IP,k_bb_pct_w2,2023,True,True
+Pitcher WAR/200 IP,k_bb_pct_w2,2024,True,True
+Pitcher WAR/200 IP,k_bb_pct_w2,2025,True,True
+Pitcher WAR/200 IP,k_bb_pct_w2,2026,True,True

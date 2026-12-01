@@ -1,0 +1,7 @@
+Target,Definition (season t+1),Unit,Player-seasons (t→t+1),Feature seasons,History baseline,Candidates evaluated,Loss weight
+wOBA,next-season wOBA,wOBA points,2836,2015–2024,"age, pa, woba_w2, park_factor",62,pa
+FIP,next-season FIP,runs per 9 IP,2682,2015–2024,"age, ip, starter_role, fip_w2, park_factor",69,ip
+Baserunning rate,next-season baserunning run-value rate,BRef baserunning runs per 100 times on base,2836,2015–2024,"age, pa, br_rv_rate_w2, park_factor",26,pa
+Fielding rate,next-season defensive run-value rate,"BRef fielding+catcher runs per 1,000 innings",3042,2015–2024,"age, def_inn, pos_group_if, pos_group_of, pos_group_c, def_rv_rate_w2",28,def_inn
+Hitter bWAR/600 PA,next-season Baseball Reference WAR per 600 PA,wins per 600 PA,2836,2015–2024,"age, pa, war_rate_w2, park_factor",13,pa
+Pitcher bWAR/200 IP,next-season Baseball Reference pitcher WAR per 200 IP,wins per 200 IP,5627,2015–2024,"age, ip, starter_role, war_rate_w2, park_factor",10,ip

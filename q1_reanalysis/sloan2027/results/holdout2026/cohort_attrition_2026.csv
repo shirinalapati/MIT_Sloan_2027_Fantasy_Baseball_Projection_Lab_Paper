@@ -1,0 +1,7 @@
+study_id,eligible_2025,with_2026_label,retrospective_sample,attrition_no_label_pct,pct_failing_2026_playing_time_rule
+baserunning_rv,393,362,298,7.9,24.2
+defense_rv,434,380,328,12.4,24.4
+hitting_woba,393,362,298,7.9,24.2
+overall_war,393,362,298,7.9,24.2
+pitcher_war,809,586,586,27.6,27.6
+pitching_fip,405,358,268,11.6,33.8

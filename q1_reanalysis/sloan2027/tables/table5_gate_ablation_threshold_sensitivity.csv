@@ -1,0 +1,24 @@
+Variant,Targets whose selection changed,Targets with RMSE different from default (CI excludes 0),Mean Jaccard vs default
+abl_no_consistency,none,none,1.0
+abl_no_coverage,Fielding rate,none,0.93
+abl_no_family,"Baserunning rate, wOBA, Pitcher bWAR/200 IP, FIP",FIP (+0.0187),0.62
+abl_no_material,"Fielding rate, wOBA, Hitter bWAR/600 PA, Pitcher bWAR/200 IP, FIP",none,0.62
+abl_no_sign,none,none,1.0
+abl_no_subgroup,none,none,1.0
+default,none,none,1.0
+default|alpha0.1,none,none,1.0
+default|alpha10,none,none,1.0
+thr_corr_0.85,none,none,1.0
+thr_corr_0.95,none,none,1.0
+thr_cov_0.5_0.8,none,none,1.0
+thr_cov_0.8_0.95,FIP,none,0.99
+thr_material_0.0,"Baserunning rate, Fielding rate, wOBA, Hitter bWAR/600 PA, Pitcher bWAR/200 IP, FIP","Fielding rate (-0.0100), FIP (+0.0125)",0.53
+thr_material_0.0025,"Baserunning rate, wOBA, Hitter bWAR/600 PA, FIP","Hitter bWAR/600 PA (-0.0056), FIP (+0.0102)",0.84
+thr_material_0.01,"Baserunning rate, Fielding rate, wOBA, Hitter bWAR/600 PA, Pitcher bWAR/200 IP, FIP","Fielding rate (+0.0679), FIP (+0.0096)",0.61
+thr_material_0.02,"Baserunning rate, Fielding rate, wOBA, Hitter bWAR/600 PA, Pitcher bWAR/200 IP, FIP","Baserunning rate (+0.0144), Fielding rate (+0.0679), Pitcher bWAR/200 IP (+0.0797), FIP (+0.0183)",0.32
+thr_minfolds_2,none,none,1.0
+thr_minfolds_4,"Baserunning rate, wOBA, Pitcher bWAR/200 IP, FIP","Baserunning rate (+0.0071), wOBA (+0.0002), FIP (+0.0149)",0.87
+thr_share_0.5,none,none,1.0
+thr_share_0.75,"Baserunning rate, FIP",FIP (+0.0059),0.97
+thr_subn_100,none,none,1.0
+thr_subn_250,none,none,1.0

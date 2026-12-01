@@ -1,0 +1,417 @@
+{
+ "generated_by": "reproduce/export_public_data.py",
+ "psl_commit": "04fddeb",
+ "files": [
+  {
+   "file": "data/predictions/q2_direct_target_predictions.csv.gz",
+   "rows": 190320,
+   "columns": [
+    "target",
+    "window_T",
+    "model_id",
+    "mlbam_id",
+    "season",
+    "outcome_season",
+    "pred"
+   ],
+   "source": "local/two_question/predictions.parquet",
+   "source_sha256": "b606b893dafb05743064b99e483e5df2529205204aa0ffc14ee02e5f6a66425f",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)",
+    "ip_T": "innings pitched in the outcome season (MLB Stats API)"
+   },
+   "sha256": "d328f257a1569021b1e2f15d006936e3a82fb1be81a2272fd7364ec2acc13811",
+   "note": "Question 2: every model's forecast of next-season HR, SB, ERA or WHIP for each pool player-season and window"
+  },
+  {
+   "file": "data/predictions/q2_posthoc_predictions.csv.gz",
+   "rows": 19032,
+   "columns": [
+    "target",
+    "window_T",
+    "model_id",
+    "mlbam_id",
+    "season",
+    "outcome_season",
+    "pred"
+   ],
+   "source": "local/two_question/predictions_posthoc.parquet",
+   "source_sha256": "cb84918ed282f6605a7333956dc71c34af012b708e79db6364f3754f9570487a",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)"
+   },
+   "sha256": "a108f9f53897f988a8f0a257f63666c9d66d52075b2bc49c4669535619b8384a",
+   "note": "Question 2 post hoc models (process-only HR models) labelled post hoc in the paper"
+  },
+  {
+   "file": "data/predictions/q2_old_bridge_upstream_forecasts.csv.gz",
+   "rows": 105844,
+   "columns": [
+    "target",
+    "window_T",
+    "feature_season",
+    "mlbam_id",
+    "forecast",
+    "group"
+   ],
+   "source": "local/two_question/upstream_old.parquet",
+   "source_sha256": "36cf94bdbe128874a1cec010ddbf0b001213a6c49ccc39e4f4c2d7931a3a943c",
+   "dropped_columns": {},
+   "sha256": "13802878af3e12d46ab439d6b26dbf38227cfdeefecc2a7b90ad7d7a653f606f",
+   "note": "Question 1 forecasts used by the older, non-selection-honest bridge (a sensitivity analysis)"
+  },
+  {
+   "file": "data/predictions/q1_out_of_time_forecasts_for_bridge.csv.gz",
+   "rows": 211688,
+   "columns": [
+    "study_id",
+    "target",
+    "window_T",
+    "feature_season",
+    "outcome_season",
+    "mlbam_id",
+    "model",
+    "forecast",
+    "n_train",
+    "n_features",
+    "in_canonical_sample"
+   ],
+   "source": "local/fantasy/out_of_time_upstream_forecasts.parquet",
+   "source_sha256": "18d648ffbeb7ff78a0d15d4370c247b992ca0fff370692271987ca9e0155c269",
+   "dropped_columns": {
+    "y_target": "realized outcome of the Question 1 target (third-party season data)"
+   },
+   "sha256": "8c9c57e5a9f5c326fb93789f00a16c0e174227697dcd102885420b7b199849ba",
+   "note": "Out-of-time Question 1 forecasts that feed the Question 2 bridge and the earlier linkage"
+  },
+  {
+   "file": "data/predictions/q1_nested_predictions_default.csv.gz",
+   "rows": 191710,
+   "columns": [
+    "study_id",
+    "mlbam_id",
+    "season",
+    "target_year",
+    "outer_year",
+    "model_id",
+    "pred",
+    "n_features",
+    "params"
+   ],
+   "source": "PSL_ROOT/sloan2027/results/nested/predictions_default.parquet",
+   "source_sha256": "75d7251ff3102c937ab5e46e37bee455348b558408488f1dc09d54f5f4b95af2",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)"
+   },
+   "sha256": "d63993c047583b0fb7041e189a34775ac0d4db75ca7d4e9c556ce052a0f849ec",
+   "note": "Question 1 nested 2021-2025 forecasts (default inner years) for every model"
+  },
+  {
+   "file": "data/predictions/q1_nested_predictions_inner2017.csv.gz",
+   "rows": 222091,
+   "columns": [
+    "study_id",
+    "mlbam_id",
+    "season",
+    "target_year",
+    "outer_year",
+    "model_id",
+    "pred",
+    "n_features",
+    "params"
+   ],
+   "source": "PSL_ROOT/sloan2027/results/nested/predictions_inner2017.parquet",
+   "source_sha256": "0bc8ee4c9be66dff4d69661475f154e58ff092f30d1735fc30375c13bc036633",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)"
+   },
+   "sha256": "958d53e4e506809377405bc6486d4a46b348307306a41bebc0f8ee37269cbf3b",
+   "note": "Question 1 nested forecasts, pre-specified sensitivity with inner folds from 2017"
+  },
+  {
+   "file": "data/predictions/q1_robustness_predictions.csv.gz",
+   "rows": 300296,
+   "columns": [
+    "study_id",
+    "mlbam_id",
+    "season",
+    "target_year",
+    "outer_year",
+    "model_id",
+    "pred",
+    "n_features",
+    "params",
+    "variant"
+   ],
+   "source": "PSL_ROOT/sloan2027/results/robustness/predictions_robustness.parquet",
+   "source_sha256": "4bb464a945ba6752bec8da2c78cd0de75fd4221e1361af10c85af0672c38a4f3",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)"
+   },
+   "sha256": "96975ec463374b498f7d09a243d76cdc131fd5267260e8bf5ddf9b6ccecb36f7",
+   "note": "Question 1 robustness variants (populations, flagship single-metric contrasts)"
+  },
+  {
+   "file": "data/predictions/q1_frozen_predictions_2026.csv.gz",
+   "rows": 19737,
+   "columns": [
+    "study_id",
+    "mlbam_id",
+    "season",
+    "target_year",
+    "outer_year",
+    "model_id",
+    "pred",
+    "n_features",
+    "params"
+   ],
+   "source": "PSL_ROOT/sloan2027/results/holdout2026/frozen_predictions_2026.parquet",
+   "source_sha256": "af61b2b8c506a53bef7085fc2b3f4d684d37ed3e159775993828e0dd886de855",
+   "dropped_columns": {
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)"
+   },
+   "sha256": "ab6ec090dfdd96d273576c6d598a6ac7bf39c974eae12b4ee2e72972e13d59ab",
+   "note": "Question 1 forecasts for 2026, frozen before 2026 outcomes were downloaded (SHA-256 recorded in q1_reanalysis)"
+  },
+  {
+   "file": "data/predictions/linkage_downstream_predictions.csv.gz",
+   "rows": 548406,
+   "columns": [
+    "window_T",
+    "group",
+    "outcome",
+    "model",
+    "mlbam_id",
+    "season",
+    "outcome_season",
+    "pred",
+    "alpha",
+    "n_features",
+    "n_train"
+   ],
+   "source": "local/fantasy/downstream_predictions.parquet",
+   "source_sha256": "4d8cbd066a9e27c5ccb0a3678dd97de2d0408c2d3fc56f816e095e8303e2b194",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "w": "error weight equal to playing time in the feature season (PA or IP from MLB Stats API)"
+   },
+   "sha256": "4ab6d0e9ab3bc1316097c985fbe9554de56ef05f0a2eb57b09c2cac5c737d036",
+   "note": "Earlier exploratory linkage (Appendix D): category forecasts with and without Question 1 forecasts"
+  },
+  {
+   "file": "data/admission/q2_admission_windows.csv.gz",
+   "rows": 2412,
+   "columns": [
+    "window_file",
+    "stage",
+    "player_type",
+    "feature",
+    "family",
+    "target",
+    "role",
+    "process",
+    "component",
+    "oos_rmse_delta",
+    "oos_mae_delta",
+    "oos_rmse_ci_low",
+    "oos_rmse_ci_high",
+    "folds_improved",
+    "n_folds",
+    "fold_rmse_deltas",
+    "reliability_pearson",
+    "reliability_spearman",
+    "reliability_n",
+    "coef_mean",
+    "coef_sign_changes",
+    "coef_path",
+    "max_corr_with_baseline",
+    "max_corr_partner",
+    "vif",
+    "nested_rmse_delta",
+    "coverage",
+    "coverage_by_season",
+    "coverage_by_pa_tier",
+    "coverage_by_role",
+    "missing_systematic",
+    "same_pop_n",
+    "full_pop_n",
+    "subgroup",
+    "in_sample_rmse_delta",
+    "baseline_rmse",
+    "verdict",
+    "rationale",
+    "extra",
+    "family_representative",
+    "family_redundant"
+   ],
+   "source": "local/two_question/admission",
+   "source_sha256": null,
+   "dropped_columns": {},
+   "sha256": "221455dddb0fb0dfdc398be7930fd52469f803cc991796fe98504dccaab1e20f",
+   "note": "48 window files (q2); stage raw = before the family step, final = after"
+  },
+  {
+   "file": "data/admission/q2_admission_meta.json",
+   "rows": 24,
+   "source": "window *_meta.json files",
+   "sha256": "1c65d96425d5be9f27dcd81a9e9340fb64f5154e8151593cb26763c28667a98e"
+  },
+  {
+   "file": "data/admission/q1_nested_admission_windows.csv.gz",
+   "rows": 9608,
+   "columns": [
+    "window_file",
+    "stage",
+    "player_type",
+    "feature",
+    "family",
+    "target",
+    "role",
+    "process",
+    "component",
+    "oos_rmse_delta",
+    "oos_mae_delta",
+    "oos_rmse_ci_low",
+    "oos_rmse_ci_high",
+    "folds_improved",
+    "n_folds",
+    "fold_rmse_deltas",
+    "reliability_pearson",
+    "reliability_spearman",
+    "reliability_n",
+    "coef_mean",
+    "coef_sign_changes",
+    "coef_path",
+    "max_corr_with_baseline",
+    "max_corr_partner",
+    "vif",
+    "nested_rmse_delta",
+    "coverage",
+    "coverage_by_season",
+    "coverage_by_pa_tier",
+    "coverage_by_role",
+    "missing_systematic",
+    "same_pop_n",
+    "full_pop_n",
+    "subgroup",
+    "in_sample_rmse_delta",
+    "baseline_rmse",
+    "verdict",
+    "rationale",
+    "extra",
+    "family_representative",
+    "family_redundant"
+   ],
+   "source": "PSL_ROOT/sloan2027/results/nested/admission",
+   "source_sha256": null,
+   "dropped_columns": {},
+   "sha256": "2997439d9a31505dd82bfceb028b05c006173fca2b6b7b670f1499ea2e7fcf34",
+   "note": "280 window files (q1); stage raw = before the family step, final = after"
+  },
+  {
+   "file": "data/admission/q1_nested_admission_meta.json",
+   "rows": 140,
+   "source": "window *_meta.json files",
+   "sha256": "7cc0aca58e52d34ee093fa3c778893e90068b46a85371a8f6f5697aaf26099ae"
+  },
+  {
+   "file": "data/derived_inputs/run_environment_index_mlb.csv",
+   "rows": 360,
+   "columns": [
+    "season",
+    "team_id",
+    "park_factor",
+    "park_n"
+   ],
+   "source": "PSL_ROOT/data/external/park_factors.parquet",
+   "source_sha256": "e3072208ccac52a5c622a3f636881ae5b901bd7f52d00a3ab755f6556e18885c",
+   "dropped_columns": {
+    "sport_id": "not needed"
+   },
+   "sha256": "25f836ee58abc2048252820f249d9301c41def200d2dc1aa0a8fd0f6db0f98a0",
+   "note": "Same-season team run-environment index used as the 'park' input; produced by the author's separate project (code not in this repository); MLB rows 2015-2026 only"
+  },
+  {
+   "file": "data/derived_inputs/stuff_plus_inhouse.csv",
+   "rows": 9112,
+   "columns": [
+    "mlbam_id",
+    "player_name",
+    "season",
+    "role",
+    "stuff_plus_inhouse"
+   ],
+   "source": "PSL_ROOT/data/external/stuff_plus_expanding.parquet",
+   "source_sha256": "c981bcdb4e0468a543cbac4b7d8fa7dad186580cdbec3ef96b1dde256e653e98",
+   "dropped_columns": {
+    "total_pitches": "not needed",
+    "avg_velo": "not needed",
+    "avg_spin": "not needed",
+    "avg_ivb": "not needed",
+    "avg_hb": "not needed",
+    "avg_xwoba": "not needed",
+    "whiff_rate": "not needed",
+    "csw_rate": "not needed"
+   },
+   "sha256": "3040bf6826669cd825723e0db23788d5d08205a71ea77b315e8e0915c06e0b97",
+   "note": "In-house Stuff+ (expanding-window expected-whiff model; 100 = average). Statcast aggregates used to compute it are not exported."
+  },
+  {
+   "file": "data/derived_inputs/player_id_crosswalk_chadwick.csv",
+   "rows": 3090,
+   "columns": [
+    "key_mlbam",
+    "key_bbref",
+    "key_fangraphs",
+    "key_retro",
+    "name_first",
+    "name_last"
+   ],
+   "source": "PSL_ROOT/data/raw/chadwick_people.parquet",
+   "source_sha256": "aa2f98601eb7f9a1d20328d91e837c3484657a44a327ad3e1df2d3a6dcdc4d25",
+   "dropped_columns": {
+    "mlb_played_first": "not needed",
+    "mlb_played_last": "not needed"
+   },
+   "sha256": "124d9feb5bc25d0e6e93a95b3711b450859d2d5d2cbf1866e93849d7b196fc4d",
+   "note": "Chadwick Baseball Bureau register, Open Data Commons Attribution License 1.0 (https://github.com/chadwickbureau/register); subset"
+  },
+  {
+   "file": "q1_reanalysis/sloan2027/results/players/forecast_changes.parquet",
+   "rows": 9816,
+   "columns": [
+    "contrast",
+    "outer_year",
+    "mlbam_id",
+    "season",
+    "player",
+    "pred_base",
+    "pred_aug",
+    "change",
+    "abs_err_change"
+   ],
+   "source": "PSL_ROOT/sloan2027/results/players/forecast_changes.parquet",
+   "source_sha256": "9cbe2e58761d4c516c90f6044a594cb20bcc1b9a48a8d4cf24ff09bba697303c",
+   "dropped_columns": {
+    "y": "realized outcome (MLB Stats API / Baseball Savant / Baseball-Reference season data)",
+    "feature_value": "raw metric value (third-party season data)"
+   },
+   "note": "read by the manuscript builder (largest Stuff+ adjustments)"
+  }
+ ],
+ "q1_reanalysis_sanitized": [
+  "sloan2027/experiments/p0_inventory.py",
+  "sloan2027/audits/companion_site_audit.md"
+ ],
+ "q1_reanalysis": {
+  "source": "Projection-Signal-Lab research branch commit 04fddeb (git archive; tracked files only)",
+  "files_copied": 285,
+  "files_skipped": 303,
+  "skipped": "sloan2027/paper/ (superseded Question 1 manuscript, named copies and the organizers' template), *.parquet window files (exported to data/admission as CSV), *.log run logs (local paths)"
+ }
+}

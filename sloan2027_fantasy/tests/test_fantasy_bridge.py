@@ -13,7 +13,7 @@ import pytest
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent / "experiments"
 sys.path.insert(0, str(EXP))
-PSL_ROOT = Path(os.environ.get("PSL_ROOT", "/Users/Shirin/Future_Predictor/.worktrees/sloan-2027"))
+PSL_ROOT = Path(os.environ.get("PSL_ROOT", Path(__file__).resolve().parents[3] / "Future_Predictor" / ".worktrees" / "sloan-2027"))
 HAS_DATA = (PSL_ROOT / "src" / "psl").exists() and (PSL_ROOT / "data" / "raw").exists()
 LOCAL = HERE.parents[1] / "local" / "fantasy"
 HAS_LOCAL = (LOCAL / "downstream_frames_hitter.parquet").exists()

@@ -1,0 +1,35 @@
+{
+  "study_id": "pitcher_war",
+  "outer_year": 2023,
+  "tag": "leaktest_b",
+  "inner_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "train_seasons": [
+    2015,
+    2021
+  ],
+  "n_train": 3872,
+  "baseline": [
+    "age",
+    "ip",
+    "starter_role",
+    "war_rate_w2",
+    "park_factor"
+  ],
+  "selected": [
+    "k_bb_pct_w2"
+  ],
+  "n_selected": 1,
+  "verdict_counts": {
+    "Context": 5,
+    "Exclude": 2,
+    "Projection": 2,
+    "Diagnostic": 1
+  },
+  "seconds": 10.1
+}

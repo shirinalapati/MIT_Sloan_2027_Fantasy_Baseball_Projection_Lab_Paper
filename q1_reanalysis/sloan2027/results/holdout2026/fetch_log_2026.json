@@ -1,0 +1,24 @@
+{
+  "started": "2026-11-12T06:49:04+00:00",
+  "finished": "2026-11-12T06:49:22+00:00",
+  "files": {
+    "bwar_bat_daily.parquet": 152674,
+    "bwar_bat_player_season.parquet": 60268,
+    "bwar_pitch_daily.parquet": 198063,
+    "bwar_pitch_player_season.parquet": 54310,
+    "mlb_fielding_2015_2025.parquet": 43865,
+    "mlb_fielding_2026.parquet": 43865,
+    "mlb_fielding_2026_2026.parquet": 43865,
+    "mlb_hitting_2015_2025.parquet": 83103,
+    "mlb_hitting_2026.parquet": 83103,
+    "mlb_pitching_2015_2025.parquet": 142359,
+    "mlb_pitching_2026.parquet": 142359,
+    "savant_batter_custom_2015_2025.parquet": 98746,
+    "savant_batter_custom_2026.parquet": 98746,
+    "savant_oaa_2015_2025.parquet": 37818,
+    "savant_oaa_2026.parquet": 37818,
+    "savant_oaa_2026_2026.parquet": 37818,
+    "savant_pitcher_custom_2015_2025.parquet": 88627,
+    "savant_pitcher_custom_2026.parquet": 88627
+  }
+}

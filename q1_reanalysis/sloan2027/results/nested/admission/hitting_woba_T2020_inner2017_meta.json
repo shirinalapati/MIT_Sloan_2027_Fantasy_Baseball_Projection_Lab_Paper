@@ -1,0 +1,35 @@
+{
+  "study_id": "hitting_woba",
+  "outer_year": 2020,
+  "tag": "inner2017",
+  "inner_years": [
+    2017,
+    2018,
+    2019
+  ],
+  "train_seasons": [
+    2015,
+    2018
+  ],
+  "n_train": 1216,
+  "baseline": [
+    "age",
+    "pa",
+    "woba_w2",
+    "park_factor"
+  ],
+  "selected": [
+    "woba_w3",
+    "xwoba_w2",
+    "ev"
+  ],
+  "n_selected": 3,
+  "verdict_counts": {
+    "Diagnostic": 39,
+    "Context": 9,
+    "Exclude": 8,
+    "Projection": 4,
+    "Insufficient Evidence": 2
+  },
+  "seconds": 22.8
+}

@@ -1,0 +1,48 @@
+{
+  "study_id": "pitching_fip",
+  "outer_year": 2026,
+  "tag": "default",
+  "inner_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "train_seasons": [
+    2015,
+    2024
+  ],
+  "n_train": 2682,
+  "baseline": [
+    "age",
+    "ip",
+    "starter_role",
+    "fip_w2",
+    "park_factor"
+  ],
+  "selected": [
+    "k_bb_pct_w3",
+    "k_bb_x_role",
+    "k_pct",
+    "z_contact_pct",
+    "ff_velo",
+    "avg_spin",
+    "extension",
+    "csw_rate",
+    "stuff_plus",
+    "k_bb_vs_lhb",
+    "k_bb_vs_rhb"
+  ],
+  "n_selected": 11,
+  "verdict_counts": {
+    "Diagnostic": 41,
+    "Projection": 12,
+    "Context": 10,
+    "Exclude": 6
+  },
+  "seconds": 82.9
+}

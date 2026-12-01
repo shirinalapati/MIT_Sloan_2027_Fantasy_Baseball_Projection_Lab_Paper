@@ -1,0 +1,38 @@
+{
+  "study_id": "defense_rv",
+  "outer_year": 2024,
+  "tag": "alpha10",
+  "inner_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "train_seasons": [
+    2015,
+    2022
+  ],
+  "n_train": 2378,
+  "baseline": [
+    "age",
+    "def_inn",
+    "pos_group_if",
+    "pos_group_of",
+    "pos_group_c",
+    "def_rv_rate_w2"
+  ],
+  "selected": [
+    "def_rv_rate_w3"
+  ],
+  "n_selected": 1,
+  "verdict_counts": {
+    "Diagnostic": 11,
+    "Context": 10,
+    "Exclude": 4,
+    "Projection": 2,
+    "Augmented Projection": 1
+  },
+  "seconds": 27.1
+}

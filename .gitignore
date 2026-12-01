@@ -20,3 +20,6 @@ app/screenshots/*.png
 
 # named (author-identifying) manuscript copies for the two-question paper
 sloan2027_fantasy/two_question/paper/*named*
+
+# Sanitized player-level forecast changes (no outcomes) read by the manuscript builder: published on purpose
+!q1_reanalysis/sloan2027/results/players/forecast_changes.parquet

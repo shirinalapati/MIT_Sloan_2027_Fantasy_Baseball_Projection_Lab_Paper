@@ -1,0 +1,7 @@
+study,selective_features,kitchen_features,selective_test_rows_total,kitchen_test_rows_total,rows_dropped_by_selective_complete_case,pct_dropped,selective_includes_hardcoded_list,bootstrap_rows_common
+hitting_woba,7,56,1922,1922,0,0.0,True,1922
+pitching_fip,15,63,1699,1866,167,8.9,False,1699
+baserunning_rv,9,23,1921,1922,1,0.1,False,1921
+defense_rv,7,23,2106,2106,0,0.0,False,2106
+overall_war,5,12,1922,1922,0,0.0,False,1922
+pitcher_war,6,9,4027,4027,0,0.0,False,4027

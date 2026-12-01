@@ -10,7 +10,7 @@ Written for: anyone who needs to roll back or check what the final revision chan
 - **Final-revision branches:** `final/sloan27-submission` (manuscript, audits, documentation; the app branch was merged into it) and `final/app-redesign` (web app, in the separate worktree `~/MIT_Sloan_app_redesign`).
 - **Local backup:** `backup-before-trailer-removal` still holds the pre-rewrite history with the Co-Authored-By trailers. **It must never be pushed.**
 - **Original study, protected and untouched:**
-  - `Projection-Signal-Lab` at `1571d28` (`/Users/Shirin/Future_Predictor`).
+  - `Projection-Signal-Lab` at `1571d28` (`~/Future_Predictor`).
   - The working tree's own uncommitted changes (`src/psl/catalog.py`, `src/psl/components.py` and the Phillies/K% study files) were left exactly as found.
   - The research worktree `.worktrees/sloan-2027` (`04fddeb`) was read only. Its virtual environment ran the builders with bytecode writing disabled, and `git status` is clean.
   - Site: future-predictor-green.vercel.app was not redeployed.

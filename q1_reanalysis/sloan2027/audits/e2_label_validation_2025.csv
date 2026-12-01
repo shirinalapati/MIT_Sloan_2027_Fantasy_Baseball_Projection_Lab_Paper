@@ -1,0 +1,7 @@
+study,sample_rows_Y-1,label_found,exact_match(|d|<1e-9),max_abs_diff
+hitting_woba,305,305,305,0.0
+pitching_fip,243,243,243,0.0
+baserunning_rv,305,305,305,0.0
+defense_rv,335,335,335,0.0
+overall_war,305,305,305,0.0
+pitcher_war,588,588,588,0.0

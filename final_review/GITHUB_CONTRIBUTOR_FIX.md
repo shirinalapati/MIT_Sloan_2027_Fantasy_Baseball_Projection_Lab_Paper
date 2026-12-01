@@ -45,7 +45,7 @@ In **Settings → General → Default branch**:
 Some users report that this makes GitHub recompute repository statistics. It is reversible. I did not do it, and my attempt to rename the default branch for you was blocked by the safety check.
 
 ### C. Original study repository: only if you decide it is worth a redeploy of the original site
-Run these from your local `Projection-Signal-Lab` checkout (`/Users/Shirin/Future_Predictor`). Make sure you are on a clean `main`; the working tree currently has uncommitted changes (`src/psl/catalog.py`, `src/psl/components.py` and untracked Phillies study files), so stash them first.
+Run these from your local `Projection-Signal-Lab` checkout (`~/Future_Predictor`). Make sure you are on a clean `main`; the working tree currently has uncommitted changes (`src/psl/catalog.py`, `src/psl/components.py` and untracked Phillies study files), so stash them first.
 
 ```bash
 git branch backup-psl-before-trailer-removal main

@@ -1,0 +1,1066 @@
+{
+ "era_T2021": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "era_m3",
+   "era_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020
+  ],
+  "n_candidates": 58,
+  "n_train": 1464,
+  "seconds": 30.9,
+  "selected": [
+   "k_bb_pct_z",
+   "k_pct",
+   "xwoba_against",
+   "offspeed_velo",
+   "whiff_rate",
+   "k_bb_vs_rhb"
+  ],
+  "target": "era",
+  "train_feature_seasons": [
+   2015,
+   2019
+  ],
+  "verdict_counts": {
+   "Diagnostic": 45,
+   "Exclude": 6,
+   "Insufficient Evidence": 1,
+   "Projection": 6
+  },
+  "window_T": 2021
+ },
+ "era_T2022": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "era_m3",
+   "era_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "n_candidates": 58,
+  "n_train": 1804,
+  "seconds": 39.7,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "xba",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "whiff_rate",
+   "stuff_plus",
+   "k_bb_vs_rhb"
+  ],
+  "target": "era",
+  "train_feature_seasons": [
+   2015,
+   2020
+  ],
+  "verdict_counts": {
+   "Diagnostic": 43,
+   "Exclude": 5,
+   "Insufficient Evidence": 1,
+   "Projection": 9
+  },
+  "window_T": 2022
+ },
+ "era_T2023": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "era_m3",
+   "era_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "n_candidates": 58,
+  "n_train": 2118,
+  "seconds": 48.6,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "xba",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "whiff_rate",
+   "stuff_plus",
+   "k_bb_vs_rhb"
+  ],
+  "target": "era",
+  "train_feature_seasons": [
+   2015,
+   2021
+  ],
+  "verdict_counts": {
+   "Diagnostic": 44,
+   "Exclude": 4,
+   "Insufficient Evidence": 1,
+   "Projection": 9
+  },
+  "window_T": 2023
+ },
+ "era_T2024": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "era_m3",
+   "era_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "n_candidates": 58,
+  "n_train": 2429,
+  "seconds": 54.4,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "xba",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "whiff_rate",
+   "stuff_plus",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "era",
+  "train_feature_seasons": [
+   2015,
+   2022
+  ],
+  "verdict_counts": {
+   "Diagnostic": 43,
+   "Exclude": 4,
+   "Insufficient Evidence": 1,
+   "Projection": 10
+  },
+  "window_T": 2024
+ },
+ "era_T2025": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "era_m3",
+   "era_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "n_candidates": 58,
+  "n_train": 2738,
+  "seconds": 60.7,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "xba",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "whiff_rate",
+   "stuff_plus",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "era",
+  "train_feature_seasons": [
+   2015,
+   2023
+  ],
+  "verdict_counts": {
+   "Diagnostic": 45,
+   "Exclude": 3,
+   "Projection": 10
+  },
+  "window_T": 2025
+ },
+ "era_T2026": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "era_m3",
+   "era_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "n_candidates": 58,
+  "n_train": 3031,
+  "seconds": 63.2,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "xwoba_against",
+   "z_contact_pct",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "csw_rate",
+   "stuff_plus",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "era",
+  "train_feature_seasons": [
+   2015,
+   2024
+  ],
+  "verdict_counts": {
+   "Diagnostic": 44,
+   "Exclude": 3,
+   "Projection": 11
+  },
+  "window_T": 2026
+ },
+ "hr_T2021": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "hr_rate_m3",
+   "hr_proj_m3",
+   "hr_t",
+   "park_factor",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020
+  ],
+  "n_candidates": 49,
+  "n_train": 1977,
+  "seconds": 29.7,
+  "selected": [
+   "woba",
+   "wrc_plus",
+   "xwoba_w2",
+   "ev",
+   "iso",
+   "ops_vs_rhp"
+  ],
+  "target": "hr",
+  "train_feature_seasons": [
+   2015,
+   2019
+  ],
+  "verdict_counts": {
+   "Diagnostic": 40,
+   "Exclude": 3,
+   "Projection": 6
+  },
+  "window_T": 2021
+ },
+ "hr_T2022": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "hr_rate_m3",
+   "hr_proj_m3",
+   "hr_t",
+   "park_factor",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "n_candidates": 49,
+  "n_train": 2180,
+  "seconds": 37.0,
+  "selected": [
+   "woba_w3",
+   "xiso",
+   "ev",
+   "iso",
+   "ops_vs_rhp"
+  ],
+  "target": "hr",
+  "train_feature_seasons": [
+   2015,
+   2020
+  ],
+  "verdict_counts": {
+   "Diagnostic": 40,
+   "Exclude": 4,
+   "Projection": 5
+  },
+  "window_T": 2022
+ },
+ "hr_T2023": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "hr_rate_m3",
+   "hr_proj_m3",
+   "hr_t",
+   "park_factor",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "n_candidates": 49,
+  "n_train": 2591,
+  "seconds": 45.2,
+  "selected": [
+   "woba_w3",
+   "xwoba_w2",
+   "ev",
+   "iso",
+   "ld_pct",
+   "ops_vs_rhp"
+  ],
+  "target": "hr",
+  "train_feature_seasons": [
+   2015,
+   2021
+  ],
+  "verdict_counts": {
+   "Diagnostic": 38,
+   "Exclude": 5,
+   "Projection": 6
+  },
+  "window_T": 2023
+ },
+ "hr_T2024": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "hr_rate_m3",
+   "hr_proj_m3",
+   "hr_t",
+   "park_factor",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "n_candidates": 49,
+  "n_train": 3008,
+  "seconds": 54.9,
+  "selected": [
+   "woba_w3",
+   "xwoba_w2",
+   "ev",
+   "iso",
+   "ops_vs_rhp"
+  ],
+  "target": "hr",
+  "train_feature_seasons": [
+   2015,
+   2022
+  ],
+  "verdict_counts": {
+   "Diagnostic": 39,
+   "Exclude": 5,
+   "Projection": 5
+  },
+  "window_T": 2024
+ },
+ "hr_T2025": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "hr_rate_m3",
+   "hr_proj_m3",
+   "hr_t",
+   "park_factor",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "n_candidates": 49,
+  "n_train": 3412,
+  "seconds": 66.9,
+  "selected": [
+   "woba_w3",
+   "xwoba_w2",
+   "ev",
+   "iso",
+   "ops_vs_rhp"
+  ],
+  "target": "hr",
+  "train_feature_seasons": [
+   2015,
+   2023
+  ],
+  "verdict_counts": {
+   "Diagnostic": 39,
+   "Exclude": 5,
+   "Projection": 5
+  },
+  "window_T": 2025
+ },
+ "hr_T2026": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "hr_rate_m3",
+   "hr_proj_m3",
+   "hr_t",
+   "park_factor",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "n_candidates": 49,
+  "n_train": 3822,
+  "seconds": 75.2,
+  "selected": [
+   "woba_w3",
+   "xwoba_w2",
+   "ev",
+   "iso",
+   "ops_vs_rhp"
+  ],
+  "target": "hr",
+  "train_feature_seasons": [
+   2015,
+   2024
+  ],
+  "verdict_counts": {
+   "Diagnostic": 39,
+   "Exclude": 5,
+   "Projection": 5
+  },
+  "window_T": 2026
+ },
+ "sb_T2021": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "sb_opp_rate_m3",
+   "opp_per_pa_m3",
+   "sb_proj_m3",
+   "sb_t",
+   "sb_rules_era",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020
+  ],
+  "n_candidates": 36,
+  "n_train": 1977,
+  "seconds": 22.0,
+  "selected": [],
+  "target": "sb",
+  "train_feature_seasons": [
+   2015,
+   2019
+  ],
+  "verdict_counts": {
+   "Diagnostic": 31,
+   "Exclude": 5
+  },
+  "window_T": 2021
+ },
+ "sb_T2022": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "sb_opp_rate_m3",
+   "opp_per_pa_m3",
+   "sb_proj_m3",
+   "sb_t",
+   "sb_rules_era",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "n_candidates": 36,
+  "n_train": 2180,
+  "seconds": 27.1,
+  "selected": [],
+  "target": "sb",
+  "train_feature_seasons": [
+   2015,
+   2020
+  ],
+  "verdict_counts": {
+   "Diagnostic": 31,
+   "Exclude": 5
+  },
+  "window_T": 2022
+ },
+ "sb_T2023": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "sb_opp_rate_m3",
+   "opp_per_pa_m3",
+   "sb_proj_m3",
+   "sb_t",
+   "sb_rules_era",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "n_candidates": 36,
+  "n_train": 2591,
+  "seconds": 17.3,
+  "selected": [
+   "sprint_speed"
+  ],
+  "target": "sb",
+  "train_feature_seasons": [
+   2015,
+   2021
+  ],
+  "verdict_counts": {
+   "Diagnostic": 30,
+   "Exclude": 5,
+   "Projection": 1
+  },
+  "window_T": 2023
+ },
+ "sb_T2024": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "sb_opp_rate_m3",
+   "opp_per_pa_m3",
+   "sb_proj_m3",
+   "sb_t",
+   "sb_rules_era",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "n_candidates": 36,
+  "n_train": 3008,
+  "seconds": 40.6,
+  "selected": [
+   "sprint_speed"
+  ],
+  "target": "sb",
+  "train_feature_seasons": [
+   2015,
+   2022
+  ],
+  "verdict_counts": {
+   "Diagnostic": 30,
+   "Exclude": 5,
+   "Projection": 1
+  },
+  "window_T": 2024
+ },
+ "sb_T2025": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "sb_opp_rate_m3",
+   "opp_per_pa_m3",
+   "sb_proj_m3",
+   "sb_t",
+   "sb_rules_era",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "n_candidates": 36,
+  "n_train": 3412,
+  "seconds": 46.7,
+  "selected": [
+   "sprint_speed"
+  ],
+  "target": "sb",
+  "train_feature_seasons": [
+   2015,
+   2023
+  ],
+  "verdict_counts": {
+   "Diagnostic": 30,
+   "Exclude": 5,
+   "Projection": 1
+  },
+  "window_T": 2025
+ },
+ "sb_T2026": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "pa_t",
+   "pa_lag1",
+   "pa_marcel",
+   "sb_opp_rate_m3",
+   "opp_per_pa_m3",
+   "sb_proj_m3",
+   "sb_t",
+   "sb_rules_era",
+   "is_catcher"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "n_candidates": 36,
+  "n_train": 3822,
+  "seconds": 53.6,
+  "selected": [
+   "sprint_speed"
+  ],
+  "target": "sb",
+  "train_feature_seasons": [
+   2015,
+   2024
+  ],
+  "verdict_counts": {
+   "Diagnostic": 30,
+   "Exclude": 5,
+   "Projection": 1
+  },
+  "window_T": 2026
+ },
+ "whip_T2021": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "whip_m3",
+   "whip_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020
+  ],
+  "n_candidates": 58,
+  "n_train": 1464,
+  "seconds": 29.3,
+  "selected": [
+   "k_bb_pct",
+   "k_pct",
+   "z_contact_pct",
+   "avg_spin",
+   "csw_rate",
+   "strike_pct",
+   "k_bb_vs_rhb"
+  ],
+  "target": "whip",
+  "train_feature_seasons": [
+   2015,
+   2019
+  ],
+  "verdict_counts": {
+   "Diagnostic": 42,
+   "Exclude": 8,
+   "Insufficient Evidence": 1,
+   "Projection": 7
+  },
+  "window_T": 2021
+ },
+ "whip_T2022": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "whip_m3",
+   "whip_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "n_candidates": 58,
+  "n_train": 1804,
+  "seconds": 36.4,
+  "selected": [
+   "k_bb_pct_w3",
+   "k_pct",
+   "z_contact_pct",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "csw_rate",
+   "whiff_fb",
+   "strike_pct",
+   "k_bb_vs_rhb"
+  ],
+  "target": "whip",
+  "train_feature_seasons": [
+   2015,
+   2020
+  ],
+  "verdict_counts": {
+   "Diagnostic": 39,
+   "Exclude": 8,
+   "Insufficient Evidence": 1,
+   "Projection": 10
+  },
+  "window_T": 2022
+ },
+ "whip_T2023": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "whip_m3",
+   "whip_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "n_candidates": 58,
+  "n_train": 2118,
+  "seconds": 39.5,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "z_contact_pct",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "csw_rate",
+   "whiff_fb",
+   "strike_pct",
+   "stuff_plus",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "whip",
+  "train_feature_seasons": [
+   2015,
+   2021
+  ],
+  "verdict_counts": {
+   "Diagnostic": 38,
+   "Exclude": 7,
+   "Insufficient Evidence": 1,
+   "Projection": 12
+  },
+  "window_T": 2023
+ },
+ "whip_T2024": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "whip_m3",
+   "whip_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "n_candidates": 58,
+  "n_train": 2429,
+  "seconds": 43.3,
+  "selected": [
+   "k_bb_pct_w3",
+   "k_pct",
+   "z_contact_pct",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "csw_rate",
+   "whiff_fb",
+   "strike_pct",
+   "stuff_plus",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "whip",
+  "train_feature_seasons": [
+   2015,
+   2022
+  ],
+  "verdict_counts": {
+   "Diagnostic": 39,
+   "Exclude": 6,
+   "Insufficient Evidence": 1,
+   "Projection": 12
+  },
+  "window_T": 2024
+ },
+ "whip_T2025": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "whip_m3",
+   "whip_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "n_candidates": 58,
+  "n_train": 2738,
+  "seconds": 45.3,
+  "selected": [
+   "k_bb_pct_w2",
+   "k_pct",
+   "z_contact_pct",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "csw_rate",
+   "whiff_fb",
+   "strike_pct",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "whip",
+  "train_feature_seasons": [
+   2015,
+   2023
+  ],
+  "verdict_counts": {
+   "Diagnostic": 41,
+   "Exclude": 6,
+   "Projection": 11
+  },
+  "window_T": 2025
+ },
+ "whip_T2026": {
+  "baseline": [
+   "age",
+   "age_c2",
+   "ip_t",
+   "ip_lag1",
+   "ip_marcel",
+   "starter_role",
+   "gs_share",
+   "whip_m3",
+   "whip_t",
+   "park_factor"
+  ],
+  "inner_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "n_candidates": 58,
+  "n_train": 3031,
+  "seconds": 49.1,
+  "selected": [
+   "k_bb_pct_w3",
+   "k_pct",
+   "z_contact_pct",
+   "ff_velo",
+   "avg_spin",
+   "extension",
+   "csw_rate",
+   "whiff_fb",
+   "strike_pct",
+   "k_bb_vs_lhb",
+   "k_bb_vs_rhb"
+  ],
+  "target": "whip",
+  "train_feature_seasons": [
+   2015,
+   2024
+  ],
+  "verdict_counts": {
+   "Diagnostic": 43,
+   "Exclude": 4,
+   "Projection": 11
+  },
+  "window_T": 2026
+ }
+}

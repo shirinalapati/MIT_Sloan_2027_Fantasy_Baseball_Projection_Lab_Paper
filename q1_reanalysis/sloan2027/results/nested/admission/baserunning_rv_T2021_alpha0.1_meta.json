@@ -1,0 +1,35 @@
+{
+  "study_id": "baserunning_rv",
+  "outer_year": 2021,
+  "tag": "alpha0.1",
+  "inner_years": [
+    2018,
+    2019,
+    2020
+  ],
+  "train_seasons": [
+    2015,
+    2019
+  ],
+  "n_train": 1404,
+  "baseline": [
+    "age",
+    "pa",
+    "br_rv_rate_w2",
+    "park_factor"
+  ],
+  "selected": [
+    "br_rv_rate_w3",
+    "sprint_speed",
+    "attempt_rate",
+    "second_to_home_rate"
+  ],
+  "n_selected": 4,
+  "verdict_counts": {
+    "Diagnostic": 12,
+    "Context": 6,
+    "Projection": 5,
+    "Exclude": 3
+  },
+  "seconds": 14.6
+}

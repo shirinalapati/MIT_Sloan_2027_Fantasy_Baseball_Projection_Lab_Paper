@@ -1,0 +1,56 @@
+item,legacy_source,legacy_value,canonical_artifact,reproduced,tolerance,status,note
+hitting_woba: feature set,,,62,62,,match,same feature names
+hitting_woba: verdict mismatches,,,0,0,0.0,match,count of features whose verdict differs canonical vs re-run
+hitting_woba: max |numeric diff| (gate metrics),,,0.0,0.0,1e-12,match,"oos_rmse_delta,oos_rmse_ci_low,oos_rmse_ci_high,folds_improved,n_folds,coverage,baseline_rmse,reliability_pearson,vif"
+pitching_fip: feature set,,,69,69,,match,same feature names
+pitching_fip: verdict mismatches,,,0,0,0.0,match,count of features whose verdict differs canonical vs re-run
+pitching_fip: max |numeric diff| (gate metrics),,,0.0,0.0,1e-12,match,"oos_rmse_delta,oos_rmse_ci_low,oos_rmse_ci_high,folds_improved,n_folds,coverage,baseline_rmse,reliability_pearson,vif"
+baserunning_rv: feature set,,,26,26,,match,same feature names
+baserunning_rv: verdict mismatches,,,0,0,0.0,match,count of features whose verdict differs canonical vs re-run
+baserunning_rv: max |numeric diff| (gate metrics),,,0.0,0.0,1e-12,match,"oos_rmse_delta,oos_rmse_ci_low,oos_rmse_ci_high,folds_improved,n_folds,coverage,baseline_rmse,reliability_pearson,vif"
+defense_rv: feature set,,,28,28,,match,same feature names
+defense_rv: verdict mismatches,,,0,0,0.0,match,count of features whose verdict differs canonical vs re-run
+defense_rv: max |numeric diff| (gate metrics),,,0.0,0.0,1e-12,match,"oos_rmse_delta,oos_rmse_ci_low,oos_rmse_ci_high,folds_improved,n_folds,coverage,baseline_rmse,reliability_pearson,vif"
+overall_war: feature set,,,13,13,,match,same feature names
+overall_war: verdict mismatches,,,0,0,0.0,match,count of features whose verdict differs canonical vs re-run
+overall_war: max |numeric diff| (gate metrics),,,0.0,0.0,1e-12,match,"oos_rmse_delta,oos_rmse_ci_low,oos_rmse_ci_high,folds_improved,n_folds,coverage,baseline_rmse,reliability_pearson,vif"
+pitcher_war: feature set,,,10,10,,match,same feature names
+pitcher_war: verdict mismatches,,,0,0,0.0,match,count of features whose verdict differs canonical vs re-run
+pitcher_war: max |numeric diff| (gate metrics),,,0.0,0.0,1e-12,match,"oos_rmse_delta,oos_rmse_ci_low,oos_rmse_ci_high,folds_improved,n_folds,coverage,baseline_rmse,reliability_pearson,vif"
+xwOBA(2y)->wOBA dRMSE,accepted abstract (Oct 2026),-0.00093,-0.0009312175578689133,-0.0009312175578689133,1e-05,match,
+xwOBA(2y)->wOBA folds improved (share of 7),accepted abstract (Oct 2026),1.0,1.0,1.0,1e-09,match,
+Stuff+->FIP dRMSE,accepted abstract (Oct 2026),-0.0073,-0.007298529052839072,-0.007298529052839072,1e-05,match,
+Stuff+->FIP folds improved (share),accepted abstract (Oct 2026): 5 of 7,0.7142857142857143,0.7142857142857143,0.7142857142857143,1e-09,match,n_folds=7
+sprint speed year-to-year r,accepted abstract (Oct 2026) (r~0.92),0.92,0.915869637541495,0.915869637541495,0.005,match,
+sprint speed->wOBA dRMSE,accepted abstract (Oct 2026) (~+0.00003),3e-05,2.7528391065277263e-05,2.7528391065277263e-05,5e-06,match,
+sprint speed->BR rate dRMSE,accepted abstract (Oct 2026),-0.0599,-0.05986710595185528,-0.05986710595185528,5e-05,match,
+sprint speed->BR folds improved,accepted abstract (Oct 2026) (7/7),1.0,1.0,1.0,1e-09,match,
+EV verdict for hitting_woba,accepted abstract (Oct 2026) ('improved'),Projection,Projection,Projection,,match,
+EV verdict for overall_war,accepted abstract (Oct 2026) ('improved'),Projection,Projection,Projection,,match,
+hitting_woba: selective RMSE,paper/manuscript.tex + prompt §B,0.03427,0.034266820887236024,0.034266820887236024,5e-06,match,
+hitting_woba: kitchen-sink RMSE,paper/manuscript.tex + prompt §B,0.03524,0.03523685117341989,0.03523685117341989,5e-06,match,
+hitting_woba: bootstrap kitchen-minus-selective,,,0.0007216795331237563,0.0007216795331237563,1e-12,match,"CI [0.00026,0.00120] n_boot_rows=1922"
+hitting_woba: selective feature count,,,7,7,0.0,match,
+pitching_fip: selective RMSE,paper/manuscript.tex + prompt §B,0.90763,0.9076325854719288,0.9076325854719288,5e-06,match,
+pitching_fip: kitchen-sink RMSE,paper/manuscript.tex + prompt §B,0.94441,0.9444050488999621,0.9444050488999621,5e-06,match,
+pitching_fip: bootstrap kitchen-minus-selective,,,0.031331870149990476,0.031331870149990476,1e-12,match,"CI [0.01655,0.04523] n_boot_rows=1699"
+pitching_fip: selective feature count,,,15,15,0.0,match,
+baserunning_rv: selective RMSE,paper/manuscript.tex + prompt §B,1.32104,1.3210441630844711,1.3210441630844711,5e-06,match,
+baserunning_rv: kitchen-sink RMSE,paper/manuscript.tex + prompt §B,1.32293,1.322931705567494,1.322931705567494,5e-06,match,
+baserunning_rv: bootstrap kitchen-minus-selective,,,0.001154485677197476,0.001154485677197476,1e-12,match,"CI [-0.00509,0.00739] n_boot_rows=1921"
+baserunning_rv: selective feature count,,,9,9,0.0,match,
+defense_rv: selective RMSE,paper/manuscript.tex + prompt §B,7.21248,7.212483141344207,7.212483141344207,5e-06,match,
+defense_rv: kitchen-sink RMSE,paper/manuscript.tex + prompt §B,7.21182,7.211815560496871,7.211815560496871,5e-06,match,
+defense_rv: bootstrap kitchen-minus-selective,,,-0.020022096165221277,-0.020022096165221277,1e-12,match,"CI [-0.07889,0.03598] n_boot_rows=2106"
+defense_rv: selective feature count,,,7,7,0.0,match,
+overall_war: selective RMSE,paper/manuscript.tex + prompt §B,2.07007,2.0700701578434284,2.0700701578434284,5e-06,match,
+overall_war: kitchen-sink RMSE,paper/manuscript.tex + prompt §B,2.05883,2.0588286617976927,2.0588286617976927,5e-06,match,
+overall_war: bootstrap kitchen-minus-selective,,,-0.025135119435388945,-0.025135119435388945,1e-12,match,"CI [-0.04593,-0.00359] n_boot_rows=1922"
+overall_war: selective feature count,,,5,5,0.0,match,
+pitcher_war: selective RMSE,paper/manuscript.tex + prompt §B,5.17718,5.177181497724201,5.177181497724201,5e-06,match,
+pitcher_war: kitchen-sink RMSE,paper/manuscript.tex + prompt §B,5.17374,5.173742725304748,5.173742725304748,5e-06,match,
+pitcher_war: bootstrap kitchen-minus-selective,,,-0.004307728731359812,-0.004307728731359812,1e-12,match,"CI [-0.01509,0.00440] n_boot_rows=4027"
+pitcher_war: selective feature count,,,6,6,0.0,match,
+registry fields,accepted abstract (Oct 2026),402,402,402,0.0,match,registry not re-generated (needs raw scan); counted from artifact
+feature-target evaluations,accepted abstract (Oct 2026),208,208,208,0.0,match,
+unique features,accepted abstract (Oct 2026),163,163,163,0.0,match,

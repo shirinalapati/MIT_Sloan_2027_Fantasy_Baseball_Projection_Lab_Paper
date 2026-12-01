@@ -1,0 +1,41 @@
+{
+  "study_id": "pitching_fip",
+  "outer_year": 2021,
+  "tag": "default",
+  "inner_years": [
+    2018,
+    2019,
+    2020
+  ],
+  "train_seasons": [
+    2015,
+    2019
+  ],
+  "n_train": 1354,
+  "baseline": [
+    "age",
+    "ip",
+    "starter_role",
+    "fip_w2",
+    "park_factor"
+  ],
+  "selected": [
+    "k_bb_pct_w3",
+    "k_bb_x_role",
+    "k_pct",
+    "xwoba_against",
+    "ev_against",
+    "ff_velo",
+    "csw_rate",
+    "k_bb_vs_rhb"
+  ],
+  "n_selected": 8,
+  "verdict_counts": {
+    "Diagnostic": 44,
+    "Context": 10,
+    "Projection": 9,
+    "Exclude": 5,
+    "Insufficient Evidence": 1
+  },
+  "seconds": 25.3
+}

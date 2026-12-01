@@ -1,0 +1,30 @@
+study,check,result,pass
+hitting_woba,label(t) == base(t+1) for same player,5896/5896 equal,True
+hitting_woba,"duplicate (mlbam_id, season) in seasons/labeled/sample",0/0/0,True
+hitting_woba,sample seasons within 2015-2024 (targets 2016-2025),2015-2024,True
+hitting_woba,park_factor present / external file season span,1.000 coverage; file 2008-2026,True
+pitching_fip,label(t) == base(t+1) for same player,5627/5627 equal,True
+pitching_fip,"duplicate (mlbam_id, season) in seasons/labeled/sample",0/0/0,True
+pitching_fip,sample seasons within 2015-2024 (targets 2016-2025),2015-2024,True
+pitching_fip,park_factor present / external file season span,1.000 coverage; file 2008-2026,True
+baserunning_rv,label(t) == base(t+1) for same player,5896/5896 equal,True
+baserunning_rv,"duplicate (mlbam_id, season) in seasons/labeled/sample",0/0/0,True
+baserunning_rv,sample seasons within 2015-2024 (targets 2016-2025),2015-2024,True
+baserunning_rv,park_factor present / external file season span,1.000 coverage; file 2008-2026,True
+defense_rv,label(t) == base(t+1) for same player,4735/4735 equal,True
+defense_rv,"duplicate (mlbam_id, season) in seasons/labeled/sample",0/0/0,True
+defense_rv,sample seasons within 2015-2024 (targets 2016-2025),2015-2024,True
+defense_rv,park_factor present / external file season span,1.000 coverage; file 2008-2026,True
+overall_war,label(t) == base(t+1) for same player,5896/5896 equal,True
+overall_war,"duplicate (mlbam_id, season) in seasons/labeled/sample",0/0/0,True
+overall_war,sample seasons within 2015-2024 (targets 2016-2025),2015-2024,True
+overall_war,park_factor present / external file season span,1.000 coverage; file 2008-2026,True
+pitcher_war,label(t) == base(t+1) for same player,5627/5627 equal,True
+pitcher_war,"duplicate (mlbam_id, season) in seasons/labeled/sample",0/0/0,True
+pitcher_war,sample seasons within 2015-2024 (targets 2016-2025),2015-2024,True
+pitcher_war,park_factor present / external file season span,1.000 coverage; file 2008-2026,True
+pitching_fip,Stuff+ series used in panels,['(column absent)'],True
+pitching_fip,Stuff+ coverage by season (all pitcher-seasons),"{""2015"": 1.0, ""2016"": 1.0, ""2017"": 1.0, ""2018"": 1.0, ""2019"": 1.0, ""2020"": 1.0, ""2021"": 1.0, ""2022"": 1.0, ""2023"": 1.0, ""2024"": 1.0, ""2025"": 0.996}",True
+pitching_fip,Stuff+ method recorded,expanding_window_seasons_le_t,True
+pitching_fip,2020 rows meet 25/10 IP floor,287 rows,True
+all,'lag1' = previous OBSERVED season (gap>1 share among rows with a lag),563/6459 rows (6.1%) have a gap,True

@@ -1,0 +1,32 @@
+{
+  "study_id": "overall_war",
+  "outer_year": 2023,
+  "tag": "alpha10",
+  "inner_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "train_seasons": [
+    2015,
+    2021
+  ],
+  "n_train": 1907,
+  "baseline": [
+    "age",
+    "pa",
+    "war_rate_w2",
+    "park_factor"
+  ],
+  "selected": [],
+  "n_selected": 0,
+  "verdict_counts": {
+    "Diagnostic": 6,
+    "Context": 4,
+    "Exclude": 2,
+    "Projection": 1
+  },
+  "seconds": 10.6
+}
