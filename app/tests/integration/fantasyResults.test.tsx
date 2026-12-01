@@ -34,8 +34,9 @@ describe('Fantasy Results (flows B–E)', () => {
     expect(within(group).getAllByRole('button')).toHaveLength(4);
     expect(within(group).getByRole('button', { name: /Home runs/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('heading', { level: 2, name: 'What to look at for each category' })).toBeInTheDocument();
-    expect(screen.getByText(/four of the ten standard 5×5 rotisserie categories/)).toBeInTheDocument();
-    expect(screen.getByText(/Wins, runs, RBI, strikeouts, saves and batting average were not tested directly/)).toBeInTheDocument();
+    expect(screen.getByText(/I tested four of the ten standard 5×5 fantasy categories/)).toBeInTheDocument();
+    expect(screen.getByText(/Runs, RBI, batting average, wins, saves and strikeouts were not tested directly/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'How fantasy baseball works' })).toHaveAttribute('href', '#/how-it-works/fantasy-baseball');
     expect(screen.getByText(/There are no 2027 projections or player rankings here/)).toBeInTheDocument();
   });
 

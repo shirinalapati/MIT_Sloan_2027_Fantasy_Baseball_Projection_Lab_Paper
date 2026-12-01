@@ -139,3 +139,30 @@ The guide ("What to look at for each category") is built by `app/src/lib/guide.t
 | "changed only about 9 of the 150 names" (hitters) | `decision.summary`, hitter, policy C vs A, `mean_overlap_with_A` = 141.2 of `top_n` = 150 | labelled illustrative. The pitcher selection exercise is not quoted on the public page; it stays in the research view with its caveats. |
 
 Exact intervals, adjusted p-values, model codes, reason codes, file paths and checksums were removed from the public Fantasy Results and Explore cards. They remain in the research views (`#/research/fantasy`, `#/research/metric`) and in the Technical documentation, linked once per card as "For researchers".
+
+## How fantasy baseball works (`#/how-it-works/fantasy-baseball`), added 2026-12-01
+A beginner guide under How It Works, with no navigation item of its own. It shows no study data: its facts are platform rules, its examples are made up, and its arithmetic lives in `app/src/lib/fantasyFormats.ts`. Sources were read on 2026-11-30, except where the access date says 2026-11-13.
+
+| Visible claim | Source (as listed on the page) | Status |
+|---|---|---|
+| Three formats offered by both Yahoo and ESPN: rotisserie, head-to-head categories, head-to-head points | Yahoo Help "Default league settings in Fantasy Baseball" (lists H2H Points, H2H Categories, Rotisserie); ESPN Fan Support "Scoring Formats" (lists five formats, including these three) | Verified (source) |
+| Rotisserie: teams ranked in each category, rank points added up | ESPN "Scoring Formats": "teams are ranked from first to last in each statistical category. Points are then awarded according to the order in each category and totaled" | Verified (source) |
+| In a 10-team league, first place earns 10 points and last place 1 | CBS 2026 free-league terms (read 2026-11-13; `sloan2027_fantasy/fantasy/scoring_conventions.md` §5) | Verified (source) |
+| Head-to-head categories: each category is a separate win, loss or tie; a week can end 6–3–1 | ESPN "Scoring Formats": "a win, loss, or tie is credited in each category based on the matchup results (i.e., 6-3-1 in a 10-category league)"; Yahoo "Head-to-Head scoring": "Each stat is considered 1 game per Game Week" | Verified (source) |
+| "Most categories" / "one win" variants count the week as a single result | ESPN "Scoring Formats" (H2H Most Categories); Yahoo "Head-to-Head scoring" (Head-to-Head One Win) | Verified (source) |
+| Head-to-head points: the league sets a point value per stat; more points wins the week | ESPN "Scoring Formats" (H2H Points); Yahoo "Head-to-Head scoring" (commissioner defines points per stat; most points adds a win) | Verified (source) |
+| Yahoo default 5×5 categories R, HR, RBI, SB, AVG / W, SV, K, ERA, WHIP; ESPN's standard adds holds | Yahoo Help default settings (re-checked 2026-11-30); ESPN primer 2026 (fa:S04, read 2026-11-13) | Verified (source; `fantasyFormats.test.ts`) |
+| Yahoo default weights: 1B 2.6, 2B 5.2, 3B 7.8, HR 10.4, R 1.9, RBI 1.9, BB 2.6, HBP 2.6, SB 4.2; W 8, SV 8, K 3, out 1, ER −3, BB/H/HBP −1.3 | Yahoo Help default settings (re-checked 2026-11-30) | Verified (source; `fantasyFormats.test.ts` asserts every weight) |
+| A strikeout is worth 3 (Yahoo), 1 (ESPN), 0.5 (CBS); an inning is worth 3 on all three | Yahoo Help; ESPN "Standard Scoring for Public Baseball leagues" (read 2026-11-13); CBS terms (read 2026-11-13) | Verified (source) |
+| Yahoo made head-to-head points the default for newly created leagues in 2026 | Yahoo Sports 2026 101 guide (published 2026-02-10); Yahoo Help also lists H2H Points as the default private-league type. One older Yahoo overview page still calls H2H Categories the baseball default, so the page quotes only the dated 2026 statement. | Verified (source) |
+| ESPN calls rotisserie and head-to-head each-category the most commonly used formats; neither source publishes league counts, so I do not rank formats | ESPN "Scoring Formats": "The most commonly used scoring formats in fantasy baseball are Rotisserie and Head-to-Head: Each Category." Neither page gives counts. | Verified (source); a popularity claim is deliberately not made |
+| ERA and WHIP do not appear in default points tables; their parts are scored one by one | Yahoo, ESPN and CBS default points tables (points per ER, H, BB, outs or IP; no ERA or WHIP entry) | Verified (source) |
+| Example standings (your team 11.5 points, 2nd of 4; tie shares 2.5), the 6–3–1 week, points totals 1,216.1 (hitter) and 685.2 (pitcher), and 180 innings / ERA 3.50 / WHIP 1.17 | Made-up numbers in `fantasyFormats.ts`; arithmetic in the same file | Verified (test: `fantasyFormats.test.ts`, `fantasyBasics.test.tsx`, e2e flow L) |
+| "Educational arithmetic, not a projection": not a forecast, ranking, recommendation or research finding | wording | Verified (test: `fantasyBasics.test.tsx`, e2e flow L) |
+
+## Four-of-ten scope note (all fantasy-facing pages), added 2026-12-01
+| Page | Visible claim | Source | Status |
+|---|---|---|---|
+| Home (Finding 2 card), Fantasy Results (header), How It Works (callout) | "I tested four of the ten standard 5×5 fantasy categories (home runs, stolen bases, ERA and WHIP), not every category or league format." One shared constant (`COVERAGE_SENTENCE` in `app/src/components/Coverage.tsx`) links to the guide. | registered Question 2 protocol (four targets); Yahoo default 5×5 categories | Verified (test: `fantasyBasics.test.tsx`, `fantasyResults.test.tsx`) |
+| Explore Metrics (fantasy categories) | "four of the ten standard 5×5 categories forecast directly (201 tests, counted separately), not every category or league format" | `direct_targets.meta.n_new_evaluations` = 201 | Verified (test: `fantasyBasics.test.tsx`) |
+| How It Works (limitations) | "Only four of the ten standard 5×5 categories were tested directly; points leagues were not", with a link to the guide | protocol | Verified (data) |

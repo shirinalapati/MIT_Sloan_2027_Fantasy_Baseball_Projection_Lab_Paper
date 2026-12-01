@@ -2868,3 +2868,95 @@ dl.glossary dd {
 figure.window-strip {
   display: block;
 }
+
+/* how fantasy baseball works (beginner guide under How It Works) */
+.format-cards .card h3 {
+  margin-top: 0;
+}
+.example > p:first-child {
+  margin-top: 0;
+}
+.example .table-scroll,
+.example .control {
+  margin: 12px 0;
+}
+.example-inputs {
+  max-width: 520px;
+  margin: 8px 0 4px;
+}
+.format-table input[type='number'] {
+  width: 6.5rem;
+  min-height: 34px;
+  padding: 4px 8px;
+}
+.format-table .pts {
+  color: var(--text-2);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.format-table tr.is-you th,
+.format-table tr.is-you td {
+  background: var(--better-wash);
+}
+.h2h-table .cat-name {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.outcome {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--text-1);
+}
+.outcome.win {
+  background: var(--better-wash);
+}
+.outcome.loss {
+  background: var(--worse-wash);
+}
+.outcome.tie {
+  background: var(--surface-2);
+}
+.calc-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.calc-table tfoot th,
+.calc-table tfoot td {
+  border-top: 2px solid var(--border-strong);
+}
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.source-list li {
+  margin: 0.35rem 0;
+}
+.format-cards {
+  margin-bottom: 14px;
+}
+.format-table th,
+.format-table td {
+  vertical-align: middle;
+}
+.nowrap {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .format-table th,
+  .format-table td {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .format-table input[type='number'] {
+    width: 5.25rem;
+  }
+}

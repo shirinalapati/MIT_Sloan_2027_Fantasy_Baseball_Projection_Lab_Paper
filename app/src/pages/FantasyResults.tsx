@@ -9,6 +9,7 @@ import type { DirectTargets, DtTarget } from '../data/schemas';
 import { hrefFor, setParams, useRoute } from '../router';
 import { Gate, PageHead } from '../components/Page';
 import { Disclosure, ErrorBars, Facts, ForecastMarkers, PlainBadge } from '../components/Simple';
+import { CoverageNote } from '../components/Coverage';
 import { ROUTES } from '../lib/routes';
 import { attritionRange, findDirectComparison, listPhrase, perSeasonFor, primaryComparison, retro2026, unitsFor, zeroShareRange } from '../lib/direct';
 import { fmtCI, fmtInt, fmtPct, fmtShare } from '../lib/format';
@@ -47,11 +48,10 @@ export default function FantasyResults() {
           For home runs, stolen bases, ERA and WHIP, I checked which public baseball stats make next-season forecasts more accurate than a
           player&apos;s own past numbers alone, and by how much. Every forecast used only seasons before the one it predicted.
         </p>
-        <p className="small muted">
-          These are four of the ten standard 5×5 rotisserie categories. Wins, runs, RBI, strikeouts, saves and batting average were not tested
-          directly, and neither were points leagues. There are no 2027 projections or player rankings here: I have not built and validated a 2027
-          forecasting pipeline.
-        </p>
+        <CoverageNote>
+          Runs, RBI, batting average, wins, saves and strikeouts were not tested directly, and neither was points-league scoring. There are no 2027
+          projections or player rankings here: I have not built and validated a 2027 forecasting pipeline.
+        </CoverageNote>
       </PageHead>
       <Gate state={state} what="fantasy results">
         {({ direct_targets: dt }) => {

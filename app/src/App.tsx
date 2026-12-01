@@ -10,6 +10,8 @@ const ExploreMetrics = lazy(() => import('./pages/ExploreMetrics'));
 const FantasyResults = lazy(() => import('./pages/FantasyResults'));
 const PlayerStories = lazy(() => import('./pages/PlayerStories'));
 const HowItWorks = lazy(() => import('./pages/HowItWorks'));
+// Beginner guide under How It Works (not in the main navigation)
+const FantasyBasics = lazy(() => import('./pages/FantasyBasics'));
 // Research views (not in the main navigation)
 const MetricEvidence = lazy(() => import('./pages/Explorer'));
 const FantasyDetails = lazy(() => import('./pages/Targets'));
@@ -45,6 +47,8 @@ function Page({ path }: { path: string }) {
       return <PlayerStories />;
     case ROUTES.how:
       return <HowItWorks />;
+    case ROUTES.fantasyBasics:
+      return <FantasyBasics />;
     case ROUTES.metricDetails:
       return <MetricEvidence />;
     case ROUTES.fantasyDetails:

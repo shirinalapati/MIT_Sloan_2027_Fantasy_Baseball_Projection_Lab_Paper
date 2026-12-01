@@ -4,7 +4,7 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 
 **Files**
 - Submit `FINAL_SUBMISSION_BLIND.docx` (official SSAC template).
-- `FINAL_SUBMISSION_BLIND.pdf` is a LibreOffice proof, 48 pages: main text pp. 1–26, appendices pp. 27–43, references pp. 44–48.
+- `FINAL_SUBMISSION_BLIND.pdf` is a LibreOffice proof, 50 pages: main text pp. 1–28, appendices pp. 29–45, references pp. 46–50 (rebuilt 2026-12-01).
 - A named copy (`FINAL_SUBMISSION_named.docx`) is git-ignored and stays on your machine.
 
 ## 1. Read these first (about 15 minutes)
@@ -12,14 +12,16 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 |---|---|
 | p. 1 | **Title** (accepted, unchanged) and the **new subtitle**. Delete the subtitle if you prefer the bare accepted title. Read the **abstract** (328 words); it is the main new text. |
 | p. 3 | **Box 1** (tested / found / cannot conclude). Is every sentence one you are willing to sign? |
-| pp. 18–19 | **Table 8 and Figure 5**, the Question 2 headline results. |
-| p. 22 | **Figure 6**: four real, ordinary player forecasts (two helped, two hurt). |
-| pp. 24–25 | **Sections 7.2 and 7.4**, the two new discussion sections. |
-| p. 26 | **Conclusion** (new). |
+| p. 15 | **Section 5.1** (new, 1 December): how rotisserie, head-to-head category and head-to-head points leagues score players, why HR, SB, ERA and WHIP, and why four categories are not a complete projection or valuation system. Check that you are comfortable with the two newly cited help pages [72, 74]. |
+| pp. 19–20 | **Table 8 and Figure 5**, the Question 2 headline results. |
+| p. 23 | **Figure 6**: four real, ordinary player forecasts (two helped, two hurt). |
+| p. 24 | **Box 3**: what this means for fantasy managers (historical evidence, not 2027 advice). |
+| pp. 25–26 | **Sections 7.2 and 7.4**, the two new discussion sections. |
+| p. 28 | **Conclusion** (new). In the proof it sits alone on p. 28. |
 
 ## 2. Where things are
 - **Question 1** (six performance targets, 208 evaluations): Section 3 (design) and Section 4 (results), pp. 5–15.
-- **Question 2** (HR, SB, ERA, WHIP; 201 evaluations): Section 5 (design) and Section 6 (results), pp. 15–23.
+- **Question 2** (HR, SB, ERA, WHIP; 201 evaluations): Section 5 (design, opening with how fantasy formats score players) and Section 6 (results), pp. 15–24.
 - **Accepted abstract, verbatim**: Appendix A, with Table 12 showing what changed.
 - **Registered follow-up** (added 2026-11-30, evening): one clause in Section 7.2 and one paragraph in Appendix F (p. 34). It is a null result, and it leaves the established findings unchanged.
 - **Post hoc analyses**, all labelled as post hoc in the text:
@@ -31,9 +33,9 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 - **No prospective evidence; 2026 inconclusive.** Abstract, Box 1, Section 6.2 ("The 2026 season did not confirm"), Section 7.4, Section 8.
 - **Selection does not beat a tuned broad model.** A tuned elastic net was better for ERA and WHIP: Section 6.2 and Section 7.2.
 - **Steals.** The stolen-base gain is negligible (0.035 steals): Section 6.1 and Section 7.4.
-- **ERA/WHIP cohort.** It only covers pitchers who threw at least 20 innings the next season (about 25% attrition): Section 5.2 and Section 7.4.
+- **ERA/WHIP cohort.** It only covers pitchers who threw at least 20 innings the next season (about 25% attrition): Section 5.3 and Section 7.4.
 - **Selection exercise.** No ADP, positions or replacement level, and hitters were not better: Section 6.5.
-- **Coverage.** Four of ten categories; no external projections; human-specified labels; in-house Stuff+: Section 8.
+- **Coverage.** Four of ten categories, no points formats, and not a complete projection or valuation system: Section 5.1. No external projections; human-specified labels; in-house Stuff+: Section 8.
 
 ## 4. Decisions only you can make
 1. **Data rights** (P0). Sloan's rules ask for a repository "with the data used". The raw MLBAM and Sports Reference panels are not redistributable, so the repository has code, checksums, aggregates and rebuild scripts instead. Decide whether to send `organizer_questions_unsent.md` (a draft; nothing has been sent).
@@ -43,7 +45,7 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 
 ## 5. Microsoft Word checks (Word was not available here, so you must do these)
 1. Open the DOCX in Word. If asked to update fields, choose **Yes**. Equation numbers 1–7 are fields.
-2. Check that the 7 equations render. They are OMML: Equations 1–4 are on pp. 7–10, Equation 5 on p. 17, and Equations 6–7 on p. 23.
+2. Check that the 7 equations render. They are OMML: Equations 1–3 are on p. 8, Equation 4 on p. 10, Equation 5 on p. 17, and Equations 6–7 on p. 24.
 3. Check that all 13 figures and 20 tables sit next to their captions, with no blank pages.
    - In the LibreOffice proof, **Table 3's note falls at the top of p. 12**. In Word it may sit with the table; either is acceptable.
    - Expect small pagination differences from the proof.

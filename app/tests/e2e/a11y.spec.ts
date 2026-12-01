@@ -12,6 +12,7 @@ const PAGES = [
   ['player stories', '/#/players'],
   ['player stories (extremes)', '/#/players?rule=worst'],
   ['how it works', '/#/how-it-works'],
+  ['how fantasy baseball works', '/#/how-it-works/fantasy-baseball'],
   ['research: metric evidence', '/#/research/metric?metric=sprint_speed&target=baserunning_rv'],
   ['research: fantasy details', '/#/research/fantasy?target=whip'],
   ['research: models', '/#/research/models?target=pitching_fip'],

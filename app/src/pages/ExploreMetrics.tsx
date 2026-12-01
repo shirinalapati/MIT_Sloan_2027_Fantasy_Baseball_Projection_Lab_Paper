@@ -207,9 +207,14 @@ function Explorer({
             ))}
           </div>
           <p className="small muted step-note">
-            {group === 'fantasy'
-              ? 'Fantasy extension: four 5×5 categories forecast directly (201 tests, counted separately).'
-              : 'Original study: six measures of underlying performance (208 tests of 163 metrics). None of these is a fantasy category.'}
+            {group === 'fantasy' ? (
+              <>
+                Fantasy extension: four of the ten standard 5×5 categories forecast directly (201 tests, counted separately), not every category or
+                league format. <a href={hrefFor(ROUTES.fantasyBasics)}>How fantasy baseball works</a>
+              </>
+            ) : (
+              'Original study: six measures of underlying performance (208 tests of 163 metrics). None of these is a fantasy category.'
+            )}
           </p>
           <p className="small target-def">
             {group === 'fantasy' ? (

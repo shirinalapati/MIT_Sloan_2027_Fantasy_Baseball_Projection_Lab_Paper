@@ -67,6 +67,24 @@ A short extension (`two_question/extension/`) was registered, and its protocol c
 - Appendix F gained one paragraph with the registered comparisons (7 logged numbers; the claims ledger now has 816 printed values).
 - The page count is unchanged (48; main text pp. 1–26).
 
+## 3c. Editorial additions (2026-11-30, late evening, to 2026-12-01)
+None of these change a result, a method or a printed number from an existing analysis.
+- **Introduction** (`c72ca85`): one paragraph on why the fantasy extension was run: to test whether the admission framework generalizes beyond underlying performance measures, including where it offers little or no practical advantage. Section 7.6 is unchanged.
+- **Section 7.2** (`c8c0585`): one sentence on what selection buys, which is parsimony. For wOBA, FIP, baserunning and fielding, the selected models tied the elastic net while adding on average 3.0, 10.6, 4.0 and 0.8 metrics, against 56, 62, 23 and 23 candidates given to the broad model. The values are read from the existing Question 1 results table that the builder loads as `D.t2` (columns "Mean features added" and "Kitchen-sink features").
+- **Box 3** (`c8c0585`): "What this means for fantasy managers (historical evidence, not 2027 advice)", placed before Section 7, with one row each for ERA and WHIP, home runs, stolen bases and counting stats. Every number comes from the existing Question 2 results.
+- **Section 5.1** (`0eecbe8`, new): "How fantasy leagues score players".
+  - It defines rotisserie, head-to-head categories and head-to-head points.
+  - It explains why HR, SB, ERA and WHIP were chosen (four of the ten 5×5 categories, covering counted and ratio outcomes for hitters and pitchers) and why four categories are not a complete projection or valuation system.
+  - It makes no popularity ranking. It reports Yahoo's 2026 default and ESPN's own "most commonly used" wording, and states that neither source counts leagues.
+  - Two sources were verified on 2026-11-30 and added: ESPN Fan Support "Scoring formats" and Yahoo Help "Head-to-Head scoring in Yahoo Fantasy". Yahoo's default-settings page (fa:S01) was re-checked the same day and is unchanged.
+  - To avoid repetition, the Section 2 lead, Section 3.1 and Appendix I.1 now point to Section 5.1. The Section 2 lead also now says the four targets "are among the standard 5×5 categories" instead of "appear in every category format", because CBS's Roto-Plus set has no HR or SB.
+  - The former Sections 5.1–5.3 are now 5.2–5.4.
+- **Checks after these edits:**
+  - All 828 printed values are identical to the previous build (only 10 section labels moved).
+  - The ledger re-derives 148 of 148 Question 2 values, and pytest passes 16/16.
+  - The blind DOCX has 95 references, and its metadata and text are clean of author identifiers.
+- **Pages:** 50 in the LibreOffice proof (main text pp. 1–28, appendices pp. 29–45, references pp. 46–50). The Conclusion sits alone on p. 28. No new blank-space gaps: every sparse page after p. 15 is the same page as before, one page later.
+
 ## 4. Smaller edits
 - **Captions:** every figure caption now states the cohort, period, what is plotted, which direction favors which model, how the 95% interval is built, the source file and the evidence tier.
 - **Box 1 and the abstract** separate statistical support from fantasy usefulness. The abstract says "No 2027 forecasts are made".

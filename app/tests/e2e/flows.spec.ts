@@ -49,6 +49,9 @@ const RESEARCH = [
   { url: '/#/how-it-works/technical', h1: 'Technical documentation' },
 ] as const;
 
+/** Beginner guides that sit under a destination without their own navigation item. */
+const GUIDES = [{ url: '/#/how-it-works/fantasy-baseball', h1: 'How fantasy baseball works' }] as const;
+
 test('A: a first-time visitor sees the promise, both actions and a takeaway on the first screen', async ({ page }) => {
   const problems = watch(page);
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -211,10 +214,10 @@ test('J: refresh, back/forward, deep links and keyboard navigation keep the righ
   expect(problems).toEqual([]);
 });
 
-test('K: no sideways scroll at 360/390/768/1280/1440 on any destination or research view; the mobile menu works', async ({ page }) => {
+test('K: no sideways scroll at 360/390/768/1280/1440 on any destination, research view or guide; the mobile menu works', async ({ page }) => {
   for (const width of [360, 390, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const d of [...DESTINATIONS, ...RESEARCH]) {
+    for (const d of [...DESTINATIONS, ...RESEARCH, ...GUIDES]) {
       await page.goto(d.url);
       await expect(page.getByRole('heading', { level: 1, name: d.h1 })).toBeVisible();
       await page.waitForLoadState('networkidle');
@@ -306,5 +309,34 @@ test('audit follow-ups: one estimand per interval, honest selection-exercise fra
   // the 2026 "prospective" cohort is labelled as a cohort rule, not a prospective test
   await page.goto('/#/research/models?target=pitching_fip');
   await expect(page.getByText(/2025-eligible cohort \(any 2026 playing time; still retrospective\)/).first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('L: the fantasy-formats guide is reachable from How It Works, works by keyboard, and stays labelled as educational arithmetic', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/#/how-it-works');
+  await page.getByRole('link', { name: 'How fantasy baseball works' }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: GUIDES[0].h1 })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'How It Works' })).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByText('Educational arithmetic, not a projection')).toBeVisible();
+
+  // rotisserie: your home runs move you into a tie for first
+  await page.getByLabel(/^HR \(Home runs\), your team/).fill('260');
+  await expect(page.getByText('Your team: 13 points, tied for 1st of 4.')).toBeVisible();
+
+  // points calculator by keyboard: arrow keys switch the player, Tab moves into the weight box (selecting its text), typing replaces it
+  await page.getByRole('radio', { name: 'Hypothetical hitter' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Hypothetical pitcher' })).toBeChecked();
+  const total = page.getByRole('row', { name: /Total points/ });
+  await expect(total).toContainText('685.2');
+  await page.getByLabel('Strikeouts: season total').focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Strikeouts: points each')).toBeFocused();
+  await page.keyboard.type('1');
+  await expect(total).toContainText('325.2');
+  await page.getByRole('button', { name: 'Reset to Yahoo defaults' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(total).toContainText('685.2');
   expect(problems).toEqual([]);
 });

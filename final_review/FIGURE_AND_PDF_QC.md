@@ -95,3 +95,10 @@ Colour is never the only carrier of meaning: markers differ in shape and fill, a
   - No placeholders or error glyphs (text scan).
   - Blank-space scan: only the deliberate section-end pages (p. 27 Appendix A, p. 34, p. 40).
   - The Appendix F page was inspected by eye.
+
+## Update 2026-12-01: proof rebuilt after the new Section 5.1
+- **Proof:** `FINAL_SUBMISSION_BLIND.pdf`, 50 pages, rendered from the committed DOCX with LibreOffice 26.8.2 and Caladea in a private profile. Main text pp. 1–28, appendices pp. 29–45, references pp. 46–50.
+- **Section 5.1 (p. 15)** was inspected by eye: the heading, lead sentence, three bullets, two paragraphs and citations [2, 3, 72, 73, 74] render cleanly.
+- **Blank-space scan:** against the 49-page proof, every sparse page after p. 15 is the same page one page later (p. 9 is a full-page figure; the others are deliberate section or appendix ends). There are no new gaps. The Conclusion sits alone on p. 28, as it sat alone on p. 27 before.
+- **Placeholder and error-glyph scan:** no placeholders, field errors or replacement glyphs. The only hits are the word "None" opening two sentences and the set braces in Equation 2.
+- **Equations:** (1)–(3) are on p. 8, (4) on p. 10, (5) on p. 17 and (6)–(7) on p. 24.

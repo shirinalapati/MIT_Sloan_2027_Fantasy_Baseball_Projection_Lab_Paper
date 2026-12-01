@@ -8,6 +8,7 @@ import type { DirectTargets, Flagship, ModelComparisons, Target } from '../data/
 import { hrefFor } from '../router';
 import { Gate } from '../components/Page';
 import { Disclosure, ForecastMarkers, PlainBadge } from '../components/Simple';
+import { CoverageNote } from '../components/Coverage';
 import { ROUTES } from '../lib/routes';
 import { findDirectComparison, listPhrase, primaryComparison, retro2026, unitsFor } from '../lib/direct';
 import { findComparison, NESTED_SAMPLE } from '../lib/lookup';
@@ -198,6 +199,7 @@ function StoryFantasy({ dt }: { dt: DirectTargets }) {
           ? ' In the exploratory check on the already-played 2026 season, none of the four improvements could be conclusively confirmed.'
           : ''}
       </p>
+      <CoverageNote />
       <p className="story-link">
         <a href={hrefFor(ROUTES.results)}>See what to look at for each category</a>
       </p>

@@ -11,6 +11,8 @@ export const ROUTES = {
   results: '/fantasy-results',
   players: '/players',
   how: '/how-it-works',
+  // beginner guide to fantasy scoring formats (not in the main navigation; sits under How It Works)
+  fantasyBasics: '/how-it-works/fantasy-baseball',
   // research views (not in the main navigation)
   metricDetails: '/research/metric',
   fantasyDetails: '/research/fantasy',
@@ -28,7 +30,7 @@ export const NAV = [
   { path: ROUTES.explore, label: 'Explore Metrics', section: [ROUTES.metricDetails] as string[] },
   { path: ROUTES.results, label: 'Fantasy Results', section: [ROUTES.fantasyDetails, ROUTES.bridge] as string[] },
   { path: ROUTES.players, label: 'Player Stories', section: [ROUTES.cases] as string[] },
-  { path: ROUTES.how, label: 'How It Works', section: [ROUTES.technical, ROUTES.models] as string[] },
+  { path: ROUTES.how, label: 'How It Works', section: [ROUTES.fantasyBasics, ROUTES.technical, ROUTES.models] as string[] },
 ] as const;
 
 /** Research views: title shown in links, and the plain-language page each one sits behind. */

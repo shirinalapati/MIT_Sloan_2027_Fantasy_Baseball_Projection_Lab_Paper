@@ -6,6 +6,7 @@ import { useData } from '../data/load';
 import { hrefFor, useRoute } from '../router';
 import { Callout, Gate, PageHead } from '../components/Page';
 import { Disclosure } from '../components/Simple';
+import { COVERAGE_SENTENCE } from '../components/Coverage';
 import { RESEARCH_VIEWS, ROUTES } from '../lib/routes';
 import { attritionRange } from '../lib/direct';
 import { fmtShare } from '../lib/format';
@@ -77,10 +78,18 @@ export default function HowItWorks() {
         <Callout kind="note" title="The Value Lab calculator has been retired">
           <p style={{ margin: 0 }}>
             It added up hypothetical, made-up player lines for 5×5 and points scoring. That arithmetic was never a research finding, so it was removed
-            from the public site. Its source and tests are archived in the repository (app/archive/value-lab).
+            from the public site. Its source and tests are archived in the repository (app/archive/value-lab). A small, clearly labelled points example
+            now lives in <a href={hrefFor(ROUTES.fantasyBasics)}>How fantasy baseball works</a>.
           </p>
         </Callout>
       ) : null}
+
+      <Callout kind="info" title="New to fantasy baseball?">
+        <p style={{ margin: 0 }}>
+          <a href={hrefFor(ROUTES.fantasyBasics)}>How fantasy baseball works</a> explains rotisserie, head-to-head category and head-to-head points
+          leagues, with small examples you can change. {COVERAGE_SENTENCE}
+        </p>
+      </Callout>
 
       <section className="section" aria-labelledby="steps-h">
         <h2 id="steps-h">Four steps</h2>
@@ -133,9 +142,9 @@ export default function HowItWorks() {
                   <div className="card">
                     <h3>2. Fantasy categories (the extension)</h3>
                     <p>
-                      Does the same procedure help forecast what fantasy leagues score? Four categories were forecast directly under a protocol written
-                      before any model was fit: {dt.meta.n_new_evaluations} new tests, counted separately. The seasons had already been studied, so the
-                      evidence is retrospective.
+                      Does the same procedure help forecast what fantasy leagues score? Four of the ten standard 5×5 categories were forecast directly
+                      under a protocol written before any model was fit: {dt.meta.n_new_evaluations} new tests, counted separately. The seasons had
+                      already been studied, so the evidence is retrospective.
                     </p>
                   </div>
                 </div>
@@ -286,7 +295,10 @@ export default function HowItWorks() {
         <h2 id="limits-h">Limitations, plainly</h2>
         <ul className="tight-list readable">
           <li>Every result is retrospective. The 2026 check used a season that had already been played and partly inspected.</li>
-          <li>Only four of the ten standard 5×5 categories were tested directly; points leagues were not.</li>
+          <li>
+            Only four of the ten standard 5×5 categories were tested directly; points leagues were not (
+            <a href={hrefFor(ROUTES.fantasyBasics)}>how the formats differ</a>).
+          </li>
           <li>ERA and WHIP results apply to pitchers who kept pitching (at least 20 innings the next season).</li>
           <li>No average draft position, roster positions or replacement level: forecast accuracy is not draft value.</li>
           <li>Some labels (process metric, context) are human-specified. Stuff+ is the study&apos;s own model.</li>

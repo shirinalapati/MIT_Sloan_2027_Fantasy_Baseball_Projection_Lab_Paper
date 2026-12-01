@@ -85,7 +85,7 @@ Everything here runs from a fresh clone of this repository, with no `local/` fol
 - Python 3.13 with `pip install -r requirements.txt`;
 - internet access to `statsapi.mlb.com`.
 
-These steps were checked on 2026-11-30 in a fresh clone; the expected outputs below are from that run. See `DATA.md` for what is and is not in the repository.
+These steps were checked in a fresh clone: steps 1–2 on 2026-11-30, and steps 3–4 again on 2026-12-01 after the final manuscript edits. The expected outputs below are from those runs. See `DATA.md` for what is and is not in the repository.
 
 **Step 1: rebuild the Question 2 outcomes from the official MLB Stats API** (about 12 seconds; downloads cached in the git-ignored `local/reproduce/`).
 ```bash
@@ -116,9 +116,9 @@ git diff --stat -- sloan2027_fantasy/two_question/audits/claims_to_evidence_pape
 (cd sloan2027_fantasy/two_question/experiments && PSL_ROOT=$(pwd)/../../../q1_reanalysis python tq09_ledger.py)
 ```
 Expected:
-- The build prints `FINAL_SUBMISSION_BLIND.docx figures 13 tables 20 equations 7 references 93 claims 809`.
+- The build prints `FINAL_SUBMISSION_BLIND.docx figures 13 tables 20 equations 7 references 95 claims 828`.
 - The ledger of printed numbers, `claims_to_evidence_paper.csv`, is byte-identical to the committed file.
-- The text of every paragraph and table row (671 items) matches the committed DOCX. Only the DOCX bytes differ, because of zip timestamps.
+- The text of every paragraph and table row (688 items: 439 paragraphs and 249 table rows) matches the committed DOCX. Only the DOCX bytes differ, because of zip timestamps.
 - The ledger reports `re-derived: match 148` and no mismatches.
 
 **Step 4: tests.**

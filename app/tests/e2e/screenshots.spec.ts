@@ -20,6 +20,7 @@ const SCREENS = [
   ['11-player-stories', '/#/players'],
   ['12-player-stories-extremes', '/#/players?rule=best'],
   ['13-how-it-works', '/#/how-it-works'],
+  ['14-how-fantasy-baseball-works', '/#/how-it-works/fantasy-baseball'],
   ['20-research-metric-evidence', '/#/research/metric?metric=sprint_speed&target=baserunning_rv'],
   ['21-research-fantasy-details', '/#/research/fantasy?target=hr'],
   ['22-research-models', '/#/research/models?target=pitching_fip'],
@@ -28,7 +29,15 @@ const SCREENS = [
   ['25-technical-documentation', '/#/how-it-works/technical'],
 ] as const;
 
-const PRIMARY = new Set(['01-home', '02-explore-fantasy', '03-explore-sprint-baserunning', '07-fantasy-results-hr', '11-player-stories', '13-how-it-works']);
+const PRIMARY = new Set([
+  '01-home',
+  '02-explore-fantasy',
+  '03-explore-sprint-baserunning',
+  '07-fantasy-results-hr',
+  '11-player-stories',
+  '13-how-it-works',
+  '14-how-fantasy-baseball-works',
+]);
 
 for (const vp of [
   { tag: 'desktop-1440', width: 1440, height: 900 },

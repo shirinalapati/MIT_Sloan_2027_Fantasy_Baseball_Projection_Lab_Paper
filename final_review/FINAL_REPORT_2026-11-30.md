@@ -72,3 +72,26 @@ Written for: the author, deciding what to review, approve and release before the
 Other notes:
 - Not verified: Safari, Firefox and screen-reader passes, and a real first-time user.
 - The GitHub "Contributors" box still needs the Support request in `GITHUB_CONTRIBUTOR_FIX.md`.
+
+## 7. Changes after this report (2026-11-30, late evening, to 2026-12-01)
+Every change is editorial or explanatory. No result, method or analysis changed, and nothing was pushed, deployed, e-mailed or submitted.
+
+| Commit | Change |
+|---|---|
+| `c72ca85` | **Introduction:** one paragraph on why the fantasy extension was run. Section 7.6 is unchanged. |
+| `c8c0585` | **Section 7.2:** a parsimony sentence (the selected models tied the elastic net with far fewer metrics). **Box 3:** what this means for fantasy managers. Both use only existing results. |
+| `0eecbe8` | **New Section 5.1:** how rotisserie, head-to-head category and head-to-head points leagues score players; why HR, SB, ERA and WHIP; why four categories are not a complete projection or valuation system. It makes no popularity ranking. Two sources were verified on 2026-11-30 and added. Duplicated format text was trimmed from Sections 2 and 3.1 and Appendix I.1. |
+| (this commit) | **Web app:** the "How fantasy baseball works" guide (`#/how-it-works/fantasy-baseball`, no navigation item), with three small examples on made-up numbers and an educational points calculator, plus a shared four-of-ten scope note on Home, Explore Metrics, Fantasy Results and How It Works. **Docs:** updated (this report, the changelog §3c, the read-through guide, REPRODUCING §7, the app test log and the claims audit). |
+
+**Checks on the final state (2026-12-01):**
+- Printed numbers: 828, identical to the build before these edits (10 section labels moved).
+- Ledger: 148 of 148 re-derived. Independent check: 197 match, 0 mismatch. Pytest: 16/16.
+- Fresh clone: identical text (688 paragraphs and table rows), a byte-identical ledger, and 10 passed / 6 skipped.
+- Blind DOCX: metadata and text free of author identifiers.
+- App: validate-data OK, typecheck clean, Vitest 209/209, build OK, Playwright 25/25.
+- **Proof:** 50 pages (main text pp. 1–28; the Conclusion alone on p. 28).
+
+**Fallbacks:**
+- `fallback/pre-editorial-2026-11-30` is the state before `c72ca85`.
+- `fallback/pre-formats-2026-11-30` is `c8c0585`, before the formats work. Copies are in `local/fallback_2026-11-30/pre-formats/`.
+- `fallback/submission-ready-2026-11-30` is unchanged.
