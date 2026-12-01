@@ -79,6 +79,13 @@ None of these change a result, a method or a printed number from an existing ana
   - Two sources were verified on 2026-11-30 and added: ESPN Fan Support "Scoring formats" and Yahoo Help "Head-to-Head scoring in Yahoo Fantasy". Yahoo's default-settings page (fa:S01) was re-checked the same day and is unchanged.
   - To avoid repetition, the Section 2 lead, Section 3.1 and Appendix I.1 now point to Section 5.1. The Section 2 lead also now says the four targets "are among the standard 5×5 categories" instead of "appear in every category format", because CBS's Roto-Plus set has no HR or SB.
   - The former Sections 5.1–5.3 are now 5.2–5.4.
+- **Section 5.2, revised** (`582310b`): an explicit justification for choosing HR, SB, ERA and WHIP.
+  - The aim is a focused test of whether the admission framework generalizes to representative fantasy outcomes, not a complete ten-category system.
+  - Each category connects to an original study: hitting power (HR) to wOBA, speed and baserunning (SB) to baserunning, pitching run prevention (ERA) to FIP, and baserunner prevention (WHIP) as a distinct pitching outcome.
+  - Together they cover two hitting and two pitching outcomes, and both counting and rate statistics.
+  - R, RBI, AVG, W, SV and K are named as outside the direct extension, and the four are not claimed to be statistically representative of all ten.
+  - Timing claims now match the protocol's registration record: registered 2026-11-25 (`91233dd`) before any direct-target model was fit (first results `d2fa9b9`), with the exploratory linkage and the ERA check disclosed as already seen. This replaces "before any result existed" (Introduction) and "not because their effects were known to be positive" (5.2). The abstract and Box 1 now say "before any of its models was fit".
+  - The overlapping sentences in 5.1 were trimmed. The ledger is identical (all 828 rows), and the proof is still 50 pages with the same page breaks.
 - **Checks after these edits:**
   - All 828 printed values are identical to the previous build (only 10 section labels moved).
   - The ledger re-derives 148 of 148 Question 2 values, and pytest passes 16/16.

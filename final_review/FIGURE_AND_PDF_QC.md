@@ -102,3 +102,5 @@ Colour is never the only carrier of meaning: markers differ in shape and fill, a
 - **Blank-space scan:** against the 49-page proof, every sparse page after p. 15 is the same page one page later (p. 9 is a full-page figure; the others are deliberate section or appendix ends). There are no new gaps. The Conclusion sits alone on p. 28, as it sat alone on p. 27 before.
 - **Placeholder and error-glyph scan:** no placeholders, field errors or replacement glyphs. The only hits are the word "None" opening two sentences and the set braces in Equation 2.
 - **Equations:** (1)–(3) are on p. 8, (4) on p. 10, (5) on p. 17 and (6)–(7) on p. 24.
+
+- **After `582310b` (Section 5.2 justification):** still 50 pages with the same page breaks, and the same sparse pages as before. Section 5.2 is on p. 16 (bullets and Table 5 inspected by eye). No placeholders, and the DOCX metadata has no author identifiers.

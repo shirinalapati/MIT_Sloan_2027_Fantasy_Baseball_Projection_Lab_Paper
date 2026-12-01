@@ -81,12 +81,13 @@ Every change is editorial or explanatory. No result, method or analysis changed,
 | `c72ca85` | **Introduction:** one paragraph on why the fantasy extension was run. Section 7.6 is unchanged. |
 | `c8c0585` | **Section 7.2:** a parsimony sentence (the selected models tied the elastic net with far fewer metrics). **Box 3:** what this means for fantasy managers. Both use only existing results. |
 | `0eecbe8` | **New Section 5.1:** how rotisserie, head-to-head category and head-to-head points leagues score players; why HR, SB, ERA and WHIP; why four categories are not a complete projection or valuation system. It makes no popularity ranking. Two sources were verified on 2026-11-30 and added. Duplicated format text was trimmed from Sections 2 and 3.1 and Appendix I.1. |
-| (this commit) | **Web app:** the "How fantasy baseball works" guide (`#/how-it-works/fantasy-baseball`, no navigation item), with three small examples on made-up numbers and an educational points calculator, plus a shared four-of-ten scope note on Home, Explore Metrics, Fantasy Results and How It Works. **Docs:** updated (this report, the changelog §3c, the read-through guide, REPRODUCING §7, the app test log and the claims audit). |
+| `582310b` | **Section 5.2, revised:** an explicit justification for HR, SB, ERA and WHIP (a focused test across power, speed, run prevention and baserunner prevention; two hitting and two pitching; counting and rate), naming the six categories outside the extension. Timing wording now matches the protocol record (registered before any direct-target model was fit; prior knowledge disclosed). The Introduction's "before any result existed" was corrected. The ledger is identical, and the proof is still 50 pages. |
+| `0369eb2` | **Web app:** the "How fantasy baseball works" guide (`#/how-it-works/fantasy-baseball`, no navigation item), with three small examples on made-up numbers and an educational points calculator, plus a shared four-of-ten scope note on Home, Explore Metrics, Fantasy Results and How It Works. **Docs:** updated (this report, the changelog §3c, the read-through guide, REPRODUCING §7, the app test log and the claims audit). |
 
 **Checks on the final state (2026-12-01):**
 - Printed numbers: 828, identical to the build before these edits (10 section labels moved).
 - Ledger: 148 of 148 re-derived. Independent check: 197 match, 0 mismatch. Pytest: 16/16.
-- Fresh clone: identical text (688 paragraphs and table rows), a byte-identical ledger, and 10 passed / 6 skipped.
+- Fresh clone (re-run after `582310b`): identical text (693 paragraphs and table rows), a byte-identical ledger, and 10 passed / 6 skipped.
 - Blind DOCX: metadata and text free of author identifiers.
 - App: validate-data OK, typecheck clean, Vitest 209/209, build OK, Playwright 25/25.
 - **Proof:** 50 pages (main text pp. 1–28; the Conclusion alone on p. 28).

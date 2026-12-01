@@ -13,6 +13,7 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 | p. 1 | **Title** (accepted, unchanged) and the **new subtitle**. Delete the subtitle if you prefer the bare accepted title. Read the **abstract** (328 words); it is the main new text. |
 | p. 3 | **Box 1** (tested / found / cannot conclude). Is every sentence one you are willing to sign? |
 | p. 15 | **Section 5.1** (new, 1 December): how rotisserie, head-to-head category and head-to-head points leagues score players, why HR, SB, ERA and WHIP, and why four categories are not a complete projection or valuation system. Check that you are comfortable with the two newly cited help pages [72, 74]. |
+| p. 16 | **Section 5.2** (revised 1 December): why these four categories (a focused test across power, speed, run prevention and baserunner prevention), what is out of scope, and registration timing worded exactly as the protocol documents it. |
 | pp. 19–20 | **Table 8 and Figure 5**, the Question 2 headline results. |
 | p. 23 | **Figure 6**: four real, ordinary player forecasts (two helped, two hurt). |
 | p. 24 | **Box 3**: what this means for fantasy managers (historical evidence, not 2027 advice). |

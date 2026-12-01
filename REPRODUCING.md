@@ -118,7 +118,7 @@ git diff --stat -- sloan2027_fantasy/two_question/audits/claims_to_evidence_pape
 Expected:
 - The build prints `FINAL_SUBMISSION_BLIND.docx figures 13 tables 20 equations 7 references 95 claims 828`.
 - The ledger of printed numbers, `claims_to_evidence_paper.csv`, is byte-identical to the committed file.
-- The text of every paragraph and table row (688 items: 439 paragraphs and 249 table rows) matches the committed DOCX. Only the DOCX bytes differ, because of zip timestamps.
+- The text of every paragraph and table row (693 items: 444 paragraphs and 249 table rows) matches the committed DOCX. Only the DOCX bytes differ, because of zip timestamps.
 - The ledger reports `re-derived: match 148` and no mismatches.
 
 **Step 4: tests.**
