@@ -406,6 +406,14 @@ def ext(t: str, comparison: str, sec: str, field: str | None = None) -> str:
                  tier="pre-specified follow-up (retrospective)", validation="computed from source at build time")
 
 
+def nfeat(sid: str) -> str:
+    return ev(m(f"{D.t2.loc[D.TL[sid], 'Mean features added']:.1f}"), D.SRC["t2"], "7.2")
+
+
+def nks(sid: str) -> str:
+    return ev(m(f"{int(D.t2.loc[D.TL[sid], 'Kitchen-sink features'])}"), D.SRC["t2"], "7.2")
+
+
 # ---------------------------------------------------------------------------- the manuscript
 def build(blind: bool) -> TQBuilder:
     CLAIMS.clear()
@@ -843,6 +851,15 @@ def build(blind: bool) -> TQBuilder:
         "value reached the same conclusion: rank agreement improved slightly but the players actually picked were not detectably better (Spearman ρ for hitters "
         f"{num(ns['rho_h_b'], '.3f', S['rv'], S_['decision'])} → {num(ns['rho_h_a'], '.3f', S['rv'], S_['decision'])}).")
 
+    b.box("**Box 3. What this means for fantasy managers (historical evidence, not 2027 advice).**", [
+        ("ERA and WHIP", f"Strikeout skill (K%, K-BB%) and pitch traits carry real forecasting information; ranking pitchers on those forecasts picked arms that saved "
+                         f"about {Q.dval(Pi, 'C', 'mean_diff_runs_saved', '.0f', 'Box 3')} more earned runs per season across 100 picks, in "
+                         f"{Q.dval(Pi, 'C', 'seasons_better', '.0f', 'Box 3')} of 5 seasons (illustrative; partly through innings)."),
+        ("Home runs", f"Exit velocity and expected power help a little (typical error {Q.rmse_arrow('hr', 'C vs A', 'Box 3')} HR); Barrel% adds nothing once exit velocity is known."),
+        ("Stolen bases", f"Sprint speed adds almost nothing beyond a player's own steal history ({sb_rmse('Box 3')} steals of typical error)."),
+        ("Counting stats", "Playing time dominates; better hitter forecasts barely changed which hitters ranked highest, and none of these metrics predicts playing time."),
+    ])
+
     # ============================================================================ 7 Discussion
     b.h1("7. Discussion")
     b.h2("7.1 Answers to the two questions")
@@ -865,7 +882,10 @@ def build(blind: bool) -> TQBuilder:
         f"selection for every Question 1 target, winning for both WAR rates ({D.T2('overall_war', KEN, sec=S_['moreless'])} and "
         f"{D.T2('pitcher_war', KEN, sec=S_['moreless'])}, elastic net minus selected). What decides accuracy is how well a model controls estimation noise for a given "
         "target and amount of data, not the number of inputs. Admission's distinctive value is a short, auditable list of inputs with recorded reasons, including the "
-        "metrics it declines; a tuned broad model is the right accuracy benchmark, as a registered follow-up also found (Appendix F).")
+        "metrics it declines; a tuned broad model is the right accuracy benchmark, as a registered follow-up also found (Appendix F). "
+        f"What selection buys is parsimony: for wOBA, FIP, baserunning and fielding the selected models tied the elastic net while adding on average "
+        f"{nfeat('hitting_woba')}, {nfeat('pitching_fip')}, {nfeat('baserunning_rv')} and {nfeat('defense_rv')} metrics, against "
+        f"{nks('hitting_woba')}, {nks('pitching_fip')}, {nks('baserunning_rv')} and {nks('defense_rv')} candidates given to the broad model.")
     b.h2("7.3 Where fantasy conventional wisdom agrees and disagrees with the evidence")
     b.para(
         f"Appendix I (Table {T['audit']}) matches eleven beliefs from public fantasy analysis and documentation to the closest test in this paper.")
