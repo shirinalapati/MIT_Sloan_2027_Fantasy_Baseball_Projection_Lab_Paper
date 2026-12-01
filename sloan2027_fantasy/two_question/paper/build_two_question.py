@@ -452,7 +452,9 @@ def build(blind: bool) -> TQBuilder:
     b.para(
         "Second, I tested whether this framework could improve predictions of four traditional fantasy baseball categories: home runs, stolen bases, ERA, and "
         f"WHIP. Across {Q.logv(str(nE), Q.F_ELIG, 'abstract', 'n_new_evaluations')} additional statistic–outcome evaluations, the selected statistics improved "
-        "historical prediction accuracy in all four categories. The practical benefits varied considerably. Home-run forecasting error decreased from "
+        "historical prediction accuracy in all four categories. We also compared predicting fantasy categories directly against a two-step approach that first "
+        "forecasts an underlying baseball statistic (such as wOBA) and then uses that forecast, alongside past category performance, to predict a fantasy outcome "
+        "(such as home runs). The practical benefits varied considerably. Home-run forecasting error decreased from "
         f"approximately {Q.cval('hr', 'C vs A', 'rmse_b', '.2f', 'abstract')} to {Q.cval('hr', 'C vs A', 'rmse_a', '.2f', 'abstract')} home runs, while the "
         f"improvement for stolen bases was only {sb_rmse('abstract')} steals. ERA and WHIP forecasting errors decreased by 4.6% and 5.4%, respectively. "
         "However, a conventional Elastic Net model outperformed the framework for ERA and WHIP, and the improvements were not conclusively replicated in a "
