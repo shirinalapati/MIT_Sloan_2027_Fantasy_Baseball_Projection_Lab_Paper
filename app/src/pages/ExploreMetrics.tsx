@@ -1,0 +1,594 @@
+/**
+ * Explore Metrics: "What are you trying to predict?" → "Which statistic should we test?" → a plain
+ * answer, the effect in the target's own units, one chart, and optional detail. Question 1 results
+ * (single-metric contrasts, 208 evaluations) and Question 2 results (screening tests inside the
+ * direct fantasy models, 201 evaluations) are kept apart: neither ever borrows the other's verdict.
+ */
+import { useMemo } from 'react';
+import { useData } from '../data/load';
+import type { DirectTargets, Evaluation, Meta, Metric, Target } from '../data/schemas';
+import { hrefFor, setParams, useRoute } from '../router';
+import { Gate, PageHead } from '../components/Page';
+import { Combobox, type ComboOption } from '../components/Combobox';
+import { Segmented } from '../components/Segmented';
+import { Disclosure, Facts, PlainBadge, SourceList, WindowStrip } from '../components/Simple';
+import { ForestPlot } from '../components/charts/ForestPlot';
+import { ROUTES } from '../lib/routes';
+import { SOURCE_FILES } from '../data/constants';
+import { foldsImproved, lookupDirect, primaryComparison, sourceRefs, type DirectLookup } from '../lib/direct';
+import { evaluationsForMetric, lookupEvaluation } from '../lib/lookup';
+import { verdictBasisKind, BASIS_LABELS } from '../lib/labels';
+import { fmtCI, fmtInt, fmtPct, fmtShare, fmtUnits, digitsFor } from '../lib/format';
+import { categoryText, fmtPctAbs, fmtRange, inSentence, intervalSide, performanceText, q1Headline, ROLE_TEXT } from '../lib/simple';
+
+type Group = 'fantasy' | 'performance';
+
+const DEFAULT_METRIC: Record<string, string> = {
+  hr: 'ev',
+  sb: 'sprint_speed',
+  era: 'k_pct',
+  whip: 'k_pct',
+  hitting_woba: 'xwoba_w2',
+  pitching_fip: 'k_pct',
+  baserunning_rv: 'sprint_speed',
+  overall_war: 'ev',
+};
+
+const EXAMPLES: Array<{ label: string; group: Group; target: string; metric: string }> = [
+  { label: 'Sprint speed → baserunning', group: 'performance', target: 'baserunning_rv', metric: 'sprint_speed' },
+  { label: 'Sprint speed → wOBA', group: 'performance', target: 'hitting_woba', metric: 'sprint_speed' },
+  { label: 'Sprint speed → stolen bases', group: 'fantasy', target: 'sb', metric: 'sprint_speed' },
+  { label: 'Exit velocity → home runs', group: 'fantasy', target: 'hr', metric: 'ev' },
+  { label: 'Strikeout rate → ERA', group: 'fantasy', target: 'era', metric: 'k_pct' },
+  { label: 'Stuff+ → FIP', group: 'performance', target: 'pitching_fip', metric: 'stuff_plus' },
+];
+
+export default function ExploreMetrics() {
+  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets');
+  const route = useRoute();
+  return (
+    <>
+      <PageHead eyebrow="Explore metrics" title="Does this stat help predict next season?">
+        <p className="lede">
+          Pick what you want to predict, then a stat. You will see whether adding that stat made forecasts more accurate on later seasons the model
+          had not seen, and by how much.
+        </p>
+      </PageHead>
+      <Gate state={state} what="metrics">
+        {({ meta, targets, metrics, evaluations, direct_targets: dt }) => (
+          <Explorer route={route} meta={meta} targets={targets} metrics={metrics} evaluations={evaluations} dt={dt} />
+        )}
+      </Gate>
+    </>
+  );
+}
+
+function Explorer({
+  route,
+  meta,
+  targets,
+  metrics,
+  evaluations,
+  dt,
+}: {
+  route: ReturnType<typeof useRoute>;
+  meta: Meta;
+  targets: Target[];
+  metrics: Metric[];
+  evaluations: Evaluation[];
+  dt: DirectTargets;
+}) {
+  const fantasyIds = dt.targets.map((t) => t.id);
+  const perfIds = targets.map((t) => t.id);
+  const pTarget = route.params.get('target') ?? '';
+  const pGroup = route.params.get('group');
+  const group: Group =
+    pGroup === 'performance' || pGroup === 'fantasy' ? pGroup : perfIds.includes(pTarget) ? 'performance' : 'fantasy';
+  const groupIds = group === 'fantasy' ? fantasyIds : perfIds;
+  const target = groupIds.includes(pTarget) ? pTarget : groupIds[group === 'fantasy' ? 0 : 2] ?? groupIds[0];
+  const metricIndex = useMemo(() => new Map(metrics.map((m) => [m.id, m])), [metrics]);
+  const firstEvaluated = (t: string) =>
+    group === 'fantasy'
+      ? dt.evaluations.find((e) => e.target === t)?.feature
+      : evaluations.filter((e) => e.target === t).sort((a, b) => a.delta_pct - b.delta_pct)[0]?.metric;
+  const pMetric = route.params.get('metric') ?? '';
+  const metricId = metricIndex.has(pMetric) ? pMetric : (DEFAULT_METRIC[target] ?? firstEvaluated(target) ?? metrics[0].id);
+  const metric = metricIndex.get(metricId);
+
+  const testedForTarget = useMemo(() => {
+    if (group === 'fantasy') return new Set(dt.evaluations.filter((e) => e.target === target).map((e) => e.feature));
+    return new Set(evaluations.filter((e) => e.target === target).map((e) => e.metric));
+  }, [group, target, dt, evaluations]);
+
+  const targetName = (id: string) => {
+    if (group === 'fantasy') return categoryText(id).title;
+    const t = targets.find((x) => x.id === id);
+    return t ? performanceText(t).name : id;
+  };
+
+  const options: ComboOption[] = useMemo(() => {
+    const opts = metrics.map((m) => ({
+      value: m.id,
+      label: m.description,
+      sub: testedForTarget.has(m.id) ? `tested for this target · ${m.id}` : `not tested for this target · ${m.id}`,
+      keywords: `${m.family} ${m.id}`,
+    }));
+    return opts.sort((a, b) => Number(testedForTarget.has(b.value)) - Number(testedForTarget.has(a.value)) || a.label.localeCompare(b.label));
+  }, [metrics, testedForTarget]);
+
+  const admittedNow = group === 'fantasy' ? dt.admitted.filter((a) => a.target === target).sort((a, b) => b.window_T - a.window_T)[0] : undefined;
+  const suggestions =
+    group === 'fantasy'
+      ? (admittedNow?.selected ?? []).slice(0, 6)
+      : evaluations
+          .filter((e) => e.target === target && e.verdict === 'Projection')
+          .sort((a, b) => a.delta_pct - b.delta_pct)
+          .slice(0, 6)
+          .map((e) => e.metric);
+
+  return (
+    <>
+      <section className="section explore-controls" aria-label="Choose what to predict and which stat to test">
+        <div className="step">
+          <h2 className="step-title">
+            <span className="step-num">1</span> What are you trying to predict?
+          </h2>
+          <Segmented<Group>
+            legend="Kind of outcome"
+            hideLegend
+            value={group}
+            onChange={(g) => setParams({ group: g, target: g === 'fantasy' ? fantasyIds[0] : perfIds[2] ?? perfIds[0] })}
+            options={[
+              { value: 'fantasy', label: 'Fantasy categories' },
+              { value: 'performance', label: 'Baseball performance' },
+            ]}
+          />
+          <div className="chip-row" role="group" aria-label={group === 'fantasy' ? 'Fantasy category' : 'Performance target'}>
+            {groupIds.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={`chip${id === target ? ' selected' : ''}`}
+                aria-pressed={id === target}
+                onClick={() => setParams({ group, target: id })}
+              >
+                {group === 'fantasy' ? categoryText(id).title : performanceText(targets.find((t) => t.id === id) ?? { id, label: id, short: id }).short}
+              </button>
+            ))}
+          </div>
+          <p className="small muted step-note">
+            {group === 'fantasy'
+              ? 'Fantasy extension: four 5×5 categories forecast directly (201 tests, counted separately).'
+              : 'Original study: six measures of underlying performance (208 tests of 163 metrics). None of these is a fantasy category.'}
+          </p>
+        </div>
+        <div className="step">
+          <h2 className="step-title">
+            <span className="step-num">2</span> Which statistic should we test?
+          </h2>
+          <Combobox
+            label={`Statistic (${metrics.length} in the catalog)`}
+            options={options}
+            value={metricId}
+            onChange={(v) => setParams({ group, target, metric: v })}
+            placeholder="Search, e.g. sprint speed"
+            hint="Stats tested for this target are listed first. You can also pick one that was not tested."
+          />
+          {suggestions.length ? (
+            <div className="chip-row" role="group" aria-label={group === 'fantasy' ? 'Stats admitted in the latest window' : 'Stats that earned a place'}>
+              <span className="chip-row-label">{group === 'fantasy' ? 'Admitted in the latest window:' : 'Earned a place:'}</span>
+              {suggestions.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`chip small${m === metricId ? ' selected' : ''}`}
+                  aria-pressed={m === metricId}
+                  onClick={() => setParams({ group, target, metric: m })}
+                >
+                  {metricIndex.get(m)?.description ?? m}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <div className="chip-row" role="group" aria-label="Examples">
+            <span className="chip-row-label">Examples:</span>
+            {EXAMPLES.map((x) => (
+              <button
+                key={x.label}
+                type="button"
+                className={`chip small${x.target === target && x.metric === metricId ? ' selected' : ''}`}
+                aria-pressed={x.target === target && x.metric === metricId}
+                onClick={() => setParams({ group: x.group, target: x.target, metric: x.metric })}
+              >
+                {x.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {metric ? (
+        group === 'fantasy' ? (
+          <FantasyResultCard dt={dt} metric={metric} targetId={target} evaluations={evaluations} targets={targets} />
+        ) : (
+          <PerformanceResultCard
+            meta={meta}
+            evaluations={evaluations}
+            targets={targets}
+            dt={dt}
+            metric={metric}
+            target={targets.find((t) => t.id === target) as Target}
+          />
+        )
+      ) : (
+        <p>Pick a statistic to see its result.</p>
+      )}
+      <p className="small muted">
+        Looking for {targetName(target)} evidence in full? <a href={hrefFor(ROUTES.metricDetails, { metric: metricId, target })}>Open the full metric
+        evidence</a> (every season, subgroups, all candidates).
+      </p>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ Question 1: single-metric contrast
+function PerformanceResultCard({
+  meta,
+  evaluations,
+  targets,
+  dt,
+  metric,
+  target,
+}: {
+  meta: Meta;
+  evaluations: Evaluation[];
+  targets: Target[];
+  dt: DirectTargets;
+  metric: Metric;
+  target: Target;
+}) {
+  const tt = performanceText(target);
+  const look = lookupEvaluation(evaluations, metric.id, target.id);
+  const others = evaluationsForMetric(evaluations, metric.id, targets.map((t) => t.id));
+  if (look.status === 'not-evaluated') {
+    const mismatch = !metric.player_types.includes(target.group);
+    return (
+      <article className="card result-card" aria-labelledby="res-h" data-status="not-evaluated">
+        <p className="result-kicker">Original study · {tt.short}</p>
+        <h2 id="res-h">
+          {metric.description} → {tt.name}
+        </h2>
+        <p>
+          <PlainBadge tone="info">Not evaluated</PlainBadge>
+        </p>
+        <p className="answer">
+          This pair was never tested, so there is no result: not a positive one and not a negative one.{' '}
+          {mismatch
+            ? `${metric.description} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
+            : `${metric.description} was not among the ${target.n_candidates} candidate stats screened for ${tt.inline} in the original study.`}
+        </p>
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} />
+      </article>
+    );
+  }
+  const row = look.row;
+  const h = q1Headline(row, inSentence(metric.description), tt.inline);
+  const after = row.baseline_rmse + row.delta_rmse;
+  const dg = digitsFor([row.baseline_rmse, after, row.delta_rmse]);
+  const folds = Math.round(row.folds_improved_share * row.n_folds);
+  const side = intervalSide(row.ci_low_pct, row.ci_high_pct);
+  const nestedCount = row.nested_projection_count_2021_2025;
+  const basis = verdictBasisKind(row);
+  const sha = meta.sources_sha256[SOURCE_FILES.evaluations];
+  return (
+    <article className="card result-card" aria-labelledby="res-h" data-status="evaluated">
+      <p className="result-kicker">Original study · one stat added at a time · {tt.short}</p>
+      <h2 id="res-h">
+        {metric.description} → {tt.name}
+      </h2>
+      <p className="answer">{h.headline}</p>
+      <div className="effect">
+        <span className="effect-label">Typical forecast miss</span>
+        <span className="effect-value">
+          {fmtUnits(row.baseline_rmse, dg)} → {fmtUnits(after, dg)}
+        </span>
+        <span className="effect-unit">{target.unit}</span>
+        <span className="effect-pct">{fmtPct(row.delta_pct)} change in error</span>
+      </div>
+      <p>
+        <PlainBadge tone={h.tone === 'gain' ? 'gain' : h.tone === 'harm' ? 'harm' : h.tone === 'context' ? 'context' : 'null'}>
+          {row.verdict === 'Projection' ? 'Earned a place in the forecast' : row.verdict === 'Context' ? 'Context variable' : 'Did not earn a place'}
+        </PlainBadge>{' '}
+        <span className="muted small">Study label: {row.verdict}</span>
+      </p>
+      <p className="uncertainty">
+        Uncertainty range {fmtRange(row.ci_low_pct, row.ci_high_pct)}
+        {side === 'includes' ? ', which includes no change: inconclusive in this test' : side === 'below' ? ', entirely below zero' : ', entirely above zero'}.
+        Better in {folds} of {row.n_folds} test seasons.
+      </p>
+      <ForestPlot
+        title="Change in forecast error, by test season"
+        subtitle="Each season was forecast by a model trained only on earlier seasons. Left of zero = more accurate with the stat."
+        rows={row.fold_deltas_pct.map((f) => ({
+          key: String(f.year),
+          label: String(f.year),
+          labelText: `Test season ${f.year}`,
+          est: f.delta_pct,
+          lo: null,
+          hi: null,
+          tone: 'ink',
+          valueText: fmtPct(f.delta_pct),
+        }))}
+        axisLabel="Change in error, % of the past-performance forecast's error"
+        betterLabel="more accurate with the stat"
+        worseLabel="less accurate"
+        unit="%"
+        legend="none"
+        tableCaption={`Change in error by test season: ${metric.description} for ${tt.short}`}
+        headingLevel="h3"
+      />
+      <Disclosure summary="Why this result?">
+        <Facts
+          items={[
+            ['What was predicted', `${target.label}: ${tt.plain}.`],
+            ['What the forecast already knew', target.baseline],
+            ['Meaning of the label', `${row.verdict}: ${ROLE_TEXT[row.verdict] ?? ''}`],
+            ['Basis', BASIS_LABELS[basis]],
+            ['Rationale', row.rationale],
+            [
+              'Overlap with what the model knew',
+              row.max_corr_partner
+                ? `Most similar input already in the forecast: ${row.max_corr_partner} (correlation ${row.max_corr_with_baseline?.toFixed(2) ?? '—'}).`
+                : 'No close overlap recorded.',
+            ],
+          ]}
+        />
+      </Disclosure>
+      <Disclosure summary="How reliable was it?">
+        <Facts
+          items={[
+            ['Test seasons improved', `${folds} of ${row.n_folds} (outcomes 2019–2025)`],
+            [
+              'Re-selected each year (2021–2025)',
+              `Passed the rules in ${nestedCount} of 5 years when only earlier seasons were used to decide.`,
+            ],
+            ['2026 (exploratory)', `Label in the 2026 window: ${row.nested_verdicts['2026']}. 2026 had already been played; no p-value is reported.`],
+            ['Year-to-year stability of the stat', row.reliability_r === null ? 'Not available' : `r = ${row.reliability_r.toFixed(2)} (a stable stat can still add nothing to a forecast)`],
+            ['Coverage', `${fmtShare(row.coverage)} of the modelling sample had this stat`],
+          ]}
+        />
+      </Disclosure>
+      <Disclosure summary="Same stat, other targets">
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} current={target.id} />
+      </Disclosure>
+      <Disclosure summary="Full research details">
+        <Facts
+          items={[
+            ['ΔRMSE (mean of 7 fold changes)', `${fmtUnits(row.delta_rmse, dg)} ${target.unit} (${fmtPct(row.delta_pct)})`],
+            ['95% interval', `${fmtCI(row.ci_low_pct, row.ci_high_pct)}% (${meta.ci_definition})`],
+            [
+              'Estimand note',
+              'The point estimate is the mean of the seven fold-level changes; the interval comes from a pooled bootstrap of paired errors, so the two can differ slightly.',
+            ],
+            ['Past-performance forecast error (RMSE)', `${fmtUnits(row.baseline_rmse, dg)} ${target.unit}`],
+            ['Player-seasons', fmtInt(row.n_player_seasons)],
+            ['Coefficient sign changes', String(row.coef_sign_changes)],
+            ['Reason code', row.reason_code],
+            ['Seasons', row.seasons],
+          ]}
+        />
+        <ul className="source-list">
+          <li>
+            <code>{SOURCE_FILES.evaluations}</code>
+            {sha ? <span className="muted"> · sha256 {sha.slice(0, 12)}…</span> : null}
+          </li>
+        </ul>
+        <p>
+          <a href={hrefFor(ROUTES.metricDetails, { metric: metric.id, target: target.id })}>Open the full research view for this pair</a>
+        </p>
+      </Disclosure>
+    </article>
+  );
+}
+
+function WhereElse({
+  metric,
+  others,
+  targets,
+  dt,
+  current,
+}: {
+  metric: Metric;
+  others: Evaluation[];
+  targets: Target[];
+  dt: DirectTargets;
+  current?: string;
+}) {
+  const q2 = dt.targets.map((t) => ({ t, look: lookupDirect(dt, metric.id, t.id, metric) }));
+  return (
+    <div className="where-else">
+      <h3 className="small-heading">Original study (performance targets)</h3>
+      <ul className="tight-list">
+        {targets.map((t) => {
+          const e = others.find((o) => o.target === t.id);
+          return (
+            <li key={t.id}>
+              <a href={hrefFor(ROUTES.explore, { group: 'performance', target: t.id, metric: metric.id })} aria-current={t.id === current ? 'true' : undefined}>
+                {performanceText(t).short}
+              </a>
+              : {e ? `${e.verdict === 'Projection' ? 'earned a place' : e.verdict === 'Context' ? 'context variable' : 'did not earn a place'} (${fmtPct(e.delta_pct)})` : 'not evaluated'}
+            </li>
+          );
+        })}
+      </ul>
+      <h3 className="small-heading">Fantasy extension (separate tests)</h3>
+      <ul className="tight-list">
+        {q2.map(({ t, look }) => (
+          <li key={t.id}>
+            <a href={hrefFor(ROUTES.explore, { group: 'fantasy', target: t.id, metric: metric.id })} aria-current={t.id === current ? 'true' : undefined}>
+              {categoryText(t.id).title}
+            </a>
+            : {look.status === 'evaluated' ? (look.final.selected ? 'admitted in the latest window' : 'tested, not admitted in the latest window') : 'not evaluated'}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Question 2: screening inside the direct model
+function FantasyResultCard({
+  dt,
+  metric,
+  targetId,
+  evaluations,
+  targets,
+}: {
+  dt: DirectTargets;
+  metric: Metric;
+  targetId: string;
+  evaluations: Evaluation[];
+  targets: Target[];
+}) {
+  const c = categoryText(targetId);
+  const look: DirectLookup = lookupDirect(dt, metric.id, targetId, metric);
+  const others = evaluationsForMetric(evaluations, metric.id, targets.map((t) => t.id));
+  const model = primaryComparison(dt, targetId, 'C vs A');
+  if (look.status === 'not-evaluated') {
+    return (
+      <article className="card result-card" aria-labelledby="res-h" data-status="not-evaluated">
+        <p className="result-kicker">Fantasy extension · {c.short}</p>
+        <h2 id="res-h">
+          {metric.description} → {c.title}
+        </h2>
+        <p>
+          <PlainBadge tone="info">Not evaluated</PlainBadge>
+        </p>
+        <p className="answer">This pair was never tested for {c.name}, so there is no result: not a positive one and not a negative one.</p>
+        <p>
+          <strong>Why:</strong> {look.reason}
+        </p>
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} current={targetId} />
+      </article>
+    );
+  }
+  const windows = look.windows;
+  const final = look.final;
+  const admittedCount = windows.filter((w) => w.selected).length;
+  const hd = windows.some((w) => w.history_derivative) || !!look.eligibility?.history_derivative;
+  const f = foldsImproved(final);
+  const sources = sourceRefs(dt, ['evaluations', 'eligibility', 'admitted']);
+  const mName = inSentence(metric.description);
+  const verdictText = final.selected
+    ? `Yes, in the latest window: ${mName} passed the screening rules for ${c.name} and was admitted to the forecast.`
+    : `No, in the latest window: ${mName} did not pass the screening rules for ${c.name}.`;
+  return (
+    <article className="card result-card" aria-labelledby="res-h" data-status="evaluated">
+      <p className="result-kicker">Fantasy extension · screening test inside the direct forecast · {c.short}</p>
+      <h2 id="res-h">
+        {metric.description} → {c.title}
+      </h2>
+      <p className="answer">{verdictText}</p>
+      <p>
+        <PlainBadge tone={final.selected ? 'gain' : 'null'}>{final.selected ? 'Admitted' : 'Not admitted'}</PlainBadge>{' '}
+        <span className="muted small">
+          Admitted in {admittedCount} of {windows.length} yearly windows ({windows[0]?.window_T}–{windows[windows.length - 1]?.window_T}) · Study
+          label in the latest window: {final.verdict}
+        </span>
+      </p>
+      {final.delta_pct_of_baseline !== null ? (
+        <div className="effect">
+          <span className="effect-label">Screening test, this stat alone</span>
+          <span className="effect-value">{fmtPct(final.delta_pct_of_baseline)}</span>
+          <span className="effect-unit">change in error</span>
+          <span className="effect-pct">{f ? `better in ${f.k} of ${f.n} earlier test seasons` : 'no folds recorded'}</span>
+        </div>
+      ) : null}
+      <WindowStrip
+        label="Screening result in each yearly window (each decided with earlier seasons only)"
+        cells={windows.map((w) => ({
+          year: w.window_T,
+          admitted: w.selected,
+          change: w.delta_pct_of_baseline === null ? 'no test' : `${fmtPct(w.delta_pct_of_baseline)} error`,
+          exploratory: w.window_T === 2026,
+        }))}
+      />
+      {windows.some((w) => w.window_T === 2026) ? <p className="small muted">* 2026 window: exploratory; that season had already been played.</p> : null}
+      {hd ? (
+        <p className="note-line">
+          † This stat re-expresses {c.name} history (for example ISO and wOBA contain home runs). It was tested, but it is reported separately and not
+          counted as a new discovery.
+        </p>
+      ) : null}
+      <div className="callout note">
+        <p style={{ margin: 0 }}>
+          <strong>Admitted stats work as a team.</strong> The direct {c.adj} forecast uses every admitted stat together
+          {model ? `; as a set they cut the typical miss by ${fmtPctAbs(model.delta_pct)} in 2021–2025` : ''}. That gain cannot be credited to {mName}{' '}
+          alone. <a href={hrefFor(ROUTES.results, { category: targetId })}>See the {c.name} result</a>
+        </p>
+      </div>
+      <Disclosure summary="Window by window">
+        <div className="table-scroll" role="region" aria-label="Screening result by window" tabIndex={0}>
+          <table>
+            <caption className="sr-only">
+              Screening result for {metric.description} and {c.short} in each yearly window
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Window (forecasting)</th>
+                <th scope="col">Admitted?</th>
+                <th scope="col" className="num">
+                  Change in error
+                </th>
+                <th scope="col" className="num">
+                  Earlier seasons better
+                </th>
+                <th scope="col">Study label</th>
+              </tr>
+            </thead>
+            <tbody>
+              {windows.map((w) => {
+                const fw = foldsImproved(w);
+                return (
+                  <tr key={w.window_T}>
+                    <th scope="row">
+                      {w.window_T}
+                      {w.window_T === 2026 ? ' (exploratory)' : ''}
+                    </th>
+                    <td>{w.selected ? 'Yes' : 'No'}</td>
+                    <td className="num">{w.delta_pct_of_baseline === null ? '—' : fmtPct(w.delta_pct_of_baseline)}</td>
+                    <td className="num">{fw ? `${fw.k} of ${fw.n}` : '—'}</td>
+                    <td>{w.verdict}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="small muted">
+          Each window decides admission using only seasons before the year it forecasts. Negative change = more accurate with the stat.
+        </p>
+      </Disclosure>
+      <Disclosure summary="Same stat, other targets">
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} current={targetId} />
+      </Disclosure>
+      <Disclosure summary="Full research details">
+        <Facts
+          items={[
+            ['Latest window', String(final.window_T)],
+            ['Rationale', final.rationale ?? '—'],
+            ['Coverage', fmtShare(final.coverage)],
+            ['Year-to-year stability (r)', final.reliability_pearson === null ? '—' : final.reliability_pearson.toFixed(2)],
+            ['Coefficient sign changes', final.coef_sign_changes === null ? '—' : String(final.coef_sign_changes)],
+            ['Most similar input', final.max_corr_partner ?? '—'],
+            ['Eligibility', look.eligibility ? `${look.eligibility.status}${look.eligibility.reason ? `: ${look.eligibility.reason}` : ''}` : '—'],
+          ]}
+        />
+        <SourceList sources={sources} />
+        <p>
+          <a href={hrefFor(ROUTES.metricDetails, { metric: metric.id, target: targetId })}>Open the full research view for this pair</a>
+        </p>
+      </Disclosure>
+    </article>
+  );
+}

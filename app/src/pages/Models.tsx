@@ -24,6 +24,8 @@ import {
   summarizeDirect,
 } from '../lib/direct';
 import { ProvenanceLine } from '../components/Direct';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_TARGET = 'pitching_fip';
 const GROUP_ORDER: ComparisonGroup[] = ['admission', 'kitchen', 'lookahead', 'screens', 'estimators', 'single'];
@@ -46,12 +48,13 @@ export default function Models() {
   const state = useData('meta', 'targets', 'metrics', 'model_comparisons', 'direct_targets');
   return (
     <>
-      <PageHead eyebrow="Historical research evidence" title="Model Comparison">
+      <PageHead eyebrow="Research view · historical research evidence" title="Model comparison">
         <p className="lede">
           Does choosing features target by target beat simply using all of them? Within each target, every model below is scored on the same
           player-season rows across nested outer years 2021–2025, where feature selection used only earlier seasons. A separate 2026 check follows.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.how} plainLabel="How It Works" />
       <Gate state={state} what="model comparisons">
         {(d) => <ModelsBody {...d} />}
       </Gate>
@@ -387,7 +390,7 @@ function Takeaways({ meta, targets, rows, dt }: { meta: Meta; targets: Target[];
             ) : null}
           </ul>
           <p className="small" style={{ marginBottom: 0 }}>
-            <a href={hrefFor('/targets')}>Full Question 2 evidence on Fantasy Targets</a>
+            <a href={hrefFor(ROUTES.results)}>Full Question 2 evidence on Fantasy Targets</a>
           </p>
           <ProvenanceLine tier={tier} sources={sourceRefs(dt, ['comparisons'])} />
         </article>

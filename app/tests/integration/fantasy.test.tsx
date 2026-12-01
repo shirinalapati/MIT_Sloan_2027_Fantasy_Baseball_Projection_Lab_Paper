@@ -54,8 +54,8 @@ describe('Fantasy Linkage Explorer', () => {
     window.location.hash = '#/fantasy?kind=target_forecast_added&target=fip&outcome=ERA';
     render(<App />);
     await card();
-    expect(screen.getByText('A separate, earlier analysis')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open Fantasy Targets (Question 2)' })).toHaveAttribute('href', '#/targets');
+    expect(screen.getByText('Why a newer, direct test was needed')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open Fantasy Results (Question 2)' })).toHaveAttribute('href', '#/fantasy-results');
   });
 
   it('2026 rows are labelled exploratory and never show a p-value', async () => {

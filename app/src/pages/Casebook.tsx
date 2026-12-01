@@ -23,6 +23,8 @@ import {
 } from '../lib/casebook';
 import { fmt, fmtCI, fmtInt, fmtPct, fmtShare, fmtSigned } from '../lib/format';
 import { DirectCasesSection } from './CasebookDirect';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_CONTRAST = 'pitching_fip:stuff_plus';
 
@@ -41,12 +43,13 @@ export default function CasebookPage() {
   const state = useData('meta', 'targets', 'metrics', 'casebook');
   return (
     <>
-      <PageHead eyebrow="Historical research evidence" title="Player Casebook">
+      <PageHead eyebrow="Research view · both questions" title="All player cases">
         <p className="lede">
           Curated player-seasons showing what adding one metric did to individual forecasts, including the cases where it made them worse.
           Forecasts are the study&apos;s own out-of-time forecasts; observed values are public season statistics.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.players} plainLabel="Player Stories" />
       <DirectCasesSection />
       <div className="section">
         <h2 id="q1-cases-title">Performance-target cases (Question 1)</h2>

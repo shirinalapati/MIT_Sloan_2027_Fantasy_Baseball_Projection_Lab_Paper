@@ -30,6 +30,7 @@ import {
 } from '../lib/direct';
 import { metricLabel, type VerdictKey } from '../lib/labels';
 import { fmt, fmtInt, fmtPct, fmtShare } from '../lib/format';
+import { ROUTES } from '../lib/routes';
 
 export const DIRECT_VERDICT_FILTERS = ['all', 'Projection', 'Diagnostic', 'Exclude', 'Insufficient Evidence'] as const;
 export type DirectVerdictFilter = (typeof DIRECT_VERDICT_FILTERS)[number];
@@ -264,8 +265,8 @@ function DirectEvaluatedCard({
           <p>
             The {short} bridge uses the {target.bridge_label}. How {name} fared for{' '}
             {bridgeTarget.label.charAt(0).toLowerCase() + bridgeTarget.label.slice(1)} is a separate evaluation:{' '}
-            <a href={hrefFor('/explorer', { metric: metricId, target: bridgeTarget.id })}>open it in Question 1</a>. Category results for{' '}
-            {short}: <a href={hrefFor('/targets', { target: target.id })}>Fantasy Targets</a>.
+            <a href={hrefFor(ROUTES.metricDetails, { metric: metricId, target: bridgeTarget.id })}>open it in Question 1</a>. Category results for{' '}
+            {short}: <a href={hrefFor(ROUTES.fantasyDetails, { target: target.id })}>Fantasy Targets</a>.
           </p>
         </Callout>
       ) : null}

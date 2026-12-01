@@ -22,7 +22,7 @@ function nativeRmse(id: string): string {
 async function openPage(hash: string) {
   window.location.hash = hash;
   render(<App />);
-  await screen.findByRole('heading', { level: 1, name: 'Direct fantasy forecasts (Question 2)' }, T);
+  await screen.findByRole('heading', { level: 1, name: 'Fantasy results: full research details' }, T);
   return screen.findByRole('heading', { level: 2, name: 'Categories at a glance' }, T);
 }
 
@@ -33,7 +33,7 @@ beforeEach(() => {
 
 describe('Fantasy Targets (Question 2)', () => {
   it('renders all four categories with their results in native units', async () => {
-    await openPage('#/targets');
+    await openPage('#/research/fantasy');
     const glance = screen.getByRole('heading', { level: 2, name: 'Categories at a glance' }).closest('section') as HTMLElement;
     const cards = glance.querySelectorAll('article[data-target]');
     expect([...cards].map((c) => c.getAttribute('data-target'))).toEqual(['hr', 'sb', 'era', 'whip']);
@@ -48,7 +48,7 @@ describe('Fantasy Targets (Question 2)', () => {
   });
 
   it('shows 2026 separately, labelled exploratory, with no p-value', async () => {
-    await openPage('#/targets?target=era');
+    await openPage('#/research/fantasy?target=era');
     const section = document.querySelector('section[data-exploratory="2026"]') as HTMLElement;
     expect(section).toBeTruthy();
     expect(within(section).getByRole('heading', { level: 3 })).toHaveTextContent(/2026 retrospective check.*Exploratory: no p-values/);
@@ -62,7 +62,7 @@ describe('Fantasy Targets (Question 2)', () => {
 
   it('separates primary (Holm) results from secondary and exploratory ones', async () => {
     const user = userEvent.setup();
-    await openPage('#/targets?target=whip');
+    await openPage('#/research/fantasy?target=whip');
     const primary = screen
       .getByRole('heading', { level: 3, name: /Primary comparisons \(registered; Holm-adjusted across all 12\)/ })
       .closest('section') as HTMLElement;
@@ -79,7 +79,7 @@ describe('Fantasy Targets (Question 2)', () => {
 
   it('keeps the selected category in the URL', async () => {
     const user = userEvent.setup();
-    await openPage('#/targets?target=sb');
+    await openPage('#/research/fantasy?target=sb');
     expect(screen.getByRole('heading', { level: 2, name: 'Stolen bases (SB): direct-target evidence' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'SB' })).toBeChecked();
     await user.click(screen.getByRole('radio', { name: 'ERA' }));
@@ -88,20 +88,20 @@ describe('Fantasy Targets (Question 2)', () => {
   });
 
   it('flags history-derivative metrics with a dagger and text, and links to the casebook and explorer', async () => {
-    await openPage('#/targets?target=hr');
+    await openPage('#/research/fantasy?target=hr');
     const admitted = screen.getByRole('heading', { level: 3, name: 'Metrics admitted by window' }).closest('section') as HTMLElement;
     expect(within(admitted).getByText(/History-derivative: re-expresses the category's own history/)).toBeInTheDocument();
     expect(within(admitted).getAllByText('(history-derivative)').length).toBeGreaterThan(0);
-    expect(screen.getByRole('link', { name: /Declared player cases for HR/ })).toHaveAttribute('href', '#/casebook?q2t=hr');
+    expect(screen.getByRole('link', { name: /Declared player cases for HR/ })).toHaveAttribute('href', '#/research/cases?q2t=hr');
     expect(screen.getByRole('link', { name: /HR evaluations in the Metric Explorer/ }).getAttribute('href')).toMatch(
-      /^#\/explorer\?metric=\w+&target=hr$/,
+      /^#\/research\/metric\?metric=\w+&target=hr$/,
     );
   });
 
   it('shows "not evaluated yet" for a registered category missing from the data, with no numbers', async () => {
     clearDataCache();
     installDataFetch({ 'direct_targets.json': { ...dt, targets: dt.targets.filter((t) => t.id !== 'whip') } });
-    await openPage('#/targets?target=whip');
+    await openPage('#/research/fantasy?target=whip');
     const card = screen.getByRole('heading', { level: 2, name: 'WHIP' }).closest('article') as HTMLElement;
     expect(within(card).getByText('Not evaluated yet')).toBeInTheDocument();
     expect(card.textContent).not.toMatch(/\d\.\d/);

@@ -43,6 +43,8 @@ import {
 import { metricIndex } from '../lib/lookup';
 import { metricLabel } from '../lib/labels';
 import { digitsFor, fmt, fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtSigned, fmtUnits } from '../lib/format';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_SEASON_CMP: DirectPrimaryComparison = 'C vs A';
 
@@ -85,13 +87,14 @@ export default function TargetsPage() {
   const state = useData('targets', 'metrics', 'direct_targets');
   return (
     <>
-      <PageHead eyebrow="Question 2 · registered before fitting · retrospective evidence" title="Direct fantasy forecasts (Question 2)">
+      <PageHead eyebrow="Research view · Question 2 · registered before fitting · retrospective evidence" title="Fantasy results: full research details">
         <p className="lede">
           Which public metrics help forecast what fantasy leagues actually score? Question 2 applies the same admission procedure as
           Question 1 directly to fantasy categories, and compares the result on identical players with a category-history baseline and with
           a two-stage bridge through the original performance forecasts.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.results} plainLabel="Fantasy Results" />
       <Gate state={state} what="direct fantasy-target results">
         {(d) => <TargetsBody {...d} />}
       </Gate>
@@ -498,25 +501,25 @@ function TargetCard({
         <h3 id="tq-links">Go deeper</h3>
         <ul className="tq-links">
           <li>
-            <a href={hrefFor('/casebook', { q2t: t.id })}>Declared player cases for {short}</a> (Player Casebook)
+            <a href={hrefFor(ROUTES.cases, { q2t: t.id })}>Declared player cases for {short}</a> (Player Casebook)
           </li>
           {leadMetric ? (
             <li>
-              <a href={hrefFor('/explorer', { metric: leadMetric, target: t.id })}>
+              <a href={hrefFor(ROUTES.metricDetails, { metric: leadMetric, target: t.id })}>
                 {short} evaluations in the Metric Explorer, starting with {metricLabel(leadMetric, mIdx)}
               </a>
             </li>
           ) : null}
           {bridgeTarget && leadMetric ? (
             <li>
-              <a href={hrefFor('/explorer', { metric: leadMetric, target: bridgeTarget.id })}>
+              <a href={hrefFor(ROUTES.metricDetails, { metric: leadMetric, target: bridgeTarget.id })}>
                 Question 1: the same metric for {bridgeTarget.label.charAt(0).toLowerCase() + bridgeTarget.label.slice(1)}
               </a>{' '}
               (a separate evaluation; its verdict does not carry over)
             </li>
           ) : null}
           <li>
-            <a href={hrefFor('/methods')}>Protocol, evidence tiers and source checksums</a> (Methods &amp; Sources)
+            <a href={hrefFor(ROUTES.technical)}>Protocol, evidence tiers and source checksums</a> (Methods &amp; Sources)
           </li>
         </ul>
       </section>
@@ -880,11 +883,11 @@ function DirectVsIndirect({
       <p className="small">
         {bridgeTarget && leadMetric ? (
           <>
-            <a href={hrefFor('/explorer', { metric: leadMetric, target: bridgeTarget.id })}>Question 1 evidence for the bridge target</a>{' '}
+            <a href={hrefFor(ROUTES.metricDetails, { metric: leadMetric, target: bridgeTarget.id })}>Question 1 evidence for the bridge target</a>{' '}
             ·{' '}
           </>
         ) : null}
-        <a href={hrefFor('/fantasy')}>The earlier exploratory bridge to ten categories (Fantasy Linkage, a separate analysis)</a>
+        <a href={hrefFor(ROUTES.bridge)}>The earlier exploratory bridge to ten categories (Fantasy Linkage, a separate analysis)</a>
       </p>
       <ProvenanceLine tier={tier} sources={sourceRefs(dt, ['comparisons', 'units'])} />
     </section>
@@ -1355,8 +1358,8 @@ function CohortSection({ dt, tier, q1Targets }: { dt: DirectTargets; tier: Resol
       </details>
       <p className="muted small" style={{ marginTop: 10 }}>
         <InfoIcon size={14} /> Question 1&apos;s {q1Targets.length} performance targets and their {q1Evaluations} metric × target
-        evaluations are unchanged and counted separately; see the <a href={hrefFor('/explorer')}>Metric Explorer</a> and{' '}
-        <a href={hrefFor('/models')}>Model Comparison</a>.
+        evaluations are unchanged and counted separately; see the <a href={hrefFor(ROUTES.metricDetails)}>Metric Explorer</a> and{' '}
+        <a href={hrefFor(ROUTES.models)}>Model Comparison</a>.
       </p>
     </section>
   );

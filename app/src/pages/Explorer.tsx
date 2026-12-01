@@ -28,6 +28,8 @@ import {
   DirectResultCard,
   type DirectVerdictFilter,
 } from './ExplorerDirect';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_METRIC = 'sprint_speed';
 const DEFAULT_TARGET = 'baserunning_rv';
@@ -50,12 +52,13 @@ export default function Explorer() {
   const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets');
   return (
     <>
-      <PageHead eyebrow="Primary tool" title="Metric → Target Explorer">
+      <PageHead eyebrow="Research view · both questions" title="Full metric evidence">
         <p className="lede">
           Pick a metric and a target: a performance target (Question 1) or a fantasy category (Question 2). You will see whether adding that
           metric to the target&apos;s history baseline made out-of-time forecasts more accurate, which role the study assigned, and on what basis.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.explore} plainLabel="Explore Metrics" />
       <Gate state={state} what="metric evaluations">
         {(d) => <ExplorerBody {...d} />}
       </Gate>

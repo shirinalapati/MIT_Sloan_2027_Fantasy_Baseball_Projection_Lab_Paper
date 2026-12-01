@@ -19,7 +19,7 @@ async function resultCard() {
 
 describe('Metric → Target Explorer', () => {
   it('sprint speed × baserunning renders Projection and the published numbers', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=baserunning_rv';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=baserunning_rv';
     render(<App />);
     const card = await resultCard();
     expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent('Statcast sprint speed → Next-season baserunning run-value rate');
@@ -35,7 +35,7 @@ describe('Metric → Target Explorer', () => {
   });
 
   it('switching the target shows the same metric failing for wOBA, and "Not evaluated" for FIP', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=baserunning_rv';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=baserunning_rv';
     const user = userEvent.setup();
     render(<App />);
     await resultCard();
@@ -53,7 +53,7 @@ describe('Metric → Target Explorer', () => {
   });
 
   it('the metric search filters the catalog and selects a metric', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=pitching_fip';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=pitching_fip';
     const user = userEvent.setup();
     render(<App />);
     await resultCard();
@@ -69,7 +69,7 @@ describe('Metric → Target Explorer', () => {
   });
 
   it('lists the metric across all six targets, with "Not evaluated" rows', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=baserunning_rv';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=baserunning_rv';
     render(<App />);
     await resultCard();
     const across = screen.getByRole('heading', { name: 'Same metric, different targets' }).closest('section') as HTMLElement;
@@ -78,7 +78,7 @@ describe('Metric → Target Explorer', () => {
   });
 
   it('a fantasy category shows that pair\'s own Question 2 evaluation, via the deep link', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=sb';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=sb';
     render(<App />);
     const card = await resultCard();
     expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent('Statcast sprint speed → Stolen bases (SB) (fantasy category, Question 2)');
@@ -98,7 +98,7 @@ describe('Metric → Target Explorer', () => {
   });
 
   it('a catalog metric not evaluated for a fantasy category shows "Not evaluated" with the eligibility reason', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=hr';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=hr';
     render(<App />);
     const card = await resultCard();
     expect(card.querySelector('.card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Not evaluated');
@@ -108,7 +108,7 @@ describe('Metric → Target Explorer', () => {
   });
 
   it('switches between the two target groups and lists the metric in every fantasy category', async () => {
-    window.location.hash = '#/explorer?metric=sprint_speed&target=baserunning_rv';
+    window.location.hash = '#/research/metric?metric=sprint_speed&target=baserunning_rv';
     const user = userEvent.setup();
     render(<App />);
     await resultCard();
