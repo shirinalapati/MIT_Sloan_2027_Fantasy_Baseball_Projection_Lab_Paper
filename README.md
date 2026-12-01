@@ -63,7 +63,7 @@ cd app
 npm ci
 npm run dev            # local development server (Vite prints the URL)
 npm run validate-data  # schema and integrity checks on app/public/data
-npm test               # Vitest (172 tests)
+npm test               # Vitest (183 tests)
 npm run build          # production build (validates data first)
 npx playwright test    # end-to-end on a production build at port 4180 (24 tests)
 ```

@@ -13,7 +13,7 @@ Everything up to step 0 has been done locally. **Steps 2–6 are public actions.
   - Python tests 16/16.
   - Claims ledger: 0 mismatches.
   - Independent check: 0 mismatches.
-  - App: validate-data OK, typecheck clean, Vitest 172/172, build OK, Playwright 24/24.
+  - App: validate-data OK, typecheck clean, Vitest 183/183, build OK, Playwright 24/24 (after the beginner pass, 2026-11-30 night).
 - **Data release** (commit `7264f20`):
   - It publishes `data/` (32.5 MB: forecasts, feature-admission statistics, derived inputs), `q1_reanalysis/` and `reproduce/`.
   - It is documented in `DATA.md`, `data/DATA_DICTIONARY.csv`, `REPRODUCING.md` §7 and `final_review/DATA_AVAILABILITY_AND_REPRODUCIBILITY_REPORT.md`.
