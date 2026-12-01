@@ -148,7 +148,7 @@ export function buildGuide(dt: DirectTargets, target: string): CategoryGuide {
   const misses: GuideMiss[] = [];
   for (const id of POPULAR[target] ?? []) {
     const kept = counts.get(id) ?? 0;
-    if (kept * 2 >= n && n > 0) continue; // it was kept in most years: it belongs to "what helped"
+    if (kept * 2 >= n && n > 0) continue; // kept in at least half the years: it belongs to "what helped"
     const el = eligibilityFor(dt, target, id);
     if (!el) continue;
     const name = statName(dt, target, id);

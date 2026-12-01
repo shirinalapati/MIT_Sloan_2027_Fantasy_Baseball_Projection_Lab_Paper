@@ -247,6 +247,13 @@ export default function HowItWorks() {
                       that interval. It is not the probability that a hypothesis is true.
                     </p>
                   </Disclosure>
+                  <Disclosure summary="Did you try other ways to forecast?">
+                    <p>
+                      Yes. After the main analysis I registered a short follow-up before fitting anything new. Forecasting playing time and production per
+                      plate appearance separately made home-run and steal forecasts slightly worse, and averaging two models for ERA and WHIP was no more
+                      accurate than the strongest single model that uses every available statistic. Neither result changes the findings on this site.
+                    </p>
+                  </Disclosure>
                   <Disclosure summary="Why are there disappointing results?">
                     <p>
                       Because they are real. Sprint speed adds nothing to wOBA; the stolen-base gain is tiny; a tuned model using every available statistic beats the selected statistics

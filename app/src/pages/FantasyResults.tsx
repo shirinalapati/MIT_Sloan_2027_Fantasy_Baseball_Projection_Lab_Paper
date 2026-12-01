@@ -144,9 +144,9 @@ function GuideCard({ dt, t, selected }: { dt: DirectTargets; t: DtTarget; select
           ))}
         </ul>
       ) : (
-        <p>No stat was kept in most years.</p>
+        <p>No stat was kept in at least half the years.</p>
       )}
-      {more.length ? <p className="small">Also kept in most years: {listPhrase(more.map((s) => proseName(s.name)))}.</p> : null}
+      {more.length ? <p className="small">Also kept in at least half the years: {listPhrase(more.map((s) => proseName(s.name)))}.</p> : null}
       {g.occasional.length ? (
         <p className="small muted">Kept in fewer than half the years: {listPhrase(g.occasional.map((s) => proseName(s.name)))}.</p>
       ) : null}
