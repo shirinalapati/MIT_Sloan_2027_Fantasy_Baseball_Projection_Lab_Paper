@@ -50,7 +50,8 @@ Pre-redesign screenshots are in `final_review/ui/before/`, and the 35-page scree
 ## Final outputs
 | File | SHA-256 |
 |---|---|
-| `two_question/paper/FINAL_SUBMISSION_BLIND.docx` | `bf1b5d885472378d30dcd855dab395c11b8a141401fe169f14fffb32c4ab797c` |
-| `two_question/paper/FINAL_SUBMISSION_BLIND.pdf` (48 pages) | `17d4ecef68cd94c92d863c9052dfac8a9299ba85767fe9a9eb9b72c888786457` |
+| `two_question/paper/FINAL_SUBMISSION_BLIND.docx` (after the registered follow-up, 41fd53b) | `def6eb83a66f87e78caab2151ee00902f49424e6b802dba834a0ceb4493fae56` |
+| `two_question/paper/FINAL_SUBMISSION_BLIND.pdf` (48 pages) | `cd24932030e51a7db7c5507d82903d3b5e02d833964639226ad72e0432dcbd69` |
+| Fallback (tag `fallback/submission-ready-2026-11-30`, before the follow-up) | DOCX `bf1b5d88…`, PDF `17d4ecef…` |
 
 Rebuilding the DOCX changes its bytes, because of zip timestamps. Its content is checked through the claims ledger and the independent check.

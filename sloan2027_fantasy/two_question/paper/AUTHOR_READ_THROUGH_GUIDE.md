@@ -21,6 +21,7 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 - **Question 1** (six performance targets, 208 evaluations): Section 3 (design) and Section 4 (results), pp. 5–15.
 - **Question 2** (HR, SB, ERA, WHIP; 201 evaluations): Section 5 (design) and Section 6 (results), pp. 15–23.
 - **Accepted abstract, verbatim**: Appendix A, with Table 12 showing what changed.
+- **Registered follow-up** (added 2026-11-30, evening): one clause in Section 7.2 and one paragraph in Appendix F (p. 34). It is a null result, and it leaves the established findings unchanged.
 - **Post hoc analyses**, all labelled as post hoc in the text:
   - the process-only HR model and the zero-clipping check (Section 6.2, Appendix F);
   - Monte Carlo stability of three p-values (Section 6.1, Appendix F);

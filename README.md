@@ -20,6 +20,7 @@ A statistic that describes a player well is not automatically a useful input for
     - A **tuned elastic net using every candidate was more accurate** for ERA and WHIP.
     - In the already-played **2026 season, no primary interval excluded zero**.
     - In an illustrative selection exercise, better hitter forecasts **did not pick better hitters**.
+    - A **registered follow-up** tried forecasting playing time and per-plate-appearance rates separately (worse for home runs and steals) and averaging models (no better than the tuned elastic net alone). Details: `sloan2027_fantasy/two_question/extension/`.
 - **No 2027 forecasts, rankings or draft advice** are made anywhere in this repository.
 
 ## Status (2026-11-30)
