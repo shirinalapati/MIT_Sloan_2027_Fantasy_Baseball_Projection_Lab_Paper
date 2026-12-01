@@ -33,8 +33,12 @@ def main():
         st = "Q1 value from the verified original getters (content_data.py); source artifact logged"
         if rid.startswith("Q2:") and rid.count(":") == 3 and pd.notna(est):
             _, t, c, v = rid.split(":")
-            row = cmp_[(cmp_.target == t) & (cmp_.comparison == c) & (cmp_.variant == v)]
-            st = "re-derived: match" if len(row) == 1 and abs(float(row.delta_pct.iloc[0]) - float(est)) < 1e-9 else "re-derived: MISMATCH"
+            if v == "p_adj":  # adjusted p-value printed through tq_content.pholm (main variant)
+                row = cmp_[(cmp_.target == t) & (cmp_.comparison == c) & (cmp_.variant == "main")]
+                st = "re-derived: match" if len(row) == 1 and abs(float(row.p_adj.iloc[0]) - float(est)) < 1e-9 else "re-derived: MISMATCH"
+            else:
+                row = cmp_[(cmp_.target == t) & (cmp_.comparison == c) & (cmp_.variant == v)]
+                st = "re-derived: match" if len(row) == 1 and abs(float(row.delta_pct.iloc[0]) - float(est)) < 1e-9 else "re-derived: MISMATCH"
         elif rid.startswith("Q2units:") and pd.notna(est):
             _, t, c, f = rid.split(":")
             row = units[(units.target == t) & (units.comparison == c)]
@@ -47,8 +51,10 @@ def main():
             st = "computed from the logged source file at build time"
         status.append(st)
     P["validation_status"] = status
-    P["question"] = np.where(P["source_artifact"].astype(str).str.contains("two_question"), "Q2 (direct fantasy targets)",
-                             np.where(P["source_artifact"].astype(str).str.contains("fantasy/"), "earlier exploratory linkage", "Q1 (original six targets)"))
+    src_ = P["source_artifact"].astype(str)
+    P["question"] = np.where(src_.str.contains("two_question"), "Q2 (direct fantasy targets)",
+                             np.where(src_.str.contains("final_review/independent_check"), "Q2 (independent post hoc check)",
+                                      np.where(src_.str.contains("fantasy/"), "earlier exploratory linkage", "Q1 (original six targets)")))
     if "tier" not in P.columns:
         P["tier"] = np.nan
     fallback = pd.Series(np.where(P["question"] == "earlier exploratory linkage", "6: exploratory (earlier linkage)",
@@ -71,12 +77,16 @@ def main():
     # figures: every plotted point is written to a data CSV next to the figure
     fig_src = {"fig_q_direct_forest": "results/nested_target_model_comparisons.csv + results/retrospective_2026.csv",
                "fig_q_per_season": "results/uncertainty.csv + results/retrospective_2026.csv",
-               "fig_q_cases": "results/player_forecasts/direct_target_cases.csv", "fig_q_decision": "results/decision_value.csv"}
+               "fig_q_cases": "results/player_forecasts/direct_target_cases.csv", "fig_q_decision": "results/decision_value.csv",
+               "fig_q_headline": "results/nested_target_model_comparisons.csv + results/retrospective_2026.csv",
+               "fig_q_typical_cases": "results/player_forecasts/direct_target_cases.csv + results/nested_target_model_comparisons.csv"}
+    fig_maker = {"fig_q_headline": "paper/make_final_figures.py", "fig_q_typical_cases": "paper/make_final_figures.py"}
     for f in sorted((Q.TQ / "figures" / "data").glob("*.csv")):
         n = len(pd.read_csv(f))
         rows.append({"deliverable": "manuscript figure", "section": f"figure data: {f.stem}", "value_as_printed": f"{n} plotted rows",
                      "source_artifact": str(f.relative_to(Q.REPO)), "result_id": f"fig:{f.stem}", "query": f"derived from {fig_src.get(f.stem, 'see tq08_figures.py')}",
-                     "tier": "as in source rows", "validation_status": "written by tq08_figures.py from the source files at plot time", "question": "Q2 (direct fantasy targets)"})
+                     "tier": "as in source rows", "validation_status": f"written by {fig_maker.get(f.stem, 'tq08_figures.py')} from the source files at plot time",
+                     "question": "Q2 (direct fantasy targets)"})
     for f in sorted((Q.REPO / "sloan2027_fantasy" / "figures" / "data").glob("*.csv")):
         rows.append({"deliverable": "manuscript figure (Question 1 / earlier linkage)", "section": f"figure data: {f.stem}", "value_as_printed": f"{len(pd.read_csv(f))} plotted rows",
                      "source_artifact": str(f.relative_to(Q.REPO)), "result_id": f"fig:{f.stem}", "query": "written by sloan2027_fantasy/figures/make_figures.py",

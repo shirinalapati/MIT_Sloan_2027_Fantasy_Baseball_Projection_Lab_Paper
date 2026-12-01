@@ -1,20 +1,31 @@
 """Section 2 of the two-question manuscript (fantasy practice and prior work).
 
 Derived from sloan2027_fantasy/paper/section3.py (verified practice text and citations) with cross-references updated for the
-two-question structure; the conventional-wisdom audit table moves to Section 11.2 (built in build_two_question.py).
+two-question structure (final 2026-11-30 numbering); the conventional-wisdom audit table is Section 7.3 (built in build_two_question.py).
 """
 from __future__ import annotations
 
 from build_manuscript import ev, m, pct  # noqa: F401
 
-PRACTICE_SCOPE = ("Section 11.2 turns the most common beliefs into falsifiable statements and records what this paper's tests found. The beliefs, sources and "
+PRACTICE_SCOPE = ("Section 7.3 and Appendix I turn the most common beliefs into falsifiable statements and records what this paper's tests found. The beliefs, sources and "
                   "counter-views are documented in the repository's practice audit. Where the audit found that a strong version of a belief is a straw man (for "
                   "example, \"speed alone predicts steals\" or \"WAR is a fantasy shortcut\"), the audit tests the version people actually publish.")
 
 
 def section_practice(b, D):
+    """Main-text prior work (projection systems, popular beliefs, prior research). Formats are in formats_appendix (Appendix I)."""
     c = b.cite
-    b.h2("3.1 Formats decide what a forecast is for")
+    b.para(
+        "Fantasy formats differ in what they reward, and the formats and scoring weights relevant here are summarized in Appendix I. None of the six original study "
+        "targets appears in any standard scoring system, while home runs, stolen bases, ERA and WHIP, the four direct targets of Question 2, appear in every "
+        f"category format {c('fa:S01', 'fa:S02')}.")
+    _projections_beliefs_prior(b, D)
+
+
+def formats_appendix(b, D):
+    """Formats and scoring weights (moved from the main text to Appendix I in the final revision; text unchanged apart from the run-in heading)."""
+    c = b.cite
+    b.para("**I.1 Formats decide what a forecast is for.**", keep_next=True, space_after=4)
     b.para(
         "Fantasy formats differ in what they reward. Yahoo made head-to-head points the default for newly created leagues in 2026. Its "
         f"rotisserie and category formats score runs, home runs, RBI, stolen bases and batting average for hitters, and wins, saves, strikeouts, ERA and WHIP for pitchers "
@@ -26,14 +37,18 @@ def section_practice(b, D):
         "This paper therefore declares its formats instead of assuming one:")
     b.bullets([
         "**Primary:** a 12-team 5×5 rotisserie league with Yahoo's default categories.",
-        "**Sensitivity:** Yahoo's default points scoring, with weights transcribed from Yahoo's help page before any fantasy model was fit: singles 2.6, doubles 5.2, "
+        "**Sensitivity (earlier exploratory linkage only, Appendix D):** Yahoo's default points scoring, with weights transcribed from Yahoo's help page before any fantasy model was fit: singles 2.6, doubles 5.2, "
         "triples 7.8, home runs 10.4, runs and RBI 1.9, walks and hit-by-pitches 2.6, steals 4.2; for pitchers, wins and saves 8, strikeouts 3, outs 1, earned runs −3, and "
         "walks, hits and hit batters −1.3.",
     ])
     b.para(
         "Ratio categories (AVG, ERA, WHIP) are aggregated from their components. Fantasy value means different things in different contexts: a raw category total, a z-score or "
-        f"standings-gain value against replacement level, or an auction price {c('fa:S09')}. Sections 8 and 10 use category totals and a transparent z-score value. They do not claim "
+        f"standings-gain value against replacement level, or an auction price {c('fa:S09')}. Question 2 (Section 6) and the earlier linkage (Appendix D) use category totals and a transparent z-score value. They do not claim "
         "to estimate auction prices or league outcomes.")
+
+
+def _projections_beliefs_prior(b, D):
+    c = b.cite
     b.h2("3.2 What public projection systems already do")
     b.para(
         "Managers rarely build forecasts from scratch. Public systems on FanGraphs disclose varying amounts of method, and their approaches differ:")
@@ -50,8 +65,8 @@ def section_practice(b, D):
     b.para(
         "Two lessons follow. First, mainstream projections already admit some Statcast information, mostly after their authors checked it, so the question this paper "
         "formalizes is one projection builders face informally. Second, playing time is treated as a separate and largely judgmental forecast, which is consistent with the "
-        "separate role playing time plays in fantasy value (Section 10 tests whether better category forecasts change who is selected). Archived preseason projections from these systems are members-only or subject to terms that restrict "
-        f"redistribution {c('fa:S40')}, so the study's fantasy baseline is its own transparent model rather than an external system. That limitation is stated in Section 12.")
+        "separate role playing time plays in fantasy value (Section 6.5 tests whether better category forecasts change who is selected). Archived preseason projections from these systems are members-only or subject to terms that restrict "
+        f"redistribution {c('fa:S40')}, so the study's fantasy baseline is its own transparent model rather than an external system. That limitation is stated in Section 8.")
     b.h2("3.3 Popular metrics, popular beliefs, and what this paper tests")
     b.para(
         "Fantasy analysis leans on a recognizable toolkit:"

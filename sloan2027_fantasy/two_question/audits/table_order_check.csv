@@ -1,21 +1,21 @@
 table,planned,caption_start
 1,six targets,The six prediction targets. Panels use feature seasons 2015–2024 and o
-2,four direct,The four direct fantasy targets of Question 2 (registered protocol §2)
-3,cohorts,Direct-target cohorts by outcome season (2026 retrospective). Hitters:
-4,labels,"Admission labels, how each is decided, and whether a human choice is i"
-5,unstable,"Operational definitions of ""unstable"" and ""stable"" (Section 6.3). A me"
-6,comparisons,Question 2 comparisons. Every model is scored on the same out-of-time 
-7,q1 units,"Nested results in baseball units (outer seasons 2021–2025, identical r"
-8,flagships,Headline contrasts under stronger tests (H1–H7). H1–H5 and H7 are the 
-9,admitted,Metrics admitted for each direct target. Windows 2021–2025 are nested 
-10,q2 main,"Question 2 primary results, outcome seasons 2021–2025 pooled, identica"
-11,broad,Secondary comparisons against direct admission (outcome seasons 2021–2
-12,q2 cases,"Direct-target player cases (declared rule, protocol §12). Lead metric "
-13,decision,"Illustrative selection exercise, outcome seasons 2021–2025. Realized v"
-14,audit,Conventional-wisdom audit. Beliefs as stated in public fantasy analysi
-15,claims,Original versus revised claims.
-16,ablations,Every one-at-a-time ablation of the nested selection (outer seasons 20
-17,families,Human-defined feature families used by the redundancy step.
-18,eligibility,"Candidate eligibility for the direct targets (programmatic rules, prot"
-19,secondary,All primary and secondary direct-target comparisons (outcome seasons 2
-20,q1 cases,"Named cases chosen by a fixed rule (post hoc): for each contrast, the "
+2,labels,"Admission labels, how each is decided, and whether a human choice is i"
+3,flagships,Headline contrasts under stronger tests (H1–H7). H1–H5 and H7 are the 
+4,q1 units,"Nested results in baseball units (outer seasons 2021–2025, identical r"
+5,four direct,The four direct fantasy targets of Question 2 (registered protocol §2)
+6,cohorts,Direct-target cohorts by outcome season (2026 retrospective). Hitters:
+7,comparisons,Question 2 comparisons. Every model is scored on the same out-of-time 
+8,q2 main,"Question 2 primary results, outcome seasons 2021–2025 pooled, identica"
+9,broad,Secondary comparisons against direct admission (outcome seasons 2021–2
+10,admitted,Metrics admitted for each direct target. Windows 2021–2025 are nested 
+11,decision,"Illustrative selection exercise, outcome seasons 2021–2025. Realized v"
+12,claims,Original versus revised claims.
+13,unstable,"Operational definitions of ""unstable"" and ""stable"" (Appendix B.2). A m"
+14,ablations,Every one-at-a-time ablation of the nested selection (outer seasons 20
+15,families,Human-defined feature families used by the redundancy step.
+16,eligibility,"Candidate eligibility for the direct targets (programmatic rules, prot"
+17,secondary,All primary and secondary direct-target comparisons (outcome seasons 2
+18,q1 cases,"Named cases chosen by a fixed rule (post hoc): for each contrast, the "
+19,q2 cases,"Direct-target player cases (declared rule, protocol §12). Lead metric "
+20,audit,Conventional-wisdom audit. Beliefs as stated in public fantasy analysi
