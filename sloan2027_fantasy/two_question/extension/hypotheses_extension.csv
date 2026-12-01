@@ -1,0 +1,11 @@
+id,family,target,comparison,hypothesis,direction,adjustment,gate
+X1,confirmatory,hr,E1b vs C,Forecasting PA and HR rate separately (with admitted metrics in the rate) lowers HR forecast error relative to direct admission,E1b lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X2,confirmatory,sb,E1b vs C,Forecasting PA and SB rate separately (with admitted metrics in the rate) lowers SB forecast error relative to direct admission,E1b lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X3,confirmatory,era,COMB2 vs KS_enet,An equal-weight average of direct admission and the tuned elastic net lowers ERA error relative to the elastic net alone,COMB2 lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X4,confirmatory,era,COMB2 vs C,The same average lowers ERA error relative to direct admission,COMB2 lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X5,confirmatory,whip,COMB2 vs KS_enet,The average lowers WHIP error relative to the elastic net alone,COMB2 lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X6,confirmatory,whip,COMB2 vs C,The average lowers WHIP error relative to direct admission,COMB2 lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X7,confirmatory,hr,COMB2 vs C,The average lowers HR error relative to direct admission,COMB2 lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+X8,confirmatory,sb,COMB2 vs C,The average lowers SB error relative to direct admission,COMB2 lower RMSE,Holm over 8,"Holm p<0.05, dRMSE<=-1.0%, >=4/5 seasons, 2026 point <=+1.0%"
+XE,exploratory,all,"E1a, E1b, COMB2, COMB3 vs A, C, KS_enet; calibration; ranking; decision value",Descriptive comparisons,none,BH within target (exploratory),not a gate
+X4b,not run,all,archived preseason projections,No rights-cleared archived snapshots are available,n/a,n/a,not run (E4)
