@@ -44,6 +44,7 @@ import { metricIndex } from '../lib/lookup';
 import { metricLabel } from '../lib/labels';
 import { digitsFor, fmt, fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtSigned, fmtUnits } from '../lib/format';
 import { ResearchBanner } from '../components/Page';
+import { nearThresholdNote } from '../lib/simple';
 import { ROUTES } from '../lib/routes';
 
 const DEFAULT_SEASON_CMP: DirectPrimaryComparison = 'C vs A';
@@ -573,6 +574,12 @@ function PrimarySection({ dt, target: t, tier }: { dt: DirectTargets; target: Dt
           <ComparisonCard key={cmp} cmp={cmp} row={primaryComparison(dt, t.id, cmp)} unit={t.unit} />
         ))}
       </div>
+      {(() => {
+        const note = nearThresholdNote(
+          DIRECT_PRIMARY_COMPARISONS.map((cmp) => primaryComparison(dt, t.id, cmp)).filter((r): r is DtComparison => !!r),
+        );
+        return note ? <p className="small">{note}</p> : null;
+      })()}
       {u ? (
         <p className="tq-units">
           <strong>In native units:</strong> direct admission moved the typical {directShort(t)} forecast by{' '}
@@ -1101,9 +1108,29 @@ function DecisionSection({ dt, tier }: { dt: DirectTargets; tier: ResolvedTier }
     const top = g[0].top_n;
     if (g.every((r) => r.t_low > 0)) {
       const runs = g.filter((r) => r.mean_diff_runs_saved !== null).map((r) => r.mean_diff_runs_saved as number);
-      return `${who}: the ${policies} top ${top} each realised more value than the baseline's top ${top} in ${rangeText(Math.min(...g.map((r) => r.seasons_better)), Math.max(...g.map((r) => r.seasons_better)))} of ${nSeasons(g[0])} seasons${
-        runs.length ? `, and saved ${fmt(Math.min(...runs), 0)}–${fmt(Math.max(...runs), 0)} more runs per season on average` : ''
-      }.`;
+      // Volume: extra innings thrown by each policy's picks versus the history-only picks, averaged over seasons.
+      const ipDiffs = g
+        .map((r) => {
+          const seasons = [...new Set(dt.decision.per_season.filter((x) => x.group === group).map((x) => x.outcome_season))];
+          const d = seasons
+            .map((y) => {
+              const pol = dt.decision.per_season.find((x) => x.group === group && x.outcome_season === y && x.policy === r.policy);
+              const base = dt.decision.per_season.find((x) => x.group === group && x.outcome_season === y && x.policy === r.vs);
+              return pol?.realised_ip_selected != null && base?.realised_ip_selected != null ? pol.realised_ip_selected - base.realised_ip_selected : null;
+            })
+            .filter((v): v is number => v !== null);
+          return d.length ? d.reduce((a, v) => a + v, 0) / d.length : null;
+        })
+        .filter((v): v is number => v !== null);
+      return `${who}: the ${policies} top ${top} each realised more value than the history-only baseline's top ${top} in ${rangeText(Math.min(...g.map((r) => r.seasons_better)), Math.max(...g.map((r) => r.seasons_better)))} of ${nSeasons(g[0])} seasons${
+        runs.length
+          ? `, and their picks saved ${fmt(Math.min(...runs), 0)}–${fmt(Math.max(...runs), 0)} more runs per season than the history-only picks (runs saved are each measured against the pool's reference ERA, so this is a difference between two sets of picks, not runs below that reference)`
+          : ''
+      }${
+        ipDiffs.length
+          ? `. Part of this is volume: those picks also threw about ${fmtInt(Math.min(...ipDiffs))}–${fmtInt(Math.max(...ipDiffs))} more innings per season`
+          : ''
+      }. Illustrative only: no ADP, positions or replacement level.`;
     }
     if (g.every((r) => r.t_low <= 0 && r.t_high >= 0)) {
       return `${who}: no policy reliably improved the selections. The ${policies} top ${top} beat the baseline's in ${rangeText(Math.min(...g.map((r) => r.seasons_better)), Math.max(...g.map((r) => r.seasons_better)))} of ${nSeasons(g[0])} seasons, and every interval includes zero.`;

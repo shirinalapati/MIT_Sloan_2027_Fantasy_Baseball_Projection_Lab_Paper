@@ -3,9 +3,10 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../src/App';
 import { clearDataCache } from '../../src/data/load';
-import type { DirectTargets, Evaluation } from '../../src/data/schemas';
+import type { DirectTargets, Evaluation, Q1Pooled } from '../../src/data/schemas';
 import { installDataFetch, readData } from '../helpers/data';
-import { digitsFor, fmtUnits } from '../../src/lib/format';
+import { digitsFor, fmtPct, fmtUnits } from '../../src/lib/format';
+import { fmtRange } from '../../src/lib/simple';
 
 const T = { timeout: 15000 };
 
@@ -35,12 +36,19 @@ describe('Explore Metrics (flows F and G)', () => {
     const user = userEvent.setup();
     render(<App />);
     let c = await card();
-    const ev = readData<Evaluation[]>('evaluations');
-    const br = ev.find((e) => e.metric === 'sprint_speed' && e.target === 'baserunning_rv')!;
+    const pooled = readData<Q1Pooled>('q1_pooled');
+    const br = pooled.rows.find((e) => e.metric === 'sprint_speed' && e.target === 'baserunning_rv')!;
     expect(c).toHaveAttribute('data-status', 'evaluated');
     expect(within(c).getByText(/^Yes: adding Statcast sprint speed made baserunning forecasts more accurate/)).toBeInTheDocument();
-    const dg = digitsFor([br.baseline_rmse, br.baseline_rmse + br.delta_rmse, br.delta_rmse]);
-    expect(c).toHaveTextContent(`${fmtUnits(br.baseline_rmse, dg)} → ${fmtUnits(br.baseline_rmse + br.delta_rmse, dg)}`);
+    // the plain layer shows the pooled estimate with its own interval (one estimand, one interval)
+    const base = br.pooled_base_rmse!;
+    const dg = digitsFor([base, base + br.pooled_delta_rmse, br.pooled_delta_rmse]);
+    expect(c.querySelector('.effect')).toHaveTextContent(`${fmtUnits(base, dg)} → ${fmtUnits(base + br.pooled_delta_rmse, dg)}`);
+    expect(c.querySelector('.effect')).toHaveTextContent(fmtPct(br.pooled_pct));
+    expect(c.querySelector('.uncertainty')).toHaveTextContent(fmtRange(br.pooled_ci_low_pct!, br.pooled_ci_high_pct!));
+    const ev = readData<Evaluation[]>('evaluations');
+    const fold = ev.find((e) => e.metric === 'sprint_speed' && e.target === 'baserunning_rv')!;
+    expect(c.querySelector('.effect')).not.toHaveTextContent(fmtPct(fold.delta_pct));
     expect(within(c).getByText('Earned a place in the forecast')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'wOBA' }));

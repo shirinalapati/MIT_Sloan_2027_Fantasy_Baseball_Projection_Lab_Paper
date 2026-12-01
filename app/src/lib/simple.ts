@@ -37,8 +37,8 @@ export function inSentence(name: string): string {
   return name.charAt(0).toLowerCase() + name.slice(1);
 }
 
-/** Percent with one decimal and no sign: 1.887 → "1.9%". */
-export function fmtPctAbs(x: number, digits = 1): string {
+/** Percent with two decimals and no sign (the paper's convention): 1.887 → "1.89%". */
+export function fmtPctAbs(x: number, digits = 2): string {
   if (!Number.isFinite(x)) return '—';
   return `${Math.abs(x).toFixed(digits)}%`;
 }
@@ -148,6 +148,67 @@ export function plainVerdict(verdict: string): { text: string; tone: 'gain' | 'n
     default:
       return { text: 'Descriptive only (no test)', tone: 'null' };
   }
+}
+
+/**
+ * Plain names for the past-performance (baseline) inputs, from the registered protocol
+ * (sloan2027_fantasy/two_question/protocol/direct_fantasy_targets_v1.md §5). Unknown codes are shown as is.
+ */
+export const BASELINE_INPUT_TEXT: Record<string, string> = {
+  age: 'age',
+  age_c2: 'age curve ((age − 28)²)',
+  pa_t: 'plate appearances last season',
+  pa_lag1: 'plate appearances two seasons ago',
+  pa_marcel: 'projected plate appearances (Marcel-style)',
+  hr_rate_m3: 'home runs per plate appearance, three seasons weighted 5/4/3 and regressed to the league',
+  hr_proj_m3: 'projected home runs (that rate × projected plate appearances)',
+  hr_t: 'home runs last season',
+  hr_rate_w2: 'home runs per plate appearance over two seasons',
+  sb_opp_rate_m3: 'steals per time reaching first without an extra-base hit, three seasons weighted and regressed',
+  opp_per_pa_m3: 'times reaching first (singles, walks, hit by pitch) per plate appearance, three seasons weighted',
+  sb_proj_m3: 'projected stolen bases',
+  sb_t: 'stolen bases last season',
+  sb_rate_w2: 'steals per plate appearance over two seasons',
+  sb_rules_era: 'indicator for the 2023 rule changes (bigger bases, pickoff limits, pitch timer)',
+  is_catcher: 'catcher',
+  park_factor: 'home park run environment',
+  ip_t: 'innings last season',
+  ip_lag1: 'innings two seasons ago',
+  ip_marcel: 'projected innings (Marcel-style)',
+  starter_role: 'starter or reliever',
+  gs_share: 'share of appearances that were starts',
+  era_m3: 'ERA, three seasons weighted 3/2/1 and regressed to the league',
+  era_t: 'ERA last season',
+  era_w2: 'ERA over two seasons',
+  whip_m3: 'WHIP, three seasons weighted 3/2/1 and regressed to the league',
+  whip_t: 'WHIP last season',
+  whip_w2: 'WHIP over two seasons',
+};
+
+export function baselineInputText(code: string): string {
+  return BASELINE_INPUT_TEXT[code] ?? code;
+}
+
+/** Plain reason a metric × fantasy-category pair was not tested (registered eligibility status). */
+export const NOT_TESTED_TEXT: Record<string, string> = {
+  excluded_baseline_member: 'It is already part of the past-performance forecast, so it cannot be tested as an addition.',
+  excluded_target_alias: "It is the category's own history in another form, so it cannot count as new information.",
+  excluded_context_role: 'It is a context variable (age, park or playing time): listed, but not tested as a skill.',
+  excluded_family_screen: 'Its family of stats was screened out before testing as not plausibly related to this category.',
+  excluded_infeasible: 'There was no usable data for it in the player pool.',
+  excluded_catalog_scope: "It is outside this category's list of candidate stats, which was fixed before testing.",
+};
+
+/**
+ * Research-details sentence for supported verdicts whose adjusted p-value sits just under 0.05.
+ * Derived from each row's own adjusted p; null when no primary verdict is that close to the line.
+ */
+export function nearThresholdNote(rows: Array<Pick<DtComparison, 'comparison' | 'p_adj' | 'verdict'>>): string | null {
+  const close = rows.filter((r) => r.verdict === 'adds information (player level)' && r.p_adj !== null && r.p_adj > 0.02 && r.p_adj < 0.05);
+  if (!close.length) return null;
+  const list = close.map((r) => `${r.comparison} (adjusted p ${(r.p_adj as number).toFixed(3)})`);
+  const joined = list.length === 1 ? list[0] : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+  return `Close to the line: ${joined} ${close.length === 1 ? 'is' : 'are'} statistically supported, but an independent re-run with more bootstrap draws and other random seeds showed that verdicts this near 0.05 can occasionally flip (final_review/independent_check/claims_check.csv). The other primary verdicts are not close to the threshold.`;
 }
 
 /** One-sentence reading of a 2026 row (no p-value exists for 2026). */

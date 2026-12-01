@@ -24,6 +24,7 @@ import {
 } from '../lib/direct';
 import { fmtCI, fmtInt, fmtP, fmtPct, fmtShare } from '../lib/format';
 import {
+  baselineInputText,
   caseArithmetic,
   caseSelectionText,
   categoryText,
@@ -32,6 +33,7 @@ import {
   fmtSig,
   intervalSide,
   nativeEffect,
+  nearThresholdNote,
   plainVerdict,
   reading2026,
 } from '../lib/simple';
@@ -279,7 +281,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
                   }.`
                 : 'Not exported.',
             ],
-            ['What past performance included', t.baseline_features.join(', ')],
+            ['What past performance included', `${t.baseline_features.map(baselineInputText).join('; ')}.`],
             [
               'Stats admitted (any window)',
               union.length ? (
@@ -377,9 +379,14 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             </tbody>
           </table>
         </div>
+        {nearThresholdNote(primaryRows) ? <p className="small">{nearThresholdNote(primaryRows)}</p> : null}
         <p className="small muted">
           ΔRMSE is a percentage of the second-named model&apos;s error; negative favours the first-named model. A = past performance only, B = through
           the {t.bridge_label}, C = screened stats, KS_enet = every candidate stat with a tuned elastic net. {dt.meta.multiplicity} {dt.meta.interval}
+        </p>
+        <p className="small muted">
+          Past-performance input codes: <code>{t.baseline_features.join(', ')}</code>. Simple two-year baseline (sensitivity check):{' '}
+          <code>{t.simple_baseline_features.join(', ')}</code>.
         </p>
         <SourceList sources={sources} />
         <p>

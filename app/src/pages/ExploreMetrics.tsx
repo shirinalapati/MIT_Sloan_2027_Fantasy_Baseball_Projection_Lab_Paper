@@ -6,7 +6,7 @@
  */
 import { useMemo } from 'react';
 import { useData } from '../data/load';
-import type { DirectTargets, Evaluation, Meta, Metric, Target } from '../data/schemas';
+import type { DirectTargets, Evaluation, Meta, Metric, Q1Pooled, Q1PooledRow, Target } from '../data/schemas';
 import { hrefFor, setParams, useRoute } from '../router';
 import { Gate, PageHead } from '../components/Page';
 import { Combobox, type ComboOption } from '../components/Combobox';
@@ -18,8 +18,8 @@ import { SOURCE_FILES } from '../data/constants';
 import { foldsImproved, lookupDirect, primaryComparison, sourceRefs, type DirectLookup } from '../lib/direct';
 import { evaluationsForMetric, lookupEvaluation } from '../lib/lookup';
 import { verdictBasisKind, BASIS_LABELS } from '../lib/labels';
-import { fmtCI, fmtInt, fmtPct, fmtShare, fmtUnits, digitsFor } from '../lib/format';
-import { categoryText, fmtPctAbs, fmtRange, inSentence, intervalSide, performanceText, q1Headline, ROLE_TEXT } from '../lib/simple';
+import { fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtUnits, digitsFor } from '../lib/format';
+import { categoryText, fmtPctAbs, fmtRange, inSentence, intervalSide, NOT_TESTED_TEXT, performanceText, q1Headline, ROLE_TEXT } from '../lib/simple';
 
 type Group = 'fantasy' | 'performance';
 
@@ -44,7 +44,7 @@ const EXAMPLES: Array<{ label: string; group: Group; target: string; metric: str
 ];
 
 export default function ExploreMetrics() {
-  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets');
+  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets', 'q1_pooled');
   const route = useRoute();
   return (
     <>
@@ -55,8 +55,8 @@ export default function ExploreMetrics() {
         </p>
       </PageHead>
       <Gate state={state} what="metrics">
-        {({ meta, targets, metrics, evaluations, direct_targets: dt }) => (
-          <Explorer route={route} meta={meta} targets={targets} metrics={metrics} evaluations={evaluations} dt={dt} />
+        {({ meta, targets, metrics, evaluations, direct_targets: dt, q1_pooled }) => (
+          <Explorer route={route} meta={meta} targets={targets} metrics={metrics} evaluations={evaluations} dt={dt} pooled={q1_pooled} />
         )}
       </Gate>
     </>
@@ -70,6 +70,7 @@ function Explorer({
   metrics,
   evaluations,
   dt,
+  pooled,
 }: {
   route: ReturnType<typeof useRoute>;
   meta: Meta;
@@ -77,6 +78,7 @@ function Explorer({
   metrics: Metric[];
   evaluations: Evaluation[];
   dt: DirectTargets;
+  pooled: Q1Pooled;
 }) {
   const fantasyIds = dt.targets.map((t) => t.id);
   const perfIds = targets.map((t) => t.id);
@@ -209,10 +211,11 @@ function Explorer({
 
       {metric ? (
         group === 'fantasy' ? (
-          <FantasyResultCard dt={dt} metric={metric} targetId={target} evaluations={evaluations} targets={targets} />
+          <FantasyResultCard dt={dt} metric={metric} targetId={target} evaluations={evaluations} targets={targets} pooled={pooled} />
         ) : (
           <PerformanceResultCard
             meta={meta}
+            pooled={pooled}
             evaluations={evaluations}
             targets={targets}
             dt={dt}
@@ -232,8 +235,13 @@ function Explorer({
 }
 
 // ------------------------------------------------------------------ Question 1: single-metric contrast
+function pooledFor(pooled: Q1Pooled, metric: string, target: string): Q1PooledRow | undefined {
+  return pooled.rows.find((r) => r.metric === metric && r.target === target);
+}
+
 function PerformanceResultCard({
   meta,
+  pooled,
   evaluations,
   targets,
   dt,
@@ -241,6 +249,7 @@ function PerformanceResultCard({
   target,
 }: {
   meta: Meta;
+  pooled: Q1Pooled;
   evaluations: Evaluation[];
   targets: Target[];
   dt: DirectTargets;
@@ -267,16 +276,24 @@ function PerformanceResultCard({
             ? `${metric.description} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
             : `${metric.description} was not among the ${target.n_candidates} candidate stats screened for ${tt.inline} in the original study.`}
         </p>
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} />
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} />
       </article>
     );
   }
   const row = look.row;
-  const h = q1Headline(row, inSentence(metric.description), tt.inline);
-  const after = row.baseline_rmse + row.delta_rmse;
-  const dg = digitsFor([row.baseline_rmse, after, row.delta_rmse]);
+  // The plain layer shows ONE estimand with its OWN interval: the pooled 2019–25 change with its
+  // player-cluster bootstrap interval. The published seven-fold average appears only in research details.
+  const pr = pooledFor(pooled, metric.id, target.id);
+  const side = pr ? intervalSide(pr.pooled_ci_low, pr.pooled_ci_high) : 'includes';
+  const h = q1Headline(
+    { verdict: row.verdict, delta_pct: pr?.pooled_pct ?? 0, ci_low_pct: pr?.pooled_ci_low ?? -1, ci_high_pct: pr?.pooled_ci_high ?? 1 },
+    inSentence(metric.description),
+    tt.inline,
+  );
+  const base = pr?.pooled_base_rmse ?? null;
+  const after = base !== null && pr ? base + pr.pooled_delta_rmse : null;
+  const dg = digitsFor([base ?? row.baseline_rmse, after ?? row.baseline_rmse, pr?.pooled_delta_rmse ?? row.delta_rmse]);
   const folds = Math.round(row.folds_improved_share * row.n_folds);
-  const side = intervalSide(row.ci_low_pct, row.ci_high_pct);
   const nestedCount = row.nested_projection_count_2021_2025;
   const basis = verdictBasisKind(row);
   const sha = meta.sources_sha256[SOURCE_FILES.evaluations];
@@ -287,14 +304,16 @@ function PerformanceResultCard({
         {metric.description} → {tt.name}
       </h2>
       <p className="answer">{h.headline}</p>
-      <div className="effect">
-        <span className="effect-label">Typical forecast miss</span>
-        <span className="effect-value">
-          {fmtUnits(row.baseline_rmse, dg)} → {fmtUnits(after, dg)}
-        </span>
-        <span className="effect-unit">{target.unit}</span>
-        <span className="effect-pct">{fmtPct(row.delta_pct)} change in error</span>
-      </div>
+      {pr && base !== null && after !== null ? (
+        <div className="effect">
+          <span className="effect-label">Typical forecast miss, test seasons 2019–2025 pooled</span>
+          <span className="effect-value">
+            {fmtUnits(base, dg)} → {fmtUnits(after, dg)}
+          </span>
+          <span className="effect-unit">{target.unit}</span>
+          <span className="effect-pct">{fmtPct(pr.pooled_pct)} change in error</span>
+        </div>
+      ) : null}
       <p>
         <PlainBadge tone={h.tone === 'gain' ? 'gain' : h.tone === 'harm' ? 'harm' : h.tone === 'context' ? 'context' : 'null'}>
           {row.verdict === 'Projection' ? 'Earned a place in the forecast' : row.verdict === 'Context' ? 'Context variable' : 'Did not earn a place'}
@@ -302,7 +321,11 @@ function PerformanceResultCard({
         <span className="muted small">Study label: {row.verdict}</span>
       </p>
       <p className="uncertainty">
-        Uncertainty range {fmtRange(row.ci_low_pct, row.ci_high_pct)}
+        {pr && pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null
+          ? `Uncertainty range ${fmtRange(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct)}`
+          : pr
+            ? `Uncertainty range ${fmtUnits(pr.pooled_ci_low, dg)} to ${fmtUnits(pr.pooled_ci_high, dg)} ${target.unit}`
+            : 'No pooled interval exported'}
         {side === 'includes' ? ', which includes no change: inconclusive in this test' : side === 'below' ? ', entirely below zero' : ', entirely above zero'}.
         Better in {folds} of {row.n_folds} test seasons.
       </p>
@@ -359,25 +382,43 @@ function PerformanceResultCard({
         />
       </Disclosure>
       <Disclosure summary="Same stat, other targets">
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} current={target.id} />
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={target.id} />
       </Disclosure>
       <Disclosure summary="Full research details">
         <Facts
           items={[
-            ['ΔRMSE (mean of 7 fold changes)', `${fmtUnits(row.delta_rmse, dg)} ${target.unit} (${fmtPct(row.delta_pct)})`],
-            ['95% interval', `${fmtCI(row.ci_low_pct, row.ci_high_pct)}% (${meta.ci_definition})`],
+            ...(pr
+              ? ([
+                  [
+                    'Pooled 2019–25 ΔRMSE',
+                    `${fmtUnits(pr.pooled_delta_rmse, dg)} ${target.unit} (${fmtPct(pr.pooled_pct)}), 95% player-cluster interval ${
+                      pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null
+                        ? `${fmtCI(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct)}%`
+                        : `${fmtUnits(pr.pooled_ci_low, dg)} to ${fmtUnits(pr.pooled_ci_high, dg)} ${target.unit}`
+                    } (${fmtInt(pr.n_boot)} draws; ${fmtInt(pr.n_rows)} player-seasons, ${fmtInt(pr.n_players)} players)`,
+                  ],
+                  [
+                    'Multiplicity',
+                    `One-sided p ${fmtP(pr.p_one_sided)}; Benjamini–Hochberg q ${fmtP(pr.q_bh_all)} across all 208, ${fmtP(pr.q_bh_within_target)} within ${tt.short}${
+                      pr.holm_p_flagship !== null ? `; Holm-adjusted p ${fmtP(pr.holm_p_flagship)} within the pre-specified headline contrasts` : ''
+                    }.`,
+                  ],
+                ] as Array<[string, string]>)
+              : []),
             [
-              'Estimand note',
-              'The point estimate is the mean of the seven fold-level changes; the interval comes from a pooled bootstrap of paired errors, so the two can differ slightly.',
+              'Seven-fold average (as published)',
+              `${fmtPct(row.delta_pct)}: the mean of the seven fold-level changes. It is a different summary from the pooled estimate and is reported without an interval.`,
             ],
-            ['Past-performance forecast error (RMSE)', `${fmtUnits(row.baseline_rmse, dg)} ${target.unit}`],
-            ['Player-seasons', fmtInt(row.n_player_seasons)],
+            ['Past-performance forecast error (RMSE, fold average)', `${fmtUnits(row.baseline_rmse, dg)} ${target.unit}`],
             ['Coefficient sign changes', String(row.coef_sign_changes)],
             ['Reason code', row.reason_code],
             ['Seasons', row.seasons],
           ]}
         />
         <ul className="source-list">
+          <li>
+            <code>{pooled.source.path}</code> <span className="muted">· sha256 {pooled.source.sha256.slice(0, 12)}…</span>
+          </li>
           <li>
             <code>{SOURCE_FILES.evaluations}</code>
             {sha ? <span className="muted"> · sha256 {sha.slice(0, 12)}…</span> : null}
@@ -396,12 +437,14 @@ function WhereElse({
   others,
   targets,
   dt,
+  pooled,
   current,
 }: {
   metric: Metric;
   others: Evaluation[];
   targets: Target[];
   dt: DirectTargets;
+  pooled: Q1Pooled;
   current?: string;
 }) {
   const q2 = dt.targets.map((t) => ({ t, look: lookupDirect(dt, metric.id, t.id, metric) }));
@@ -411,12 +454,13 @@ function WhereElse({
       <ul className="tight-list">
         {targets.map((t) => {
           const e = others.find((o) => o.target === t.id);
+          const p = pooledFor(pooled, metric.id, t.id);
           return (
             <li key={t.id}>
               <a href={hrefFor(ROUTES.explore, { group: 'performance', target: t.id, metric: metric.id })} aria-current={t.id === current ? 'true' : undefined}>
                 {performanceText(t).short}
               </a>
-              : {e ? `${e.verdict === 'Projection' ? 'earned a place' : e.verdict === 'Context' ? 'context variable' : 'did not earn a place'} (${fmtPct(e.delta_pct)})` : 'not evaluated'}
+              : {e ? `${e.verdict === 'Projection' ? 'earned a place' : e.verdict === 'Context' ? 'context variable' : 'did not earn a place'}${p ? ` (pooled ${fmtPct(p.pooled_pct)})` : ''}` : 'not evaluated'}
             </li>
           );
         })}
@@ -443,12 +487,14 @@ function FantasyResultCard({
   targetId,
   evaluations,
   targets,
+  pooled,
 }: {
   dt: DirectTargets;
   metric: Metric;
   targetId: string;
   evaluations: Evaluation[];
   targets: Target[];
+  pooled: Q1Pooled;
 }) {
   const c = categoryText(targetId);
   const look: DirectLookup = lookupDirect(dt, metric.id, targetId, metric);
@@ -466,9 +512,15 @@ function FantasyResultCard({
         </p>
         <p className="answer">This pair was never tested for {c.name}, so there is no result: not a positive one and not a negative one.</p>
         <p>
-          <strong>Why:</strong> {look.reason}
+          <strong>Why:</strong>{' '}
+          {look.kind === 'other-group'
+            ? `${metric.description} is a ${metric.player_types.join(' and ')} stat, and ${c.name} is a ${dt.targets.find((x) => x.id === targetId)?.group ?? ''} category.`
+            : look.eligibility && NOT_TESTED_TEXT[look.eligibility.status]
+              ? NOT_TESTED_TEXT[look.eligibility.status]
+              : look.reason}
         </p>
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} current={targetId} />
+        {look.kind === 'excluded' && look.reason ? <p className="small muted">Registered reason: {look.reason}</p> : null}
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} />
       </article>
     );
   }
@@ -570,7 +622,7 @@ function FantasyResultCard({
         </p>
       </Disclosure>
       <Disclosure summary="Same stat, other targets">
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} current={targetId} />
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} />
       </Disclosure>
       <Disclosure summary="Full research details">
         <Facts

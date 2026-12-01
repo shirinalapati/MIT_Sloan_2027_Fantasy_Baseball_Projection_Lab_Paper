@@ -24,8 +24,13 @@ describe('Metric → Target Explorer', () => {
     const card = await resultCard();
     expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent('Statcast sprint speed → Next-season baserunning run-value rate');
     expect(card.querySelector('.card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Projection');
+    // one estimand, one interval: the pooled estimate carries its own player-cluster interval;
+    // the published seven-fold average is shown separately, with no interval beside it
+    expect(within(card).getAllByText('−3.99%').length).toBeGreaterThan(0);
+    expect(within(card).getByText('95% player-cluster interval [−5.11, −2.82]')).toBeInTheDocument();
     expect(within(card).getAllByText('−4.28%').length).toBeGreaterThan(0);
-    expect(within(card).getByText('95% CI [−5.15, −3.02]')).toBeInTheDocument();
+    expect(within(card).queryByText('95% CI [−5.15, −3.02]')).toBeNull();
+    expect(within(card).getByText('mean of fold changes; no interval of its own')).toBeInTheDocument();
     expect(within(card).getByText('7 of 7')).toBeInTheDocument();
     expect(within(card).getByText('Statistical finding.')).toBeInTheDocument();
     expect(within(card).getByText('0.92')).toBeInTheDocument(); // reliability r
@@ -74,7 +79,7 @@ describe('Metric → Target Explorer', () => {
     await resultCard();
     const across = screen.getByRole('heading', { name: 'Same metric, different targets' }).closest('section') as HTMLElement;
     expect(within(across).getAllByText('Not evaluated').length).toBeGreaterThanOrEqual(2);
-    expect(within(across).getByRole('img', { name: /Next-season baserunning run-value rate: Projection: −4\.28%/ })).toBeTruthy();
+    expect(within(across).getByRole('img', { name: /Next-season baserunning run-value rate: Projection: −3\.99%/ })).toBeTruthy();
   });
 
   it('a fantasy category shows that pair\'s own Question 2 evaluation, via the deep link', async () => {

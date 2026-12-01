@@ -107,7 +107,7 @@ function StoryJobs({ flagships }: { flagships: Flagship[] }) {
       <h3 id="story-a">The same stat can have different jobs</h3>
       <p>
         Sprint speed made next-season <strong>baserunning</strong> forecasts more accurate
-        {brP ? ` (typical forecast error about ${fmtPctAbs(brP.est, 0)} smaller)` : ''}, but it added essentially nothing to next-season{' '}
+        {brP ? ` (typical forecast error ${fmtPctAbs(brP.est, 2)} smaller in tests on 2019–2025)` : ''}, but it added essentially nothing to next-season{' '}
         <strong>wOBA</strong> (weighted on-base average) once a hitter&apos;s recent batting was known.
       </p>
       <p className="muted">A stat that describes a skill is not automatically a useful input for every forecast.</p>
@@ -198,12 +198,14 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
     return t ? performanceText(t).short : id;
   };
   const ridgeWorse: string[] = [];
+  const ridgeBetter: string[] = [];
   const enetBetter: string[] = [];
   const rows: Array<{ label: string; est: number; lo: number; hi: number }> = [];
   for (const t of targets) {
     const ks = findComparison(mc.comparisons, t.id, 'KS vs ADM (kitchen minus selective)', NESTED_SAMPLE);
     const en = findComparison(mc.comparisons, t.id, 'EN-KS vs ADM (tuned elastic net on kitchen)', NESTED_SAMPLE);
     if (ks && ks.ci_low_pct !== null && ks.ci_low_pct > 0) ridgeWorse.push(name(t.id));
+    if (ks && ks.ci_high_pct !== null && ks.ci_high_pct < 0) ridgeBetter.push(name(t.id));
     if (en && en.ci_high_pct !== null && en.ci_high_pct < 0) enetBetter.push(name(t.id));
     if (en && en.ci_low_pct !== null && en.ci_high_pct !== null)
       rows.push({ label: `${name(t.id)}: every-candidate elastic net vs screened stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
@@ -220,7 +222,8 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
       <h3 id="story-c">More stats isn&apos;t always better, and neither is fewer</h3>
       <p>
         Carefully screened stats beat a simple model that used every candidate stat
-        {ridgeWorse.length ? ` for ${listPhrase(ridgeWorse)}` : ''}. But a well-tuned model that used every candidate (an elastic net) did better
+        {ridgeWorse.length ? ` for ${listPhrase(ridgeWorse)}` : ''}
+        {ridgeBetter.length ? `, although that simple model did better for ${listPhrase(ridgeBetter)}` : ''}. But a well-tuned model that used every candidate (an elastic net) did better
         than screening for {listPhrase(enetBetter)}, and was statistically tied for the rest.
       </p>
       <p className="muted">What matters is testing against a strong alternative, not a weak one.</p>

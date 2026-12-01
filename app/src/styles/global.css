@@ -749,6 +749,15 @@ input::placeholder {
 .table-scroll:focus-visible {
   outline: 2px solid var(--focus);
 }
+/* Scroll cue: a soft shadow appears on the side that has more columns (no script; fades as you reach the edge). */
+.table-scroll {
+  background:
+    linear-gradient(to right, var(--surface) 40%, rgba(0, 0, 0, 0)) left center / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, rgba(0, 0, 0, 0)) right center / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) right center / 12px 100% no-repeat scroll;
+  background-color: var(--surface);
+}
 table {
   border-collapse: collapse;
   width: 100%;

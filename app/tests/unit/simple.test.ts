@@ -116,3 +116,34 @@ describe('Question 1 plain headlines', () => {
     expect(w.headline).not.toMatch(/useless|no effect/i);
   });
 });
+
+describe('audit follow-ups', () => {
+  it('flags only supported primary verdicts whose adjusted p sits just under 0.05', async () => {
+    const { nearThresholdNote } = await import('../../src/lib/simple');
+    const rows = (t: string) => ['C vs A', 'B vs A', 'C vs B'].map((c) => primaryComparison(dt, t, c)!);
+    const hr = nearThresholdNote(rows('hr'));
+    expect(hr).toMatch(/C vs A \(adjusted p 0\.036\) and B vs A \(adjusted p 0\.036\)/);
+    expect(nearThresholdNote(rows('sb'))).toMatch(/C vs A \(adjusted p 0\.036\)/);
+    expect(nearThresholdNote(rows('era'))).toBeNull();
+    expect(nearThresholdNote(rows('whip'))).toBeNull();
+  });
+
+  it('q1_pooled matches the published pooled flagship contrasts (one estimand, one interval)', () => {
+    const pooled = readData<{ rows: Array<{ target: string; metric: string; pooled_pct: number; pooled_ci_low_pct: number | null; pooled_ci_high_pct: number | null }> }>('q1_pooled');
+    const flagships = readData<Array<Record<string, unknown>>>('flagships');
+    const pairs: Array<[string, string, string]> = [
+      ['H5', 'baserunning_rv', 'sprint_speed'],
+      ['H7', 'hitting_woba', 'sprint_speed'],
+      ['H6', 'pitching_fip', 'k_pct'],
+    ];
+    for (const [h, target, metric] of pairs) {
+      const f = flagships.find((x) => x.Hypothesis === h)!;
+      const m = /^([+-]?\d+(?:\.\d+)?) \[([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\]$/.exec(String(f['2019–25 pooled, % [cluster CI]']))!;
+      const r = pooled.rows.find((x) => x.target === target && x.metric === metric)!;
+      expect(r.pooled_pct).toBeCloseTo(Number(m[1]), 2);
+      expect(r.pooled_ci_low_pct!).toBeCloseTo(Number(m[2]), 2);
+      expect(r.pooled_ci_high_pct!).toBeCloseTo(Number(m[3]), 2);
+    }
+    expect(pooled.rows).toHaveLength(208);
+  });
+});

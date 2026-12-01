@@ -26,6 +26,8 @@ import {
   type Metric,
   type ModelComparisons,
   type Target,
+  q1PooledSchema,
+  type Q1Pooled,
 } from './schemas';
 import {
   DIRECT_CASE_COUNT,
@@ -47,6 +49,7 @@ export const REQUIRED_FILES = [
   'casebook',
   'fantasy',
   'direct_targets',
+  'q1_pooled',
 ] as const;
 export const OPTIONAL_FILES = ['scoring'] as const;
 export type DataFileName = (typeof REQUIRED_FILES)[number] | (typeof OPTIONAL_FILES)[number];
@@ -67,6 +70,7 @@ const SCHEMAS: Record<DataFileName, ZodTypeAny> = {
   casebook: casebookSchema,
   fantasy: fantasySchema,
   direct_targets: directTargetsSchema,
+  q1_pooled: q1PooledSchema,
   scoring: scoringSchema,
 };
 
@@ -372,6 +376,7 @@ export function validateDataset(
   const casebook = parsed.casebook as Casebook | undefined;
   const fantasy = parsed.fantasy as Fantasy | undefined;
   const direct = parsed.direct_targets as DirectTargets | undefined;
+  const pooled = parsed.q1_pooled as Q1Pooled | undefined;
 
   const targetIds = new Set<string>();
   const targetGroup = new Map<string, string>();
@@ -627,6 +632,36 @@ export function validateDataset(
     const r = validateDirectTargets(direct, { metricIds: metrics ? metricIds : undefined });
     errors.push(...r.errors);
     notes.push(...r.notes);
+  }
+
+  // ------------------------------------------------------------ q1_pooled (pooled cluster-bootstrap estimand)
+  if (pooled) {
+    const F = 'q1_pooled.json';
+    const seen = new Set<string>();
+    const evalByKey = new Map((evaluations ?? []).map((e) => [`${e.target}|${e.metric}`, e]));
+    let nullPct = 0;
+    pooled.rows.forEach((r, i) => {
+      const at = `${F}[${i}] (${r.metric} × ${r.target})`;
+      const key = `${r.target}|${r.metric}`;
+      if (seen.has(key)) errors.push(`${at}: duplicate metric × target pair`);
+      seen.add(key);
+      if (r.pooled_ci_low > r.pooled_ci_high) errors.push(`${at}: interval low > high`);
+      if (r.pooled_ci_low_pct === null || r.pooled_ci_high_pct === null || r.pooled_base_rmse === null) nullPct += 1;
+      else if (Math.abs((100 * r.pooled_delta_rmse) / r.pooled_base_rmse - r.pooled_pct) > 1e-6)
+        errors.push(`${at}: pooled_pct is not 100 × ΔRMSE / baseline RMSE`);
+      const e = evalByKey.get(key);
+      if (evaluations && !e) errors.push(`${at}: no matching row in evaluations.json`);
+      if (e) {
+        if (e.verdict !== r.verdict) errors.push(`${at}: verdict ${r.verdict} differs from evaluations.json (${e.verdict})`);
+        if (Math.abs(e.delta_rmse - r.fold_mean_delta_rmse) > Math.max(1e-6, Math.abs(e.delta_rmse) * 1e-3))
+          errors.push(`${at}: seven-fold average ${r.fold_mean_delta_rmse} differs from evaluations.json (${e.delta_rmse})`);
+      }
+    });
+    if (evaluations && seen.size !== evaluations.length)
+      errors.push(`${F}: ${seen.size} pairs, but evaluations.json has ${evaluations.length}`);
+    notes.push(
+      `${F}: ${pooled.rows.length} pooled player-cluster estimates (${pooled.rows[0]?.n_boot ?? '?'} draws); ${nullPct} row(s) without a percent scale (ΔRMSE and percent both exactly zero)`,
+    );
   }
 
   return { errors, warnings, notes };

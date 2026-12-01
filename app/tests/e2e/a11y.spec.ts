@@ -1,90 +1,79 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const PAGES = [
-  ['home', '/#/', 'Headline contrasts across three evaluation designs'],
-  ['explorer', '/#/explorer?metric=sprint_speed&target=baserunning_rv', 'Same metric, different targets'],
-  ['explorer (not evaluated)', '/#/explorer?metric=sprint_speed&target=pitching_fip', 'Same metric, different targets'],
-  ['explorer (fantasy category)', '/#/explorer?metric=sprint_speed&target=sb', 'Same metric, fantasy categories (Question 2)'],
-  ['explorer (fantasy, not evaluated)', '/#/explorer?metric=sprint_speed&target=hr', 'Same metric, fantasy categories (Question 2)'],
-  ['fantasy targets', '/#/targets', 'Negative, null and uncertain findings'],
-  ['fantasy targets (WHIP)', '/#/targets?target=whip', 'Negative, null and uncertain findings'],
-  ['fantasy', '/#/fantasy?kind=target_forecast_added&target=fip&outcome=ERA', 'Who is in the fantasy pools'],
-  ['casebook', '/#/casebook?contrast=pitching_fip:stuff_plus', 'Decile effects: Stuff+ → FIP'],
-  ['models', '/#/models?target=pitching_fip', 'What the models are'],
-  ['value lab', '/#/value-lab', 'Team 5×5 line'],
-  ['methods', '/#/methods', 'Provenance'],
+  ['home', '/#/'],
+  ['explore (fantasy default)', '/#/explore'],
+  ['explore (performance, evaluated)', '/#/explore?group=performance&target=baserunning_rv&metric=sprint_speed'],
+  ['explore (not evaluated)', '/#/explore?group=performance&target=pitching_fip&metric=sprint_speed'],
+  ['explore (fantasy, evaluated)', '/#/explore?group=fantasy&target=sb&metric=sprint_speed'],
+  ['fantasy results (HR)', '/#/fantasy-results?category=hr'],
+  ['fantasy results (WHIP)', '/#/fantasy-results?category=whip'],
+  ['player stories', '/#/players'],
+  ['player stories (extremes)', '/#/players?rule=worst'],
+  ['how it works', '/#/how-it-works'],
+  ['research: metric evidence', '/#/research/metric?metric=sprint_speed&target=baserunning_rv'],
+  ['research: fantasy details', '/#/research/fantasy?target=whip'],
+  ['research: models', '/#/research/models?target=pitching_fip'],
+  ['research: all cases', '/#/research/cases?contrast=pitching_fip:stuff_plus'],
+  ['research: earlier bridge', '/#/research/bridge?kind=target_forecast_added&target=fip&outcome=ERA'],
+  ['technical documentation', '/#/how-it-works/technical'],
 ] as const;
 
+async function audit(page: Page, name: string, report: string[]) {
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  for (const v of results.violations) {
+    if (v.impact === 'serious' || v.impact === 'critical') {
+      report.push(`${name}: [${v.impact}] ${v.id} — ${v.help} (${v.nodes.length} node(s)): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+    }
+  }
+}
+
 for (const scheme of ['light', 'dark'] as const) {
-  test(`axe: no serious or critical WCAG A/AA violations (${scheme})`, async ({ browser }) => {
+  test(`axe: no serious or critical WCAG A/AA violations, every disclosure open (${scheme})`, async ({ browser }) => {
     const context = await browser.newContext({ colorScheme: scheme, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     const report: string[] = [];
-    for (const [name, url, ready] of PAGES) {
+    for (const [name, url] of PAGES) {
       await page.goto(url);
-      await expect(page.getByRole('heading', { name: ready }).first()).toBeVisible();
+      await expect(page.locator('h1')).toBeVisible();
       await page.waitForLoadState('networkidle');
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-      for (const v of results.violations) {
-        if (v.impact === 'serious' || v.impact === 'critical') {
-          report.push(`${name}: [${v.impact}] ${v.id} — ${v.help} (${v.nodes.length} node(s)): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
-        }
-      }
-    }
-    expect(report, report.join('\n')).toEqual([]);
-    await context.close();
-  });
-}
-
-for (const scheme of ['light', 'dark'] as const) {
-  test(`axe: Fantasy Targets with every disclosure open (${scheme})`, async ({ browser }) => {
-    const context = await browser.newContext({ colorScheme: scheme, viewport: { width: 1280, height: 900 } });
-    const page = await context.newPage();
-    const report: string[] = [];
-    for (const target of ['hr', 'sb', 'era', 'whip']) {
-      await page.goto(`/#/targets?target=${target}`);
-      await expect(page.getByRole('heading', { name: 'Negative, null and uncertain findings' })).toBeVisible();
-      await page.waitForLoadState('networkidle');
+      await audit(page, name, report);
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-      for (const v of results.violations) {
-        if (v.impact === 'serious' || v.impact === 'critical') {
-          report.push(`targets (${target}): [${v.impact}] ${v.id} — ${v.help} (${v.nodes.length} node(s)): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
-        }
-      }
+      await audit(page, `${name} (open)`, report);
     }
     expect(report, report.join('\n')).toEqual([]);
     await context.close();
   });
 }
 
-test('keyboard only: metric search, target radios and matrix cells work without a mouse', async ({ page }) => {
-  await page.goto('/#/explorer?metric=ev&target=hitting_woba');
-  await expect(page.locator('article .card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Projection');
-  const box = page.getByRole('combobox', { name: /Metric/ });
+test('keyboard only: pick a target and a stat, open details, switch categories', async ({ page }) => {
+  await page.goto('/#/explore?group=performance&target=hitting_woba&metric=ev');
+  const card = page.locator('article.result-card');
+  await expect(card).toHaveAttribute('data-status', 'evaluated');
+  // the metric search: type, arrow, enter
+  const box = page.getByRole('combobox', { name: /Statistic/ });
   await box.focus();
-  await page.keyboard.type('sprint speed');
-  // the first match is highlighted as you type; arrows move through the list
-  await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('option', { name: /Year-over-year sprint speed change/ })).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.type('statcast sprint');
   await expect(page.getByRole('option', { name: /^Statcast sprint speed/ })).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Enter');
-  await expect(page.locator('article h2')).toHaveText('Statcast sprint speed → Next-season wOBA');
-  // move through the target radio group with arrow keys
-  await page.getByRole('radio', { name: 'wOBA' }).focus();
-  await page.keyboard.press('ArrowRight'); // FIP
-  await expect(page.locator('article .card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Not evaluated');
-  await page.keyboard.press('ArrowRight'); // Baserunning
-  await expect(page.locator('article .card-head [data-verdict]')).toHaveAttribute('data-verdict', 'Projection');
-  // focus is visible on the focused control
-  const outline = await page.evaluate(() => getComputedStyle(document.activeElement as Element, null).outlineStyle);
-  expect(['auto', 'solid']).toContain(outline === 'none' ? 'none' : outline);
-
-  await page.goto('/#/fantasy?kind=target_forecast_added&target=woba&outcome=HR');
-  const cell = page.getByRole('button', { name: /^FIP → WHIP:/ });
-  await cell.focus();
+  await expect(card.locator('h2')).toContainText('Statcast sprint speed → wOBA');
+  // target chips are buttons: Tab to one and press Space
+  await page.getByRole('button', { name: 'Baserunning', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await expect(card.locator('h2')).toContainText('Statcast sprint speed → Baserunning value');
+  // a disclosure opens with Enter
+  const summary = card.getByText('How reliable was it?');
+  await summary.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('article h2').first()).toHaveText('FIP forecast → Walks + hits per inning (WHIP)');
+  await expect(card.locator('details').filter({ hasText: 'How reliable was it?' })).toHaveAttribute('open', '');
+  // focus is visible
+  const outline = await page.evaluate(() => getComputedStyle(document.activeElement as Element).outlineStyle);
+  expect(outline).not.toBe('none');
+  // category cards respond to the keyboard
+  await page.goto('/#/fantasy-results');
+  await page.getByRole('button', { name: /^ERA/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/category=era/);
 });
