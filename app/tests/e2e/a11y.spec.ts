@@ -13,12 +13,6 @@ const PAGES = [
   ['player stories (extremes)', '/#/players?rule=worst'],
   ['how it works', '/#/how-it-works'],
   ['how fantasy baseball works', '/#/how-it-works/fantasy-baseball'],
-  ['research: metric evidence', '/#/research/metric?metric=sprint_speed&target=baserunning_rv'],
-  ['research: fantasy details', '/#/research/fantasy?target=whip'],
-  ['research: models', '/#/research/models?target=pitching_fip'],
-  ['research: all cases', '/#/research/cases?contrast=pitching_fip:stuff_plus'],
-  ['research: earlier bridge', '/#/research/bridge?kind=target_forecast_added&target=fip&outcome=ERA'],
-  ['technical documentation', '/#/how-it-works/technical'],
 ] as const;
 
 async function audit(page: Page, name: string, report: string[]) {

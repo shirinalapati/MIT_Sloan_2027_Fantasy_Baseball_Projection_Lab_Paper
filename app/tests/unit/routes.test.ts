@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseHash } from '../../src/router';
-import { KNOWN_PATHS, NAV, RESEARCH_VIEWS, ROUTES, legacyRedirect, navSectionFor } from '../../src/lib/routes';
+import { KNOWN_PATHS, NAV, ROUTES, legacyRedirect, navSectionFor } from '../../src/lib/routes';
 
 const redirect = (hash: string) => legacyRedirect(parseHash(hash));
 
@@ -10,12 +10,8 @@ describe('route table', () => {
     expect(NAV.length).toBeLessThanOrEqual(5);
   });
 
-  it('every research view has a parent destination and a known path', () => {
-    for (const v of RESEARCH_VIEWS) {
-      expect(KNOWN_PATHS).toContain(v.path);
-      expect(NAV.map((n) => n.path)).toContain(v.parent);
-      expect(navSectionFor(v.path)).not.toBeNull();
-    }
+  it('the beginner guide sits under How It Works', () => {
+    expect(navSectionFor(ROUTES.fantasyBasics)).toBe(ROUTES.how);
   });
 
   it('current routes are never redirected', () => {
@@ -37,16 +33,12 @@ describe('legacy redirects keep old bookmarks working', () => {
     expect(redirect('#/targets')).toBe(`#${ROUTES.results}`);
   });
 
-  it('the old Fantasy Linkage tab becomes the earlier exploratory bridge, keeping its query', () => {
-    expect(redirect('#/fantasy?kind=target_forecast_added&target=fip&outcome=ERA')).toBe(
-      `#${ROUTES.bridge}?kind=target_forecast_added&target=fip&outcome=ERA`,
-    );
-  });
-
-  it('casebook, models and methods keep their queries on the research views', () => {
-    expect(redirect('#/casebook?contrast=pitching_fip:stuff_plus')).toBe(`#${ROUTES.cases}?contrast=pitching_fip%3Astuff_plus`);
-    expect(redirect('#/models?target=pitching_fip')).toBe(`#${ROUTES.models}?target=pitching_fip`);
-    expect(redirect('#/methods')).toBe(`#${ROUTES.technical}`);
+  it('removed research views and their old routes open the matching main page', () => {
+    expect(redirect('#/research/metric?metric=sprint_speed&target=sb')).toBe(`#${ROUTES.explore}?group=fantasy&target=sb&metric=sprint_speed`);
+    expect(redirect('#/research/fantasy?target=whip')).toBe(`#${ROUTES.results}?category=whip`);
+    for (const h of ['#/research/bridge', '#/fantasy?kind=x']) expect(redirect(h)).toBe(`#${ROUTES.results}`);
+    for (const h of ['#/research/cases', '#/casebook']) expect(redirect(h)).toBe(`#${ROUTES.players}`);
+    for (const h of ['#/research/models', '#/models', '#/methods', '#/how-it-works/technical']) expect(redirect(h)).toBe(`#${ROUTES.how}`);
   });
 
   it('the retired Value Lab lands on How It Works with an explanation', () => {

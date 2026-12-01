@@ -110,14 +110,6 @@ function roleShort(verdict: string | undefined): string {
   return 'did not earn a place';
 }
 
-function ResearchLink({ metric, target, what }: { metric: string; target: string; what: string }) {
-  return (
-    <p className="research-link small">
-      <strong>For researchers:</strong> {what} are in the <a href={hrefFor(ROUTES.metricDetails, { metric, target })}>full research view for this pair</a>.
-    </p>
-  );
-}
-
 export default function ExploreMetrics() {
   const state = useData('targets', 'metrics', 'evaluations', 'direct_targets', 'q1_pooled');
   const route = useRoute();
@@ -377,7 +369,7 @@ function PerformanceResultCard({
   }
   const row = look.row;
   // The plain layer shows ONE estimand with its OWN interval: the pooled 2019–25 change with its
-  // player-cluster bootstrap interval. The published seven-fold average appears only in research details.
+  // player-cluster bootstrap interval. The published seven-fold average is reported in the paper, not on the site.
   const pr = pooledFor(pooled, metric.id, target.id);
   const side = pr ? intervalSide(pr.pooled_ci_low, pr.pooled_ci_high) : 'includes';
   const h = q1Headline(
@@ -499,11 +491,6 @@ function PerformanceResultCard({
       <Disclosure summary="Same stat, other targets">
         <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={target.id} metricIndex={metricIndex} />
       </Disclosure>
-      <ResearchLink
-        metric={metric.id}
-        target={target.id}
-        what="the pooled change with its exact interval, p-values and multiple-testing adjustments, the published seven-fold average, reason codes and data sources"
-      />
     </article>
   );
 }
@@ -606,7 +593,6 @@ function FantasyResultCard({
             : `So there is no result for ${c.name}: not a positive one and not a negative one.`}
         </p>
         <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} metricIndex={metricIndex} />
-        <ResearchLink metric={metric.id} target={targetId} what="the registered reason this pair was not tested and the full candidate list" />
       </article>
     );
   }
@@ -736,16 +722,11 @@ function FantasyResultCard({
       <Disclosure summary="Same stat, other targets">
         <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} metricIndex={metricIndex} />
       </Disclosure>
-      <ResearchLink
-        metric={metric.id}
-        target={targetId}
-        what="the study's exact labels and rationale, coverage, stability, the most similar input, eligibility status and data sources"
-      />
     </article>
   );
 }
 
-/** Plain reason for one yearly test result (the exact label and rationale stay in the research view). */
+/** Plain reason for one yearly test result (the exact label and rationale are in the paper and repository). */
 function windowWhy(w: { selected: boolean; verdict: string; rationale?: string | null }): string {
   if (w.selected) return 'Passed every rule';
   if (w.verdict === 'Insufficient Evidence') return 'Too little data';

@@ -65,7 +65,6 @@ describe('Player Stories (flow H)', () => {
     const cards = within(browse).getAllByRole('article');
     expect(cards.length).toBeGreaterThan(0);
     for (const c of cards) expect(c).toHaveTextContent('Stolen bases');
-    expect(screen.getByRole('link', { name: /All cases and the original study's casebook/ })).toHaveAttribute('href', '#/research/cases');
-    expect(screen.getByText(/not FanGraphs' Stuff\+/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /All cases and the original study's casebook/ })).toBeNull();
   });
 });

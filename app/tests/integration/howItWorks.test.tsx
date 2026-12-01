@@ -4,7 +4,6 @@ import App from '../../src/App';
 import { clearDataCache } from '../../src/data/load';
 import type { DirectTargets, Target } from '../../src/data/schemas';
 import { installDataFetch, readData } from '../helpers/data';
-import { RESEARCH_VIEWS } from '../../src/lib/routes';
 
 const T = { timeout: 15000 };
 
@@ -42,9 +41,10 @@ describe('How It Works', () => {
     expect(screen.getByText(/Not a judgement that the stat is useless/)).toBeInTheDocument();
   });
 
-  it('links every research view, so no evidence is lost', async () => {
+  it('has no technical-research section or research-view links (technical detail lives in the paper)', async () => {
     render(<App />);
-    const tech = (await screen.findByRole('heading', { level: 2, name: 'Technical research and full evidence' }, T)).closest('section') as HTMLElement;
-    for (const v of RESEARCH_VIEWS) expect(within(tech).getByRole('link', { name: v.label })).toHaveAttribute('href', `#${v.path}`);
+    await screen.findByRole('heading', { level: 2, name: 'Four steps' }, T);
+    expect(screen.queryByRole('heading', { name: 'Technical research and full evidence' })).toBeNull();
+    expect(document.querySelector('a[href*="/research/"], a[href*="/technical"]')).toBeNull();
   });
 });

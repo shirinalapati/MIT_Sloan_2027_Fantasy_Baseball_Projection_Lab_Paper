@@ -36,7 +36,7 @@ describe('Fantasy Results (flows B–E)', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'What to look at for each category' })).toBeInTheDocument();
     expect(screen.getByText(/I tested four of the ten standard 5×5 fantasy categories/)).toBeInTheDocument();
     expect(screen.getByText(/Runs, RBI, batting average, wins, saves and strikeouts were not tested directly/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'How fantasy baseball works' })).toHaveAttribute('href', '#/how-it-works/fantasy-baseball');
+    expect(within(document.querySelector('main') as HTMLElement).getByRole('link', { name: 'How fantasy baseball works' })).toHaveAttribute('href', '#/how-it-works/fantasy-baseball');
     expect(screen.getByText(/There are no 2027 projections or player rankings here/)).toBeInTheDocument();
   });
 
@@ -134,10 +134,9 @@ describe('Fantasy Results (flows B–E)', () => {
     expect(window.location.hash).toContain('category=whip');
   });
 
-  it('codes, file paths and checksums stay out of the page; one "For researchers" link opens the complete research view', async () => {
+  it('codes, file paths and checksums stay out of the page; and there are no research-view links', async () => {
     const s = await story('hr');
-    expect(within(s).getByRole('link', { name: /full research view for HR/ })).toHaveAttribute('href', '#/research/fantasy?target=hr');
-    expect(within(s).getByRole('link', { name: /earlier exploratory bridge/ })).toHaveAttribute('href', '#/research/bridge');
+    expect(within(s).queryByRole('link', { name: /research view|exploratory bridge/ })).toBeNull();
     const page = document.body.textContent ?? '';
     for (const leak of ['C vs A', 'KS_enet', '.csv', 'sha256', 'xwoba_w2', 'ΔRMSE', 'hr_rate_m3', 'Adjusted p', 'Study label']) {
       expect(page, leak).not.toContain(leak);

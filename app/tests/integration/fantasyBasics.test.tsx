@@ -106,6 +106,6 @@ describe('the four-of-ten scope note appears across the site and links to the gu
     window.location.hash = '#/explore?group=fantasy&target=hr';
     render(<App />);
     expect(await screen.findByText(/four of the ten standard 5×5 categories forecast directly/, {}, T)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'How fantasy baseball works' })).toHaveAttribute('href', GUIDE);
+    expect(within(document.querySelector('main') as HTMLElement).getByRole('link', { name: 'How fantasy baseball works' })).toHaveAttribute('href', GUIDE);
   });
 });

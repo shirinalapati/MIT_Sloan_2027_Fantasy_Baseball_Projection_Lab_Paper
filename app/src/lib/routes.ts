@@ -1,6 +1,5 @@
 /**
- * Route table for the public site: five primary destinations, the optional research views behind
- * them, and redirects that keep every pre-redesign bookmark working (hash routing, so a refresh on
+ * Route table for the public site: five primary destinations, one beginner guide, and redirects that keep every pre-redesign bookmark working (hash routing, so a refresh on
  * a static host never 404s).
  */
 import type { Route } from '../router';
@@ -13,69 +12,22 @@ export const ROUTES = {
   how: '/how-it-works',
   // beginner guide to fantasy scoring formats (not in the main navigation; sits under How It Works)
   fantasyBasics: '/how-it-works/fantasy-baseball',
-  // research views (not in the main navigation)
-  metricDetails: '/research/metric',
-  fantasyDetails: '/research/fantasy',
-  models: '/research/models',
-  bridge: '/research/bridge',
-  cases: '/research/cases',
-  technical: '/how-it-works/technical',
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
-/** The five primary destinations, in navigation order. `section` lists the research views that belong to each. */
+/** The five primary destinations, in navigation order. `section` lists sub-pages that belong to each. */
 export const NAV = [
   { path: ROUTES.home, label: 'Home', section: [] as string[] },
-  { path: ROUTES.explore, label: 'Explore Metrics', section: [ROUTES.metricDetails] as string[] },
-  { path: ROUTES.results, label: 'Fantasy Results', section: [ROUTES.fantasyDetails, ROUTES.bridge] as string[] },
-  { path: ROUTES.players, label: 'Player Stories', section: [ROUTES.cases] as string[] },
-  { path: ROUTES.how, label: 'How It Works', section: [ROUTES.fantasyBasics, ROUTES.technical, ROUTES.models] as string[] },
+  { path: ROUTES.explore, label: 'Explore Metrics', section: [] as string[] },
+  { path: ROUTES.results, label: 'Fantasy Results', section: [] as string[] },
+  { path: ROUTES.players, label: 'Player Stories', section: [] as string[] },
+  { path: ROUTES.how, label: 'How It Works', section: [ROUTES.fantasyBasics] as string[] },
 ] as const;
-
-/** Research views: title shown in links, and the plain-language page each one sits behind. */
-export const RESEARCH_VIEWS: Array<{ path: string; label: string; summary: string; parent: string }> = [
-  {
-    path: ROUTES.metricDetails,
-    label: 'Full metric evidence',
-    summary: 'Every metric–target result: season-by-season tests, subgroups, nested windows, all candidates for a target.',
-    parent: ROUTES.explore,
-  },
-  {
-    path: ROUTES.fantasyDetails,
-    label: 'Fantasy results: full research details',
-    summary: 'All registered comparisons for HR, SB, ERA and WHIP, sensitivity checks, post hoc amendments, cohorts and attrition.',
-    parent: ROUTES.results,
-  },
-  {
-    path: ROUTES.models,
-    label: 'Model comparison',
-    summary: 'Selected statistics versus history-only models and models using every available statistic (ridge, tuned ridge, elastic net, LightGBM, random forest).',
-    parent: ROUTES.how,
-  },
-  {
-    path: ROUTES.cases,
-    label: 'All player cases',
-    summary: 'All 20 declared fantasy-category cases and the original 420-row performance casebook, with filters.',
-    parent: ROUTES.players,
-  },
-  {
-    path: ROUTES.bridge,
-    label: 'Earlier exploratory bridge',
-    summary: 'The older analysis that fed wOBA, FIP, baserunning, fielding and WAR forecasts into ten fantasy categories.',
-    parent: ROUTES.results,
-  },
-  {
-    path: ROUTES.technical,
-    label: 'Technical documentation',
-    summary: 'Accepted abstract (verbatim), verdict rules, evidence tiers, protocols, data rights and source checksums.',
-    parent: ROUTES.how,
-  },
-];
 
 export const KNOWN_PATHS: readonly string[] = Object.values(ROUTES);
 
-/** The navigation entry a path belongs to (exact page or one of its research views). */
+/** The navigation entry a path belongs to (exact page or one of its sub-pages). */
 export function navSectionFor(path: string): string | null {
   for (const n of NAV) {
     if (n.path === path) return n.path;
@@ -98,8 +50,9 @@ function withParams(path: string, params: URLSearchParams): string {
 export function legacyRedirect(route: Route): string | null {
   const p = new URLSearchParams(route.params);
   switch (route.path) {
-    case '/explorer': {
-      // Old Metric Explorer deep links (metric + target) open the new Explore page on the same pair.
+    case '/explorer':
+    case '/research/metric': {
+      // Old metric deep links (metric + target) open Explore Metrics on the same pair.
       const target = p.get('target');
       const out = new URLSearchParams();
       if (target) {
@@ -110,21 +63,24 @@ export function legacyRedirect(route: Route): string | null {
       if (metric) out.set('metric', metric);
       return withParams(ROUTES.explore, out);
     }
-    case '/targets': {
+    case '/targets':
+    case '/research/fantasy': {
       const out = new URLSearchParams();
-      const t = p.get('target');
-      if (t) out.set('category', t);
+      const t = p.get('target') ?? p.get('category');
+      if (t && DIRECT_IDS.includes(t)) out.set('category', t);
       return withParams(ROUTES.results, out);
     }
     case '/fantasy':
-      // The old "Fantasy Linkage" tab is now the earlier exploratory bridge (research view).
-      return withParams(ROUTES.bridge, p);
+    case '/research/bridge':
+      return withParams(ROUTES.results, new URLSearchParams());
     case '/casebook':
-      return withParams(ROUTES.cases, p);
+    case '/research/cases':
+      return withParams(ROUTES.players, new URLSearchParams());
     case '/models':
-      return withParams(ROUTES.models, p);
+    case '/research/models':
     case '/methods':
-      return withParams(ROUTES.technical, p);
+    case '/how-it-works/technical':
+      return withParams(ROUTES.how, new URLSearchParams());
     case '/value-lab':
       return withParams(ROUTES.how, new URLSearchParams({ retired: 'value-lab' }));
     default:

@@ -1,8 +1,8 @@
 /**
  * Fantasy Results (Question 2's public landing). First the practical guide ("what to look at for each
  * category", built from the exported data by lib/guide.ts), then one category's full result: plain answer,
- * one zero-based chart, the 2026 check, a real case and one-click detail. Exact intervals, p-values, model
- * codes and data sources live only in the research view linked at the bottom ("For researchers").
+ * one zero-based chart, the 2026 check, a real case and one-click detail. Exact intervals, p-values and model
+ * codes are in the paper and the repository's results files.
  */
 import { useData } from '../data/load';
 import type { DirectTargets, DtTarget } from '../data/schemas';
@@ -396,11 +396,6 @@ function CategoryStory({ dt, t, ids }: { dt: DirectTargets; t: DtTarget; ids: st
         />
       </Disclosure>
 
-      <p className="research-link small">
-        <strong>For researchers:</strong> exact intervals, adjusted p-values, model codes, every sensitivity check and the data sources are in the{' '}
-        <a href={hrefFor(ROUTES.fantasyDetails, { target: t.id })}>full research view for {c.short}</a>. An earlier exploratory analysis with a
-        different design is kept separately in the <a href={hrefFor(ROUTES.bridge)}>earlier exploratory bridge</a>.
-      </p>
     </section>
   );
 }

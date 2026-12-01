@@ -40,15 +40,6 @@ const DESTINATIONS = [
   { label: 'How It Works', url: '/#/how-it-works', h1: 'How the study works' },
 ] as const;
 
-const RESEARCH = [
-  { url: '/#/research/metric?metric=sprint_speed&target=baserunning_rv', h1: 'Full metric evidence' },
-  { url: '/#/research/fantasy?target=whip', h1: 'Fantasy results: full research details' },
-  { url: '/#/research/models?target=pitching_fip', h1: 'Model comparison' },
-  { url: '/#/research/cases?contrast=pitching_fip:stuff_plus', h1: 'All player cases' },
-  { url: '/#/research/bridge?kind=target_forecast_added&target=fip&outcome=ERA', h1: 'Earlier exploratory bridge' },
-  { url: '/#/how-it-works/technical', h1: 'Technical documentation' },
-] as const;
-
 /** Beginner guides that sit under a destination without their own navigation item. */
 const GUIDES = [{ url: '/#/how-it-works/fantasy-baseball', h1: 'How fantasy baseball works' }] as const;
 
@@ -162,25 +153,20 @@ test('H: one case the model helped and one it hurt; error arithmetic recomputes 
   }
 });
 
-test('I: a researcher reaches every exact number, source and the earlier bridge', async ({ page }) => {
+test('I: no research views: codes stay out of the public pages, and old research addresses open the matching page', async ({ page }) => {
   const problems = watch(page);
   await page.goto('/#/fantasy-results?category=hr');
-  // the public page keeps codes and paths out; one "For researchers" link leads to all of them
   await expect(page.locator('main')).not.toContainText('nested_target_model_comparisons.csv');
   await expect(page.locator('main')).not.toContainText('C vs A');
-  await page.locator('section.category-story').getByRole('link', { name: /full research view for HR/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Fantasy results: full research details' })).toBeVisible();
-  await expect(page.locator('main')).toContainText('C vs A');
-  await expect(page.locator('main')).toContainText('nested_target_model_comparisons.csv');
-  await page.goto('/#/how-it-works');
-  await page.getByRole('link', { name: 'Model comparison', exact: true }).first().click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Model comparison' })).toBeVisible();
-  await page.goto('/#/how-it-works');
-  await page.getByRole('link', { name: 'Earlier exploratory bridge' }).first().click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Earlier exploratory bridge' })).toBeVisible();
-  await expect(page.getByText('Why a newer, direct test was needed')).toBeVisible();
+  for (const d of DESTINATIONS) {
+    await page.goto(d.url);
+    await expect(page.getByRole('heading', { level: 1, name: d.h1 })).toBeVisible();
+    expect(await page.locator('a[href*="/research/"], a[href*="/how-it-works/technical"]').count(), `research links on ${d.url}`).toBe(0);
+  }
+  await page.goto('/#/research/fantasy?target=whip');
+  await expect(page).toHaveURL(/#\/fantasy-results\?category=whip$/);
   await page.goto('/#/how-it-works/technical');
-  await expect(page.getByText(/^Show all \d+ source checksums$/).first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'How the study works' })).toBeVisible();
   expect(problems).toEqual([]);
 });
 
@@ -214,10 +200,10 @@ test('J: refresh, back/forward, deep links and keyboard navigation keep the righ
   expect(problems).toEqual([]);
 });
 
-test('K: no sideways scroll at 360/390/768/1280/1440 on any destination, research view or guide; the mobile menu works', async ({ page }) => {
+test('K: no sideways scroll at 360/390/768/1280/1440 on any destination or guide; the mobile menu works', async ({ page }) => {
   for (const width of [360, 390, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const d of [...DESTINATIONS, ...RESEARCH, ...GUIDES]) {
+    for (const d of [...DESTINATIONS, ...GUIDES]) {
       await page.goto(d.url);
       await expect(page.getByRole('heading', { level: 1, name: d.h1 })).toBeVisible();
       await page.waitForLoadState('networkidle');
@@ -250,7 +236,7 @@ test('K: with every disclosure open, fantasy results still fit at 360 px', async
 
 test('L: every page loads with no console errors, failed requests or external images', async ({ page }) => {
   const problems = watch(page);
-  for (const d of [...DESTINATIONS, ...RESEARCH]) {
+  for (const d of [...DESTINATIONS, ...GUIDES]) {
     await page.goto(d.url);
     await expect(page.getByRole('heading', { level: 1, name: d.h1 })).toBeVisible();
     await page.waitForLoadState('networkidle');
@@ -262,7 +248,7 @@ test('L: every page loads with no console errors, failed requests or external im
   expect(problems).toEqual([]);
 });
 
-test('M: the public pages carry no repository links before release; the technical page says the release is pending', async ({ page }) => {
+test('M: the public pages carry no repository links before release', async ({ page }) => {
   for (const d of DESTINATIONS) {
     await page.goto(d.url);
     await expect(page.getByRole('heading', { level: 1, name: d.h1 })).toBeVisible();
@@ -270,8 +256,6 @@ test('M: the public pages carry no repository links before release; the technica
     const gh = await page.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.href).filter((h) => h.includes('github.com')));
     expect(gh, `GitHub links on ${d.url}`).toEqual([]);
   }
-  await page.goto('/#/how-it-works/technical');
-  await expect(page.getByText(/has not been published yet/)).toBeVisible();
 });
 
 test('no 2026 p-values anywhere on the fantasy pages', async ({ page }) => {
@@ -283,7 +267,7 @@ test('no 2026 p-values anywhere on the fantasy pages', async ({ page }) => {
   }
 });
 
-test('audit follow-ups: one estimand per interval, honest selection-exercise framing, near-threshold note, cohort label', async ({ page }) => {
+test('audit follow-ups: one estimand per interval and a plain near-threshold note', async ({ page }) => {
   const problems = watch(page);
   // Q1 plain card: pooled estimate with its own player-cluster interval; the fold-mean interval is gone
   await page.goto('/#/explore?group=performance&target=baserunning_rv&metric=sprint_speed');
@@ -291,24 +275,9 @@ test('audit follow-ups: one estimand per interval, honest selection-exercise fra
   await expect(card.locator('.effect')).toContainText('−3.99%');
   await expect(card.locator('.uncertainty')).toContainText('−5.11% to −2.82%');
   await expect(card).not.toContainText('−5.15');
-  // research view: the seven-fold average is labelled and carries no interval
-  await page.goto('/#/research/metric?metric=sprint_speed&target=baserunning_rv');
-  await expect(page.getByText('mean of fold changes; no interval of its own')).toBeVisible();
-  await expect(page.getByText('95% CI [−5.15, −3.02]')).toHaveCount(0);
-  // the selection exercise compares two sets of picks, with the volume caveat
-  await page.goto('/#/research/fantasy?target=era');
-  const decision = page.locator('section').filter({ has: page.getByRole('heading', { name: /Did better forecasts pick better players/ }) });
-  await expect(decision).toContainText('more runs per season than the history-only picks');
-  await expect(decision).toContainText('more innings per season');
-  await expect(decision).toContainText('Illustrative only');
-  // near-threshold verdicts are flagged in the research layer, and in plain words on the public guide
-  await page.goto('/#/research/fantasy?target=hr');
-  await expect(page.locator('main')).toContainText('Narrow pass');
+  // near-threshold verdicts are described in plain words on the public guide
   await page.goto('/#/fantasy-results?category=hr');
   await expect(page.locator('article.guide-card').filter({ hasText: 'Home runs' }).first()).toContainText('close to the statistical line');
-  // the 2026 "prospective" cohort is labelled as a cohort rule, not a prospective test
-  await page.goto('/#/research/models?target=pitching_fip');
-  await expect(page.getByText(/2025-eligible cohort \(any 2026 playing time; still retrospective\)/).first()).toBeVisible();
   expect(problems).toEqual([]);
 });
 

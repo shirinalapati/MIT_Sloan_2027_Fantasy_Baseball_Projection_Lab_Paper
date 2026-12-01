@@ -1,15 +1,14 @@
 /**
  * Player Stories: two contrasting real, declared cases by default (one typical case the added stats
  * helped, one they hurt), then a category and selection-rule picker. Every error is recomputed here
- * from the three full-precision values; the complete tables live in the research view.
+ * from the three full-precision values; the complete tables are in the paper and repository.
  */
 import { useData } from '../data/load';
 import type { DirectTargets, DtCase } from '../data/schemas';
-import { hrefFor, setParams, useRoute } from '../router';
+import { setParams, useRoute } from '../router';
 import { Callout, Gate, PageHead } from '../components/Page';
 import { Disclosure, ForecastMarkers, PlainBadge } from '../components/Simple';
 import { Segmented } from '../components/Segmented';
-import { ROUTES } from '../lib/routes';
 import { negativeForecastCases, unitsFor } from '../lib/direct';
 import { fmt, fmtInt, fmtOrdinal, fmtShare } from '../lib/format';
 import { caseArithmetic, caseSelectionText, categoryText, defaultCasePair } from '../lib/simple';
@@ -123,10 +122,6 @@ export default function PlayerStories() {
                 <Disclosure summary="Why a forecast of steals can be below zero">
                   <NegativeNote dt={dt} />
                 </Disclosure>
-                <p>
-                  <a href={hrefFor(ROUTES.cases)}>All cases and the original study&apos;s casebook</a> (20 fantasy-category cases with filters, plus 420
-                  Stuff+ → FIP and other performance cases; Stuff+ there is the study&apos;s own pitch-quality model, not FanGraphs&apos; Stuff+).
-                </p>
               </section>
             </>
           );

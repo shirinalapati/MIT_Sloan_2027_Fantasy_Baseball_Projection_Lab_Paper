@@ -1,4 +1,4 @@
-/** Screenshot evidence for the final review: every public route and the research views, desktop and mobile, light and dark samples. */
+/** Screenshot evidence for the final review: every public route and the beginner guide, desktop and mobile, light and dark samples. */
 import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -21,12 +21,6 @@ const SCREENS = [
   ['12-player-stories-extremes', '/#/players?rule=best'],
   ['13-how-it-works', '/#/how-it-works'],
   ['14-how-fantasy-baseball-works', '/#/how-it-works/fantasy-baseball'],
-  ['20-research-metric-evidence', '/#/research/metric?metric=sprint_speed&target=baserunning_rv'],
-  ['21-research-fantasy-details', '/#/research/fantasy?target=hr'],
-  ['22-research-models', '/#/research/models?target=pitching_fip'],
-  ['23-research-all-cases', '/#/research/cases'],
-  ['24-research-earlier-bridge', '/#/research/bridge'],
-  ['25-technical-documentation', '/#/how-it-works/technical'],
 ] as const;
 
 const PRIMARY = new Set([

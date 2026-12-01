@@ -1,6 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
 import type { DataName, DataState, DataFiles } from '../data/load';
-import { hrefFor } from '../router';
 
 export function PageHead({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   useEffect(() => {
@@ -79,12 +78,3 @@ export function Tile({ label, value, sub }: { label: string; value: ReactNode; s
   );
 }
 
-/** Orientation line at the top of every research view: what this page is and where the plain-language version lives. */
-export function ResearchBanner({ plain, plainLabel }: { plain: string; plainLabel: string }) {
-  return (
-    <p className="research-banner">
-      <span className="research-banner-tag">Research view</span> Technical detail for researchers and reviewers. Plain-language version:{' '}
-      <a href={hrefFor(plain)}>{plainLabel}</a>.
-    </p>
-  );
-}

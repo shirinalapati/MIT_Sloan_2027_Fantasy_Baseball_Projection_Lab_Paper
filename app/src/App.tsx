@@ -12,13 +12,6 @@ const PlayerStories = lazy(() => import('./pages/PlayerStories'));
 const HowItWorks = lazy(() => import('./pages/HowItWorks'));
 // Beginner guide under How It Works (not in the main navigation)
 const FantasyBasics = lazy(() => import('./pages/FantasyBasics'));
-// Research views (not in the main navigation)
-const MetricEvidence = lazy(() => import('./pages/Explorer'));
-const FantasyDetails = lazy(() => import('./pages/Targets'));
-const Bridge = lazy(() => import('./pages/Fantasy'));
-const AllCases = lazy(() => import('./pages/Casebook'));
-const Models = lazy(() => import('./pages/Models'));
-const Technical = lazy(() => import('./pages/Methods'));
 
 export { NAV };
 
@@ -49,18 +42,6 @@ function Page({ path }: { path: string }) {
       return <HowItWorks />;
     case ROUTES.fantasyBasics:
       return <FantasyBasics />;
-    case ROUTES.metricDetails:
-      return <MetricEvidence />;
-    case ROUTES.fantasyDetails:
-      return <FantasyDetails />;
-    case ROUTES.bridge:
-      return <Bridge />;
-    case ROUTES.cases:
-      return <AllCases />;
-    case ROUTES.models:
-      return <Models />;
-    case ROUTES.technical:
-      return <Technical />;
     default:
       return <NotFound />;
   }
@@ -188,9 +169,7 @@ export default function App() {
             Baseball-Reference WAR © Sports Reference.
           </p>
           <p className="footer-links">
-            <a href={hrefFor(ROUTES.how)}>How it works</a> · <a href={hrefFor(ROUTES.technical)}>Technical documentation</a> ·{' '}
-            <a href={hrefFor(ROUTES.models)}>Model comparison</a> · <a href={hrefFor(ROUTES.bridge)}>Earlier exploratory bridge</a> ·{' '}
-            <a href={hrefFor(ROUTES.cases)}>All player cases</a>
+            <a href={hrefFor(ROUTES.how)}>How it works</a> · <a href={hrefFor(ROUTES.fantasyBasics)}>How fantasy baseball works</a>
           </p>
         </div>
       </footer>

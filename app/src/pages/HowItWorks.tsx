@@ -1,13 +1,13 @@
 /**
  * How It Works: a four-step picture of the method, the two questions and why these targets, a short
- * glossary and FAQ, plain limitations, and the gateway to the technical documentation and research views.
+ * glossary and FAQ, and plain limitations. Technical detail lives in the paper.
  */
 import { useData } from '../data/load';
 import { hrefFor, useRoute } from '../router';
 import { Callout, Gate, PageHead } from '../components/Page';
 import { Disclosure } from '../components/Simple';
 import { COVERAGE_SENTENCE } from '../components/Coverage';
-import { RESEARCH_VIEWS, ROUTES } from '../lib/routes';
+import { ROUTES } from '../lib/routes';
 import { attritionRange } from '../lib/direct';
 import { fmtShare } from '../lib/format';
 import { categoryText, performanceText, ROLE_TEXT } from '../lib/simple';
@@ -119,7 +119,7 @@ export default function HowItWorks() {
         </p>
         <p className="small muted">
           The exact thresholds (for example, at least 0.5% less forecast error, and improvement in at least 60% of test seasons unless the uncertainty
-          range was entirely below zero) are listed in the <a href={hrefFor(ROUTES.technical)}>technical documentation</a>.
+          range was entirely below zero) are listed in the paper.
         </p>
       </section>
 
@@ -177,15 +177,15 @@ export default function HowItWorks() {
                   </table>
                 </div>
                 <p className="small muted">
-                  Exact definitions, denominators and eligibility rules are in the <a href={hrefFor(ROUTES.technical)}>technical documentation</a>.
+                  Exact definitions, denominators and eligibility rules are in the paper.
                 </p>
               </section>
 
               <section className="section" aria-labelledby="roles-h">
-                <h2 id="roles-h">Labels used in the paper and the research views</h2>
+                <h2 id="roles-h">Labels used in the paper</h2>
                 <p className="section-intro">
                   The main pages use plain words (&ldquo;earned a place&rdquo;, &ldquo;did not earn a place&rdquo;, &ldquo;not tested&rdquo;). The paper
-                  and the research views use these exact labels:
+                  uses these exact labels:
                 </p>
                 <dl className="roles">
                   {(['Projection', 'Diagnostic', 'Exclude', 'Context', 'Not evaluated'] as const).map((k) => (
@@ -273,7 +273,7 @@ export default function HowItWorks() {
                   <Disclosure summary="Why no real draft recommendations?">
                     <p>
                       Forecast accuracy is not fantasy value. A real draft needs average draft position, positions, replacement level and league rules,
-                      none of which the study models. The illustrative selection exercise in the research details is labelled as such.
+                      none of which the study models. The paper labels its illustrative selection exercise as such.
                     </p>
                   </Disclosure>
                   <Disclosure summary="What are the cohort and playing-time restrictions?">
@@ -306,18 +306,6 @@ export default function HowItWorks() {
         </ul>
       </section>
 
-      <section className="section" aria-labelledby="tech-h">
-        <h2 id="tech-h">Technical research and full evidence</h2>
-        <p className="section-intro">For researchers and reviewers. Nothing has been removed from the study; it lives here.</p>
-        <ul className="research-links">
-          {RESEARCH_VIEWS.map((v) => (
-            <li key={v.path}>
-              <a href={hrefFor(v.path)}>{v.label}</a>
-              <span>{v.summary}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </>
   );
 }

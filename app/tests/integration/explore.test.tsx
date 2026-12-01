@@ -90,7 +90,7 @@ describe('Explore Metrics (flows F and G)', () => {
       'I did not test this statistic as an addition for this prediction because its family of stats was ruled out before testing as not plausibly related to this category.',
     );
     expect(c).not.toHaveTextContent(/a priori relevance screen|excluded_|Registered reason/);
-    expect(within(c).getByRole('link', { name: 'full research view for this pair' })).toHaveAttribute('href', '#/research/metric?metric=sprint_speed&target=hr');
+    expect(within(c).queryByRole('link', { name: /research view/ })).toBeNull();
     expect(c).not.toHaveTextContent(/Uncertainty range|Kept in|Prediction test/);
     expect(c.querySelector('.effect')).toBeNull();
     expect(c.querySelector('.ws-cells')).toBeNull();
@@ -120,7 +120,7 @@ describe('Explore Metrics (flows F and G)', () => {
   });
 });
 
-describe('Explore Metrics: plain words on the public card, provenance only in the research view', () => {
+describe('Explore Metrics: plain words on the public card, no research-view links', () => {
   it('an evaluated performance card says it was tested, names the overlap in words and shows no codes, paths or checksums', async () => {
     window.location.hash = '#/explore?group=performance&target=hitting_woba&metric=xwoba_w2';
     render(<App />);
@@ -129,7 +129,7 @@ describe('Explore Metrics: plain words on the public card, provenance only in th
     const ev = readData<Evaluation[]>('evaluations').find((e) => e.metric === 'xwoba_w2' && e.target === 'hitting_woba')!;
     if (ev.max_corr_partner) expect(c).not.toHaveTextContent(new RegExp(`\\b${ev.max_corr_partner}\\b`));
     expect(c).not.toHaveTextContent(/sha256|\.csv|Study label|Reason code|Full research details/);
-    expect(within(c).getByRole('link', { name: 'full research view for this pair' })).toBeInTheDocument();
+    expect(within(c).queryByRole('link', { name: /research view/ })).toBeNull();
   });
 
   it('defines the chosen target in plain words, and the search list shows no feature codes', async () => {

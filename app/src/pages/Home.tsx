@@ -266,9 +266,6 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
           earlier seasons only. Fantasy categories: test seasons 2021–2025. Ranges are 95% uncertainty ranges.
         </p>
       </Disclosure>
-      <p className="story-link">
-        <a href={hrefFor(ROUTES.models)}>Model comparison (research view)</a>
-      </p>
     </article>
   );
 }
