@@ -116,3 +116,9 @@ All twelve appear in the main text, Box 1 or the abstract, and none is confined 
 
 ## 6. Where each major claim comes from
 `audits/claims_to_evidence_paper.csv` lists every printed number with its section, source file, row query, estimator, period, population, unit, interval and evidence tier. `audits/claims_to_evidence.csv` adds the re-derivation status. `final_review/SCIENTIFIC_CLAIMS_AUDIT.md` summarizes the 12 audit areas.
+
+## 3d. Plain-language abstract and Question 2 terminology (2026-12-01)
+- **Abstract** replaced with the author's plain-language text (`aa8f536`). Its numbers were checked against the results; the ledger re-derives 143 of 143.
+- **Terminology (main text, tables, captions and figure legends):** "two-stage bridge" is now "two-step forecast", "direct admission" is now "direct forecast" (selected statistics added), and "category-history baseline" is now "past-performance baseline". The model codes A–D and the formal definitions are unchanged.
+- **New explanations:** the Introduction's Question 2 now describes the three approaches in plain words. Section 5.4 opens with what each approach receives, how to read a comparison's sign, and that no approach sees anything from the season it predicts.
+- **Unchanged:** results, numbers, formulas and conclusions. Figures 5, 9 and 10 were regenerated from unchanged data, with relabelled legends only. Pytest 16/16. The proof is now 52 pages.

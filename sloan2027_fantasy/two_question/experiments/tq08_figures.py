@@ -119,7 +119,7 @@ def fig_per_season():
     for ax, t in zip(axes, Q.TARGETS):
         for cmp_, col, off in (("C vs A", BLUE, -0.12), ("B vs A", VIOLET, 0.12)):
             g = U[(U.target == t) & (U.comparison == cmp_)].sort_values("season")
-            ax.plot(g.season + off, g.delta_pct, "o-", color=col, ms=4, lw=1.2, label="direct vs baseline" if cmp_ == "C vs A" else "bridge vs baseline")
+            ax.plot(g.season + off, g.delta_pct, "o-", color=col, ms=4, lw=1.2, label="direct vs baseline" if cmp_ == "C vs A" else "two-step vs baseline")
             r6 = R[(R.target == t) & (R.comparison == cmp_)].iloc[0]
             ax.plot(2026 + off, r6.delta_pct, "o", mfc="white", color=col, ms=4)
             rows += [{"target": t, "comparison": cmp_, "season": int(s), "delta_pct": d} for s, d in zip(g.season, g.delta_pct)]
@@ -175,7 +175,7 @@ def fig_decision():
     rows = []
     for ax, grp, title in ((axes[0], "hitter", "A  Hitters: rank by HR + SB value (top 150)"), (axes[1], "pitcher", "B  Pitchers: rank by ERA + WHIP value (top 100)")):
         a = D[(D.group == grp) & (D.policy == "A")].set_index("outcome_season")
-        for pol, col, off, lab in (("B", VIOLET, -0.2, "bridge"), ("C", BLUE, 0.0, "direct"), ("D", AQUA, 0.2, "hybrid")):
+        for pol, col, off, lab in (("B", VIOLET, -0.2, "two-step"), ("C", BLUE, 0.0, "direct"), ("D", AQUA, 0.2, "hybrid")):
             g = D[(D.group == grp) & (D.policy == pol)].set_index("outcome_season")
             diff = g.realised_value_selected - a.realised_value_selected
             ax.bar(diff.index + off, diff.values, width=0.2, color=col, label=lab)

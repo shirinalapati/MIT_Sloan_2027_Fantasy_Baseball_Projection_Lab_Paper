@@ -477,9 +477,11 @@ def build(blind: bool) -> TQBuilder:
         "**Question 1 (original study, preserved).** For six next-season *performance* targets (wOBA, FIP, baserunning run-value rate, fielding run-value rate, "
         "hitter bWAR per 600 PA and pitcher bWAR per 200 IP), which public metrics add reliable out-of-time information beyond a strong target-specific history "
         "baseline, which are useful only as description or context, and when should an analyst leave a metric out?",
-        "**Question 2 (new, registered).** For four *fantasy-scored* outcomes (next-season HR, SB, ERA and WHIP), does the same procedure find useful metrics, and "
-        "do directly admitted forecasts beat a category-history baseline and a two-stage bridge that predicts the category from a Question 1 forecast (for example, home runs from a wOBA forecast)? Does better category accuracy "
-        "change who would be selected?",
+        "**Question 2 (new, registered).** Can the same framework improve predictions of next-season home runs, stolen bases, ERA and WHIP? I compare three "
+        "approaches on the same players: predicting each category from the player's own past performance (the past-performance baseline); adding statistics "
+        "selected by the framework directly to that baseline (the direct forecast); and first predicting an underlying performance measure, such as wOBA or "
+        "FIP, then adding that prediction to the baseline (the two-step forecast; for example, home runs from a wOBA prediction). I also examine whether "
+        "better predictions would have changed which players were selected in past seasons.",
     ])
     b.para(
         "The fantasy extension is a practical test of whether the admission framework generalizes beyond underlying performance measures. Rather than "
@@ -502,7 +504,7 @@ def build(blind: bool) -> TQBuilder:
         f"scored categories chosen for baseball reasons and registered before any direct-target model was fit (Section {S_['four']}).",
         "**Stronger validation of the original six-target results**: nested chronological selection, identical-row comparisons with broad models, placebo metrics "
         f"and a retrospective 2026 check (Section {S_['q1res']}). Appendix A follows every claim of the accepted abstract.",
-        "**A registered direct test on fantasy categories** with a Marcel-style baseline, genuine zeros and a selection-honest forecast bridge (Sections "
+        "**A registered direct test on fantasy categories** with a Marcel-style baseline, genuine zeros and a two-step forecast built only from earlier seasons (Sections "
         f"{S_['q2design']}–{S_['q2res']}): is it better to predict the category directly or through an intermediate skill?",
         "**Player-level evidence in baseball units**, including adjustments that made forecasts worse, and an **illustrative selection exercise** that asks whether "
         f"better forecasts pick better players (Sections {S_['players']} and {S_['decision']}).",
@@ -516,13 +518,13 @@ def build(blind: bool) -> TQBuilder:
          "**Question 1:** whether adding each of 163 public metrics to a strong, target-specific history baseline made next-season forecasts of six performance "
          "targets more accurate (208 metric–target evaluations), with selection repeated inside each training window and accuracy scored on later seasons "
          f"(2021–2025) that the model had not seen. **Question 2:** the same rule applied directly to home runs, stolen bases, ERA and WHIP ({nE} new evaluations), "
-         "compared on identical players with a category-history baseline, a two-stage bridge through the Question 1 forecasts and broad all-candidate models; "
+         "compared on identical players with a past-performance baseline, a two-step forecast through the Question 1 forecasts and broad all-candidate models; "
          "registered before any of its models was fit."),
         ("What we found",
          "The same metric does different jobs: sprint speed improved baserunning forecasts but not wOBA. Admitted metrics improved five of six performance targets. "
-         f"Directly admitted metrics lowered forecast error for all four categories: clearly for ERA ({pt('era', 'C vs A', 'Box 1')}) and WHIP "
+         f"Directly adding selected statistics lowered forecast error for all four categories: clearly for ERA ({pt('era', 'C vs A', 'Box 1')}) and WHIP "
          f"({pt('whip', 'C vs A', 'Box 1')}), modestly for home runs ({pt('hr', 'C vs A', 'Box 1')}) and negligibly for steals ({pt('sb', 'C vs A', 'Box 1', nd=2)}, "
-         f"or {sb_rmse('Box 1')} steals). Going direct tied the bridge except for WHIP, and a tuned elastic net on all candidates was more accurate than selection for "
+         f"or {sb_rmse('Box 1')} steals). Going direct tied the two-step forecast except for WHIP, and a tuned elastic net on all candidates was more accurate than selection for "
          "ERA and WHIP."),
         ("What we cannot conclude",
          "That any gain holds prospectively: every season was retrospective, and the 2026 check was inconclusive. That the gains win fantasy leagues: the selection "
@@ -531,8 +533,8 @@ def build(blind: bool) -> TQBuilder:
     ])
     b.figure("fig_q_two_questions.png",
              "The two research questions (schematic; no data). Question 1 admits public metrics for six performance targets. Question 2 forecasts four fantasy "
-             "categories directly (C), through a bridge that turns a Question 1 forecast into an input (B), or both (D, hybrid); every Question 2 comparison uses the "
-             f"category-history baseline (A) as its reference. The dashed box is an illustrative selection exercise (Section {S_['decision']}), not a draft optimizer.")
+             "categories directly (C), through a two-step forecast that turns a Question 1 forecast into an input (B), or both (D, hybrid); every Question 2 comparison uses the "
+             f"past-performance baseline (A) as its reference. The dashed box is an illustrative selection exercise (Section {S_['decision']}), not a draft optimizer.")
 
     # ============================================================================ 2 Prior work and fantasy practice
     b.h1("2. Prior work and fantasy practice")
@@ -556,7 +558,7 @@ def build(blind: bool) -> TQBuilder:
     b.para(
         f"None of the six is a standard fantasy scoring category (Section {S_['formats']} lists the categories and explains how leagues score them). The six can "
         "matter to a fantasy manager only as *intermediate* indicators, which is why "
-        "Question 2 tests them as bridge inputs instead of assuming they help. Table 1 states, for each target, what it measures, why it was used, its hypothesized "
+        "Question 2 tests them as inputs to the two-step forecast instead of assuming they help. Table 1 states, for each target, what it measures, why it was used, its hypothesized "
         "fantasy link, and what it does not establish; Box 2 defines the summary statistics involved. Appendix B.3 summarizes each target's results in brief.")
     run_block("six_table", ns)
     run_block("six_tail", ns)
@@ -625,15 +627,15 @@ def build(blind: bool) -> TQBuilder:
     ])
     b.para(
         "The four cover two hitting and two pitching outcomes, and both counting (HR, SB) and rate (ERA, WHIP) statistics. They are not claimed to be "
-        "statistically representative of all ten categories. Runs, RBI, batting average, wins, saves and strikeouts were outside the scope of the direct admission "
+        "statistically representative of all ten categories. Runs, RBI, batting average, wins, saves and strikeouts were outside the scope of the direct forecast "
         "extension; only the earlier exploratory linkage (Appendix D) relates them to the original targets' forecasts. The four targets were fixed in the "
         "registered protocol before any direct-target model was fit, and what was already known at that point is disclosed below. "
         f"Table {T['four direct']} defines each target; the ratio definitions follow MLB's glossary {c('lit:R31', 'lit:R32')}.")
     t2 = pd.DataFrame([
-        ["**HR**", "Season total of home runs (count)", "Hitters with ≥150 PA in season t; a hitter with no MLB plate appearance in t+1 scores 0", "Contact quality (exit velocity, barrels, xwOBA) beyond HR history and projected PA; pairs with the wOBA bridge", "Injuries, lineup or park changes, swing changes"],
-        ["**SB**", "Season total of stolen bases (count)", "Same hitter pool, zeros included", "Sprint speed and attempt behaviour beyond SB history and on-base opportunities; pairs with the baserunning bridge (run value, not volume)", "Manager green light, lineup slot, the 2023–2024 rule environment (one announced-rule indicator)"],
-        ["**ERA**", "9 × earned runs / IP, with IP = outs/3 (earned runs per 9 IP)", "Pitchers meeting the FIP study's innings rule in t; defined only if IP ≥ 20 in t+1; never set to 0", "FIP-type skill and pitch traits beyond ERA history; pairs with the FIP bridge", "Defense, sequencing, park, luck on balls in play"],
-        ["**WHIP**", "(walks + hits) / IP; walks include intentional walks; hit-by-pitches excluded", "Same pitcher pool and IP ≥ 20 rule", "Walk and hit suppression, which FIP partly ignores; pairs with the FIP bridge", "Hits on balls in play, defense"],
+        ["**HR**", "Season total of home runs (count)", "Hitters with ≥150 PA in season t; a hitter with no MLB plate appearance in t+1 scores 0", "Contact quality (exit velocity, barrels, xwOBA) beyond HR history and projected PA; pairs with the two-step forecast through wOBA", "Injuries, lineup or park changes, swing changes"],
+        ["**SB**", "Season total of stolen bases (count)", "Same hitter pool, zeros included", "Sprint speed and attempt behaviour beyond SB history and on-base opportunities; pairs with the two-step forecast through baserunning value (run value, not volume)", "Manager green light, lineup slot, the 2023–2024 rule environment (one announced-rule indicator)"],
+        ["**ERA**", "9 × earned runs / IP, with IP = outs/3 (earned runs per 9 IP)", "Pitchers meeting the FIP study's innings rule in t; defined only if IP ≥ 20 in t+1; never set to 0", "FIP-type skill and pitch traits beyond ERA history; pairs with the two-step forecast through FIP", "Defense, sequencing, park, luck on balls in play"],
+        ["**WHIP**", "(walks + hits) / IP; walks include intentional walks; hit-by-pitches excluded", "Same pitcher pool and IP ≥ 20 rule", "Walk and hit suppression, which FIP partly ignores; pairs with the two-step forecast through FIP", "Hits on balls in play, defense"],
     ], columns=["Target", "Definition and unit", "Cohort and missing outcomes", "Why it was chosen", "What a forecast cannot see"])
     b.table(t2, "The four direct fantasy targets of Question 2 (registered protocol §2). Season t is the feature season and t+1 the outcome season. Counting totals "
             "in the 60-game 2020 season are scaled by 162/60.", widths=[0.55, 1.45, 1.55, 1.75, 1.25], font=18)
@@ -672,7 +674,15 @@ def build(blind: bool) -> TQBuilder:
         "accuracy describes a selected group of pitchers who kept their jobs. Rookies and players below the season-t thresholds are outside every pool.")
     b.h2("5.4 Three ways to forecast a category")
     b.para(
-        "**Category-history baseline (A).** Each direct target has a baseline built only from the category's own history, opportunity, age, role and park. Its core "
+        "The experiment asks whether it is more accurate to predict a fantasy category directly or through a prediction of underlying performance. All three "
+        "approaches use only information available at the end of season t, and all are scored on the same players in season t+1. **(A) The past-performance "
+        "baseline** predicts next season's category from the player's own record in that category, playing time, age, role and park. **(B) The two-step "
+        "forecast** first predicts the matching Question 1 measure (wOBA for home runs, baserunning value for steals, FIP for ERA and WHIP) using earlier seasons "
+        "only, then adds that prediction to the baseline. **(C) The direct forecast** adds to the baseline the statistics the framework selected for that category, "
+        "with no intermediate prediction. A comparison such as C vs A reports the change in typical prediction error (RMSE) when the first model replaces the "
+        "second: a negative value means the first was more accurate. A predicted wOBA or FIP is itself a forecast; no approach sees any outcome from season t+1.")
+    b.para(
+        "**Past-performance baseline (A).** Each direct target has a baseline built only from the category's own history, opportunity, age, role and park. Its core "
         f"is a Marcel-style rate {c('marcel')} (Equation 5): a three-season, recency-weighted rate regressed toward the league rate λ, where X is the counted event, D "
         "its opportunity, w = (5, 4, 3) for hitters and (3, 2, 1) for pitchers, and R is fixed in advance (1,200 PA for HR, 400 times on first base for steals, 120 IP "
         "for ERA and WHIP).")
@@ -681,20 +691,20 @@ def build(blind: bool) -> TQBuilder:
         "Projected playing time uses the Marcel-style rule 0.5·PA_t + 0.1·PA_t−1 + 200 (innings: 0.5·IP_t + 0.1·IP_t−1 + 60 for starters, 25 for relievers). The baseline "
         "then adds the projected total, last season's total and opportunity, age and age squared, role and park, all fed to a ridge regression tuned on earlier seasons. "
         "It is inspired by Marcel but is not an exact reimplementation. FIP, wOBA, baserunning value and every process metric are *not* in the baseline: they enter only "
-        "through the bridge (B) or as candidates for direct admission (C). A simpler two-year baseline is kept as a sensitivity check. No public projection system could "
+        "through the two-step forecast (B) or as candidates for the direct forecast (C). A simpler two-year baseline is kept as a sensitivity check. No public projection system could "
         f"serve as a benchmark, because archived, licensed pre-season snapshots were not available (Section {S_['projections']}).")
     t6 = pd.DataFrame([
-        ["A", "Category-history baseline", "nothing (reference)", "How far does category history alone go?"],
-        ["B", "Two-stage bridge", "the out-of-time Question 1 forecast: wOBA → HR, baserunning → SB, FIP → ERA and WHIP", "Does an intermediate skill forecast help?"],
-        ["C", "Direct admission", "metrics admitted for this category inside each training window", "Does predicting the scored category directly help?"],
-        ["D", "Hybrid", "both the bridge forecast and the directly admitted metrics", "Do the two routes complement each other?"],
+        ["A", "Past-performance baseline (category history)", "nothing (reference)", "How far does category history alone go?"],
+        ["B", "Two-step forecast (through a Question 1 prediction)", "the out-of-time Question 1 forecast: wOBA → HR, baserunning → SB, FIP → ERA and WHIP", "Does an intermediate skill forecast help?"],
+        ["C", "Direct forecast (selected statistics added)", "metrics admitted for this category inside each training window", "Does predicting the scored category directly help?"],
+        ["D", "Hybrid", "both the two-step prediction and the directly selected statistics", "Do the two routes complement each other?"],
         ["Broad", "All candidates", "every eligible candidate: ridge (α = 1 or tuned), tuned elastic net, tuned LightGBM", "Does selection beat a well-regularized broad model?"],
     ], columns=["Code", "Model", "Added to the baseline", "Question it answers"])
     b.table(t6, "Question 2 comparisons. Every model is scored on the same out-of-time players and seasons. The 12 primary comparisons (C vs A, B vs A and C vs B for "
             "each target) are Holm-adjusted as one family; the rest are secondary (Benjamini–Hochberg within target) or sensitivity analyses.",
             widths=[0.6, 1.3, 2.75, 1.9], font=18)
     b.para(
-        f"**Direct admission (C).** The original engine and gates (Equation 3) are rerun for each category inside each outer window, with the category-history "
+        f"**Direct forecast with selected statistics (C).** The original engine and gates (Equation 3) are rerun for each category inside each outer window, with the past-performance "
         f"baseline. After programmatic eligibility rules, {nE} metric–category pairs were evaluated: "
         f"{Q.logv(str(Q.n_evaluated('hr')), Q.F_ELIG, S_['models'], 'n_eval:hr')} for HR, {Q.logv(str(Q.n_evaluated('sb')), Q.F_ELIG, S_['models'], 'n_eval:sb')} for SB and "
         f"{Q.logv(str(Q.n_evaluated('era')), Q.F_ELIG, S_['models'], 'n_eval:era')} each for ERA and WHIP. The rules exclude baseline members and the target's own history "
@@ -704,8 +714,8 @@ def build(blind: bool) -> TQBuilder:
         "Intentional departures from the original studies, all registered in advance: counting targets are unweighted, ratio targets are weighted by season-t innings, "
         "and the cohorts keep players who did not return. A worked example of the three verdicts for fantasy categories is in Appendix F.")
     b.para(
-        "**A selection-honest bridge (B).** The bridge's training rows need Question 1 forecasts that were genuinely out of time. For a row with feature season f, the "
-        "bridge uses the admitted-model forecast whose metric set was chosen in the nested window f+1, using outcomes up to f only, and whose coefficients were fit "
+        "**The two-step forecast (B), built only from earlier seasons.** The two-step forecast's training rows need Question 1 forecasts that were genuinely out of time. For a row with feature season f, the "
+        "two-step forecast uses the Question 1 selected-model forecast whose metric set was chosen in the nested window f+1, using outcomes up to f only, and whose coefficients were fit "
         "on earlier seasons. Before 2021, when the procedure would have had too few inner windows to admit anything, it uses the history-baseline forecast. No upstream "
         "metric set is ever chosen using a row's own outcome season; the earlier linkage did not have this property, and its construction is kept only as a "
         "sensitivity check.")
@@ -721,7 +731,7 @@ def build(blind: bool) -> TQBuilder:
     mc = {k: mc_holm(k) for k in ("HR CvA", "HR BvA", "SB CvA")}
     mc20k = {k: icv(f"{v[3]:.3f}", S_['primary'], f"MC:{k}:20000", f"P-MC; {k} 20,000-draw Holm p") for k, v in mc.items()}
     b.h1("6. Question 2 results")
-    b.h2("6.1 Direct admission beat category history for all four categories")
+    b.h2("6.1 Adding selected statistics directly beat past performance alone for all four categories")
     rows = []
     for t in Q.TARGETS:
         star = lambda cm: "*" if Q.crow(t, cm).p_adj < 0.05 else ""  # noqa: E731
@@ -730,31 +740,31 @@ def build(blind: bool) -> TQBuilder:
                      cp(t, "B vs A", f"Table {T['q2 main']}", nd=1 if t != "sb" else 2) + star("B vs A"),
                      cp(t, "C vs B", f"Table {T['q2 main']}", nd=1 if t != "sb" else 2) + star("C vs B"),
                      Q.cval(t, "C vs A", "seasons_improved", ".0f", f"Table {T['q2 main']}") + "/5"])
-    b.table(pd.DataFrame(rows, columns=["Target (unit)", "Player-seasons", "RMSE: baseline → direct", "Direct vs baseline (C vs A)", "Bridge vs baseline (B vs A)",
-                                        "Direct vs bridge (C vs B)", "Seasons direct beat baseline"]),
+    b.table(pd.DataFrame(rows, columns=["Target (unit)", "Player-seasons", "RMSE: baseline → direct", "Direct vs baseline (C vs A)", "Two-step vs baseline (B vs A)",
+                                        "Direct vs two-step (C vs B)", "Seasons direct beat baseline"]),
             "Question 2 primary results, outcome seasons 2021–2025 pooled, identical players. ΔRMSE as % of the second model's RMSE with 95% paired player-cluster "
             f"intervals (2,000 draws); negative favors the first-named model. * Holm-adjusted p < 0.05 across the 12 primary comparisons (p-values in Table {T['secondary']}).",
             widths=[1.05, 0.75, 0.95, 1.05, 1.05, 1.05, 0.7], font=18)
     b.para(
-        f"**Direct admission beat the category-history baseline for all four categories** (Table {T['q2 main']}; Figure {Fg['fig_q_headline']}). The largest gains "
+        f"**Adding selected statistics directly beat the past-performance baseline for all four categories** (Table {T['q2 main']}; Figure {Fg['fig_q_headline']}). The largest gains "
         f"were for the ratios: the RMSE for ERA moved {Q.rmse_arrow('era', 'C vs A', S_['primary'])} earned runs per nine innings ({cp('era', 'C vs A', S_['primary'])}) "
         f"and for WHIP {Q.rmse_arrow('whip', 'C vs A', S_['primary'])} ({cp('whip', 'C vs A', S_['primary'])}), both improving in all five seasons. For home runs it moved "
         f"{Q.rmse_arrow('hr', 'C vs A', S_['primary'])} ({cp('hr', 'C vs A', S_['primary'])}), also in all five seasons. Steals improved least: "
         f"{Q.rmse_arrow('sb', 'C vs A', S_['primary'])} stolen bases ({cp('sb', 'C vs A', S_['primary'], nd=2)}). Nothing was admitted for steals in the 2021 and 2022 "
         "windows, so the direct and baseline forecasts coincide in those seasons, and the season-level interval for steals includes zero "
         f"({Q.cval('sb', 'C vs A', 'season_t_low_pct', '+.2f', S_['primary'])}% to {Q.cval('sb', 'C vs A', 'season_t_high_pct', '+.2f', S_['primary'])}%). "
-        f"Three of the twelve primary verdicts sit close to the 0.05 line: home runs (direct and bridge) and steals (direct) have Holm-adjusted p = "
+        f"Three of the twelve primary verdicts sit close to the 0.05 line: home runs (direct and two-step) and steals (direct) have Holm-adjusted p = "
         f"{Q.pholm('hr', 'C vs A', S_['primary'])} at 2,000 bootstrap draws. An independent post hoc re-run with 20,000 draws gave "
         f"{mc20k['HR CvA']}, {mc20k['HR BvA']} and {mc20k['SB CvA']}, so the verdicts hold, "
         "but with other random seeds at 2,000 draws they occasionally cross 0.05 (Appendix F).")
     b.figure("fig_q_headline.png",
-             "Question 2 at a glance. For each category, the change in forecast error (RMSE) when the category-history baseline (A) is replaced by the two-stage bridge "
-             "(B, square), by direct admission (C, filled circle) or by a tuned elastic net on all eligible candidates (triangle; a descriptive comparison), with the "
+             "Question 2 at a glance. For each category, the change in forecast error (RMSE) when the past-performance baseline (A) is replaced by the two-step forecast "
+             "(B, square), by the direct forecast (C, filled circle) or by a tuned elastic net on all eligible candidates (triangle; a descriptive comparison), with the "
              "retrospective 2026 direct-versus-baseline estimate (hollow circle; exploratory, no p-value). All rows share one percent axis, so the small stolen-base "
              "gain is not visually enlarged; left of zero is more accurate. Outcome seasons 2021–2025 pooled on identical player-seasons (hitters: at least 150 PA in "
              "season t, non-returners scored zero; ERA and WHIP: pitchers with at least 20 IP in the outcome season). Bars: 95% paired player-cluster bootstrap "
              f"intervals (2,000 draws); {Q.cval('hr', 'C vs A', 'n_rows', ',.0f', 'Figure 6')} hitter-seasons and {Q.cval('era', 'C vs A', 'n_rows', ',.0f', 'Figure 6')} "
-             "pitcher-seasons. Each row label gives the native-unit RMSE of the baseline and of direct admission, and their difference. Source: "
+             "pitcher-seasons. Each row label gives the native-unit RMSE of the baseline and of the direct forecast, and their difference. Source: "
              "results/nested_target_model_comparisons.csv and results/retrospective_2026.csv. Evidence: new retrospective direct-target evaluation.")
     b.para(
         "**In baseball units.** These are changes in forecast error, not extra home runs, steals or runs saved. The typical (median) direct forecast differed from the "
@@ -767,10 +777,10 @@ def build(blind: bool) -> TQBuilder:
         f"for home runs ({Q.uval('hr', 'C vs A', 'share_hurt', '.0%', S_['primary'])} farther). Mean absolute error moved from "
         f"{Q.mae_arrow('era', 'C vs A', S_['primary'])} for ERA and {Q.mae_arrow('hr', 'C vs A', S_['primary'])} for home runs.")
     b.para(
-        f"**The bridge helped too, almost as much.** Adding the Question 1 forecast to the baseline improved ERA ({cp('era', 'B vs A', S_['primary'])}), WHIP "
+        f"**The two-step forecast helped too, almost as much.** Adding the Question 1 forecast to the baseline improved ERA ({cp('era', 'B vs A', S_['primary'])}), WHIP "
         f"({cp('whip', 'B vs A', S_['primary'])}), home runs ({cp('hr', 'B vs A', S_['primary'])}) and steals ({cp('sb', 'B vs A', S_['primary'], nd=2)}). Head to head, "
-        f"direct admission and the bridge showed no detectable difference for home runs ({cp('hr', 'C vs B', S_['primary'])}), steals "
-        f"({cp('sb', 'C vs B', S_['primary'], nd=2)}) or ERA ({cp('era', 'C vs B', S_['primary'])}). Direct admission was better only for WHIP "
+        f"the direct forecast and the two-step forecast showed no detectable difference for home runs ({cp('hr', 'C vs B', S_['primary'])}), steals "
+        f"({cp('sb', 'C vs B', S_['primary'], nd=2)}) or ERA ({cp('era', 'C vs B', S_['primary'])}). The direct forecast was better only for WHIP "
         f"({cp('whip', 'C vs B', S_['primary'])}), in all five seasons. A plausible mechanism is that WHIP counts hits on balls in play, which FIP leaves out, while the "
         "WHIP-specific candidates (strike%, zone-contact rate, CSW%) carry information about walks and contact allowed. For the other three categories, the "
         "intermediate forecast already carried the relevant skill.")
@@ -783,23 +793,23 @@ def build(blind: bool) -> TQBuilder:
                      cp(t, "D vs C", f"Table {T['broad']}", nd=2)])
     b.table(pd.DataFrame(rows, columns=["Target", "Tuned elastic net, all candidates", "Tuned LightGBM, all candidates", "Tuned ridge, all candidates",
                                         "Ridge α = 1, all candidates", "Hybrid (D)"]),
-            "Secondary comparisons against direct admission (outcome seasons 2021–2025, identical players). Each column is the named model minus direct admission, as % "
-            "of direct admission's RMSE with 95% paired player-cluster intervals; negative favors the named model. Benjamini–Hochberg adjustment within target is "
+            "Secondary comparisons against the direct forecast (outcome seasons 2021–2025, identical players). Each column is the named model minus the direct forecast, as % "
+            "of the direct forecast's RMSE with 95% paired player-cluster intervals; negative favors the named model. Benjamini–Hochberg adjustment within target is "
             f"reported in Table {T['secondary']}.", widths=[0.6, 1.25, 1.2, 1.2, 1.2, 1.05], font=18)
     b.para(
-        f"**Selection did not beat a well-regularized broad model.** A tuned elastic net on every eligible candidate was more accurate than direct admission for ERA "
+        f"**Selection did not beat a well-regularized broad model.** A tuned elastic net on every eligible candidate was more accurate than the direct forecast for ERA "
         f"({cp('era', 'KS_enet vs C', S_['reality'], nd=2)}) and WHIP ({cp('whip', 'KS_enet vs C', S_['reality'], nd=2)}), and tied for home runs and steals; tuned "
         f"LightGBM tied everywhere. Only the lightly regularized all-candidate ridge model lost badly (for WHIP {cp('whip', 'KS_ridge vs C', S_['reality'], nd=1)}), the "
         f"same pattern as for the original targets (Section {S_['broadq1']}). The value of admission is therefore a short, auditable list of metrics with recorded reasons, "
         "not superior accuracy.")
     b.para(
-        f"**The two routes barely complement each other.** The hybrid beat direct admission only for steals, by a negligible "
+        f"**The two routes barely complement each other.** The hybrid beat the direct forecast only for steals, by a negligible "
         f"{cp('sb', 'D vs C', S_['reality'], nd=2)}, was worse for home runs ({cp('hr', 'D vs C', S_['reality'], nd=2)}), and was indistinguishable for ERA and WHIP. "
-        "Once the admitted metrics are in the model, the bridge forecast adds almost nothing.")
+        "Once the admitted metrics are in the model, the two-step prediction adds almost nothing.")
     b.para(
         f"**The 2026 season did not confirm.** Every primary interval included zero: direct versus baseline was ERA {Q.r26pct('era', 'C vs A', S_['reality'])}, WHIP "
         f"{Q.r26pct('whip', 'C vs A', S_['reality'])}, HR {Q.r26pct('hr', 'C vs A', S_['reality'])} and SB {Q.r26pct('sb', 'C vs A', S_['reality'], nd=2)}. The point "
-        "estimates favored direct admission for all four, but one season of about 300–400 players, already played and partly inspected, has little power. It is a "
+        "estimates favored the direct forecast for all four, but one season of about 300–400 players, already played and partly inspected, has little power. It is a "
         "retrospective check, not a confirmation.")
     b.para(
         "**A stronger baseline matters, and so does re-expressed history.** A simpler two-year baseline was worse than the Marcel-style baseline for HR "
@@ -807,7 +817,7 @@ def build(blind: bool) -> TQBuilder:
         "would have exaggerated counting-stat metric gains. Part of the home-run gain re-expresses home-run history (post hoc): a strictly process-only model (exit "
         f"velocity, two-year xwOBA or xISO, line-drive rate) still beat the baseline ({Q.postpct('hr', 'C_proc_strict vs A', S_['reality'])}), and the "
         f"history-derivative metrics added about {Q.postpct('hr', 'C vs C_proc', S_['reality'])} more. Pre-declared sensitivity analyses (a fixed ridge penalty, "
-        "training from 2015, dropping 2020, innings-weighted errors, the older bridge) left every primary conclusion unchanged (Appendix F).")
+        "training from 2015, dropping 2020, innings-weighted errors, the older two-step forecast) left every primary conclusion unchanged (Appendix F).")
 
     b.h2("6.3 What the procedure admitted")
     b.para(
@@ -864,7 +874,7 @@ def build(blind: bool) -> TQBuilder:
     b.equation("pvalue")
     rows = []
     for g, lab in ((H, "Hitters (top 150; HR + SB)"), (Pi, "Pitchers (top 100; ERA + WHIP)")):
-        for pol, plab in (("B", "Bridge"), ("C", "Direct"), ("D", "Hybrid")):
+        for pol, plab in (("B", "Two-step"), ("C", "Direct"), ("D", "Hybrid")):
             tl = f"Table {T['decision']}"
             unit = (Q.dval(g, pol, "mean_diff_hr", "+.1f", tl) + " HR, " + Q.dval(g, pol, "mean_diff_sb", "+.1f", tl) + " SB") if g == H else \
                    (Q.dval(g, pol, "mean_diff_runs_saved", "+.0f", tl) + " ER saved, " + Q.dval(g, pol, "mean_diff_baserunners_saved", "+.0f", tl) + " fewer BB+H, "
@@ -875,7 +885,7 @@ def build(blind: bool) -> TQBuilder:
     b.table(pd.DataFrame(rows, columns=["Group", "Policy vs baseline", "Realized value difference [t-interval]", "Seasons better", "Per season, in units (all selected players)",
                                         "Picks shared with baseline"]),
             "Illustrative selection exercise, outcome seasons 2021–2025. Realized value = sum of season-pool category z-scores over the selected players; differences "
-            "are policy minus the category-history baseline, averaged over five seasons, with t-intervals over the five season differences (descriptive). Evidence: "
+            "are policy minus the past-performance baseline, averaged over five seasons, with t-intervals over the five season differences (descriptive). Evidence: "
             f"illustrative; no draft position, roster positions or replacement level. Per-season values are in Figure {Fg['fig_q_decision']} (Appendix F).",
             widths=[1.2, 0.8, 1.3, 0.6, 1.85, 0.75], font=18)
     b.para(
@@ -883,7 +893,7 @@ def build(blind: bool) -> TQBuilder:
         f"all five seasons ({Q.dval(Pi, 'C', 'mean_diff_realised_value', '+.1f', S_['decision'])} summed z-units per season). In baseball terms, measuring each "
         f"pitcher's runs saved against the pool's reference ERA, the direct-model picks saved about {Q.dval(Pi, 'C', 'mean_diff_runs_saved', '.0f', S_['decision'])} "
         f"more earned runs per season than the baseline's picks, roughly ten per team in a 12-team league. Part of the gain came from volume: those pitchers also threw about "
-        f"{Q.dval(Pi, 'C', 'mean_diff_ip', '.0f', S_['decision'])} more innings, because skill-based forecasts favored pitchers who kept their jobs. The bridge and the "
+        f"{Q.dval(Pi, 'C', 'mean_diff_ip', '.0f', S_['decision'])} more innings, because skill-based forecasts favored pitchers who kept their jobs. The two-step and the "
         "hybrid did about as well. The baseline here ranks pitchers by ERA and WHIP history alone, a deliberately simple reference; public projections already use "
         "strikeout skill, so this shows why skill matters, not an edge over consensus rankings.")
     b.para(
@@ -912,16 +922,16 @@ def build(blind: bool) -> TQBuilder:
         "claims narrowed under stronger validation (Appendix A), and a tuned elastic net was as accurate as selection or more so.")
     b.para(
         "**Question 2.** The same procedure, applied directly to fantasy categories, admitted sensible metrics (exit velocity and expected power for home runs, sprint "
-        "speed for steals, strikeout and command metrics for ERA and WHIP) and beat a category-history baseline for all four categories, with gains large enough to "
+        "speed for steals, strikeout and command metrics for ERA and WHIP) and beat a past-performance baseline for all four categories, with gains large enough to "
         "matter for ERA and WHIP and practically negligible for steals. Predicting the category directly was at least as good as routing it through a Question 1 forecast "
         "and better for WHIP, but the intermediate forecasts were not useless: for HR, SB and ERA they did about as well. For pitchers, better ratio forecasts changed "
         "who would be selected in every season; for hitters they did not.")
     b.h2("7.2 Why neither \"more metrics\" nor \"fewer metrics\" wins")
     b.para(
-        "Two simple stories fail. *More inputs are better* fails against the lightly regularized all-candidate ridge model, which lost to direct admission for WHIP "
+        "Two simple stories fail. *More inputs are better* fails against the lightly regularized all-candidate ridge model, which lost to the direct forecast for WHIP "
         f"({cp('whip', 'KS_ridge vs C', S_['moreless'], nd=1)}), ERA ({cp('era', 'KS_ridge vs C', S_['moreless'], nd=1)}) and home runs "
         f"({cp('hr', 'KS_ridge vs C', S_['moreless'], nd=1)}), and to the selected Question 1 models for wOBA and FIP (Section {S_['broadq1']}). *Fewer, carefully screened "
-        f"inputs are better* fails against a tuned elastic net, which beat direct admission for ERA and WHIP, tied it for home runs and steals, and tied or beat "
+        f"inputs are better* fails against a tuned elastic net, which beat the direct forecast for ERA and WHIP, tied it for home runs and steals, and tied or beat "
         f"selection for every Question 1 target, winning for both WAR rates ({D.T2('overall_war', KEN, sec=S_['moreless'])} and "
         f"{D.T2('pitcher_war', KEN, sec=S_['moreless'])}, elastic net minus selected). What decides accuracy is how well a model controls estimation noise for a given "
         "target and amount of data, not the number of inputs. Admission's distinctive value is a short, auditable list of inputs with recorded reasons, including the "
@@ -952,7 +962,7 @@ def build(blind: bool) -> TQBuilder:
     b.h2("7.5 Target, baseline, model and era conditionality")
     b.para(
         "Every result is conditional on the target, the baseline, the population, the estimator and the seasons. The same metric changes role across targets, and "
-        "Question 2 shows that the size of a metric's gain also depends on the baseline: against a category-history baseline, the FIP forecast improved ERA forecasts "
+        "Question 2 shows that the size of a metric's gain also depends on the baseline: against a past-performance baseline, the FIP forecast improved ERA forecasts "
         f"by {cp('era', 'B vs A', S_['conditional'], brackets=False)}; against the earlier linkage's richer baseline, by {D.Fp(Pi, 'ERA', TF, 'fip', sec=S_['conditional'])}. "
         "Selection's advantage over an all-metric ridge model reflects estimation noise that a tuned elastic net already controls, and broad models won for aggregate "
         "targets and for ERA and WHIP. Admission was not re-run inside the non-linear models, and the Diagnostic, Context and family labels rest on human choices "
@@ -992,7 +1002,7 @@ def build(blind: bool) -> TQBuilder:
     b.para(
         "**Reproducibility.** Every number in the text, tables and figures is written to a claims ledger with its source file and row. The direct-target pipeline is "
         "deterministic; a fresh-process rerun of one complete window reproduced its stored outputs exactly, and programmatic leakage checks (outcome alignment, history "
-        "recomputation, window boundaries, the selection-honest bridge, training-only imputation) all passed (Appendix C).")
+        "recomputation, window boundaries, the two-step forecast built from earlier seasons only, training-only imputation) all passed (Appendix C).")
 
     # ============================================================================ 9 Conclusion
     b.h1("9. Conclusion")
@@ -1011,15 +1021,15 @@ def build(blind: bool) -> TQBuilder:
     b.bullets([
         f"**wOBA.** Weights each way of reaching base by its run value. Two-year xwOBA and exit velocity were admitted in every window, and the admitted set beat "
         f"the two-year baseline ({D.T2('hitting_woba', LIFT, sec='B.3')}), mostly beyond what a third season of wOBA adds ({D.HIST('hitting_woba', 'ADM vs B0+3yr', sec='B.3')}). "
-        f"As a bridge input, the wOBA forecast improved direct HR forecasts ({cp('hr', 'B vs A', 'B.3')}) about as much as the metrics admitted directly for HR "
+        f"As an input to the two-step forecast, the wOBA forecast improved direct HR forecasts ({cp('hr', 'B vs A', 'B.3')}) about as much as the metrics admitted directly for HR "
         f"(Section {S_['primary']}).",
         f"**FIP.** The label uses Baseball Savant's FIP where available and otherwise FIP computed from MLB Stats API counts, with a same-season constant estimated "
         f"from unweighted pitcher means (noisier than the published constant). The admitted strikeout and pitch-quality metrics gave the largest lift "
-        f"({D.T2('pitching_fip', LIFT, sec='B.3')}). As a bridge input, the FIP forecast improved ERA ({cp('era', 'B vs A', 'B.3')}) and WHIP ({cp('whip', 'B vs A', 'B.3')}) "
+        f"({D.T2('pitching_fip', LIFT, sec='B.3')}). As an input to the two-step forecast, the FIP forecast improved ERA ({cp('era', 'B vs A', 'B.3')}) and WHIP ({cp('whip', 'B vs A', 'B.3')}) "
         f"forecasts beyond category history (Section {S_['primary']}).",
         "**Baserunning rate.** Baseball-Reference baserunning runs (stolen-base and caught-stealing runs plus advancement, outs on the bases and pickoffs, not "
-        f"double plays {c('bref_war_pos')}) per 100 times on base. Sprint speed and attempt rate were admitted ({D.T2('baserunning_rv', LIFT, sec='B.3')}). As a bridge "
-        f"input, the forecast improved stolen-base forecasts by a detectable but tiny amount ({cp('sb', 'B vs A', 'B.3', nd=2)}); sprint speed admitted directly for SB "
+        f"double plays {c('bref_war_pos')}) per 100 times on base. Sprint speed and attempt rate were admitted ({D.T2('baserunning_rv', LIFT, sec='B.3')}). As an input to the "
+        f"two-step forecast, it improved stolen-base forecasts by a detectable but tiny amount ({cp('sb', 'B vs A', 'B.3', nd=2)}); sprint speed admitted directly for SB "
         f"did no better (Section {S_['primary']}).",
         f"**Fielding rate.** Baseball-Reference fielding and catcher runs, which rest on Defensive Runs Saved {c('bref_war_pos')}. The only admitted input was a third "
         f"season of fielding history ({D.HIST('defense_rv', 'B0+3yr vs B0', sec='B.3')} for that history alone). In the earlier exploratory linkage the fielding "
@@ -1044,7 +1054,7 @@ def build(blind: bool) -> TQBuilder:
         "was fit; the pipeline (`two_question/experiments/tq01`–`tq10`) rebuilds cohorts, admission, models, inference, the selection exercise, player cases, audits, "
         "figures and the application data from the same inputs, whose SHA-256 hashes are recorded. Programmatic audits verified that outcomes match raw season totals "
         "(zeros for non-returners), that history features recompute from seasons up to t, that no outcome-year column entered any model, that every window uses only "
-        "earlier seasons, and that the bridge is selection-honest; a fresh-process rerun of one full window matched the stored predictions exactly. Raw MLB Advanced "
+        "earlier seasons, and that the two-step forecast uses earlier seasons only; a fresh-process rerun of one full window matched the stored predictions exactly. Raw MLB Advanced "
         "Media and Baseball-Reference tables and player-season panels are not redistributed because their terms restrict redistribution; the repositories contain "
         f"scripts that rebuild them, with checksums that verify a rebuild {c('fa:S50')}. Innings are always computed from recorded outs; the original panels' innings "
         "column uses baseball's .1/.2 notation, which the direct-target code never parses as a decimal.", size=20)
@@ -1058,7 +1068,7 @@ def build(blind: bool) -> TQBuilder:
         "linkage's other findings (raw sprint speed carried more steals information than the baserunning forecast; WAR forecasts mostly carry playing time; no fantasy "
         "signal from fielding) remain exploratory.", size=20)
     b.figure("fig6_fantasy_linkage.png",
-             "Earlier exploratory linkage: change in out-of-time error for each fantasy category when one Question 1 forecast is added to that analysis's category-history "
+             "Earlier exploratory linkage: change in out-of-time error for each fantasy category when one Question 1 forecast is added to that analysis's past-performance "
              "baseline (outcome seasons 2021–2025 pooled; identical players). Marker: verdict after multiplicity adjustment. Bold outline: the eight linkages pre-specified "
              f"as primary in that analysis. Superseded for HR, SB, ERA and WHIP by the registered direct study (Section {S_['q2res']}). Source: "
              "fantasy/results_by_target_category.csv. Evidence: exploratory.")
@@ -1103,13 +1113,13 @@ def build(blind: bool) -> TQBuilder:
     b.bullets([
         f"A fixed ridge penalty left the primary conclusions unchanged (ERA C vs A {cp('era', 'C|alpha1 vs A|alpha1', 'F')}), as did training from 2015 (HR "
         f"{cp('hr', 'C|train2015 vs A|train2015', 'F')}), dropping 2020 outcomes (SB {cp('sb', 'C|no2020 vs A|no2020', 'F', nd=2)}) and the older, not selection-honest "
-        f"bridge construction (ERA {cp('era', 'B_old vs A', 'F')}).",
+        f"two-step construction (ERA {cp('era', 'B_old vs A', 'F')}).",
         f"Weighting ratio errors by realized innings, which is how errors move team ERA and WHIP, made the gains larger: ERA "
         f"{cp('era', 'C vs A', 'F', variant='realised-IP weights')} and WHIP {cp('whip', 'C vs A', 'F', variant='realised-IP weights')}; restricting to pitchers with at "
         f"least 50 innings gave ERA {cp('era', 'C vs A', 'F', variant='IP >= 50 cohort')}.",
         f"Post hoc: clipping negative count forecasts at zero left every conclusion unchanged (HR {Q.postpct('hr', 'C_clip0 vs A_clip0', 'F')}).",
         "Post hoc (independent check): Monte Carlo error of the bootstrap p-values. Re-running the primary bootstrap with seeds 1–20 (2,000 draws each), the largest "
-        f"Holm-adjusted p was {mcmax['HR CvA']} for home runs, direct ({mcflip['HR CvA']} of 20 seeds above 0.05), {mcmax['HR BvA']} for home runs, bridge "
+        f"Holm-adjusted p was {mcmax['HR CvA']} for home runs, direct ({mcflip['HR CvA']} of 20 seeds above 0.05), {mcmax['HR BvA']} for home runs, two-step "
         f"({mcflip['HR BvA']} above), and {mcmax['SB CvA']} for steals, direct ({mcflip['SB CvA']} above); every other primary verdict was the same under all "
         f"seeds. With 20,000 draws the three Holm-adjusted p-values were {mc20kF}. The bootstrap p has a floor of about 0.001 at 2,000 draws.",
         "The 2021 ERA and WHIP error weights use 2020 innings scaled by 162/60, like other 2020 counting totals. Without that scaling (post hoc), direct versus "
@@ -1119,9 +1129,9 @@ def build(blind: bool) -> TQBuilder:
     ], size=20)
     b.para(
         "**Registered follow-up (after the main results).** After the main analysis, a short extension was registered before any new model was fit, on the same retrospective seasons "
-        "(repository folder `two_question/extension`). Forecasting playing time and the per-plate-appearance rate separately did not help: against direct admission, "
-        f"error changed by {ext('hr', 'E1b vs C', 'F')} for home runs and {ext('sb', 'E1b vs C', 'F')} for steals. An equal-weight average of direct "
-        f"admission and the tuned elastic net beat direct admission for ERA ({ext('era', 'COMB2 vs C', 'F')}, better in "
+        "(repository folder `two_question/extension`). Forecasting playing time and the per-plate-appearance rate separately did not help: against the direct forecast, "
+        f"error changed by {ext('hr', 'E1b vs C', 'F')} for home runs and {ext('sb', 'E1b vs C', 'F')} for steals. An equal-weight average of the direct "
+        f"forecast and the tuned elastic net beat the direct forecast for ERA ({ext('era', 'COMB2 vs C', 'F')}, better in "
         f"{ext('era', 'COMB2 vs C', 'F', field='seasons')} of 5 seasons) and WHIP ({ext('whip', 'COMB2 vs C', 'F')}), but it was less accurate than "
         f"the elastic net alone for ERA ({ext('era', 'COMB2 vs KS_enet', 'F')}) and no better for WHIP ({ext('whip', 'COMB2 vs KS_enet', 'F')}). "
         "The follow-up changes none of the conclusions above: the ERA and WHIP gains belong to the well-regularized broad model, not to combining it with the "
@@ -1132,11 +1142,11 @@ def build(blind: bool) -> TQBuilder:
              "zero favors the first-named model. Source: results/nested_target_model_comparisons.csv and results/retrospective_2026.csv. Evidence: new retrospective "
              "direct-target evaluation; 2026 exploratory.")
     b.figure("fig_q_per_season.png",
-             "Season-by-season change in error against the category-history baseline: direct admission (blue) and the bridge (violet), outcome seasons 2021–2025, with the "
+             "Season-by-season change in error against the past-performance baseline: the direct forecast (blue) and the two-step forecast (violet), outcome seasons 2021–2025, with the "
              "retrospective 2026 season hollow. For steals, nothing was admitted in the 2021 and 2022 windows, so the direct model equals the baseline in those seasons. "
              "Per-season values are point estimates; five seasons give very coarse season-level inference. Source: results/uncertainty.csv.")
     b.figure("fig_q_decision.png",
-             "Illustrative selection exercise: realized category value of each policy's picks minus the category-history baseline's picks, per season. A: hitters ranked by "
+             "Illustrative selection exercise: realized category value of each policy's picks minus the past-performance baseline's picks, per season. A: hitters ranked by "
              "HR + SB value (top 150). B: pitchers ranked by volume-weighted ERA + WHIP value (top 100; Equation 7). No ADP, positions or replacement level; descriptive. "
              "Source: results/decision_value.csv. Evidence: illustrative.")
     b.para(
@@ -1157,7 +1167,7 @@ def build(blind: bool) -> TQBuilder:
     b.unnumbered("Appendix H. All declared Question 2 player cases", page_break=True)
     b.para(
         "For each category, the registered rule picked five player-seasons from the 2021–2025 test rows: the largest improvement and the largest harm in absolute error "
-        "when direct admission replaced the baseline (extremes, chosen for illustration), two random draws among forecasts that moved, and the forecast at the median "
+        "when the direct forecast replaced the baseline (extremes, chosen for illustration), two random draws among forecasts that moved, and the forecast at the median "
         f"shift (Table {T['q2 cases']}; Figure {Fg['fig_q_cases']}). Each player appears once.", size=20)
     rows = []
     for t in Q.TARGETS:
@@ -1198,13 +1208,13 @@ def build(blind: bool) -> TQBuilder:
     audit = pd.DataFrame([
         [f"Barrel% and exit velocity flag power {c('fa:S17', 'lit:R05')}", f"Direct HR: exit velocity admitted in every window; Barrel% redundant once exit velocity is kept; process-only HR model {Q.postpct('hr', 'C_proc_strict vs A', ta)} (post hoc)", "Supported for exit velocity; Barrel% adds nothing beyond it"],
         [f"xwOBA above wOBA marks an unlucky hitter (buy low); below, regression (sell high) {c('mlb_xwoba', 'szym_xstats')}", f"xwOBA (two-year) → wOBA, outer 2021–25 {D.T3('H1', 'Nested 2021–25, %', sec=ta)}; two-year xwOBA also admitted for HR; \"sell high\" held up better than \"buy low\" (Appendix G.5)", "Supported for forecasting; asymmetric"],
-        [f"FIP-type skill projects ERA better than ERA itself {c('fa:S19', 'lit:R19')}", f"Direct ERA: K% and K-BB% admitted in every window; FIP history never admitted beyond them; direct {cp('era', 'C vs A', ta)}, bridge {cp('era', 'B vs A', ta)}", "Supported for strikeout skill, less for FIP itself"],
-        [f"The estimator signal carries over to WHIP {c('fa:S22')}", f"Direct WHIP {cp('whip', 'C vs A', ta)}; direct beat the FIP bridge {cp('whip', 'C vs B', ta)}", "Supported; WHIP needs its own inputs"],
+        [f"FIP-type skill projects ERA better than ERA itself {c('fa:S19', 'lit:R19')}", f"Direct ERA: K% and K-BB% admitted in every window; FIP history never admitted beyond them; direct {cp('era', 'C vs A', ta)}, two-step {cp('era', 'B vs A', ta)}", "Supported for strikeout skill, less for FIP itself"],
+        [f"The estimator signal carries over to WHIP {c('fa:S22')}", f"Direct WHIP {cp('whip', 'C vs A', ta)}; direct beat the two-step forecast through FIP {cp('whip', 'C vs B', ta)}", "Supported; WHIP needs its own inputs"],
         [f"K-BB% is the best quick indicator of pitching skill {c('fa:S21', 'fa:S16')}", "K% and K-BB% windows admitted for ERA and WHIP; BB% alone added nothing to WHIP; FIP study: K% carries the signal (Appendix G.2)", "Qualified: the strikeout part does the work"],
         [f"Stuff+ predicts future results {c('fg_stuff', 'lit:R25')}", f"In-house Stuff+ admitted for ERA in {Q.logv(str(int(Q.admitted_counts('era').get('stuff_plus', 0))), Q.F_SETS, ta, 'stuffplus:era:windows')} of 6 windows and for WHIP in {Q.logv(str(int(Q.admitted_counts('whip').get('stuff_plus', 0))), Q.F_SETS, ta, 'stuffplus:whip:windows')}; small for FIP (Section {S_['flagships']})", "Weak support; this is not FanGraphs' Stuff+"],
         [f"Fast runners are steals targets; attempts and opportunity matter most {c('fa:S27', 'fa:S28', 'lit:R14')}", f"Direct SB: sprint speed admitted only from the 2023 window; attempt rate added nothing beyond SB history; gain {cp('sb', 'C vs A', ta, nd=2)}", "Speed helps a little; history already holds the attempt signal"],
         [f"The 2023 rule changes turned speed into steals {c('lit:R15', 'lit:R16', 'lit:R13')}", f"Sprint speed entered once training reached 2023 outcomes; the largest steals gain was in 2023 (Figure {Fg['fig_q_per_season']})", "Consistent, but one rule era cannot separate cause"],
-        [f"Two-stage skill forecasts are as good as direct category forecasts (implicit in projection practice) {c('fa:S39')}", f"Direct vs bridge: HR {cp('hr', 'C vs B', ta)}, ERA {cp('era', 'C vs B', ta)}, WHIP {cp('whip', 'C vs B', ta)}", "Ties except WHIP, where direct wins"],
+        [f"Two-stage skill forecasts are as good as direct category forecasts (implicit in projection practice) {c('fa:S39')}", f"Direct vs two-step: HR {cp('hr', 'C vs B', ta)}, ERA {cp('era', 'C vs B', ta)}, WHIP {cp('whip', 'C vs B', ta)}", "Ties except WHIP, where direct wins"],
         [f"WAR is not fantasy value; defense matters only through playing time {c('fa:S30', 'fa:S31')}", "Exploratory linkage: WAR forecasts mostly carried playing time; no fielding signal (Appendix D)", "Agrees"],
         [f"Playing time dominates fantasy value {c('fa:S32', 'lit:R28', 'lit:R30')}", f"Not tested: every policy uses the same playing-time inputs; hitter selections barely changed (Section {S_['decision']})", "Not tested"],
     ], columns=["Belief as published (sources)", "Closest test in this paper", "Reading"])

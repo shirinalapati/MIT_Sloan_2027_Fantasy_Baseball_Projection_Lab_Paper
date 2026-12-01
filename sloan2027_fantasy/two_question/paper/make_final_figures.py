@@ -1,6 +1,6 @@
 """Main-text figures added for the final submission (presentation only; no new analysis).
 
-  fig_q_headline        Question 2 at a glance: bridge (B), direct admission (C) and a tuned all-candidate elastic net, each against the
+  fig_q_headline        Question 2 at a glance: two-step forecast (B), direct forecast (C) and a tuned all-candidate elastic net, each against the
                         category-history baseline (A), on ONE shared percent axis so that the small stolen-base gain is not visually inflated;
                         the retrospective 2026 direct-vs-baseline estimate is shown hollow. Native-unit RMSEs are printed beside each row.
   fig_q_typical_cases   The four declared "median absolute forecast shift" cases (one per category): history-only forecast, forecast after
@@ -62,8 +62,8 @@ def save(fig, name: str) -> None:
 
 
 def fig_headline() -> None:
-    series = [("B vs A", "Bridge: Question 1 forecast added (B vs A)", VIOLET, "s", True),
-              ("C vs A", "Direct: admitted metrics added (C vs A)", BLUE, "o", True),
+    series = [("B vs A", "Two-step: Question 1 forecast added (B vs A)", VIOLET, "s", True),
+              ("C vs A", "Direct: selected statistics added (C vs A)", BLUE, "o", True),
               ("KS_enet vs A", "Tuned elastic net, all candidates (descriptive)", GREEN, "^", True),
               ("2026 C vs A", "Direct vs baseline, 2026 (retrospective, exploratory)", ORANGE, "o", False)]
     fs = 10.5

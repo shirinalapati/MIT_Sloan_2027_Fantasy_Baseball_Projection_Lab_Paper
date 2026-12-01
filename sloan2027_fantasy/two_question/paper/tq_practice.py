@@ -104,6 +104,6 @@ def _projections_beliefs_prior(b, D):
         " with nested chronological validation;"
         " with its human choices labelled;"
         " with its failures and harms reported at the player level in baseball units;"
-        " followed by a registered, direct test of the same procedure on four categories that fantasy players actually score, compared with a forecast bridge from the original targets.")
+        " followed by a registered, direct test of the same procedure on four categories that fantasy players actually score, compared with a two-step forecast that goes through the original targets.")
 
 
