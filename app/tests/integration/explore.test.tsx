@@ -63,25 +63,30 @@ describe('Explore Metrics (flows F and G)', () => {
     await user.click(await screen.findByRole('button', { name: 'Stolen bases' }, T));
     c = await card();
     expect(c).toHaveTextContent(/Fantasy extension/);
-    expect(within(c).getByText(/^Yes, in the latest window: Statcast sprint speed passed my prediction tests for stolen bases/)).toBeInTheDocument();
+    expect(within(c).getByText(/^Yes: in the latest yearly test, Statcast sprint speed passed my prediction tests for stolen bases/)).toBeInTheDocument();
+    expect(within(c).getByText('I tested this statistic for this prediction.')).toBeInTheDocument();
     // a screening result inside the admitted set is never credited with the whole model's gain
     expect(within(c).getByText(/cannot be credited to Statcast sprint speed/)).toBeInTheDocument();
     // no Question 1 wording or numbers leak into a Question 2 card
     expect(within(c).queryByText('Earned a place in the forecast')).toBeNull();
-    expect(within(c).queryByText(/Typical forecast miss/)).toBeNull();
+    expect(within(c).queryByText(/Typical prediction error/)).toBeNull();
     const dt = readData<DirectTargets>('direct_targets');
     const windows = dt.evaluations.filter((e) => e.target === 'sb' && e.feature === 'sprint_speed');
     expect(within(c).getAllByRole('listitem').filter((li) => li.classList.contains('ws-cell'))).toHaveLength(windows.length);
   });
 
-  it('a fantasy pair that was never tested says "Not evaluated" with the registered reason, and no numbers', async () => {
+  it('a fantasy pair that was never tested says "Not tested" with a plain reason, no codes and no numbers', async () => {
     window.location.hash = '#/explore?group=fantasy&target=hr&metric=sprint_speed';
     render(<App />);
     const c = await card();
     expect(c).toHaveAttribute('data-status', 'not-evaluated');
-    expect(within(c).getByText('Not evaluated')).toBeInTheDocument();
-    expect(c).toHaveTextContent(/family 'speed' is outside the a priori relevance screen for HR/);
-    expect(c).not.toHaveTextContent(/Uncertainty range|Selected in|Prediction test/);
+    expect(within(c).getByText('Not tested')).toBeInTheDocument();
+    expect(c).toHaveTextContent(
+      'I did not test this statistic for this prediction because its family of stats was ruled out before testing as not plausibly related to this category.',
+    );
+    expect(c).not.toHaveTextContent(/a priori relevance screen|excluded_|Registered reason/);
+    expect(within(c).getByRole('link', { name: 'full research view for this pair' })).toHaveAttribute('href', '#/research/metric?metric=sprint_speed&target=hr');
+    expect(c).not.toHaveTextContent(/Uncertainty range|Kept in|Prediction test/);
     expect(c.querySelector('.effect')).toBeNull();
     expect(c.querySelector('.ws-cells')).toBeNull();
   });
@@ -91,7 +96,7 @@ describe('Explore Metrics (flows F and G)', () => {
     render(<App />);
     const c = await card();
     expect(c).toHaveAttribute('data-status', 'not-evaluated');
-    expect(c).toHaveTextContent(/is a hitter stat, and FIP is a pitcher target/);
+    expect(c).toHaveTextContent(/I did not test this statistic for this prediction because Statcast sprint speed is a hitter stat, and FIP is a pitcher target/);
     expect(within(c).queryByText(/Diagnostic|Earned a place|Did not earn a place/)).toBeNull();
     expect(c).not.toHaveTextContent(/Uncertainty range/);
   });
@@ -107,5 +112,39 @@ describe('Explore Metrics (flows F and G)', () => {
     await user.click(await screen.findByRole('option', { name: /Pitch-quality score/ }, T));
     expect(window.location.hash).toContain('metric=stuff_plus');
     expect(await card()).toHaveTextContent(/FIP/);
+  });
+});
+
+describe('Explore Metrics: plain words on the public card, provenance only in the research view', () => {
+  it('an evaluated performance card says it was tested, names the overlap in words and shows no codes, paths or checksums', async () => {
+    window.location.hash = '#/explore?group=performance&target=hitting_woba&metric=xwoba_w2';
+    render(<App />);
+    const c = await card();
+    expect(within(c).getByText('I tested this statistic for this prediction.')).toBeInTheDocument();
+    const ev = readData<Evaluation[]>('evaluations').find((e) => e.metric === 'xwoba_w2' && e.target === 'hitting_woba')!;
+    if (ev.max_corr_partner) expect(c).not.toHaveTextContent(new RegExp(`\\b${ev.max_corr_partner}\\b`));
+    expect(c).not.toHaveTextContent(/sha256|\.csv|Study label|Reason code|Full research details/);
+    expect(within(c).getByRole('link', { name: 'full research view for this pair' })).toBeInTheDocument();
+  });
+
+  it('defines the chosen target in plain words, and the search list shows no feature codes', async () => {
+    window.location.hash = '#/explore?group=fantasy&target=whip';
+    render(<App />);
+    await card();
+    expect(screen.getByText(/walks plus hits a pitcher allows per inning \(lower is better\)\./)).toBeInTheDocument();
+    const user = userEvent.setup();
+    const box = screen.getByRole('combobox', { name: /Statistic/ });
+    await user.clear(box);
+    await user.type(box, 'rate');
+    const opts = await screen.findAllByRole('option', {}, T);
+    expect(opts.length).toBeGreaterThan(3);
+    for (const o of opts) expect(o.textContent ?? '').not.toMatch(/\b[a-z]+_[a-z0-9_]+\b/);
+  });
+
+  it("Stuff+ is labelled as the in-house score, not FanGraphs'", async () => {
+    window.location.hash = '#/explore?group=performance&target=pitching_fip&metric=stuff_plus';
+    render(<App />);
+    const c = await card();
+    expect(c).toHaveTextContent("not FanGraphs' Stuff+");
   });
 });

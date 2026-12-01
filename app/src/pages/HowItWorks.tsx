@@ -30,11 +30,26 @@ const STEPS = [
   },
 ];
 
+/** Baseball terms first (for readers new to the stats), then the study's own words. */
+const BASEBALL_TERMS: Array<[string, string]> = [
+  ['ERA (earned-run average)', 'Earned runs a pitcher allows per nine innings. Lower is better.'],
+  ['WHIP', 'Walks plus hits a pitcher allows per inning pitched. Lower is better. Innings are counted from outs (180⅓ innings = 541 outs).'],
+  ['wOBA (weighted on-base average)', 'One number for how much a hitter helps at the plate per trip, giving each way of reaching base credit for the runs it is worth (a home run counts far more than a walk).'],
+  ['FIP (fielding-independent pitching)', 'An ERA-style number built only from what a pitcher controls (strikeouts, walks, hit batters and home runs), leaving out what the fielders behind them do.'],
+  ['Stuff+', "My own in-house pitch-quality score (100 = average), built from velocity, movement, spin, extension and location. It is not FanGraphs' Stuff+."],
+  ['Exit velocity and sprint speed', 'Statcast measurements: how hard the ball leaves the bat (miles per hour) and how fast a runner runs (feet per second at top speed).'],
+  ['bWAR', 'Baseball-Reference wins above replacement. It differs from FanGraphs fWAR.'],
+  ['Run value', 'Runs added or saved compared with an average player, here per 100 times on base (baserunning) or 1,000 innings (fielding).'],
+];
+
 const GLOSSARY: Array<[string, string]> = [
-  ['Forecast error (RMSE)', "A measure of the typical size of prediction errors; lower is better. It isn't a player's predicted total."],
+  [
+    'Typical prediction error (RMSE)',
+    "How far forecasts typically miss the real number, in the stat's own units (for example, home runs). Smaller is better. Statisticians call it RMSE (root-mean-square error). It is not a player's predicted total.",
+  ],
   [
     'Uncertainty range (95% interval)',
-    'The range of results consistent with the data. If it includes no change, the improvement is inconclusive under this interval. It is not a probability that a claim is true.',
+    'The range of results consistent with the data. If it includes no change, the improvement is inconclusive. It is not a probability that a claim is true.',
   ],
   ['Past-performance forecast (baseline)', "The forecast built from the player's own history, playing time, age, role and park, before any added stat."],
   [
@@ -46,13 +61,7 @@ const GLOSSARY: Array<[string, string]> = [
     'Through the performance forecast (bridge)',
     'First forecast underlying performance (wOBA, baserunning value or FIP), then use that to forecast the fantasy category.',
   ],
-  ['Every available statistic (kitchen sink)', 'A model given every eligible additional statistic at once, with a simple or tuned penalty (ridge, elastic net, LightGBM).'],
-  ['wOBA', 'Weighted on-base average: offence per plate appearance, weighting each way of reaching base by its run value.'],
-  ['FIP', 'Fielding-independent pitching: runs allowed estimated from strikeouts, walks, hit batters and home runs, on an ERA-like scale.'],
-  ['bWAR', 'Baseball-Reference wins above replacement. It differs from FanGraphs fWAR.'],
-  ['Run value', 'Runs added or saved compared with an average player, here per 100 times on base (baserunning) or 1,000 innings (fielding).'],
-  ['Stuff+', "The study's own pitch-quality model built from velocity, movement, spin, extension and location; not FanGraphs' Stuff+."],
-  ['ERA and WHIP', 'Earned runs per nine innings; walks plus hits per inning pitched. Innings are counted from outs (180⅓ innings = 541 outs).'],
+  ['Every available statistic (kitchen sink)', 'A model given every eligible additional statistic at once, as a reality check on the shorter selected list.'],
 ];
 
 export default function HowItWorks() {
@@ -164,7 +173,11 @@ export default function HowItWorks() {
               </section>
 
               <section className="section" aria-labelledby="roles-h">
-                <h2 id="roles-h">What the labels mean</h2>
+                <h2 id="roles-h">Labels used in the paper and the research views</h2>
+                <p className="section-intro">
+                  The main pages use plain words (&ldquo;earned a place&rdquo;, &ldquo;did not earn a place&rdquo;, &ldquo;not tested&rdquo;). The paper
+                  and the research views use these exact labels:
+                </p>
                 <dl className="roles">
                   {(['Projection', 'Diagnostic', 'Exclude', 'Context', 'Not evaluated'] as const).map((k) => (
                     <div key={k} className="role">
@@ -181,6 +194,16 @@ export default function HowItWorks() {
 
               <section className="section" aria-labelledby="glossary-h">
                 <h2 id="glossary-h">Glossary</h2>
+                <h3 className="small-heading">Baseball stats</h3>
+                <dl className="glossary">
+                  {BASEBALL_TERMS.map(([k, v]) => (
+                    <div key={k} className="gloss">
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <h3 className="small-heading">Words the study uses</h3>
                 <dl className="glossary">
                   {GLOSSARY.map(([k, v]) => (
                     <div key={k} className="gloss">

@@ -6,20 +6,31 @@
  */
 import { useMemo } from 'react';
 import { useData } from '../data/load';
-import type { DirectTargets, Evaluation, Meta, Metric, Q1Pooled, Q1PooledRow, Target } from '../data/schemas';
+import type { DirectTargets, Evaluation, Metric, Q1Pooled, Q1PooledRow, Target } from '../data/schemas';
 import { hrefFor, setParams, useRoute } from '../router';
 import { Gate, PageHead } from '../components/Page';
 import { Combobox, type ComboOption } from '../components/Combobox';
 import { Segmented } from '../components/Segmented';
-import { Disclosure, Facts, PlainBadge, SourceList, WindowStrip } from '../components/Simple';
+import { Disclosure, Facts, PlainBadge, WindowStrip } from '../components/Simple';
 import { ForestPlot } from '../components/charts/ForestPlot';
 import { ROUTES } from '../lib/routes';
-import { SOURCE_FILES } from '../data/constants';
-import { foldsImproved, lookupDirect, primaryComparison, sourceRefs, type DirectLookup } from '../lib/direct';
+import { foldsImproved, lookupDirect, primaryComparison, type DirectLookup } from '../lib/direct';
 import { evaluationsForMetric, lookupEvaluation } from '../lib/lookup';
 import { verdictBasisKind, BASIS_LABELS } from '../lib/labels';
-import { fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtUnits, digitsFor } from '../lib/format';
-import { categoryText, fmtPctAbs, fmtRange, inSentence, intervalSide, NOT_TESTED_TEXT, performanceText, q1Headline, ROLE_TEXT } from '../lib/simple';
+import { fmtPct, fmtShare, fmtUnits, digitsFor } from '../lib/format';
+import {
+  BASELINE_INPUT_TEXT,
+  categoryText,
+  fmtPctAbs,
+  fmtRange,
+  inSentence,
+  intervalSide,
+  NOT_TESTED_TEXT,
+  performanceText,
+  q1Headline,
+  ROLE_TEXT,
+} from '../lib/simple';
+import { CATEGORY_DEF, STAT_NAME } from '../lib/guide';
 
 type Group = 'fantasy' | 'performance';
 
@@ -43,8 +54,53 @@ const EXAMPLES: Array<{ label: string; group: Group; target: string; metric: str
   { label: 'Stuff+ → FIP', group: 'performance', target: 'pitching_fip', metric: 'stuff_plus' },
 ];
 
+/** Plain names for the original study's past-performance inputs (shown as "most similar input"). */
+const Q1_INPUT_TEXT: Record<string, string> = {
+  woba_w2: 'two-year wOBA',
+  fip_w2: 'two-year FIP',
+  br_rv_rate_w2: 'two-year baserunning value',
+  def_rv_rate_w2: 'two-year fielding value',
+  war_rate_w2: 'two-year WAR rate',
+  pa: 'plate appearances',
+  ip: 'innings pitched',
+  def_inn: 'defensive innings',
+  pos_group_c: 'playing catcher',
+  pos_group_if: 'playing the infield',
+  pos_group_of: 'playing the outfield',
+};
+
+/** A note shown with stats whose name means something different elsewhere. */
+const METRIC_NOTE: Record<string, string> = {
+  stuff_plus: "Stuff+ here is my own in-house pitch-quality score (100 = average), not FanGraphs' Stuff+.",
+};
+
+function inputName(id: string, metrics: Map<string, Metric>): string {
+  return Q1_INPUT_TEXT[id] ?? BASELINE_INPUT_TEXT[id] ?? STAT_NAME[id]?.toLowerCase() ?? (metrics.get(id) ? inSentence(metrics.get(id)!.description) : 'an input already in the forecast');
+}
+
+/** "It is already part of …" → "it is already part of …" (every registered reason starts with It/Its/There). */
+function because(sentence: string): string {
+  return (sentence.charAt(0).toLowerCase() + sentence.slice(1)).replace(/\.$/, '');
+}
+
+function roleShort(verdict: string | undefined): string {
+  if (verdict === 'Projection' || verdict === 'Augmented Projection') return 'earned a place';
+  if (verdict === 'Context') return 'kept its fixed background role';
+  if (verdict === 'Insufficient Evidence') return 'had too little data to test';
+  if (!verdict) return 'was not run';
+  return 'did not earn a place';
+}
+
+function ResearchLink({ metric, target, what }: { metric: string; target: string; what: string }) {
+  return (
+    <p className="research-link small">
+      <strong>For researchers:</strong> {what} are in the <a href={hrefFor(ROUTES.metricDetails, { metric, target })}>full research view for this pair</a>.
+    </p>
+  );
+}
+
 export default function ExploreMetrics() {
-  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets', 'q1_pooled');
+  const state = useData('targets', 'metrics', 'evaluations', 'direct_targets', 'q1_pooled');
   const route = useRoute();
   return (
     <>
@@ -55,8 +111,8 @@ export default function ExploreMetrics() {
         </p>
       </PageHead>
       <Gate state={state} what="metrics">
-        {({ meta, targets, metrics, evaluations, direct_targets: dt, q1_pooled }) => (
-          <Explorer route={route} meta={meta} targets={targets} metrics={metrics} evaluations={evaluations} dt={dt} pooled={q1_pooled} />
+        {({ targets, metrics, evaluations, direct_targets: dt, q1_pooled }) => (
+          <Explorer route={route} targets={targets} metrics={metrics} evaluations={evaluations} dt={dt} pooled={q1_pooled} />
         )}
       </Gate>
     </>
@@ -65,7 +121,6 @@ export default function ExploreMetrics() {
 
 function Explorer({
   route,
-  meta,
   targets,
   metrics,
   evaluations,
@@ -73,7 +128,6 @@ function Explorer({
   pooled,
 }: {
   route: ReturnType<typeof useRoute>;
-  meta: Meta;
   targets: Target[];
   metrics: Metric[];
   evaluations: Evaluation[];
@@ -102,17 +156,11 @@ function Explorer({
     return new Set(evaluations.filter((e) => e.target === target).map((e) => e.metric));
   }, [group, target, dt, evaluations]);
 
-  const targetName = (id: string) => {
-    if (group === 'fantasy') return categoryText(id).title;
-    const t = targets.find((x) => x.id === id);
-    return t ? performanceText(t).name : id;
-  };
-
   const options: ComboOption[] = useMemo(() => {
     const opts = metrics.map((m) => ({
       value: m.id,
       label: m.description,
-      sub: testedForTarget.has(m.id) ? `tested for this target · ${m.id}` : `not tested for this target · ${m.id}`,
+      sub: testedForTarget.has(m.id) ? 'tested for this prediction' : 'not tested for this prediction',
       keywords: `${m.family} ${m.id}`,
     }));
     return opts.sort((a, b) => Number(testedForTarget.has(b.value)) - Number(testedForTarget.has(a.value)) || a.label.localeCompare(b.label));
@@ -163,6 +211,22 @@ function Explorer({
               ? 'Fantasy extension: four 5×5 categories forecast directly (201 tests, counted separately).'
               : 'Original study: six measures of underlying performance (208 tests of 163 metrics). None of these is a fantasy category.'}
           </p>
+          <p className="small target-def">
+            {group === 'fantasy' ? (
+              <>
+                <strong>{categoryText(target).title}:</strong> {CATEGORY_DEF[target] ?? categoryText(target).unitLong}.
+              </>
+            ) : (
+              (() => {
+                const tt = performanceText(targets.find((t) => t.id === target) ?? { id: target, label: target, short: target });
+                return (
+                  <>
+                    <strong>{tt.name}:</strong> {tt.plain}.
+                  </>
+                );
+              })()
+            )}
+          </p>
         </div>
         <div className="step">
           <h2 className="step-title">
@@ -174,11 +238,11 @@ function Explorer({
             value={metricId}
             onChange={(v) => setParams({ group, target, metric: v })}
             placeholder="Search, e.g. sprint speed"
-            hint="Stats tested for this target are listed first. You can also pick one that was not tested."
+            hint="Stats I tested for this prediction are listed first. You can also pick one I did not test."
           />
           {suggestions.length ? (
-            <div className="chip-row" role="group" aria-label={group === 'fantasy' ? 'Statistics selected in the latest window' : 'Stats that earned a place'}>
-              <span className="chip-row-label">{group === 'fantasy' ? 'Selected in the latest window:' : 'Earned a place:'}</span>
+            <div className="chip-row" role="group" aria-label={group === 'fantasy' ? 'Statistics used in the latest forecast' : 'Stats that earned a place'}>
+              <span className="chip-row-label">{group === 'fantasy' ? 'Used in the latest forecast:' : 'Earned a place:'}</span>
               {suggestions.map((m) => (
                 <button
                   key={m}
@@ -211,10 +275,10 @@ function Explorer({
 
       {metric ? (
         group === 'fantasy' ? (
-          <FantasyResultCard dt={dt} metric={metric} targetId={target} evaluations={evaluations} targets={targets} pooled={pooled} />
+          <FantasyResultCard dt={dt} metric={metric} targetId={target} evaluations={evaluations} targets={targets} pooled={pooled} metricIndex={metricIndex} />
         ) : (
           <PerformanceResultCard
-            meta={meta}
+            metricIndex={metricIndex}
             pooled={pooled}
             evaluations={evaluations}
             targets={targets}
@@ -226,10 +290,6 @@ function Explorer({
       ) : (
         <p>Pick a statistic to see its result.</p>
       )}
-      <p className="small muted">
-        Looking for {targetName(target)} evidence in full? <a href={hrefFor(ROUTES.metricDetails, { metric: metricId, target })}>Open the full metric
-        evidence</a> (every season, subgroups, all candidates).
-      </p>
     </>
   );
 }
@@ -240,21 +300,21 @@ function pooledFor(pooled: Q1Pooled, metric: string, target: string): Q1PooledRo
 }
 
 function PerformanceResultCard({
-  meta,
   pooled,
   evaluations,
   targets,
   dt,
   metric,
   target,
+  metricIndex,
 }: {
-  meta: Meta;
   pooled: Q1Pooled;
   evaluations: Evaluation[];
   targets: Target[];
   dt: DirectTargets;
   metric: Metric;
   target: Target;
+  metricIndex: Map<string, Metric>;
 }) {
   const tt = performanceText(target);
   const look = lookupEvaluation(evaluations, metric.id, target.id);
@@ -268,15 +328,16 @@ function PerformanceResultCard({
           {metric.description} → {tt.name}
         </h2>
         <p>
-          <PlainBadge tone="info">Not evaluated</PlainBadge>
+          <PlainBadge tone="info">Not tested</PlainBadge>
         </p>
         <p className="answer">
-          This pair was never tested, so there is no result: not a positive one and not a negative one.{' '}
+          I did not test this statistic for this prediction because{' '}
           {mismatch
-            ? `${metric.description} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
-            : `${metric.description} was not among the ${target.n_candidates} candidate stats tested for ${tt.inline} in the original study.`}
+            ? `${inSentence(metric.description)} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
+            : `it was not one of the ${target.n_candidates} candidate stats in the original study's ${tt.inline} test.`}
         </p>
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} />
+        <p>So there is no result: not a positive one and not a negative one.</p>
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} metricIndex={metricIndex} />
       </article>
     );
   }
@@ -296,17 +357,18 @@ function PerformanceResultCard({
   const folds = Math.round(row.folds_improved_share * row.n_folds);
   const nestedCount = row.nested_projection_count_2021_2025;
   const basis = verdictBasisKind(row);
-  const sha = meta.sources_sha256[SOURCE_FILES.evaluations];
   return (
     <article className="card result-card" aria-labelledby="res-h" data-status="evaluated">
       <p className="result-kicker">Original study · one stat added at a time · {tt.short}</p>
       <h2 id="res-h">
         {metric.description} → {tt.name}
       </h2>
+      <p className="tested-line">I tested this statistic for this prediction.</p>
+      {METRIC_NOTE[metric.id] ? <p className="small muted">{METRIC_NOTE[metric.id]}</p> : null}
       <p className="answer">{h.headline}</p>
       {pr && base !== null && after !== null ? (
         <div className="effect">
-          <span className="effect-label">Typical forecast miss, test seasons 2019–2025 pooled</span>
+          <span className="effect-label">Typical prediction error, test seasons 2019–2025 combined</span>
           <span className="effect-value">
             {fmtUnits(base, dg)} → {fmtUnits(after, dg)}
           </span>
@@ -316,9 +378,8 @@ function PerformanceResultCard({
       ) : null}
       <p>
         <PlainBadge tone={h.tone === 'gain' ? 'gain' : h.tone === 'harm' ? 'harm' : h.tone === 'context' ? 'context' : 'null'}>
-          {row.verdict === 'Projection' ? 'Earned a place in the forecast' : row.verdict === 'Context' ? 'Context variable' : 'Did not earn a place'}
-        </PlainBadge>{' '}
-        <span className="muted small">Study label: {row.verdict}</span>
+          {row.verdict === 'Projection' ? 'Earned a place in the forecast' : row.verdict === 'Context' ? 'Background variable, not tested as a skill' : 'Did not earn a place'}
+        </PlainBadge>
       </p>
       <p className="uncertainty">
         {pr && pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null
@@ -355,13 +416,13 @@ function PerformanceResultCard({
           items={[
             ['What was predicted', `${target.label}: ${tt.plain}.`],
             ['What the forecast already knew', target.baseline],
-            ['Meaning of the label', `${row.verdict}: ${ROLE_TEXT[row.verdict] ?? ''}`],
-            ['Basis', BASIS_LABELS[basis]],
-            ['Rationale', row.rationale],
+            ['What the result means', ROLE_TEXT[row.verdict] ?? '—'],
+            ['How it was decided', BASIS_LABELS[basis]],
+            ['Summary of the decision', row.rationale],
             [
               'Overlap with what the model knew',
               row.max_corr_partner
-                ? `Most similar input already in the forecast: ${row.max_corr_partner} (correlation ${row.max_corr_with_baseline?.toFixed(2) ?? '—'}).`
+                ? `Most similar input already in the forecast: ${inputName(row.max_corr_partner, metricIndex)} (correlation ${row.max_corr_with_baseline?.toFixed(2) ?? '—'}).`
                 : 'No close overlap recorded.',
             ],
           ]}
@@ -375,59 +436,25 @@ function PerformanceResultCard({
               'Re-selected each year (2021–2025)',
               `Passed the rules in ${nestedCount} of 5 years when only earlier seasons were used to decide.`,
             ],
-            ['2026 (exploratory)', `Label in the 2026 window: ${row.nested_verdicts['2026']}. 2026 had already been played; no p-value is reported.`],
-            ['Year-to-year stability of the stat', row.reliability_r === null ? 'Not available' : `r = ${row.reliability_r.toFixed(2)} (a stable stat can still add nothing to a forecast)`],
+            ['2026 (exploratory)', `In the 2026 check it ${roleShort(row.nested_verdicts['2026'])}. 2026 had already been played; no p-value is reported.`],
+            [
+              'Year-to-year stability of the stat',
+              row.reliability_r === null
+                ? 'Not available'
+                : `Season-to-season correlation ${row.reliability_r.toFixed(2)} (a stable stat can still add nothing to a forecast)`,
+            ],
             ['Coverage', `${fmtShare(row.coverage)} of the modelling sample had this stat`],
           ]}
         />
       </Disclosure>
       <Disclosure summary="Same stat, other targets">
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={target.id} />
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={target.id} metricIndex={metricIndex} />
       </Disclosure>
-      <Disclosure summary="Full research details">
-        <Facts
-          items={[
-            ...(pr
-              ? ([
-                  [
-                    'Pooled 2019–25 ΔRMSE',
-                    `${fmtUnits(pr.pooled_delta_rmse, dg)} ${target.unit} (${fmtPct(pr.pooled_pct)}), 95% player-cluster interval ${
-                      pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null
-                        ? `${fmtCI(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct)}%`
-                        : `${fmtUnits(pr.pooled_ci_low, dg)} to ${fmtUnits(pr.pooled_ci_high, dg)} ${target.unit}`
-                    } (${fmtInt(pr.n_boot)} draws; ${fmtInt(pr.n_rows)} player-seasons, ${fmtInt(pr.n_players)} players)`,
-                  ],
-                  [
-                    'Multiplicity',
-                    `One-sided p ${fmtP(pr.p_one_sided)}; Benjamini–Hochberg q ${fmtP(pr.q_bh_all)} across all 208, ${fmtP(pr.q_bh_within_target)} within ${tt.short}${
-                      pr.holm_p_flagship !== null ? `; Holm-adjusted p ${fmtP(pr.holm_p_flagship)} within the pre-specified headline contrasts` : ''
-                    }.`,
-                  ],
-                ] as Array<[string, string]>)
-              : []),
-            [
-              'Seven-fold average (as published)',
-              `${fmtPct(row.delta_pct)}: the mean of the seven fold-level changes. It is a different summary from the pooled estimate and is reported without an interval.`,
-            ],
-            ['Past-performance forecast error (RMSE, fold average)', `${fmtUnits(row.baseline_rmse, dg)} ${target.unit}`],
-            ['Coefficient sign changes', String(row.coef_sign_changes)],
-            ['Reason code', row.reason_code],
-            ['Seasons', row.seasons],
-          ]}
-        />
-        <ul className="source-list">
-          <li>
-            <code>{pooled.source.path}</code> <span className="muted">· sha256 {pooled.source.sha256.slice(0, 12)}…</span>
-          </li>
-          <li>
-            <code>{SOURCE_FILES.evaluations}</code>
-            {sha ? <span className="muted"> · sha256 {sha.slice(0, 12)}…</span> : null}
-          </li>
-        </ul>
-        <p>
-          <a href={hrefFor(ROUTES.metricDetails, { metric: metric.id, target: target.id })}>Open the full research view for this pair</a>
-        </p>
-      </Disclosure>
+      <ResearchLink
+        metric={metric.id}
+        target={target.id}
+        what="the pooled change with its exact interval, p-values and multiple-testing adjustments, the published seven-fold average, reason codes and data sources"
+      />
     </article>
   );
 }
@@ -446,6 +473,7 @@ function WhereElse({
   dt: DirectTargets;
   pooled: Q1Pooled;
   current?: string;
+  metricIndex?: Map<string, Metric>;
 }) {
   const q2 = dt.targets.map((t) => ({ t, look: lookupDirect(dt, metric.id, t.id, metric) }));
   return (
@@ -460,7 +488,7 @@ function WhereElse({
               <a href={hrefFor(ROUTES.explore, { group: 'performance', target: t.id, metric: metric.id })} aria-current={t.id === current ? 'true' : undefined}>
                 {performanceText(t).short}
               </a>
-              : {e ? `${e.verdict === 'Projection' ? 'earned a place' : e.verdict === 'Context' ? 'context variable' : 'did not earn a place'}${p ? ` (pooled ${fmtPct(p.pooled_pct)})` : ''}` : 'not evaluated'}
+              : {e ? `${e.verdict === 'Projection' ? 'earned a place' : e.verdict === 'Context' ? 'background variable' : 'did not earn a place'}${p ? ` (${fmtPct(p.pooled_pct)} error)` : ''}` : 'not tested'}
             </li>
           );
         })}
@@ -472,7 +500,7 @@ function WhereElse({
             <a href={hrefFor(ROUTES.explore, { group: 'fantasy', target: t.id, metric: metric.id })} aria-current={t.id === current ? 'true' : undefined}>
               {categoryText(t.id).title}
             </a>
-            : {look.status === 'evaluated' ? (look.final.selected ? 'selected in the latest window' : 'tested, not selected in the latest window') : 'not evaluated'}
+            : {look.status === 'evaluated' ? (look.final.selected ? 'used in the latest forecast' : 'tested, not used in the latest forecast') : 'not tested'}
           </li>
         ))}
       </ul>
@@ -488,6 +516,7 @@ function FantasyResultCard({
   evaluations,
   targets,
   pooled,
+  metricIndex,
 }: {
   dt: DirectTargets;
   metric: Metric;
@@ -495,6 +524,7 @@ function FantasyResultCard({
   evaluations: Evaluation[];
   targets: Target[];
   pooled: Q1Pooled;
+  metricIndex: Map<string, Metric>;
 }) {
   const c = categoryText(targetId);
   const look: DirectLookup = lookupDirect(dt, metric.id, targetId, metric);
@@ -508,19 +538,19 @@ function FantasyResultCard({
           {metric.description} → {c.title}
         </h2>
         <p>
-          <PlainBadge tone="info">Not evaluated</PlainBadge>
+          <PlainBadge tone="info">Not tested</PlainBadge>
         </p>
-        <p className="answer">This pair was never tested for {c.name}, so there is no result: not a positive one and not a negative one.</p>
-        <p>
-          <strong>Why:</strong>{' '}
+        <p className="answer">
+          I did not test this statistic for this prediction because{' '}
           {look.kind === 'other-group'
-            ? `${metric.description} is a ${metric.player_types.join(' and ')} stat, and ${c.name} is a ${dt.targets.find((x) => x.id === targetId)?.group ?? ''} category.`
+            ? `${inSentence(metric.description)} is a ${metric.player_types.join(' and ')} stat, and ${c.name} is a ${dt.targets.find((x) => x.id === targetId)?.group ?? ''} category.`
             : look.eligibility && NOT_TESTED_TEXT[look.eligibility.status]
-              ? NOT_TESTED_TEXT[look.eligibility.status]
-              : look.reason}
+              ? `${because(NOT_TESTED_TEXT[look.eligibility.status])}.`
+              : 'it was not on the list of candidate stats for this category.'}
         </p>
-        {look.kind === 'excluded' && look.reason ? <p className="small muted">Registered reason: {look.reason}</p> : null}
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} />
+        <p>So there is no result for {c.name}: not a positive one and not a negative one.</p>
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} metricIndex={metricIndex} />
+        <ResearchLink metric={metric.id} target={targetId} what="the registered reason this pair was not tested and the full candidate list" />
       </article>
     );
   }
@@ -529,23 +559,23 @@ function FantasyResultCard({
   const admittedCount = windows.filter((w) => w.selected).length;
   const hd = windows.some((w) => w.history_derivative) || !!look.eligibility?.history_derivative;
   const f = foldsImproved(final);
-  const sources = sourceRefs(dt, ['evaluations', 'eligibility', 'admitted']);
   const mName = inSentence(metric.description);
   const verdictText = final.selected
-    ? `Yes, in the latest window: ${mName} passed my prediction tests for ${c.name} and was selected for the forecast.`
-    : `No, in the latest window: ${mName} did not pass my prediction tests for ${c.name}.`;
+    ? `Yes: in the latest yearly test, ${mName} passed my prediction tests for ${c.name} and was used in the forecast.`
+    : `No: in the latest yearly test, ${mName} did not pass my prediction tests for ${c.name}.`;
   return (
     <article className="card result-card" aria-labelledby="res-h" data-status="evaluated">
       <p className="result-kicker">Fantasy extension · prediction test inside the direct forecast · {c.short}</p>
       <h2 id="res-h">
         {metric.description} → {c.title}
       </h2>
+      <p className="tested-line">I tested this statistic for this prediction.</p>
+      {METRIC_NOTE[metric.id] ? <p className="small muted">{METRIC_NOTE[metric.id]}</p> : null}
       <p className="answer">{verdictText}</p>
       <p>
-        <PlainBadge tone={final.selected ? 'gain' : 'null'}>{final.selected ? 'Selected' : 'Not selected'}</PlainBadge>{' '}
+        <PlainBadge tone={final.selected ? 'gain' : 'null'}>{final.selected ? 'Kept in the forecast' : 'Not kept'}</PlainBadge>{' '}
         <span className="muted small">
-          Selected in {admittedCount} of {windows.length} yearly windows ({windows[0]?.window_T}–{windows[windows.length - 1]?.window_T}) · Study
-          label in the latest window: {final.verdict}
+          Kept in {admittedCount} of {windows.length} yearly tests ({windows[0]?.window_T}–{windows[windows.length - 1]?.window_T}).
         </span>
       </p>
       {final.delta_pct_of_baseline !== null ? (
@@ -557,7 +587,7 @@ function FantasyResultCard({
         </div>
       ) : null}
       <WindowStrip
-        label="Prediction-test result in each yearly window (each decided with earlier seasons only)"
+        label="Result of each yearly test (each decided with earlier seasons only)"
         cells={windows.map((w) => ({
           year: w.window_T,
           admitted: w.selected,
@@ -565,11 +595,11 @@ function FantasyResultCard({
           exploratory: w.window_T === 2026,
         }))}
       />
-      {windows.some((w) => w.window_T === 2026) ? <p className="small muted">* 2026 window: exploratory; that season had already been played.</p> : null}
+      {windows.some((w) => w.window_T === 2026) ? <p className="small muted">* 2026: exploratory; that season had already been played.</p> : null}
       {hd ? (
         <p className="note-line">
-          † This stat re-expresses {c.name} history (for example ISO and wOBA contain home runs). It was tested, but it is reported separately and not
-          counted as a new discovery.
+          † This stat mostly repeats the player&apos;s own {c.adj} record{targetId === 'hr' ? ' (ISO, wOBA and OPS all contain home runs)' : ''}. It was
+          tested, but it is reported separately and not counted as a new discovery.
         </p>
       ) : null}
       <div className="callout note">
@@ -579,23 +609,23 @@ function FantasyResultCard({
           alone. <a href={hrefFor(ROUTES.results, { category: targetId })}>See the {c.name} result</a>
         </p>
       </div>
-      <Disclosure summary="Window by window">
-        <div className="table-scroll" role="region" aria-label="Prediction-test result by window" tabIndex={0}>
+      <Disclosure summary="Year by year">
+        <div className="table-scroll" role="region" aria-label="Prediction-test result by year" tabIndex={0}>
           <table>
             <caption className="sr-only">
-              Prediction-test result for {metric.description} and {c.short} in each yearly window
+              Prediction-test result for {metric.description} and {c.short} in each yearly test
             </caption>
             <thead>
               <tr>
-                <th scope="col">Window (forecasting)</th>
-                <th scope="col">Selected?</th>
+                <th scope="col">Season forecast</th>
+                <th scope="col">Kept?</th>
                 <th scope="col" className="num">
                   Change in error
                 </th>
                 <th scope="col" className="num">
                   Earlier seasons better
                 </th>
-                <th scope="col">Study label</th>
+                <th scope="col">Why</th>
               </tr>
             </thead>
             <tbody>
@@ -610,7 +640,7 @@ function FantasyResultCard({
                     <td>{w.selected ? 'Yes' : 'No'}</td>
                     <td className="num">{w.delta_pct_of_baseline === null ? '—' : fmtPct(w.delta_pct_of_baseline)}</td>
                     <td className="num">{fw ? `${fw.k} of ${fw.n}` : '—'}</td>
-                    <td>{w.verdict}</td>
+                    <td>{windowWhy(w)}</td>
                   </tr>
                 );
               })}
@@ -618,29 +648,26 @@ function FantasyResultCard({
           </table>
         </div>
         <p className="small muted">
-          Each window decides selection using only seasons before the year it forecasts. Negative change = more accurate with the stat.
+          Each yearly test decides using only seasons before the year it forecasts. Negative change = more accurate with the stat.
         </p>
       </Disclosure>
       <Disclosure summary="Same stat, other targets">
-        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} />
+        <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} metricIndex={metricIndex} />
       </Disclosure>
-      <Disclosure summary="Full research details">
-        <Facts
-          items={[
-            ['Latest window', String(final.window_T)],
-            ['Rationale', final.rationale ?? '—'],
-            ['Coverage', fmtShare(final.coverage)],
-            ['Year-to-year stability (r)', final.reliability_pearson === null ? '—' : final.reliability_pearson.toFixed(2)],
-            ['Coefficient sign changes', final.coef_sign_changes === null ? '—' : String(final.coef_sign_changes)],
-            ['Most similar input', final.max_corr_partner ?? '—'],
-            ['Eligibility', look.eligibility ? `${look.eligibility.status}${look.eligibility.reason ? `: ${look.eligibility.reason}` : ''}` : '—'],
-          ]}
-        />
-        <SourceList sources={sources} />
-        <p>
-          <a href={hrefFor(ROUTES.metricDetails, { metric: metric.id, target: targetId })}>Open the full research view for this pair</a>
-        </p>
-      </Disclosure>
+      <ResearchLink
+        metric={metric.id}
+        target={targetId}
+        what="the study's exact labels and rationale, coverage, stability, the most similar input, eligibility status and data sources"
+      />
     </article>
   );
+}
+
+/** Plain reason for one yearly test result (the exact label and rationale stay in the research view). */
+function windowWhy(w: { selected: boolean; verdict: string; rationale?: string | null }): string {
+  if (w.selected) return 'Passed every rule';
+  if (w.verdict === 'Insufficient Evidence') return 'Too little data';
+  if (w.rationale?.startsWith('Family representative')) return 'A closely related stat was kept instead';
+  if (w.verdict === 'Exclude') return 'Not supported as an addition';
+  return 'No reliable gain beyond past performance';
 }

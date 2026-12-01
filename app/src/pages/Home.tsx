@@ -36,13 +36,16 @@ export default function Home() {
         <h1 id="page-title" tabIndex={-1}>
           Which baseball stats actually help predict next season?
         </h1>
-        <p className="lede">I tested when a metric improves forecasts, and whether it helps predict home runs, steals, ERA or WHIP.</p>
+        <p className="lede">
+          On past MLB seasons, I tested whether stats like exit velocity and sprint speed improve next-season forecasts beyond a player&apos;s own
+          track record.
+        </p>
         <div className="hero-actions">
           <a className="btn primary big" href={hrefFor(ROUTES.explore)}>
             Explore a stat
           </a>
           <a className="btn big" href={hrefFor(ROUTES.results)}>
-            See fantasy findings
+            See the fantasy guide
           </a>
         </div>
         <p className="hero-note">Research on previous MLB seasons · Not live projections or 2027 player picks</p>
@@ -89,6 +92,10 @@ function TwoQuestions({ nMetrics, targets, dt }: { nMetrics: number; targets: Ta
           {dt.meta.n_new_evaluations} separate tests).
         </li>
       </ol>
+      <p className="how-to-check">
+        <strong>How to check a stat yourself:</strong> open <a href={hrefFor(ROUTES.explore)}>Explore Metrics</a>, pick what to predict and a stat,
+        and see whether adding it shrank the typical prediction error, in real units such as home runs.
+      </p>
     </section>
   );
 }
@@ -128,7 +135,7 @@ function StoryJobs({ flagships }: { flagships: Flagship[] }) {
               </li>
             ) : null}
           </ul>
-          <p className="small muted">Negative means the forecast with sprint speed was more accurate. Ranges are 95% player-cluster bootstrap intervals.</p>
+          <p className="small muted">Negative means the forecast with sprint speed was more accurate. Ranges are 95% uncertainty ranges.</p>
         </Disclosure>
       ) : null}
       <p className="story-link">
@@ -192,7 +199,7 @@ function StoryFantasy({ dt }: { dt: DirectTargets }) {
           : ''}
       </p>
       <p className="story-link">
-        <a href={hrefFor(ROUTES.results)}>See the fantasy results</a>
+        <a href={hrefFor(ROUTES.results)}>See what to look at for each category</a>
       </p>
     </article>
   );
@@ -254,7 +261,7 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
         </ul>
         <p className="small muted">
           Negative favours the Elastic Net model using every available statistic. Performance targets: test seasons 2021–2025, with metrics re-selected each year from
-          earlier seasons only. Fantasy categories: test seasons 2021–2025. Ranges are 95% player-cluster bootstrap intervals.
+          earlier seasons only. Fantasy categories: test seasons 2021–2025. Ranges are 95% uncertainty ranges.
         </p>
       </Disclosure>
       <p className="story-link">
@@ -286,6 +293,10 @@ function MiniCase({ dt }: { dt: DirectTargets }) {
             Forecast from past performance alone: <strong>{fmt(c.baseline_forecast, digits)}</strong>. After adding the selected statistics:{' '}
             <strong>{fmt(c.direct_forecast, digits)}</strong>. Actual: <strong>{c.realised.toFixed(cat.kind === 'count' ? 0 : digits)}</strong>. The
             miss {a.helped ? 'shrank' : 'grew'} by {Math.abs(a.change).toFixed(digits)} {cat.unit}.
+          </p>
+          <p className="small how-to-read">
+            <strong>How to read the picture:</strong> the circle is the forecast from past performance alone, the diamond adds the selected stats,
+            and the bar is what actually happened. The closer a mark sits to the bar, the better that forecast was.
           </p>
           <p className="muted">
             Chosen as the typical case for {cat.name} (the median forecast shift), and it went the {a.helped ? 'right' : 'wrong'} way.

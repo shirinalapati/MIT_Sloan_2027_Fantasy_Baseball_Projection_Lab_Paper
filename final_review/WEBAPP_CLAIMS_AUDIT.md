@@ -122,3 +122,20 @@ Values per category: C vs A, then B, C vs B, the tuned elastic net, 2026 and uni
 - **Verdict labels now reflect the near-threshold finding.** The plain verdict depends on the row's own adjusted p (`plainVerdict(verdict, p_adj)`, `src/lib/simple.ts`). A supported verdict with 0.02 < adjusted p < 0.05 reads **"Supported, but close to the line"**: HR C vs A, HR B vs A and SB C vs A, each at 0.036. Supported verdicts at 0.012 (ERA, WHIP, SB B vs A) keep **"Reliable improvement"**. Basis: independent check row P-MC (`final_review/independent_check/claims_check.csv`).
 - **Wording.** "That is the size of the average forecast error" became "That is a change in the typical size of forecast errors". RMSE is not a literal average error.
 - **Re-verification.** The parent session re-ran validate-data, typecheck, Vitest (172/172), build and Playwright (24/24) independently, before and after these edits.
+
+## Category guide on Fantasy Results (2026-11-30): where each statement comes from
+The guide ("What to look at for each category") is built by `app/src/lib/guide.ts` from `direct_targets.json` only. No outcome data were added to the app. It states plainly that there are no 2027 projections or rankings, and it makes no draft claims.
+
+| Statement | Source in the data | Rule |
+|---|---|---|
+| "kept in k of n years" | `admitted` (one row per yearly selection, windows 2021–2026) | count of windows whose `selected` includes the stat |
+| "Stats that helped" | same | process stats kept in at least half the windows |
+| "Kept in fewer than half the years" | same | kept at least once, in fewer than half |
+| "mostly repeat the player's own … record" | `eligibility.history_derivative` | Also OPS splits for HR, which the paper marks † in Table 10 and in negative finding 7. The export does not flag them. |
+| "Popular stats that did not add" | the editorial list `POPULAR` (the only hand choice), each stat's `eligibility.status` and its latest-window `evaluations` row | not tested → registered reason; kept 1–2 times → "inconsistent"; history-derivative → repeats history; family-representative rationale → "added nothing once [kept same-family stat] was in the forecast"; latest-window gain above −0.5% of baseline error → "not a meaningful amount" |
+| "Typical prediction error: before → after" | primary `C vs A` row: `rmse_b` → `rmse_a` | native units; "Tiny in practice" for counting stats under 0.1 |
+| Evidence words | the same row's `verdict` and `p_adj` | near-line band 0.02 < adjusted p < 0.05 (as in `plainVerdict`) |
+| "A model given every available statistic was more accurate still" | `KS_enet vs C` | shown only when the whole interval is below zero (ERA, WHIP) |
+| "changed only about 9 of the 150 names" (hitters) | `decision.summary`, hitter, policy C vs A, `mean_overlap_with_A` = 141.2 of `top_n` = 150 | labelled illustrative. The pitcher selection exercise is not quoted on the public page; it stays in the research view with its caveats. |
+
+Exact intervals, adjusted p-values, model codes, reason codes, file paths and checksums were removed from the public Fantasy Results and Explore cards. They remain in the research views (`#/research/fantasy`, `#/research/metric`) and in the Technical documentation, linked once per card as "For researchers".

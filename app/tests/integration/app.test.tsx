@@ -17,7 +17,7 @@ beforeEach(() => {
 const H1: Record<string, RegExp> = {
   '/': /Which baseball stats actually help predict next season\?/,
   '/explore': /Does this stat help predict next season\?/,
-  '/fantasy-results': /Do better stats predict fantasy categories better\?/,
+  '/fantasy-results': /Which stats help forecast fantasy categories\?/,
   '/players': /What adding stats did to real forecasts/,
   '/how-it-works': /How the study works/,
 };
