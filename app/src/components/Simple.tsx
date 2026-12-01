@@ -7,6 +7,7 @@ import { useId, type ReactNode } from 'react';
 import { DataTable, type TableColumn } from './charts/ChartFigure';
 import { useMeasure } from './charts/useMeasure';
 import { niceTicks, tickDigits } from './charts/scale';
+import { fmt } from '../lib/format';
 import type { SourceRef } from '../lib/direct';
 
 // ---------------------------------------------------------------- disclosure
@@ -183,7 +184,7 @@ export function ForecastMarkers({ spec, label }: { spec: MarkerSpec; label: stri
   const pad = 16;
   const inner = Math.max(60, width - pad * 2);
   const x = (v: number) => pad + ((v - lo) / (hi - lo || 1)) * inner;
-  const f = (v: number) => v.toFixed(spec.digits);
+  const f = (v: number) => fmt(v, spec.digits); // true minus sign, never "−0.0"
   const tdig = tickDigits(ticks);
   const rows = [
     { key: 'before', name: 'Before metrics', v: spec.before },
@@ -207,7 +208,7 @@ export function ForecastMarkers({ spec, label }: { spec: MarkerSpec; label: stri
               <g key={t}>
                 <line x1={x(t)} x2={x(t)} y1={AXIS_Y - 4} y2={AXIS_Y + 4} className="mk-tick" />
                 <text x={x(t)} y={AXIS_Y + 20} textAnchor="middle" className="mk-tick-label">
-                  {t.toFixed(tdig)}
+                  {fmt(t, tdig)}
                 </text>
               </g>
             ))}

@@ -11,7 +11,7 @@ import { Disclosure, ForecastMarkers, PlainBadge } from '../components/Simple';
 import { ROUTES } from '../lib/routes';
 import { findDirectComparison, listPhrase, primaryComparison, retro2026, unitsFor } from '../lib/direct';
 import { findComparison, NESTED_SAMPLE } from '../lib/lookup';
-import { fmtCI, fmtInt, fmtPct, fmtShare } from '../lib/format';
+import { fmt, fmtCI, fmtInt, fmtPct, fmtShare } from '../lib/format';
 import {
   caseArithmetic,
   categoryText,
@@ -266,8 +266,8 @@ function MiniCase({ dt }: { dt: DirectTargets }) {
             <strong>{c.player}</strong> · {cat.name} in {c.outcome_season} (forecast made with data through {c.feature_season})
           </p>
           <p>
-            Forecast from past performance alone: <strong>{c.baseline_forecast.toFixed(digits)}</strong>. After adding the screened stats:{' '}
-            <strong>{c.direct_forecast.toFixed(digits)}</strong>. Actual: <strong>{c.realised.toFixed(cat.kind === 'count' ? 0 : digits)}</strong>. The
+            Forecast from past performance alone: <strong>{fmt(c.baseline_forecast, digits)}</strong>. After adding the screened stats:{' '}
+            <strong>{fmt(c.direct_forecast, digits)}</strong>. Actual: <strong>{c.realised.toFixed(cat.kind === 'count' ? 0 : digits)}</strong>. The
             miss {a.helped ? 'shrank' : 'grew'} by {Math.abs(a.change).toFixed(digits)} {cat.unit}.
           </p>
           <p className="muted">

@@ -11,7 +11,7 @@ import { Disclosure, ForecastMarkers, PlainBadge } from '../components/Simple';
 import { Segmented } from '../components/Segmented';
 import { ROUTES } from '../lib/routes';
 import { negativeForecastCases, unitsFor } from '../lib/direct';
-import { fmtInt, fmtOrdinal, fmtShare } from '../lib/format';
+import { fmt, fmtInt, fmtOrdinal, fmtShare } from '../lib/format';
 import { caseArithmetic, caseSelectionText, categoryText, defaultCasePair } from '../lib/simple';
 
 type Rule = 'typical' | 'best' | 'worst' | 'random';
@@ -191,7 +191,7 @@ function NegativeNote({ dt }: { dt: DirectTargets }) {
       The forecasts are linear models, so a forecast of a count can fall below zero for a player with little history of that skill
       {neg.length
         ? `: ${neg
-            .map((c) => `${c.player}'s ${c.outcome_season} ${categoryText(c.target).short} forecast was ${Math.min(c.baseline_forecast, c.direct_forecast).toFixed(1)}`)
+            .map((c) => `${c.player}'s ${c.outcome_season} ${categoryText(c.target).short} forecast was ${fmt(Math.min(c.baseline_forecast, c.direct_forecast), 1)}`)
             .join('; ')}`
         : ''}
       . A post hoc check that clips home-run and stolen-base forecasts at zero leaves every main conclusion unchanged.
