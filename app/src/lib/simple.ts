@@ -154,7 +154,7 @@ export function isNearLine(pAdj: number | null | undefined): boolean {
 export function plainVerdict(verdict: string, pAdj?: number | null): { text: string; tone: 'gain' | 'null' | 'harm' } {
   switch (verdict) {
     case 'adds information (player level)':
-      return { text: isNearLine(pAdj) ? 'Supported, but close to the line' : 'Reliable improvement', tone: 'gain' };
+      return { text: isNearLine(pAdj) ? 'Supported, but only narrowly' : 'Reliable improvement', tone: 'gain' };
     case 'worse (player level)':
       return { text: 'Less accurate', tone: 'harm' };
     case 'no detectable difference':
@@ -222,7 +222,7 @@ export function nearThresholdNote(rows: Array<Pick<DtComparison, 'comparison' | 
   if (!close.length) return null;
   const list = close.map((r) => `${r.comparison} (adjusted p ${(r.p_adj as number).toFixed(3)})`);
   const joined = list.length === 1 ? list[0] : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
-  return `Close to the line: ${joined} ${close.length === 1 ? 'is' : 'are'} statistically supported, but an independent re-run with more bootstrap draws and other random seeds showed that verdicts this near 0.05 can occasionally flip (final_review/independent_check/claims_check.csv). The other primary verdicts are not close to the threshold.`;
+  return `Narrow pass: ${joined} ${close.length === 1 ? 'is' : 'are'} statistically supported, but an independent re-run with more bootstrap draws and other random seeds showed that verdicts this near 0.05 can occasionally flip (final_review/independent_check/claims_check.csv). The other primary verdicts are not close to the threshold.`;
 }
 
 /** One-sentence reading of a 2026 row (no p-value exists for 2026). */

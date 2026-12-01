@@ -64,7 +64,7 @@ describe('native-unit effects come straight from the comparison rows', () => {
   it('plain verdicts never call a null result harmful', () => {
     expect(plainVerdict('adds information (player level)')).toEqual({ text: 'Reliable improvement', tone: 'gain' });
     // supported verdicts whose adjusted p sits just under 0.05 say so (independent check, P-MC)
-    expect(plainVerdict('adds information (player level)', 0.036)).toEqual({ text: 'Supported, but close to the line', tone: 'gain' });
+    expect(plainVerdict('adds information (player level)', 0.036)).toEqual({ text: 'Supported, but only narrowly', tone: 'gain' });
     expect(plainVerdict('adds information (player level)', 0.012)).toEqual({ text: 'Reliable improvement', tone: 'gain' });
     expect(plainVerdict('no detectable difference', 0.036)).toEqual({ text: 'No reliable difference', tone: 'null' });
     expect(plainVerdict('no detectable difference').tone).toBe('null');

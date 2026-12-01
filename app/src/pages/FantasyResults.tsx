@@ -22,6 +22,7 @@ import {
   fmtRange,
   fmtSig,
   intervalSide,
+  isNearLine,
   nativeEffect,
   plainVerdict,
   reading2026,
@@ -293,7 +294,11 @@ function CategoryStory({ dt, t, ids }: { dt: DirectTargets; t: DtTarget; ids: st
         <PlainBadge tone={v.tone === 'harm' ? 'harm' : v.tone}>{v.text}</PlainBadge>{' '}
         <span className="uncertainty">
           Uncertainty range {fmtRange(ca.ci_low_pct, ca.ci_high_pct)}; better in {ca.seasons_improved} of {ca.n_seasons} test seasons (2021–2025).
-          {ca.verdict === 'adds information (player level)' ? ' It held up after accounting for the 12 main comparisons I tested.' : ''}
+          {ca.verdict === 'adds information (player level)'
+            ? isNearLine(ca.p_adj)
+              ? ' It passed my significance test after accounting for the 12 main comparisons I tested, but only just: if the analysis were rerun with different random draws, a result this borderline could occasionally fail to pass.'
+              : ' It held up after accounting for the 12 main comparisons I tested.'
+            : ''}
         </span>
       </p>
 

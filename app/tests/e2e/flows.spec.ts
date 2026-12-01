@@ -303,7 +303,7 @@ test('audit follow-ups: one estimand per interval, honest selection-exercise fra
   await expect(decision).toContainText('Illustrative only');
   // near-threshold verdicts are flagged in the research layer, and in plain words on the public guide
   await page.goto('/#/research/fantasy?target=hr');
-  await expect(page.locator('main')).toContainText('Close to the line');
+  await expect(page.locator('main')).toContainText('Narrow pass');
   await page.goto('/#/fantasy-results?category=hr');
   await expect(page.locator('article.guide-card').filter({ hasText: 'Home runs' }).first()).toContainText('close to the statistical line');
   // the 2026 "prospective" cohort is labelled as a cohort rule, not a prospective test

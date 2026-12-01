@@ -54,8 +54,8 @@ Values per category: C vs A, then B, C vs B, the tuned elastic net, 2026 and uni
 
 | Category | Headline (visible) | Research numbers (full details) | Status |
 |---|---|---|---|
-| HR | 7.89 → 7.74 HR, about 0.15 HR smaller (1.89%); "Supported, but close to the line"; 5 of 5 seasons | ΔRMSE −1.89% [−3.28, −0.54], Holm-adjusted p 0.036; B 7.77 (−1.41%, supported but close to the line); C vs B −0.48 [−1.16, +0.18] tie (p 0.498); elastic net 7.73 (−0.03 [−0.72, +0.72] tie); 2026 −0.22 [−3.13, +2.72] (393 hitters, no p-value) | Verified (test + e2e) + Independent |
-| SB | 6.24 → 6.21 SB, about 0.035 SB smaller (0.56%); "Supported, but close to the line"; "In practical terms the gain is tiny"; 3 of 5 seasons | −0.56% [−0.97, −0.15], p 0.036; B 6.22 (−0.42%); C vs B −0.14 [−0.46, +0.19] tie (p 0.578); elastic net 6.17 (−0.62 [−1.68, +0.24] tie); 2026 −0.19 [−1.34, +1.05] | Verified + Independent |
+| HR | 7.89 → 7.74 HR, about 0.15 HR smaller (1.89%); "Supported, but only narrowly"; 5 of 5 seasons | ΔRMSE −1.89% [−3.28, −0.54], Holm-adjusted p 0.036; B 7.77 (−1.41%, supported but close to the line); C vs B −0.48 [−1.16, +0.18] tie (p 0.498); elastic net 7.73 (−0.03 [−0.72, +0.72] tie); 2026 −0.22 [−3.13, +2.72] (393 hitters, no p-value) | Verified (test + e2e) + Independent |
+| SB | 6.24 → 6.21 SB, about 0.035 SB smaller (0.56%); "Supported, but only narrowly"; "In practical terms the gain is tiny"; 3 of 5 seasons | −0.56% [−0.97, −0.15], p 0.036; B 6.22 (−0.42%); C vs B −0.14 [−0.46, +0.19] tie (p 0.578); elastic net 6.17 (−0.62 [−1.68, +0.24] tie); 2026 −0.19 [−1.34, +1.05] | Verified + Independent |
 | ERA | 1.298 → 1.238, about 0.060 ERA smaller (4.61%); "Reliable improvement"; 5 of 5 | −4.61% [−6.08, −3.10], p 0.012; B 1.245 (−4.13%); C vs B −0.51 [−1.41, +0.48] tie (p 0.578); **elastic net 1.217, better than screening (−1.70 [−2.54, −0.81])**; 2026 −2.16 [−5.45, +1.40] (305 pitchers) | Verified + Independent |
 | WHIP | 0.214 → 0.202, about 0.012 WHIP smaller (5.41%); "Reliable improvement"; 5 of 5 | −5.41% [−7.04, −3.76], p 0.012; B 0.208 (−3.05%); **C vs B −2.44 [−3.50, −1.25], reliable: "the clearest case where the direct route won"**; **elastic net 0.200, better than screening (−1.42 [−2.25, −0.54])**; 2026 −0.25 [−3.41, +3.26] | Verified + Independent |
 
@@ -75,7 +75,7 @@ Values per category: C vs A, then B, C vs B, the tuned elastic net, 2026 and uni
 |---|---|
 | "Four of the ten standard 5×5 categories"; W/R/RBI/K/SV/AVG and points leagues not tested directly | text; verified (test) |
 | ERA/WHIP conditioning: "…only defined if the pitcher threw at least 20 innings the next season; 24.7%–28.0% of the pool did not … describe pitchers who kept pitching" | verified (test + e2e) |
-| Near-threshold note (full details): "Close to the line: C vs A (adjusted p 0.036) and B vs A (adjusted p 0.036)" for HR; "C vs A (adjusted p 0.036)" for SB; none for ERA/WHIP. Derived from `p_adj` (rule: supported and 0.02 < p < 0.05); the independent re-run (20,000 draws: 0.034/0.032/0.035; one flip each across 20 seeds for HR and SB C vs A) is cited | verified (unit test) |
+| Near-threshold note (full details): "Narrow pass: C vs A (adjusted p 0.036) and B vs A (adjusted p 0.036)" for HR; "C vs A (adjusted p 0.036)" for SB; none for ERA/WHIP. Derived from `p_adj` (rule: supported and 0.02 < p < 0.05); the independent re-run (20,000 draws: 0.034/0.032/0.035; one flip each across 20 seeds for HR and SB C vs A) is cited | verified (unit test) |
 | Error chart: zero-based bars (`ErrorBars`, "Bars start at zero"), so the 0.56% SB gain is not visually exaggerated | verified (test) |
 | Category story case: the median ("typical") declared case for the category; errors recomputed | verified (test) |
 
@@ -119,7 +119,7 @@ Values per category: C vs A, then B, C vs B, the tuned elastic net, 2026 and uni
   interval) is a presentation issue. It is fixed in the app; the data are unchanged.
 
 ## Parent review follow-up (2026-11-30)
-- **Verdict labels now reflect the near-threshold finding.** The plain verdict depends on the row's own adjusted p (`plainVerdict(verdict, p_adj)`, `src/lib/simple.ts`). A supported verdict with 0.02 < adjusted p < 0.05 reads **"Supported, but close to the line"**: HR C vs A, HR B vs A and SB C vs A, each at 0.036. Supported verdicts at 0.012 (ERA, WHIP, SB B vs A) keep **"Reliable improvement"**. Basis: independent check row P-MC (`final_review/independent_check/claims_check.csv`).
+- **Verdict labels now reflect the near-threshold finding.** The plain verdict depends on the row's own adjusted p (`plainVerdict(verdict, p_adj)`, `src/lib/simple.ts`). A supported verdict with 0.02 < adjusted p < 0.05 reads **"Supported, but only narrowly"**: HR C vs A, HR B vs A and SB C vs A, each at 0.036. Supported verdicts at 0.012 (ERA, WHIP, SB B vs A) keep **"Reliable improvement"**. Basis: independent check row P-MC (`final_review/independent_check/claims_check.csv`).
 - **Wording.** "That is the size of the average forecast error" became "That is a change in the typical size of forecast errors". RMSE is not a literal average error.
 - **Re-verification.** The parent session re-ran validate-data, typecheck, Vitest (172/172), build and Playwright (24/24) independently, before and after these edits.
 
