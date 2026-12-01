@@ -331,7 +331,7 @@ function CategoryStory({ dt, t, ids }: { dt: DirectTargets; t: DtTarget; ids: st
           <p>
             In 2026, a season that had already been played and partly inspected, the change was {fmtPct(y26.delta_pct)} (range{' '}
             {fmtCI(y26.ci_low_pct, y26.ci_high_pct)}, {fmtInt(y26.n_rows)} {groupWord}s). {reading2026(y26)} One season cannot confirm or overturn
-            the 2021–2025 result, and no p-value is reported for it.
+            the 2021–2025 result.
           </p>
         ) : (
           <p>No 2026 result was exported for this category.</p>

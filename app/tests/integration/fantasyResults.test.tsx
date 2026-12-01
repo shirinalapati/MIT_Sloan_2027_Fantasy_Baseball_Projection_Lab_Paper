@@ -85,7 +85,7 @@ describe('Fantasy Results (flows B–E)', () => {
     const box = within(s).getByRole('heading', { name: '2026 check (exploratory)' }).closest('div') as HTMLElement;
     expect(box).toHaveTextContent(fmtPct(y.delta_pct));
     expect(box).toHaveTextContent(/Inconclusive: the uncertainty range includes no change/);
-    expect(box).toHaveTextContent(/no p-value is reported/);
+    expect(box).toHaveTextContent(/One season cannot confirm or overturn the 2021–2025 result\./);
     expect(box).not.toHaveTextContent(/p =|adjusted p/i);
     expect(within(s).getByRole('heading', { name: /A real example: Jonah Heim/ })).toBeInTheDocument();
   });
