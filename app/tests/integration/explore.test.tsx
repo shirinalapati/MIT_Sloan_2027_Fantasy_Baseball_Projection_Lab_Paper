@@ -85,9 +85,9 @@ describe('Explore Metrics (flows F and G)', () => {
     render(<App />);
     const c = await card();
     expect(c).toHaveAttribute('data-status', 'not-evaluated');
-    expect(within(c).getByText('Not tested')).toBeInTheDocument();
+    expect(within(c).getByText('Not applicable')).toBeInTheDocument();
     expect(c).toHaveTextContent(
-      'I did not test this statistic for this prediction because its family of stats was ruled out before testing as not plausibly related to this category.',
+      'I did not test this statistic as an addition for this prediction because its family of stats was ruled out before testing as not plausibly related to this category.',
     );
     expect(c).not.toHaveTextContent(/a priori relevance screen|excluded_|Registered reason/);
     expect(within(c).getByRole('link', { name: 'full research view for this pair' })).toHaveAttribute('href', '#/research/metric?metric=sprint_speed&target=hr');
@@ -101,7 +101,7 @@ describe('Explore Metrics (flows F and G)', () => {
     render(<App />);
     const c = await card();
     expect(c).toHaveAttribute('data-status', 'not-evaluated');
-    expect(c).toHaveTextContent(/I did not test this statistic for this prediction because Statcast sprint speed is a hitter stat, and FIP is a pitcher target/);
+    expect(c).toHaveTextContent(/I did not test this statistic as an addition for this prediction because Statcast sprint speed is a hitter stat, and FIP is a pitcher target/);
     expect(within(c).queryByText(/Diagnostic|Earned a place|Did not earn a place/)).toBeNull();
     expect(c).not.toHaveTextContent(/Uncertainty range/);
   });
@@ -171,5 +171,46 @@ describe('fantasy results in baseball units', () => {
     // the single statistic is never credited with the whole selected set's gain
     expect(within(c).getByText(/cannot be credited to/)).toBeInTheDocument();
     expect(c).toHaveTextContent(/does not mean any player gained or lost home runs/);
+  });
+});
+
+describe('what the starting model already knows', () => {
+  it('shows a target-specific explanation that changes with the target', async () => {
+    window.location.hash = '#/explore?group=fantasy&target=hr&metric=ev';
+    const user = userEvent.setup();
+    render(<App />);
+    await card();
+    expect(screen.getByText('How I predict home runs')).toBeInTheDocument();
+    expect(document.querySelector('.how-predict-text')).toHaveTextContent(/projected number of plate appearances built only from those past seasons/);
+    expect(document.querySelector('.how-predict-text')).toHaveTextContent(/never sees next season's playing time/);
+    await user.click(screen.getByRole('button', { name: 'Stolen bases' }));
+    expect(await screen.findByText('How I predict stolen bases', {}, T)).toBeInTheDocument();
+    expect(document.querySelector('.how-predict-text')).not.toHaveTextContent(/home park/);
+    await user.click(screen.getByRole('radio', { name: 'Baseball performance' }));
+    expect(await screen.findByText(/^How I predict /, {}, T)).toBeInTheDocument();
+  });
+
+  it('plate appearances for home runs is "Already used in the starting model", not "Not tested"', async () => {
+    window.location.hash = '#/explore?group=fantasy&target=hr&metric=pa';
+    render(<App />);
+    const c = await card();
+    expect(c).toHaveAttribute('data-pair-status', 'baseline');
+    expect(within(c).getByText('Already used in the starting model')).toBeInTheDocument();
+    expect(c).toHaveTextContent(/already one of the inputs the starting model uses/);
+    expect(c).not.toHaveTextContent(/not a positive one and not a negative one/);
+  });
+
+  it('innings for ERA is already used; park factor for stolen bases (not in that baseline) stays "Not evaluated"', async () => {
+    window.location.hash = '#/explore?group=fantasy&target=era&metric=ip';
+    const { unmount } = render(<App />);
+    expect(await card()).toHaveAttribute('data-pair-status', 'baseline');
+    unmount();
+    clearDataCache();
+    installDataFetch();
+    window.location.hash = '#/explore?group=fantasy&target=sb&metric=park_factor';
+    render(<App />);
+    const c = await card();
+    expect(c).toHaveAttribute('data-pair-status', 'not-evaluated');
+    expect(within(c).getByText('Not evaluated')).toBeInTheDocument();
   });
 });

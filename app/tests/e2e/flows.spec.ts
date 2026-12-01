@@ -81,7 +81,7 @@ test('B: home runs — a smaller typical miss, not extra homers; one real case; 
   await expect(story.getByRole('heading', { name: /A real example:/ })).toBeVisible();
   const y26 = story.locator('.season-2026');
   await expect(y26).toContainText('Inconclusive');
-  await expect(y26).toContainText('no p-value');
+  await expect(y26).toContainText('One season cannot confirm or overturn');
   expect(problems).toEqual([]);
 });
 
@@ -134,8 +134,8 @@ test('G: a pair that was never evaluated says so, with no invented verdict or in
   await page.goto('/#/explore?group=performance&target=pitching_fip&metric=sprint_speed');
   const card = page.locator('article.result-card');
   await expect(card).toHaveAttribute('data-status', 'not-evaluated');
-  await expect(card).toContainText('Not tested');
-  await expect(card).toContainText('I did not test this statistic for this prediction because Statcast sprint speed is a hitter stat, and FIP is a pitcher target');
+  await expect(card).toContainText('Not applicable');
+  await expect(card).toContainText('I did not test this statistic as an addition for this prediction because Statcast sprint speed is a hitter stat, and FIP is a pitcher target');
   await expect(card).not.toContainText('Uncertainty range');
   await page.goto('/#/explore?group=fantasy&target=hr&metric=sprint_speed');
   await expect(card).toHaveAttribute('data-status', 'not-evaluated');

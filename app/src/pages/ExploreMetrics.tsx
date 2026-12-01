@@ -32,6 +32,7 @@ import {
 } from '../lib/simple';
 import { CATEGORY_DEF, STAT_NAME } from '../lib/guide';
 import { errorChange, errorSentence, fmtDiff, fmtNum, notPerPlayer, type ErrorChange } from '../lib/errorUnits';
+import { directUntestedStatus, HOW_WE_PREDICT, isBaselineInput, PAIR_STATUS_LABEL } from '../lib/howWePredict';
 
 type Group = 'fantasy' | 'performance';
 
@@ -250,6 +251,12 @@ function Explorer({
               })()
             )}
           </p>
+          {HOW_WE_PREDICT[target] ? (
+            <div className="how-predict" aria-live="polite">
+              <p className="how-predict-title">{HOW_WE_PREDICT[target].title}</p>
+              <p className="how-predict-text">{HOW_WE_PREDICT[target].text}</p>
+            </div>
+          ) : null}
         </div>
         <div className="step">
           <h2 className="step-title">
@@ -344,22 +351,26 @@ function PerformanceResultCard({
   const others = evaluationsForMetric(evaluations, metric.id, targets.map((t) => t.id));
   if (look.status === 'not-evaluated') {
     const mismatch = !metric.player_types.includes(target.group);
+    const inBase = isBaselineInput(target.id, metric.id);
+    const q1Status = inBase ? 'baseline' : mismatch ? 'not-applicable' : 'not-evaluated';
     return (
-      <article className="card result-card" aria-labelledby="res-h" data-status="not-evaluated">
+      <article className="card result-card" aria-labelledby="res-h" data-status="not-evaluated" data-pair-status={q1Status}>
         <p className="result-kicker">Original study · {tt.short}</p>
         <h2 id="res-h">
           {metric.description} → {tt.name}
         </h2>
         <p>
-          <PlainBadge tone="info">Not tested</PlainBadge>
+          <PlainBadge tone="info">{PAIR_STATUS_LABEL[q1Status]}</PlainBadge>
         </p>
         <p className="answer">
-          I did not test this statistic for this prediction because{' '}
-          {mismatch
-            ? `${inSentence(metric.description)} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
-            : `it was not one of the ${target.n_candidates} candidate stats in the original study's ${tt.inline} test.`}
+          I did not test this statistic as an addition for this prediction because{' '}
+          {inBase
+            ? 'it is already one of the inputs the starting model uses.'
+            : mismatch
+              ? `${inSentence(metric.description)} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
+              : `it was not one of the ${target.n_candidates} candidate stats in the original study's ${tt.inline} test.`}
         </p>
-        <p>So there is no result: not a positive one and not a negative one.</p>
+        <p>{inBase ? 'It still shapes every forecast, because the starting model includes it.' : 'So there is no result: not a positive one and not a negative one.'}</p>
         <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} metricIndex={metricIndex} />
       </article>
     );
@@ -389,6 +400,12 @@ function PerformanceResultCard({
         {metric.description} → {tt.name}
       </h2>
       <p className="tested-line">I tested this statistic for this prediction.</p>
+      {isBaselineInput(target.id, metric.id) ? (
+        <p className="small muted baseline-note">
+          <strong>{PAIR_STATUS_LABEL.baseline}.</strong> This is one of the inputs the {tt.inline} forecast starts from; the original study still lists it in
+          the results with a fixed role.
+        </p>
+      ) : null}
       {METRIC_NOTE[metric.id] ? <p className="small muted">{METRIC_NOTE[metric.id]}</p> : null}
       <p className="result-question">Did this statistic help predict {tt.inline}?</p>
       <p className="answer">{h.headline}</p>
@@ -563,24 +580,31 @@ function FantasyResultCard({
   const others = evaluationsForMetric(evaluations, metric.id, targets.map((t) => t.id));
   const model = primaryComparison(dt, targetId, 'C vs A');
   if (look.status === 'not-evaluated') {
+    const st = directUntestedStatus(dt, targetId, metric.id, look.kind);
     return (
-      <article className="card result-card" aria-labelledby="res-h" data-status="not-evaluated">
+      <article className="card result-card" aria-labelledby="res-h" data-status="not-evaluated" data-pair-status={st.status}>
         <p className="result-kicker">Fantasy extension · {c.short}</p>
         <h2 id="res-h">
           {metric.description} → {c.title}
         </h2>
         <p>
-          <PlainBadge tone="info">Not tested</PlainBadge>
+          <PlainBadge tone="info">{PAIR_STATUS_LABEL[st.status]}</PlainBadge>
         </p>
         <p className="answer">
-          I did not test this statistic for this prediction because{' '}
-          {look.kind === 'other-group'
+          I did not test this statistic as an addition for this prediction because{' '}
+          {st.reason
+            ? `${st.reason}.`
+            : look.kind === 'other-group'
             ? `${inSentence(metric.description)} is a ${metric.player_types.join(' and ')} stat, and ${c.name} is a ${dt.targets.find((x) => x.id === targetId)?.group ?? ''} category.`
             : look.eligibility && NOT_TESTED_TEXT[look.eligibility.status]
               ? `${because(NOT_TESTED_TEXT[look.eligibility.status])}.`
               : 'it was not on the list of candidate stats for this category.'}
         </p>
-        <p>So there is no result for {c.name}: not a positive one and not a negative one.</p>
+        <p>
+          {st.status === 'baseline'
+            ? `It still shapes every ${c.adj} forecast, because the starting model includes it.`
+            : `So there is no result for ${c.name}: not a positive one and not a negative one.`}
+        </p>
         <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} current={targetId} metricIndex={metricIndex} />
         <ResearchLink metric={metric.id} target={targetId} what="the registered reason this pair was not tested and the full candidate list" />
       </article>
