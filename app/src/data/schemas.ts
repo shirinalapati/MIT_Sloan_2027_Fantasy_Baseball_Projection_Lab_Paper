@@ -672,6 +672,10 @@ export const dtEvaluationSchema = z
     verdict: evaluationVerdict,
     rationale: text.nullable(),
     delta_pct_of_baseline: num.nullable(),
+    /** Mean baseline RMSE over the window's inner test seasons, in the category's units (same rows as the percentage). */
+    baseline_rmse: num.nullable(),
+    /** Mean change in RMSE from adding this one metric, same folds; delta_pct_of_baseline = 100 × this / baseline_rmse. */
+    oos_rmse_delta: num.nullable(),
     folds_improved: share.nullable(),
     n_folds: posInt.nullable(),
     coverage: share,

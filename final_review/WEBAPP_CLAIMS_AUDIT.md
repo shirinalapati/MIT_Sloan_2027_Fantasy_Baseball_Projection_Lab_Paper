@@ -166,3 +166,10 @@ A beginner guide under How It Works, with no navigation item of its own. It show
 | Home (Finding 2 card), Fantasy Results (header), How It Works (callout) | "I tested four of the ten standard 5×5 fantasy categories (home runs, stolen bases, ERA and WHIP), not every category or league format." One shared constant (`COVERAGE_SENTENCE` in `app/src/components/Coverage.tsx`) links to the guide. | registered Question 2 protocol (four targets); Yahoo default 5×5 categories | Verified (test: `fantasyBasics.test.tsx`, `fantasyResults.test.tsx`) |
 | Explore Metrics (fantasy categories) | "four of the ten standard 5×5 categories forecast directly (201 tests, counted separately), not every category or league format" | `direct_targets.meta.n_new_evaluations` = 201 | Verified (test: `fantasyBasics.test.tsx`) |
 | How It Works (limitations) | "Only four of the ten standard 5×5 categories were tested directly; points leagues were not", with a link to the guide | protocol | Verified (data) |
+
+## Explore Metrics: errors in baseball units (2026-12-01)
+| Visible claim | Data | Status |
+|---|---|---|
+| Question 1 card: "error from X to Y {unit}, an improvement of Z (p%)" | `q1_pooled.json`: X = `pooled_base_rmse`, Y = X + `pooled_delta_rmse`, Z = Y − X as displayed, p = `pooled_pct` (wOBA scaled ×1000 to points) | Verified (test: `errorUnits.test.ts`, every row; `explore.test.tsx`) |
+| Question 2 card and year table: the same, for this statistic alone in the shown window | `direct_targets.json` evaluations: `baseline_rmse`, `oos_rmse_delta` (window means over the same inner folds as `delta_pct_of_baseline`) | Verified (validate-data identity check; `errorUnits.test.ts`, every window; `explore.test.tsx`) |
+| "does not mean any player gained or lost …"; "cannot be credited to [this statistic] alone" | wording | Verified (test) |

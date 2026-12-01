@@ -5,8 +5,9 @@ import App from '../../src/App';
 import { clearDataCache } from '../../src/data/load';
 import type { DirectTargets, Evaluation, Q1Pooled } from '../../src/data/schemas';
 import { installDataFetch, readData } from '../helpers/data';
-import { digitsFor, fmtPct, fmtUnits } from '../../src/lib/format';
+import { fmtPct } from '../../src/lib/format';
 import { fmtRange } from '../../src/lib/simple';
+import { errorChange, errorSentence, fmtDiff, fmtNum } from '../../src/lib/errorUnits';
 
 const T = { timeout: 15000 };
 
@@ -41,10 +42,14 @@ describe('Explore Metrics (flows F and G)', () => {
     expect(c).toHaveAttribute('data-status', 'evaluated');
     expect(within(c).getByText(/^Yes: adding Statcast sprint speed made baserunning forecasts more accurate/)).toBeInTheDocument();
     // the plain layer shows the pooled estimate with its own interval (one estimand, one interval)
-    const base = br.pooled_base_rmse!;
-    const dg = digitsFor([base, base + br.pooled_delta_rmse, br.pooled_delta_rmse]);
-    expect(c.querySelector('.effect')).toHaveTextContent(`${fmtUnits(base, dg)} → ${fmtUnits(base + br.pooled_delta_rmse, dg)}`);
+    // the effect is shown in baseball units from the matched pooled pair, with the percentage underneath
+    const ch = errorChange('baserunning_rv', br.pooled_base_rmse, br.pooled_delta_rmse)!;
+    expect(c.querySelector('.result-question')).toHaveTextContent(/^Did this statistic help predict /);
+    expect(c.querySelector('.effect')).toHaveTextContent(`${fmtNum(ch.before, ch.digits)} → ${fmtNum(ch.after, ch.digits)}`);
+    expect(c.querySelector('.effect')).toHaveTextContent(`Difference: ${fmtDiff(ch)} ${ch.unit}`);
     expect(c.querySelector('.effect')).toHaveTextContent(fmtPct(br.pooled_pct));
+    expect(c.querySelector('.answer-units')?.textContent).toMatch(/^Adding it reduced the typical .* prediction error from /);
+    expect(c).toHaveTextContent(/does not mean any player gained or lost/);
     expect(c.querySelector('.uncertainty')).toHaveTextContent(fmtRange(br.pooled_ci_low_pct!, br.pooled_ci_high_pct!));
     const ev = readData<Evaluation[]>('evaluations');
     const fold = ev.find((e) => e.metric === 'sprint_speed' && e.target === 'baserunning_rv')!;
@@ -146,5 +151,25 @@ describe('Explore Metrics: plain words on the public card, provenance only in th
     render(<App />);
     const c = await card();
     expect(c).toHaveTextContent("not FanGraphs' Stuff+");
+  });
+});
+
+describe('fantasy results in baseball units', () => {
+  it('PA-weighted 3-year wOBA → home runs: error before, after and the difference, from the same window', async () => {
+    window.location.hash = '#/explore?group=fantasy&target=hr&metric=woba_w3';
+    render(<App />);
+    const c = await card();
+    const dt = readData<DirectTargets>('direct_targets');
+    const final = dt.evaluations.filter((e) => e.target === 'hr' && e.feature === 'woba_w3').sort((a, b) => b.window_T - a.window_T)[0];
+    const ch = errorChange('hr', final.baseline_rmse, final.oos_rmse_delta)!;
+    expect(within(c).getByText('Did this statistic help predict home runs?')).toBeInTheDocument();
+    expect(c.querySelector('.answer-units')).toHaveTextContent(errorSentence(ch, 'home-run'));
+    expect(c.querySelector('.effect')).toHaveTextContent(`${fmtNum(ch.before, ch.digits)} → ${fmtNum(ch.after, ch.digits)}`);
+    expect(c.querySelector('.effect')).toHaveTextContent(`Difference: ${fmtDiff(ch)} home runs`);
+    expect(c.querySelector('.effect')).toHaveTextContent(fmtPct(final.delta_pct_of_baseline));
+    if (final.window_T === 2026) expect(c.querySelector('.effect')).toHaveTextContent('2026 is exploratory');
+    // the single statistic is never credited with the whole selected set's gain
+    expect(within(c).getByText(/cannot be credited to/)).toBeInTheDocument();
+    expect(c).toHaveTextContent(/does not mean any player gained or lost home runs/);
   });
 });

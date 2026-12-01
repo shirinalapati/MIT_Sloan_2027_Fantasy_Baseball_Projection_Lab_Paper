@@ -31,8 +31,26 @@ import {
   ROLE_TEXT,
 } from '../lib/simple';
 import { CATEGORY_DEF, STAT_NAME } from '../lib/guide';
+import { errorChange, errorSentence, fmtDiff, fmtNum, notPerPlayer, type ErrorChange } from '../lib/errorUnits';
 
 type Group = 'fantasy' | 'performance';
+
+/** Error before → after in baseball units, the difference, and the percentage as secondary information. */
+function UnitEffect({ ch, scope }: { ch: ErrorChange; scope: string }) {
+  return (
+    <div className="effect effect-units">
+      <span className="effect-label">Prediction error before → after · {scope}</span>
+      <span className="effect-value">
+        {fmtNum(ch.before, ch.digits)} → {fmtNum(ch.after, ch.digits)}
+      </span>
+      <span className="effect-unit">{ch.unit}</span>
+      <span className="effect-diff">
+        Difference: <strong>{fmtDiff(ch)}</strong> {ch.unit}
+      </span>
+      <span className="effect-pct">{fmtPct(ch.pct)} change in error</span>
+    </div>
+  );
+}
 
 const DEFAULT_METRIC: Record<string, string> = {
   hr: 'ev',
@@ -359,6 +377,8 @@ function PerformanceResultCard({
   const base = pr?.pooled_base_rmse ?? null;
   const after = base !== null && pr ? base + pr.pooled_delta_rmse : null;
   const dg = digitsFor([base ?? row.baseline_rmse, after ?? row.baseline_rmse, pr?.pooled_delta_rmse ?? row.delta_rmse]);
+  // matched pooled pair (same rows, same estimand as the percentage and its interval)
+  const ch = pr ? errorChange(target.id, pr.pooled_base_rmse, pr.pooled_delta_rmse) : null;
   const folds = Math.round(row.folds_improved_share * row.n_folds);
   const nestedCount = row.nested_projection_count_2021_2025;
   const basis = verdictBasisKind(row);
@@ -370,8 +390,12 @@ function PerformanceResultCard({
       </h2>
       <p className="tested-line">I tested this statistic for this prediction.</p>
       {METRIC_NOTE[metric.id] ? <p className="small muted">{METRIC_NOTE[metric.id]}</p> : null}
+      <p className="result-question">Did this statistic help predict {tt.inline}?</p>
       <p className="answer">{h.headline}</p>
-      {pr && base !== null && after !== null ? (
+      {ch ? <p className="answer-units">{errorSentence(ch, tt.inline)}</p> : null}
+      {ch ? (
+        <UnitEffect ch={ch} scope="typical prediction error, test seasons 2019–2025 combined" />
+      ) : pr && base !== null && after !== null ? (
         <div className="effect">
           <span className="effect-label">Typical prediction error, test seasons 2019–2025 combined</span>
           <span className="effect-value">
@@ -380,7 +404,10 @@ function PerformanceResultCard({
           <span className="effect-unit">{target.unit}</span>
           <span className="effect-pct">{fmtPct(pr.pooled_pct)} change in error</span>
         </div>
-      ) : null}
+      ) : (
+        <p className="small muted">The matched error values for this test are not available, so no baseball-unit figure is shown.</p>
+      )}
+      {ch ? <p className="small muted">{notPerPlayer(ch.unit)}</p> : null}
       <p>
         <PlainBadge tone={h.tone === 'gain' ? 'gain' : h.tone === 'harm' ? 'harm' : h.tone === 'context' ? 'context' : 'null'}>
           {row.verdict === 'Projection' ? 'Earned a place in the forecast' : row.verdict === 'Context' ? 'Background variable, not tested as a skill' : 'Did not earn a place'}
@@ -564,6 +591,8 @@ function FantasyResultCard({
   const admittedCount = windows.filter((w) => w.selected).length;
   const hd = windows.some((w) => w.history_derivative) || !!look.eligibility?.history_derivative;
   const f = foldsImproved(final);
+  // matched pair from the same window and folds as the percentage (never the whole selected set's gain)
+  const chFinal = errorChange(targetId, final.baseline_rmse, final.oos_rmse_delta);
   const mName = inSentence(metric.description);
   const verdictText = final.selected
     ? `Yes: in the latest yearly test, ${mName} passed my prediction tests for ${c.name} and was used in the forecast.`
@@ -576,14 +605,29 @@ function FantasyResultCard({
       </h2>
       <p className="tested-line">I tested this statistic for this prediction.</p>
       {METRIC_NOTE[metric.id] ? <p className="small muted">{METRIC_NOTE[metric.id]}</p> : null}
+      <p className="result-question">Did this statistic help predict {c.name}?</p>
       <p className="answer">{verdictText}</p>
+      {chFinal ? <p className="answer-units">{errorSentence(chFinal, c.adj)}</p> : null}
+      {chFinal ? (
+        <UnitEffect
+          ch={chFinal}
+          scope={`this statistic alone, yearly test for the ${final.window_T} forecast (average over the earlier seasons used to decide it${
+            final.window_T === 2026 ? '; 2026 is exploratory' : ''
+          })`}
+        />
+      ) : null}
+      {chFinal ? (
+        <p className="small muted">
+          {notPerPlayer(chFinal.unit)} {f ? `Better in ${f.k} of ${f.n} of those earlier seasons.` : ''}
+        </p>
+      ) : null}
       <p>
         <PlainBadge tone={final.selected ? 'gain' : 'null'}>{final.selected ? 'Kept in the forecast' : 'Not kept'}</PlainBadge>{' '}
         <span className="muted small">
           Kept in {admittedCount} of {windows.length} yearly tests ({windows[0]?.window_T}–{windows[windows.length - 1]?.window_T}).
         </span>
       </p>
-      {final.delta_pct_of_baseline !== null ? (
+      {!chFinal && final.delta_pct_of_baseline !== null ? (
         <div className="effect">
           <span className="effect-label">Prediction test: this statistic alone</span>
           <span className="effect-value">{fmtPct(final.delta_pct_of_baseline)}</span>
@@ -628,6 +672,9 @@ function FantasyResultCard({
                   Change in error
                 </th>
                 <th scope="col" className="num">
+                  In {c.name}
+                </th>
+                <th scope="col" className="num">
                   Earlier seasons better
                 </th>
                 <th scope="col">Why</th>
@@ -644,6 +691,12 @@ function FantasyResultCard({
                     </th>
                     <td>{w.selected ? 'Yes' : 'No'}</td>
                     <td className="num">{w.delta_pct_of_baseline === null ? '—' : fmtPct(w.delta_pct_of_baseline)}</td>
+                    <td className="num">
+                      {(() => {
+                        const cw = errorChange(targetId, w.baseline_rmse, w.oos_rmse_delta);
+                        return cw ? `${fmtNum(cw.before, cw.digits)} → ${fmtNum(cw.after, cw.digits)} (${fmtDiff(cw)})` : '—';
+                      })()}
+                    </td>
                     <td className="num">{fw ? `${fw.k} of ${fw.n}` : '—'}</td>
                     <td>{windowWhy(w)}</td>
                   </tr>

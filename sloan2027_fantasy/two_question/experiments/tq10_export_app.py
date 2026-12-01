@@ -100,7 +100,7 @@ def main():
     admitted = [{"target": r.target, "window_T": int(r.window_T), "n_train": int(r.n_train), "n_candidates": int(r.n_candidates),
                  "selected": [x for x in r.selected.split(",") if x],
                  "tier": "retrospective 2026 window (full history through 2025)" if r.window_T == 2026 else "nested historical"} for r in sets.itertuples()]
-    ev_cols = ["target", "window_T", "feature", "family", "verdict", "rationale", "delta_pct_of_baseline", "folds_improved", "n_folds", "coverage",
+    ev_cols = ["target", "window_T", "feature", "family", "verdict", "rationale", "delta_pct_of_baseline", "baseline_rmse", "oos_rmse_delta", "folds_improved", "n_folds", "coverage",
                "reliability_pearson", "coef_sign_changes", "max_corr_partner", "history_derivative", "selected"]
     hd_all = set(zip(elig.target[elig.history_derivative], elig.metric[elig.history_derivative]))
     ev["history_derivative"] = [((t, f) in hd_all) or (t == "hr" and str(f).startswith(("ops_vs", "platoon_ops"))) for t, f in zip(ev.target, ev.feature)]

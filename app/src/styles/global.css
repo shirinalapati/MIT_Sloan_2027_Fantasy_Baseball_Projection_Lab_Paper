@@ -2960,3 +2960,24 @@ figure.window-strip {
     width: 5.25rem;
   }
 }
+
+/* Explore Metrics: prediction error in baseball units */
+.result-question {
+  margin: 4px 0 2px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.answer-units {
+  max-width: 70ch;
+  font-size: 1.02rem;
+}
+.effect-units .effect-diff {
+  width: 100%;
+}
+.effect-units .effect-pct {
+  width: 100%;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}

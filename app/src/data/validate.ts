@@ -261,6 +261,13 @@ export function validateDirectTargets(
     if (!el) errors.push(`${at}: no eligibility record for this metric × target`);
     else if (el.status !== 'evaluated') errors.push(`${at}: eligibility status is "${el.status}", not "evaluated"`);
     if (ctx.metricIds && !ctx.metricIds.has(e.feature)) errors.push(`${at}: feature "${e.feature}" is not in metrics.json`);
+    // The baseball-unit display uses these two numbers; they must reproduce the published percentage exactly.
+    if (e.delta_pct_of_baseline !== null) {
+      if (e.baseline_rmse === null || e.oos_rmse_delta === null) errors.push(`${at}: a percentage without its matched baseline RMSE and ΔRMSE`);
+      else if (!(e.baseline_rmse > 0)) errors.push(`${at}: baseline RMSE must be positive`);
+      else if (Math.abs((100 * e.oos_rmse_delta) / e.baseline_rmse - e.delta_pct_of_baseline) > 1e-3)
+        errors.push(`${at}: delta_pct_of_baseline is not 100 × oos_rmse_delta / baseline_rmse`);
+    }
   });
   const pairs = new Set(dt.evaluations.map((e) => `${e.target}|${e.feature}`));
   if (pairs.size !== dt.meta.n_new_evaluations) {
