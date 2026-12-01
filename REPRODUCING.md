@@ -79,3 +79,57 @@ npm ci && npm run validate-data && npm run typecheck && npm test && npm run buil
 ```
 
 The end-to-end suite builds the production bundle and serves it on port 4180 (`E2E_PORT` overrides this). It also rewrites the screenshots in `final_review/ui/`.
+
+## 7. Repository-only reproduction (no private data needed)
+Everything here runs from a fresh clone of this repository, with no `local/` folder and no Projection-Signal-Lab checkout. It needs:
+- Python 3.13 with `pip install -r requirements.txt`;
+- internet access to `statsapi.mlb.com`.
+
+These steps were checked on 2026-11-30 in a fresh clone; the expected outputs below are from that run. See `DATA.md` for what is and is not in the repository.
+
+**Step 1: rebuild the Question 2 outcomes from the official MLB Stats API** (about 12 seconds; downloads cached in the git-ignored `local/reproduce/`).
+```bash
+python reproduce/q2_outcomes.py
+```
+Expected:
+```
+rebuilt 9,516 outcome rows -> local/reproduce/q2_outcomes.csv
+sha256 rebuilt  6125ff15452d09097a5c60c9c0482eb26c696b0b78fed856bee57202c8ab11d8
+sha256 expected 6125ff15452d09097a5c60c9c0482eb26c696b0b78fed856bee57202c8ab11d8
+MATCH: the downloaded data reproduce the exact outcome table used in the paper.
+```
+A mismatch would mean that MLB has since issued official stat corrections. Step 2 then shows how much each result moves.
+
+**Step 2: recompute every published Question 2 result from the published forecasts** (about 2 seconds).
+```bash
+python reproduce/verify_q2.py
+```
+Expected: 104 comparison rows (primary, secondary, descriptive, sensitivity) and 24 rows for 2026 recomputed. Every checked column (RMSEs, ΔRMSE %, 95% bootstrap bounds, raw and Holm/BH-adjusted p, rows, players, seasons improved) reports `MATCH` with a maximum absolute difference ≤ 3.4e-14, and the script ends with `ALL MATCH` (exit code 0).
+
+**Step 3: rebuild the manuscript from repository files.**
+- **Needs:** the organizers' SSAC Word template, which is not redistributed, and `python-docx` 1.2.
+- **Inputs:** the Question 1 tables and aggregates come from the vendored `q1_reanalysis/`.
+```bash
+PSL_ROOT=$(pwd)/q1_reanalysis SSAC_TEMPLATE=/path/to/SSAC_Paper_Template_official.docx \
+  PYTHONDONTWRITEBYTECODE=1 python sloan2027_fantasy/two_question/paper/build_two_question.py
+git diff --stat -- sloan2027_fantasy/two_question/audits/claims_to_evidence_paper.csv   # expected: no change
+(cd sloan2027_fantasy/two_question/experiments && PSL_ROOT=$(pwd)/../../../q1_reanalysis python tq09_ledger.py)
+```
+Expected:
+- The build prints `FINAL_SUBMISSION_BLIND.docx figures 13 tables 20 equations 7 references 93 claims 809`.
+- The ledger of printed numbers, `claims_to_evidence_paper.csv`, is byte-identical to the committed file.
+- The text of every paragraph and table row (671 items) matches the committed DOCX. Only the DOCX bytes differ, because of zip timestamps.
+- The ledger reports `re-derived: match 148` and no mismatches.
+
+**Step 4: tests.**
+```bash
+PSL_ROOT=$(pwd)/q1_reanalysis python -m pytest sloan2027_fantasy/tests -q
+```
+Expected: `10 passed, 6 skipped`. The six skipped tests need the restricted player-season panels or local linkage outputs.
+
+**What cannot be reproduced from the repository alone:**
+- **Fitting the models again** (Question 1 nested selection, the 208 canonical evaluations, the Question 2 models) needs the player-season panels. Those are built from MLB Advanced Media and Baseball-Reference data that cannot be redistributed. Rebuild them with `q1_reanalysis/REPRODUCING_original_study.md` (level C), then run sections 1–6 above. The two Baseball-Reference WAR CSV files must be downloaded by hand; automated download needs Sports Reference's written permission.
+- **Regenerating the Question 1 tables** (`q1_reanalysis/sloan2027/tables/make_tables.py`) needs the panels too: its gate module loads `data/processed/hitter_sample_pa150.parquet`. The tables themselves are included, and every Question 1 number in the paper traces to them through the claims ledger.
+- **The run-environment index** values are published (`data/derived_inputs/`), but the code that derived them belongs to the author's separate project and is not in any repository.
+
+**Author-side export (for the record).** `python reproduce/export_public_data.py` regenerates `data/` and `q1_reanalysis/` from the author's local files. It is deterministic (byte-identical re-run) and needs `local/` and the original study's repository. `python reproduce/make_data_dictionary.py` regenerates `data/DATA_DICTIONARY.csv`.

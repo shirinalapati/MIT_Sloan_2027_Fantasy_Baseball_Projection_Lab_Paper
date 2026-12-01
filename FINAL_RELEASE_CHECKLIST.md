@@ -14,6 +14,14 @@ Everything up to step 0 has been done locally. **Steps 2–6 are public actions.
   - Claims ledger: 0 mismatches.
   - Independent check: 0 mismatches.
   - App: validate-data OK, typecheck clean, Vitest 172/172, build OK, Playwright 24/24.
+- **Data release** (commit `7264f20`):
+  - It publishes `data/` (32.5 MB: forecasts, feature-admission statistics, derived inputs), `q1_reanalysis/` and `reproduce/`.
+  - It is documented in `DATA.md`, `data/DATA_DICTIONARY.csv`, `REPRODUCING.md` §7 and `final_review/DATA_AVAILABILITY_AND_REPRODUCIBILITY_REPORT.md`.
+  - **Checked in a fresh clone** (no `local/`, no Projection-Signal-Lab checkout):
+    - Question 2 outcomes rebuilt from the MLB Stats API with an identical checksum;
+    - `verify_q2.py` ALL MATCH;
+    - manuscript text and all 809 printed numbers identical;
+    - tests 10 passed, 6 skipped (16/16 with your panels).
 
 ## 1. Read the paper in Microsoft Word (required)
 - [ ] Follow `sloan2027_fantasy/two_question/paper/AUTHOR_READ_THROUGH_GUIDE.md`: title and subtitle, abstract, Box 1, the results pages, equations, page breaks.
@@ -22,10 +30,14 @@ Everything up to step 0 has been done locally. **Steps 2–6 are public actions.
   - **Mac:** Review → Protect Document → tick "Remove personal information from this file on save".
 - [ ] For a wording change, either edit in Word (fine for prose) or ask Claude to change the builder, so the claims ledger stays in sync. **Change numbers only through the builder.**
 
-## 2. Decide the two compliance questions (P0; see `final_review/REMAINING_BLOCKERS.md`)
-- [ ] **Data rights.** Accept the "code + checksums + rebuild scripts + aggregates" approach, or ask first.
+## 2. Decide the compliance questions and add a licence (P0; see `final_review/REMAINING_BLOCKERS.md`)
+- [ ] **Data rights (P0-1, P0-1c).** Choose one:
+  - accept the current approach (every dataset the study created is published; third-party source data are rebuilt by script);
+  - take a fallback from "P0-1 details";
+  - or ask first.
+- [ ] **Licence (P0-4).** Run the one-line command in "P0-4 command", locally, **before step 3**. Adding the file on github.com instead would make the push in step 3 fail.
 - [ ] **Anonymity.** Put the repository link only in the submission form. Optionally remove the two GitHub links from the app's technical page (`app/src/lib/links.ts`).
-- [ ] **Optional:** send `sloan2027_fantasy/two_question/paper/organizer_questions_unsent.md` from your own address to researchpapers@sloansportsconference.com.
+- [ ] **Optional:** send `sloan2027_fantasy/two_question/paper/organizer_questions_unsent.md` from your own address to researchpapers@sloansportsconference.com. First add the sentence given in P0-1, because the draft predates the data release.
 
 ## 3. Publish the repository (public; needs your go-ahead)
 ```bash
@@ -37,7 +49,16 @@ git push origin main          # push main only; never `git push --all`
 - [ ] On github.com, check:
   - README renders, and the manuscript links open.
   - `final_review/` is present.
+  - `DATA.md` renders, and `data/` and `q1_reanalysis/` are present.
+  - `LICENSE` is present, if you added one.
   - Commits show no co-author.
+- [ ] **Fresh-clone check from GitHub** (about 1 minute). Use a Python 3.13 environment with `pip install -r requirements.txt`.
+  ```bash
+  git clone https://github.com/shirinalapati/MIT_Sloan_2027_Fantasy_Baseball_Projection_Lab_Paper.git /tmp/sloan-check && cd /tmp/sloan-check
+  python reproduce/q2_outcomes.py                                            # expect: MATCH
+  python reproduce/verify_q2.py                                              # expect: ALL MATCH
+  PSL_ROOT=$(pwd)/q1_reanalysis python -m pytest sloan2027_fantasy/tests -q  # expect: 10 passed, 6 skipped
+  ```
 
 ## 4. Deploy the web app (optional; public; needs your go-ahead and a Vercel login)
 `vercel.json` at the repository root builds `app/` (`npm ci --prefix app`, `npm run build --prefix app`, output `app/dist`).
