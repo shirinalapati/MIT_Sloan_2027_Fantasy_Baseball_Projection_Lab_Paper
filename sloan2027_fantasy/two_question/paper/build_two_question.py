@@ -136,7 +136,8 @@ class TQBuilder(Builder):
         p = self._fresh(self.p_body)
         p.append(self._run(f"Figure {self.fig_n}. ", 20, bold=True))
         self._rich(p, caption, 20)
-        self._append(p)
+        el = self._append(p)
+        docx.text.paragraph.Paragraph(el, self.doc._body).paragraph_format.keep_together = True  # never split a caption across pages
         return self.fig_n
 
     def unnumbered(self, text, page_break=False):
@@ -199,7 +200,7 @@ Q1_TIER = "Evidence: historical, retrospective."
 BLOCKS = {  # name: (first line, last line, reference map, extra literal replacements)
     "pre1": (30, 47, {}, []),
     "pre2": (332, 365, {}, []),
-    "six_table": (116, 136, {"Section 8": "Appendix D and Section 6"}, [("font=14)", "font=17)")]),
+    "six_table": (116, 136, {"Section 8": "Appendix D and Section 6"}, [("font=14)", "font=18)")]),
     "six_tail": (159, 177, {"Section 3.3": "Section 2.2"}, [("Section 8 tests them", "the earlier exploratory linkage (Appendix D) tests them"),
                                                             ("**Box 1. Four summary statistics", "**Box 2. Four summary statistics")]),
     "data_a": (185, 200, {}, []),
@@ -208,7 +209,7 @@ BLOCKS = {  # name: (first line, last line, reference map, extra literal replace
     "data_c": (212, 217, {}, [('b.h2("4.3 Data rights")', 'b.para("**Data rights.**", keep_next=True, space_after=4, size=20)'),
                               ("player-season panels (Appendix C).\")", "player-season panels.\", size=20)")]),
     "methods_a1": (221, 243, {"Section 6.2": "Section 4.2"}, []),
-    "methods_a2": (244, 259, {"Table 3": "Table 2"}, [("font=15)", "font=17)")]),
+    "methods_a2": (244, 259, {"Table 3": "Table 2"}, [("font=15)", "font=18)")]),
     "methods_a3": (260, 268, {"Section 5.3": "Appendix B.2"}, [('b.h2("5.3 Four different things called \\"unstable\\"")',
                                                                'b.para("**B.2 Four different things called \\"unstable\\".**", keep_next=True, space_after=4)'),
                                                               ("font=15)", "font=16)")]),
@@ -226,11 +227,10 @@ BLOCKS = {  # name: (first line, last line, reference map, extra literal replace
                f"Intervals are 95% paired player-cluster bootstrap intervals (2,000 draws). Source: nested and 2026 model-comparison tables. {Q1_TIER}\")")]),
     "res3": (427, 442, {"Figure 4": "Figure 11"}, [("Figure 4 shows the pattern over time.", "Figure 4 (Appendix G) shows the pattern over time.")]),
     "res4": (444, 463, {"Table 6": "Table 3", "Section 3.3": "Section 3.3"},
-             [("widths=[0.3, 1.85, 1.0, 1.15, 1.15, 1.1], font=15)", "widths=[0.42, 1.8, 0.95, 1.13, 1.13, 1.07], font=18)"),
-              ("the metric is not re-selected.\"", "the metric is not re-selected. The \\\"as published\\\" column is a seven-fold mean in target "
-                                                   "units, while the other columns pool the paired errors, a slightly different estimand (Section 3.3). The outer "
-                                                   "2021–25 intervals in this table use 1,000 player-cluster draws, as do the gate ablations in Appendix E; the paper's other bootstrap "
-                                                   "intervals use 2,000.\"")]),
+             [("widths=[0.3, 1.85, 1.0, 1.15, 1.15, 1.1], font=15)",
+               "widths=[0.42, 1.8, 0.95, 1.13, 1.13, 1.07], font=18, note=\"Note: the \\\"as published\\\" column is a seven-fold mean in target "
+               "units, while the other columns pool the paired errors, a slightly different estimand (Section 3.3). The outer 2021–25 intervals in this table use "
+               "1,000 player-cluster draws, as do the gate ablations in Appendix E; the paper's other bootstrap intervals use 2,000.\")")]),
     "res5_text": (465, 483, {"Section 6.2": "Section 4.2"}, [('b.h2("6.5 Which gates change the answer")',
                                                              'b.para("**G.3 Which gates change the answer.**", keep_next=True, space_after=4)')]),
     "res5_fig": (484, 487, {}, [("so the selected and baseline models coincide in those seasons.\")",
@@ -248,7 +248,7 @@ BLOCKS = {  # name: (first line, last line, reference map, extra literal replace
                             ("b.para(\n    \"Projection requires", "b.para(\n    \"**B.1 Gates and reason codes.** Projection requires")]),
     "appD": (836, 843, {}, [('b.unnumbered("Appendix D. Full fantasy-linkage results")', 'b.unnumbered("Appendix D. The earlier exploratory fantasy linkage")'),
                             ("web application's \"\n", "web application's advanced research pages. \"\n"), ('f"Fantasy Linkage Explorer. Of the', 'f"Of the')]),
-    "appE": (844, 851, {}, [("font=12, keep_together=False)", "font=14, keep_together=False)"),
+    "appE": (844, 851, {}, [("font=12, keep_together=False)", "font=15, keep_together=False)"),
                             ("positive = worse than the default.\"", "positive = worse than the default. Intervals: 1,000 player-cluster bootstrap draws.\"")]),
 }
 
@@ -538,8 +538,8 @@ def build(blind: bool) -> TQBuilder:
         f"in-house Stuff+ helped FIP only slightly ({D.T3('H4', '2019–25 pooled, % [cluster CI]', sec=S_['q1res'])}). Figure 3 summarizes the 208 verdicts; Sections "
         f"{S_['flagships']}–{S_['broadq1']} follow the headline contrasts, the selected models and the comparison with broad models. The original computation "
         "reproduces exactly; Appendix G.1 lists what that does and does not show.")
-    run_block("fig2", ns)
     run_block("res4", ns)
+    run_block("fig2", ns)
     run_block("res2", ns)
     run_block("res3", ns)
     b.para("Gate ablations and placebo metrics are in Appendix G.3: the materiality threshold and the family step move forecast error; several other gates change "
@@ -673,6 +673,15 @@ def build(blind: bool) -> TQBuilder:
         f"{Q.pholm('hr', 'C vs A', S_['primary'])} at 2,000 bootstrap draws. An independent post hoc re-run with 20,000 draws gave "
         f"{mc20k['HR CvA']}, {mc20k['HR BvA']} and {mc20k['SB CvA']}, so the verdicts hold, "
         "but with other random seeds at 2,000 draws they occasionally cross 0.05 (Appendix F).")
+    b.figure("fig_q_headline.png",
+             "Question 2 at a glance. For each category, the change in forecast error (RMSE) when the category-history baseline (A) is replaced by the two-stage bridge "
+             "(B, square), by direct admission (C, filled circle) or by a tuned elastic net on all eligible candidates (triangle; a descriptive comparison), with the "
+             "retrospective 2026 direct-versus-baseline estimate (hollow circle; exploratory, no p-value). All rows share one percent axis, so the small stolen-base "
+             "gain is not visually enlarged; left of zero is more accurate. Outcome seasons 2021–2025 pooled on identical player-seasons (hitters: at least 150 PA in "
+             "season t, non-returners scored zero; ERA and WHIP: pitchers with at least 20 IP in the outcome season). Bars: 95% paired player-cluster bootstrap "
+             f"intervals (2,000 draws); {Q.cval('hr', 'C vs A', 'n_rows', ',.0f', 'Figure 6')} hitter-seasons and {Q.cval('era', 'C vs A', 'n_rows', ',.0f', 'Figure 6')} "
+             "pitcher-seasons. Each row label gives the native-unit RMSE of the baseline and of direct admission, and their difference. Source: "
+             "results/nested_target_model_comparisons.csv and results/retrospective_2026.csv. Evidence: new retrospective direct-target evaluation.")
     b.para(
         "**In baseball units.** These are changes in forecast error, not extra home runs, steals or runs saved. The typical (median) direct forecast differed from the "
         f"baseline's by {Q.uval('era', 'C vs A', 'abs_shift_median', '.2f', S_['primary'])} earned runs per nine innings (90th percentile "
@@ -691,15 +700,6 @@ def build(blind: bool) -> TQBuilder:
         f"({cp('whip', 'C vs B', S_['primary'])}), in all five seasons. A plausible mechanism is that WHIP counts hits on balls in play, which FIP leaves out, while the "
         "WHIP-specific candidates (strike%, zone-contact rate, CSW%) carry information about walks and contact allowed. For the other three categories, the "
         "intermediate forecast already carried the relevant skill.")
-    b.figure("fig_q_headline.png",
-             "Question 2 at a glance. For each category, the change in forecast error (RMSE) when the category-history baseline (A) is replaced by the two-stage bridge "
-             "(B, square), by direct admission (C, filled circle) or by a tuned elastic net on all eligible candidates (triangle; a descriptive comparison), with the "
-             "retrospective 2026 direct-versus-baseline estimate (hollow circle; exploratory, no p-value). All rows share one percent axis, so the small stolen-base "
-             "gain is not visually enlarged; left of zero is more accurate. Outcome seasons 2021–2025 pooled on identical player-seasons (hitters: at least 150 PA in "
-             "season t, non-returners scored zero; ERA and WHIP: pitchers with at least 20 IP in the outcome season). Bars: 95% paired player-cluster bootstrap "
-             f"intervals (2,000 draws); {Q.cval('hr', 'C vs A', 'n_rows', ',.0f', 'Figure 6')} hitter-seasons and {Q.cval('era', 'C vs A', 'n_rows', ',.0f', 'Figure 6')} "
-             "pitcher-seasons. Each row label gives the native-unit RMSE of the baseline and of direct admission, and their difference. Source: "
-             "results/nested_target_model_comparisons.csv and results/retrospective_2026.csv. Evidence: new retrospective direct-target evaluation.")
 
     b.h2("6.2 Reality checks: a tuned broad model, the hybrid and the 2026 season")
     rows = []
@@ -856,7 +856,7 @@ def build(blind: bool) -> TQBuilder:
         "A lower RMSE describes the typical size of forecast errors across a cohort; it is not any player's projected total. For home runs the direct model cut that "
         f"typical error by {Q.cval('hr', 'C vs A', 'delta_rmse', '.2f', S_['small'], scale=-1)} home runs, while individual forecasts moved by a median of "
         f"{Q.uval('hr', 'C vs A', 'abs_shift_median', '.1f', S_['small'])} and became more accurate for "
-        f"{Q.uval('hr', 'C vs A', 'share_helped', '.0%', S_['small'])} of hitters. For steals the gain was {sb_rmse(S_['small'])} steals of RMSE: detectable in pooled "
+        f"{Q.uval('hr', 'C vs A', 'share_helped', '.0%', S_['small'])} of hitter-seasons. For steals the gain was {sb_rmse(S_['small'])} steals of RMSE: detectable in pooled "
         "data, too small to change a draft. For ERA and WHIP the gains were larger, but they apply only to pitchers who threw at least 20 innings the next season, a "
         f"group that lost about a quarter of the pool each year and kept the pitchers with better baseline forecasts (Section {S_['cohorts']}). The selection exercise "
         "suggests where such gains can matter (pitcher ratios, where skill forecasts favored pitchers who kept their jobs) and where they do not (hitter counting "
@@ -1008,7 +1008,7 @@ def build(blind: bool) -> TQBuilder:
                      f"{int(r.seasons_improved)}/5"])
     b.table(pd.DataFrame(rows, columns=["Target", "Comparison", "Family", "ΔRMSE %", "ΔMAE (units)", "Raw p", "Adjusted p", "Verdict", "Seasons improved"]),
             "All primary and secondary direct-target comparisons (outcome seasons 2021–2025). Primary: Holm over 12; secondary: Benjamini–Hochberg within target. "
-            "The smallest attainable bootstrap p is about 0.001.", widths=[0.45, 1.15, 0.65, 1.15, 0.65, 0.5, 0.6, 1.2, 0.55], font=14, keep_together=False)
+            "The smallest attainable bootstrap p is about 0.001.", widths=[0.45, 1.15, 0.65, 1.15, 0.65, 0.5, 0.6, 1.2, 0.55], font=15, keep_together=False)
     mcmax = {k: icv(f"{v[1]:.3f}", "F", f"MC:{k}:max", f"P-MC; {k} max Holm p over seeds 1-20") for k, v in mc.items()}
     mcflip = {k: icv(str(v[2]), "F", f"MC:{k}:flips", f"P-MC; {k} seeds with the opposite verdict") for k, v in mc.items()}
     lo20k, hi20k = min(v[3] for v in mc.values()), max(v[3] for v in mc.values())
@@ -1048,7 +1048,7 @@ def build(blind: bool) -> TQBuilder:
         "**Amendments.** Two analyses were added after the primary results were seen and are labelled post hoc wherever they appear: (1) the process-only HR model, "
         "which separates admitted metrics that re-express home runs from process metrics; (2) clipping negative count forecasts at zero. Neither changes a primary "
         "result. The registered protocol, the hypotheses table and the amendments log are in `two_question/protocol/`.", size=20)
-    b.unnumbered("Appendix G. Supplementary detail for Question 1")
+    b.unnumbered("Appendix G. Supplementary detail for Question 1", page_break=True)
     b.para("This appendix holds Question 1 analyses that support the main text but are not needed to follow its argument. "
            f"Figure {Fg['fig4_year_by_year']} shows the season-by-season comparisons discussed in Section {S_['broadq1']}.", size=20)
     run_block("res5_fig", ns)

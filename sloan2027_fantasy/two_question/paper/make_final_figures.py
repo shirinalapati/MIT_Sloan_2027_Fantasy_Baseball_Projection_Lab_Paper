@@ -67,9 +67,9 @@ def fig_headline() -> None:
               ("KS_enet vs A", "Tuned elastic net, all candidates (descriptive)", GREEN, "^", True),
               ("2026 C vs A", "Direct vs baseline, 2026 (retrospective, exploratory)", ORANGE, "o", False)]
     fs = 10.5
-    fig, ax = plt.subplots(figsize=(6.5, 5.0))
+    fig, ax = plt.subplots(figsize=(6.5, 4.35))
     rows, ytick, ylab = [], [], []
-    step, gap = 0.36, 1.1
+    step, gap = 0.34, 0.95
     for i, t in enumerate(TARGETS):
         y0 = (len(TARGETS) - 1 - i) * (len(series) * step + gap)
         for j, (cm, lab, col, mk, filled) in enumerate(series):
