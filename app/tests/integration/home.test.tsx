@@ -21,7 +21,7 @@ describe('Home: understandable in under a minute (flow A)', () => {
     render(<App />);
     expect(await screen.findByRole('heading', { level: 1, name: 'Which baseball stats actually help predict next season?' }, T)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Explore a stat' })).toHaveAttribute('href', '#/explore');
-    expect(screen.getByRole('link', { name: 'See fantasy findings' })).toHaveAttribute('href', '#/fantasy-results');
+    expect(screen.getByRole('link', { name: 'See the fantasy guide' })).toHaveAttribute('href', '#/fantasy-results');
     expect(screen.getByText('Research on previous MLB seasons · Not live projections or 2027 player picks')).toBeInTheDocument();
   });
 

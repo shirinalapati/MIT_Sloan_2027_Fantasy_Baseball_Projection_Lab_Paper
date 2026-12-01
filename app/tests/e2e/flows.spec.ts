@@ -35,7 +35,7 @@ function watch(page: Page) {
 const DESTINATIONS = [
   { label: 'Home', url: '/#/', h1: 'Which baseball stats actually help predict next season?' },
   { label: 'Explore Metrics', url: '/#/explore', h1: 'Does this stat help predict next season?' },
-  { label: 'Fantasy Results', url: '/#/fantasy-results', h1: 'Do better stats predict fantasy categories better?' },
+  { label: 'Fantasy Results', url: '/#/fantasy-results', h1: 'Which stats help forecast fantasy categories?' },
   { label: 'Player Stories', url: '/#/players', h1: 'What adding stats did to real forecasts' },
   { label: 'How It Works', url: '/#/how-it-works', h1: 'How the study works' },
 ] as const;
@@ -55,7 +55,7 @@ test('A: a first-time visitor sees the promise, both actions and a takeaway on t
   await page.goto('/#/');
   await expect(page.getByRole('heading', { level: 1, name: DESTINATIONS[0].h1 })).toBeInViewport();
   await expect(page.getByRole('link', { name: 'Explore a stat' })).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'See fantasy findings' })).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'See the fantasy guide' })).toBeInViewport();
   await expect(page.getByText('Research on previous MLB seasons · Not live projections or 2027 player picks')).toBeInViewport();
   await expect(page.getByRole('heading', { name: 'The same stat can have different jobs' })).toBeInViewport();
   // two questions, the four categories and a limitation, without opening any research detail
@@ -68,7 +68,8 @@ test('A: a first-time visitor sees the promise, both actions and a takeaway on t
 test('B: home runs — a smaller typical miss, not extra homers; one real case; an honest 2026 note', async ({ page }) => {
   const problems = watch(page);
   await page.goto('/#/');
-  await page.getByRole('link', { name: 'See fantasy findings' }).click();
+  await page.getByRole('link', { name: 'See the fantasy guide' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'What to look at for each category' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Home runs' })).toBeVisible();
   const r = primary('hr', 'C vs A');
   const story = page.locator('section.category-story');
@@ -122,7 +123,7 @@ test('F: sprint speed → baserunning, → wOBA, → stolen bases, with no cross
   await expect(card).toContainText('Fantasy extension');
   await expect(card).toContainText('prediction tests for stolen bases');
   await expect(card).not.toContainText('Earned a place in the forecast');
-  await expect(card).not.toContainText('Typical forecast miss');
+  await expect(card).not.toContainText('Typical prediction error');
   expect(problems).toEqual([]);
 });
 
@@ -130,12 +131,13 @@ test('G: a pair that was never evaluated says so, with no invented verdict or in
   await page.goto('/#/explore?group=performance&target=pitching_fip&metric=sprint_speed');
   const card = page.locator('article.result-card');
   await expect(card).toHaveAttribute('data-status', 'not-evaluated');
-  await expect(card).toContainText('Not evaluated');
-  await expect(card).toContainText('is a hitter stat, and FIP is a pitcher target');
+  await expect(card).toContainText('Not tested');
+  await expect(card).toContainText('I did not test this statistic for this prediction because Statcast sprint speed is a hitter stat, and FIP is a pitcher target');
   await expect(card).not.toContainText('Uncertainty range');
   await page.goto('/#/explore?group=fantasy&target=hr&metric=sprint_speed');
   await expect(card).toHaveAttribute('data-status', 'not-evaluated');
-  await expect(card).toContainText("family 'speed' is outside the a priori relevance screen for HR");
+  await expect(card).toContainText('its family of stats was ruled out before testing');
+  await expect(card).not.toContainText('a priori relevance screen');
 });
 
 test('H: one case the model helped and one it hurt; error arithmetic recomputes from full precision', async ({ page }) => {
@@ -160,12 +162,13 @@ test('H: one case the model helped and one it hurt; error arithmetic recomputes 
 test('I: a researcher reaches every exact number, source and the earlier bridge', async ({ page }) => {
   const problems = watch(page);
   await page.goto('/#/fantasy-results?category=hr');
-  await page.getByText('Full research details').click();
-  const full = page.locator('section.category-story details').filter({ hasText: 'Full research details' });
-  await expect(full.locator('table')).toContainText('C vs A (primary)');
-  await expect(page.locator('section.category-story .source-list')).toContainText('nested_target_model_comparisons.csv');
-  await page.getByRole('link', { name: /Open the complete research view for HR/ }).click();
+  // the public page keeps codes and paths out; one "For researchers" link leads to all of them
+  await expect(page.locator('main')).not.toContainText('nested_target_model_comparisons.csv');
+  await expect(page.locator('main')).not.toContainText('C vs A');
+  await page.locator('section.category-story').getByRole('link', { name: /full research view for HR/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Fantasy results: full research details' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('C vs A');
+  await expect(page.locator('main')).toContainText('nested_target_model_comparisons.csv');
   await page.goto('/#/how-it-works');
   await page.getByRole('link', { name: 'Model comparison', exact: true }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'Model comparison' })).toBeVisible();
@@ -295,10 +298,11 @@ test('audit follow-ups: one estimand per interval, honest selection-exercise fra
   await expect(decision).toContainText('more runs per season than the history-only picks');
   await expect(decision).toContainText('more innings per season');
   await expect(decision).toContainText('Illustrative only');
-  // near-threshold verdicts are flagged in the research layer
+  // near-threshold verdicts are flagged in the research layer, and in plain words on the public guide
+  await page.goto('/#/research/fantasy?target=hr');
+  await expect(page.locator('main')).toContainText('Close to the line');
   await page.goto('/#/fantasy-results?category=hr');
-  await page.getByText('Full research details').click();
-  await expect(page.locator('section.category-story')).toContainText('Close to the line');
+  await expect(page.locator('article.guide-card').filter({ hasText: 'Home runs' }).first()).toContainText('close to the statistical line');
   // the 2026 "prospective" cohort is labelled as a cohort rule, not a prospective test
   await page.goto('/#/research/models?target=pitching_fip');
   await expect(page.getByText(/2025-eligible cohort \(any 2026 playing time; still retrospective\)/).first()).toBeVisible();

@@ -120,7 +120,7 @@ export function ErrorBars({
   const max = Math.max(...bars.map((b) => b.value)) * 1.08 || 1;
   const columns: TableColumn<ErrorBar>[] = [
     { key: 'model', label: 'Forecast', render: (b) => b.label },
-    { key: 'value', label: `Typical error (RMSE, ${unit})`, num: true, render: (b) => b.valueText },
+    { key: 'value', label: `Typical prediction error (RMSE), ${unit}`, num: true, render: (b) => b.valueText },
   ];
   return (
     <figure className="error-bars" aria-labelledby={`eb-${id}`}>
@@ -169,7 +169,7 @@ export interface MarkerSpec {
 }
 
 /**
- * One player-season on a shared native-stat axis: "Before metrics" (circle), "After metrics"
+ * One player-season on a shared native-stat axis: "Without the added stats" (circle), "With the added stats"
  * (diamond) and "Actual" (bar). The two error spans are drawn under the axis.
  */
 export function ForecastMarkers({ spec, label }: { spec: MarkerSpec; label: string }) {
@@ -187,9 +187,9 @@ export function ForecastMarkers({ spec, label }: { spec: MarkerSpec; label: stri
   const f = (v: number) => fmt(v, spec.digits); // true minus sign, never "−0.0"
   const tdig = tickDigits(ticks);
   const rows = [
-    { key: 'before', name: 'Before metrics', v: spec.before },
-    { key: 'after', name: 'After metrics', v: spec.after },
-    { key: 'actual', name: 'Actual next season', v: spec.actual },
+    { key: 'before', name: 'Without the added stats', v: spec.before },
+    { key: 'after', name: 'With the added stats', v: spec.after },
+    { key: 'actual', name: 'What actually happened', v: spec.actual },
   ];
   const AXIS_Y = 46;
   return (
@@ -199,7 +199,7 @@ export function ForecastMarkers({ spec, label }: { spec: MarkerSpec; label: stri
           width="100%"
           height="104"
           role="img"
-          aria-label={`${label}: before metrics ${f(spec.before)}, after metrics ${f(spec.after)}, actual ${f(spec.actual)} ${spec.unit}.`}
+          aria-label={`${label}: forecast without the added stats ${f(spec.before)}, with the added stats ${f(spec.after)}, what actually happened ${f(spec.actual)} ${spec.unit}.`}
         >
           <line x1={pad} x2={pad + inner} y1={AXIS_Y} y2={AXIS_Y} className="mk-axis" />
           {ticks
@@ -226,21 +226,21 @@ export function ForecastMarkers({ spec, label }: { spec: MarkerSpec; label: stri
           <svg width="16" height="16" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="6" className="mk-before" />
           </svg>
-          Before metrics: <strong>{f(spec.before)}</strong>
+          Without the added stats: <strong>{f(spec.before)}</strong>
           <span className="mk-key-line before" aria-hidden="true" /> <span className="muted">error {f(Math.abs(spec.before - spec.actual))}</span>
         </li>
         <li>
           <svg width="16" height="16" aria-hidden="true" focusable="false">
             <path d="M8,1 l7,7 l-7,7 l-7,-7 z" className="mk-after" />
           </svg>
-          After metrics: <strong>{f(spec.after)}</strong>
+          With the added stats: <strong>{f(spec.after)}</strong>
           <span className="mk-key-line after" aria-hidden="true" /> <span className="muted">error {f(Math.abs(spec.after - spec.actual))}</span>
         </li>
         <li>
           <svg width="16" height="16" aria-hidden="true" focusable="false">
             <rect x="6" y="1" width="4" height="14" className="mk-actual" />
           </svg>
-          Actual next season: <strong>{f(spec.actual)}</strong>
+          What actually happened: <strong>{f(spec.actual)}</strong>
         </li>
       </ul>
       <details className="data-table">
@@ -291,7 +291,7 @@ export function WindowStrip({ cells, label }: { cells: WindowCell[]; label: stri
                   <path d="M5 8h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
               )}
-              {c.admitted ? 'Selected' : 'Not selected'}
+              {c.admitted ? 'Kept' : 'Not kept'}
             </span>
             <span className="ws-change">{c.change}</span>
           </li>

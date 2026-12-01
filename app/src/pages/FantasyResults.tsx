@@ -1,28 +1,17 @@
 /**
- * Fantasy Results (Question 2's public landing): four category cards, then one category story in
- * three layers — plain answer and one zero-based chart; one-click detail; full research numbers.
+ * Fantasy Results (Question 2's public landing). First the practical guide ("what to look at for each
+ * category", built from the exported data by lib/guide.ts), then one category's full result: plain answer,
+ * one zero-based chart, the 2026 check, a real case and one-click detail. Exact intervals, p-values, model
+ * codes and data sources live only in the research view linked at the bottom ("For researchers").
  */
 import { useData } from '../data/load';
 import type { DirectTargets, DtTarget } from '../data/schemas';
 import { hrefFor, setParams, useRoute } from '../router';
-import { Callout, Gate, PageHead } from '../components/Page';
-import { Disclosure, ErrorBars, Facts, ForecastMarkers, PlainBadge, SourceList } from '../components/Simple';
-import { HdMark } from '../components/Direct';
+import { Gate, PageHead } from '../components/Page';
+import { Disclosure, ErrorBars, Facts, ForecastMarkers, PlainBadge } from '../components/Simple';
 import { ROUTES } from '../lib/routes';
-import {
-  admittedFor,
-  admittedUnion,
-  attritionRange,
-  findDirectComparison,
-  isHistoryDerivative,
-  perSeasonFor,
-  primaryComparison,
-  retro2026,
-  sourceRefs,
-  unitsFor,
-  zeroShareRange,
-} from '../lib/direct';
-import { fmtCI, fmtInt, fmtP, fmtPct, fmtShare } from '../lib/format';
+import { attritionRange, findDirectComparison, listPhrase, perSeasonFor, primaryComparison, retro2026, unitsFor, zeroShareRange } from '../lib/direct';
+import { fmtCI, fmtInt, fmtPct, fmtShare } from '../lib/format';
 import {
   baselineInputText,
   caseArithmetic,
@@ -33,10 +22,10 @@ import {
   fmtSig,
   intervalSide,
   nativeEffect,
-  nearThresholdNote,
   plainVerdict,
   reading2026,
 } from '../lib/simple';
+import { buildGuide, CATEGORY_DEF, EVIDENCE_TEXT, proseName, type CategoryGuide } from '../lib/guide';
 
 const MODEL_PLAIN = {
   A: 'Past performance only',
@@ -45,47 +34,35 @@ const MODEL_PLAIN = {
   KS_enet: 'Every available statistic (tuned elastic net)',
 } as const;
 
+/** How many "kept in most years" stats a guide card lists before folding the rest into one sentence. */
+const GUIDE_LIST_MAX = 5;
+
 export default function FantasyResults() {
-  const state = useData('direct_targets', 'metrics');
+  const state = useData('direct_targets');
   const route = useRoute();
   return (
     <>
-      <PageHead eyebrow="Fantasy results · Question 2" title="Do better stats predict fantasy categories better?">
+      <PageHead eyebrow="Fantasy results · Question 2" title="Which stats help forecast fantasy categories?">
         <p className="lede">
-          I tested four of the ten standard 5×5 rotisserie categories directly: home runs, stolen bases, ERA and WHIP. For each, three ways of
-          forecasting next season were compared on exactly the same players.
+          For home runs, stolen bases, ERA and WHIP, I checked which public baseball stats make next-season forecasts more accurate than a
+          player&apos;s own past numbers alone, and by how much. Every forecast used only seasons before the one it predicted.
         </p>
         <p className="small muted">
-          Wins, runs, RBI, strikeouts, saves and batting average were not tested directly, and neither were points leagues. All results are from
-          past seasons; there are no 2027 forecasts.
+          These are four of the ten standard 5×5 rotisserie categories. Wins, runs, RBI, strikeouts, saves and batting average were not tested
+          directly, and neither were points leagues. There are no 2027 projections or player rankings here: I have not built and validated a 2027
+          forecasting pipeline.
         </p>
       </PageHead>
       <Gate state={state} what="fantasy results">
-        {({ direct_targets: dt, metrics }) => {
+        {({ direct_targets: dt }) => {
           const ids = dt.targets.map((t) => t.id);
           const requested = route.params.get('category') ?? route.params.get('target') ?? 'hr';
           const sel = ids.includes(requested) ? requested : ids[0];
           const target = dt.targets.find((t) => t.id === sel);
-          const metricName = (id: string) => metrics.find((m) => m.id === id)?.description ?? id;
           return (
             <>
-              <ThreeWays />
-              <section className="section" aria-labelledby="cats-h">
-                <h2 id="cats-h">Pick a category</h2>
-                <div className="cat-cards" role="group" aria-label="Fantasy category">
-                  {dt.targets.map((t) => (
-                    <CategoryCard key={t.id} dt={dt} t={t} selected={t.id === sel} />
-                  ))}
-                </div>
-              </section>
-              {target ? <CategoryStory dt={dt} t={target} metricName={metricName} /> : <p>Not evaluated yet.</p>}
-              <Callout kind="note" title="An earlier, exploratory analysis">
-                <p style={{ margin: 0 }}>
-                  Before this direct test, an exploratory bridge fed the six performance forecasts (wOBA, FIP, baserunning, fielding and WAR) into ten
-                  fantasy categories. It used a different design and population, so it is kept as a separate research page rather than mixed with
-                  these results. <a href={hrefFor(ROUTES.bridge)}>Earlier exploratory bridge</a>
-                </p>
-              </Callout>
+              <GuideSection dt={dt} sel={sel} />
+              {target ? <CategoryStory dt={dt} t={target} ids={ids} /> : <p>Not tested yet.</p>}
             </>
           );
         }}
@@ -94,64 +71,154 @@ export default function FantasyResults() {
   );
 }
 
-function ThreeWays() {
+function showCategory(id: string, scroll: boolean) {
+  setParams({ category: id, target: null });
+  if (!scroll) return;
+  window.requestAnimationFrame(() => {
+    const el = document.getElementById('story-h');
+    if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'start' });
+  });
+}
+
+// ------------------------------------------------------------------ the guide
+function GuideSection({ dt, sel }: { dt: DirectTargets; sel: string }) {
+  const first = buildGuide(dt, dt.targets[0]?.id ?? 'hr');
   return (
-    <section className="section" aria-labelledby="three-h">
-      <h2 id="three-h">Three ways to forecast a category</h2>
-      <ol className="three-ways">
-        <li>
-          <span className="way-tag">A</span>
-          <span>
-            <strong>{MODEL_PLAIN.A}.</strong> The category&apos;s own recent history, expected playing time, age, role and park.
-          </span>
-        </li>
-        <li>
-          <span className="way-tag">B</span>
-          <span>
-            <strong>{MODEL_PLAIN.B}.</strong> First forecast underlying performance (wOBA, baserunning value or FIP) from the original study, then
-            use that forecast to predict the category.
-          </span>
-        </li>
-        <li>
-          <span className="way-tag">C</span>
-          <span>
-            <strong>{MODEL_PLAIN.C}.</strong> Add the statistics that passed my prediction tests, chosen each year using earlier seasons only.
-          </span>
-        </li>
-      </ol>
+    <section className="section" aria-labelledby="guide-h">
+      <h2 id="guide-h">What to look at for each category</h2>
+      <p className="muted guide-intro">
+        For each category: the stats that kept earning a place in the forecast, popular stats that did not, and how much the forecasts improved.
+        The stats were re-chosen every year ({first.windows} times
+        {first.firstWindow && first.lastWindow ? `, for ${first.firstWindow}–${first.lastWindow}` : ''}) using only earlier seasons. This is a
+        guide to the evidence from past seasons, not a list of players to draft.
+      </p>
+      <div className="guide-grid">
+        {dt.targets.map((t) => (
+          <GuideCard key={t.id} dt={dt} t={t} selected={t.id === sel} />
+        ))}
+      </div>
     </section>
   );
 }
 
-function CategoryCard({ dt, t, selected }: { dt: DirectTargets; t: DtTarget; selected: boolean }) {
+function keepInMind(t: DtTarget, g: CategoryGuide): string {
   const c = categoryText(t.id);
-  const r = primaryComparison(dt, t.id, 'C vs A');
-  const y = retro2026(dt, t.id, 'C vs A');
+  if (t.group === 'hitter') {
+    const picks = g.sharedPicks
+      ? ` In an illustrative ranking of the top ${g.sharedPicks.topN} hitters by home runs plus steals, adding the stats changed only about ${
+          g.sharedPicks.topN - g.sharedPicks.shared
+        } of the ${g.sharedPicks.topN} names.`
+      : '';
+    return `Playing time drives much of the difference in ${c.name} between hitters. Every forecast here projected it the same way, from past plate appearances, so none of these stats tells you who will get more at-bats.${picks}`;
+  }
+  const broader =
+    g.broaderModelBetter && g.broaderModelPct !== null
+      ? ` A model given every available statistic was more accurate still (${fmtPctAbs(g.broaderModelPct)} less error than the selected stats), so treat this as a short list of useful signals, not the most accurate model possible.`
+      : '';
+  return `Only pitchers who threw at least 20 innings the next season are scored, so this describes pitchers who kept pitching.${broader}`;
+}
+
+function GuideCard({ dt, t, selected }: { dt: DirectTargets; t: DtTarget; selected: boolean }) {
+  const c = categoryText(t.id);
+  const g = buildGuide(dt, t.id);
+  const shown = g.consistent.slice(0, GUIDE_LIST_MAX);
+  const more = g.consistent.slice(GUIDE_LIST_MAX);
+  const e = g.effect;
+  const tiny = !!e && c.kind === 'count' && e.shrink < 0.1;
+  const tone = g.evidence === 'clear' || g.evidence === 'near-line' ? 'gain' : g.evidence === 'worse' ? 'harm' : 'null';
   return (
-    <button
-      type="button"
-      className={`cat-card${selected ? ' selected' : ''}`}
-      aria-pressed={selected}
-      onClick={() => setParams({ category: t.id, target: null })}
-    >
-      <span className="cat-card-name">{c.title}</span>
-      {r ? (
-        <>
-          <span className="cat-card-big">{fmtPctAbs(r.delta_pct)} less error</span>
-          <span className="cat-card-sub">
-            typical miss {r.rmse_b.toFixed(c.digits)} → {r.rmse_a.toFixed(c.digits)} {c.unit}
-          </span>
-          <span className="cat-card-line">{plainVerdict(r.verdict, r.p_adj).text} (2021–2025)</span>
-          {y ? <span className="cat-card-line muted">2026 check: {intervalSide(y.ci_low_pct, y.ci_high_pct) === 'includes' ? 'inconclusive' : 'directional only'}</span> : null}
-        </>
+    <article className={`card guide-card${selected ? ' selected' : ''}`} aria-labelledby={`guide-${t.id}`} data-category={t.id}>
+      <h3 id={`guide-${t.id}`}>{c.title}</h3>
+      <p className="guide-def small muted">What is forecast: {CATEGORY_DEF[t.id] ?? c.unitLong}, one season ahead.</p>
+
+      <h4 className="guide-h">Stats that helped</h4>
+      {shown.length ? (
+        <ul className="guide-list">
+          {shown.map((s) => (
+            <li key={s.id}>
+              <span className="guide-stat">{s.name}</span>{' '}
+              <span className="guide-count">
+                kept in {s.kept} of {s.windows} years
+              </span>
+            </li>
+          ))}
+        </ul>
       ) : (
-        <span className="cat-card-sub">Not evaluated yet</span>
+        <p>No stat was kept in most years.</p>
       )}
-    </button>
+      {more.length ? <p className="small">Also kept in most years: {listPhrase(more.map((s) => proseName(s.name)))}.</p> : null}
+      {g.occasional.length ? (
+        <p className="small muted">Kept in fewer than half the years: {listPhrase(g.occasional.map((s) => proseName(s.name)))}.</p>
+      ) : null}
+      {g.historyEcho.length ? (
+        <p className="small muted">
+          Also kept, but they mostly repeat the player&apos;s own {c.adj} record, so they are not new information:{' '}
+          {listPhrase(g.historyEcho.map((s) => proseName(s.name)))}.
+        </p>
+      ) : null}
+
+      {g.misses.length ? (
+        <>
+          <h4 className="guide-h">Popular stats that did not add</h4>
+          <ul className="guide-list guide-miss">
+            {g.misses.map((m) => (
+              <li key={m.id}>
+                <span className="guide-stat">{m.name}.</span> {m.reason}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      {e ? (
+        <>
+          <h4 className="guide-h">How much forecasts improved</h4>
+          <p className="guide-effect">
+            Typical prediction error: {e.before.toFixed(c.digits)} → {e.after.toFixed(c.digits)} {c.unit}, about {fmtSig(e.shrink)} {c.unit} smaller (
+            {fmtPctAbs(e.pct)} less error).{tiny ? ' Tiny in practice.' : ''}
+          </p>
+          <p>
+            <PlainBadge tone={tone}>{EVIDENCE_TEXT[g.evidence]}</PlainBadge>
+          </p>
+        </>
+      ) : null}
+
+      <p className="guide-keep small">
+        <strong>Keep in mind:</strong> {keepInMind(t, g)}
+      </p>
+      <p className="guide-action">
+        <button type="button" className="btn small" aria-pressed={selected} onClick={() => showCategory(t.id, true)}>
+          {selected ? `Full ${c.short} result shown below` : `See the full ${c.short} result`}
+        </button>
+      </p>
+    </article>
   );
 }
 
-function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; metricName: (id: string) => string }) {
+// ------------------------------------------------------------------ one category, in full
+function HowEachForecast({ bridge }: { bridge: string }) {
+  return (
+    <Disclosure summary="How each forecast was made">
+      <ul className="tight-list">
+        <li>
+          <strong>{MODEL_PLAIN.A}:</strong> the category&apos;s own recent history, expected playing time, age, role and park.
+        </li>
+        <li>
+          <strong>{MODEL_PLAIN.B}:</strong> first forecast the player&apos;s underlying performance (the {bridge}), then use it to predict the
+          category.
+        </li>
+        <li>
+          <strong>{MODEL_PLAIN.C}:</strong> add the statistics that passed my prediction tests, re-chosen each year using earlier seasons only.
+        </li>
+        <li>
+          <strong>{MODEL_PLAIN.KS_enet}:</strong> a reality check that hands one well-tuned model every available statistic at once.
+        </li>
+      </ul>
+    </Disclosure>
+  );
+}
+
+function CategoryStory({ dt, t, ids }: { dt: DirectTargets; t: DtTarget; ids: string[] }) {
   const c = categoryText(t.id);
   const ca = primaryComparison(dt, t.id, 'C vs A');
   const ba = primaryComparison(dt, t.id, 'B vs A');
@@ -162,12 +229,27 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
   const y26 = retro2026(dt, t.id, 'C vs A');
   const units = unitsFor(dt, t.id, 'C vs A');
   const seasons = perSeasonFor(dt, t.id, 'C vs A').filter((p) => !p.exploratory);
-  const admitted = admittedFor(dt, t.id);
-  const union = admittedUnion(admitted);
   const attr = attritionRange(dt);
   const zeros = zeroShareRange(dt, t);
   const kase = dt.cases.find((x) => x.target === t.id && /median/i.test(x.selection));
-  if (!ca) return <p>Not evaluated yet.</p>;
+  const picker = (
+    <div className="chip-row story-picker" role="group" aria-label="Fantasy category">
+      <span className="chip-row-label">Show the full result for</span>
+      {ids.map((id) => (
+        <button key={id} type="button" className={`chip small${id === t.id ? ' selected' : ''}`} aria-pressed={id === t.id} onClick={() => showCategory(id, false)}>
+          {categoryText(id).title}
+        </button>
+      ))}
+    </div>
+  );
+  if (!ca)
+    return (
+      <section className="section category-story" aria-labelledby="story-h">
+        <h2 id="story-h">{c.title}</h2>
+        {picker}
+        <p>Not tested yet.</p>
+      </section>
+    );
   const e = nativeEffect(ca);
   const v = plainVerdict(ca.verdict, ca.p_adj);
   const groupWord = t.group === 'pitcher' ? 'pitcher' : 'hitter';
@@ -194,12 +276,10 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
     ...(en ? [{ key: 'E', label: MODEL_PLAIN.KS_enet, sub: 'reality check', value: en.rmse_a, valueText: `${en.rmse_a.toFixed(c.digits)} ${c.unit}` }] : []),
   ];
 
-  const primaryRows = [ca, ba, cb].filter((x): x is NonNullable<typeof x> => !!x);
-  const sources = sourceRefs(dt, ['comparisons', 'units', 'retrospective_2026', 'per_season', 'admitted', 'cases']);
-
   return (
     <section className="section category-story" aria-labelledby="story-h">
       <h2 id="story-h">{c.title}</h2>
+      {picker}
       <p className="answer">
         {v.tone === 'gain'
           ? `Adding the selected baseball statistics made ${c.adj} forecasts more accurate: the typical miss shrank from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}, about ${fmtSig(e.shrink)} ${c.unit} smaller (${fmtPctAbs(e.pct)} less error).`
@@ -219,8 +299,8 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
 
       <div className="story-grid">
         <ErrorBars
-          title={`Typical forecast miss for ${c.name}, 2021–2025`}
-          subtitle={`Same ${fmtInt(ca.n_rows)} ${groupWord}-seasons for every forecast (RMSE, ${c.unit})`}
+          title={`Typical prediction error for ${c.name}, 2021–2025`}
+          subtitle={`How far forecasts typically missed (statisticians call this RMSE), in ${c.unit}. Same ${fmtInt(ca.n_rows)} ${groupWord}-seasons for every forecast; shorter is better.`}
           bars={bars}
           unit={c.unit}
         />
@@ -236,6 +316,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             {cbText ? <li>{cbText}</li> : null}
             {enText ? <li>{enText}</li> : null}
           </ul>
+          <HowEachForecast bridge={t.bridge_label} />
         </div>
       </div>
 
@@ -248,7 +329,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             the 2021–2025 result, and no p-value is reported for it.
           </p>
         ) : (
-          <p>No 2026 row was exported for this category.</p>
+          <p>No 2026 result was exported for this category.</p>
         )}
       </div>
 
@@ -261,46 +342,29 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             [
               'Who is included',
               t.group === 'pitcher'
-                ? `Pitchers who met the original study's innings rule in the forecast season. ${c.short} is only defined if the pitcher threw at least 20 innings the next season${
+                ? `Pitchers who met the original study's innings rule in the season the forecast was made from. ${c.short} is only defined if the pitcher threw at least 20 innings the next season${
                     attr ? `; ${fmtShare(attr.min)}–${fmtShare(attr.max)} of the pool did not and are left out of the accuracy test each season` : ''
                   }. So these results describe pitchers who kept pitching, not every pitcher on draft day.`
-                : `Hitters with at least 150 plate appearances in the forecast season. Players who did not play the next season count as zero, so they stay in the test${
+                : `Hitters with at least 150 plate appearances in the season the forecast was made from. Players who did not play the next season count as zero, so they stay in the test${
                     zeros ? ` (${fmtShare(zeros.min)}–${fmtShare(zeros.max)} of the pool recorded zero ${c.short} in an outcome season)` : ''
                   }.`,
             ],
-            ['Error weighting', t.weights === 'unweighted' ? 'Every player-season counts equally.' : `Weighted by ${t.weights}.`],
             [
-              'Season by season',
-              seasons.length ? seasons.map((s) => `${s.season}: ${fmtPct(s.delta_pct)}`).join(' · ') : 'Not exported.',
+              'How players are weighted',
+              t.weights === 'unweighted'
+                ? 'Every player-season counts equally.'
+                : 'Pitchers count in proportion to the innings they threw in the season the forecast was made from.',
             ],
+            ['Season by season', seasons.length ? seasons.map((s) => `${s.season}: ${fmtPct(s.delta_pct)}`).join(' · ') : 'Not exported.'],
             [
               'How much forecasts moved',
               units
                 ? `Adding the stats moved the typical player's forecast by ${units.abs_shift_median.toFixed(c.digits)} ${c.unit} (median). The miss shrank for ${fmtShare(units.share_helped)} of player-seasons and grew for ${fmtShare(units.share_hurt)}${
-                    units.share_unchanged > 0.01 ? `; ${fmtShare(units.share_unchanged)} were unchanged because no additional statistic was selected in some windows` : ''
+                    units.share_unchanged > 0.01 ? `; ${fmtShare(units.share_unchanged)} were unchanged because no additional statistic was selected in some years` : ''
                   }.`
                 : 'Not exported.',
             ],
             ['What past performance included', `${t.baseline_features.map(baselineInputText).join('; ')}.`],
-            [
-              'Statistics selected (any window)',
-              union.length ? (
-                <span>
-                  {union.map((m, i) => (
-                    <span key={m}>
-                      {i ? ', ' : ''}
-                      {metricName(m)}
-                      {isHistoryDerivative(dt, t.id, m) ? <HdMark /> : null}
-                    </span>
-                  ))}
-                  {union.some((m) => isHistoryDerivative(dt, t.id, m)) ? (
-                    <span className="small muted"> († re-expresses the category&apos;s own history, so it is not counted as a new discovery.)</span>
-                  ) : null}
-                </span>
-              ) : (
-                'None'
-              ),
-            ],
             [
               'Selected together, not one at a time',
               'The gain above belongs to the whole set of selected statistics used together. It cannot be credited to any single statistic.',
@@ -308,8 +372,8 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             ...(hy
               ? ([
                   [
-                    'Bridge + selected statistics together',
-                    `Combining routes B and C: ${fmtPct(hy.delta_pct)} versus C alone (${plainVerdict(hy.verdict, hy.p_adj).text.toLowerCase()}).`,
+                    'Both routes together',
+                    `Combining the performance-forecast route with the selected statistics: ${fmtPct(hy.delta_pct)} versus the selected statistics alone (${plainVerdict(hy.verdict, hy.p_adj).text.toLowerCase()}).`,
                   ],
                 ] as Array<[string, string]>)
               : []),
@@ -327,73 +391,11 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
         />
       </Disclosure>
 
-      <Disclosure summary="Full research details">
-        <div className="table-scroll" role="region" aria-label={`Registered comparisons for ${c.short}`} tabIndex={0}>
-          <table>
-            <caption className="sr-only">Registered primary comparisons for {c.short}, pooled 2021–2025</caption>
-            <thead>
-              <tr>
-                <th scope="col">Comparison</th>
-                <th scope="col" className="num">
-                  ΔRMSE %
-                </th>
-                <th scope="col" className="num">
-                  95% CI
-                </th>
-                <th scope="col" className="num">
-                  RMSE (second → first)
-                </th>
-                <th scope="col" className="num">
-                  Adjusted p
-                </th>
-                <th scope="col" className="num">
-                  Seasons better
-                </th>
-                <th scope="col" className="num">
-                  Rows / players
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...primaryRows, ...(en ? [en] : [])].map((r) => (
-                <tr key={r.comparison}>
-                  <th scope="row">
-                    {r.comparison} ({r.family})
-                  </th>
-                  <td className="num">{fmtPct(r.delta_pct)}</td>
-                  <td className="num">{fmtCI(r.ci_low_pct, r.ci_high_pct)}</td>
-                  <td className="num">
-                    {r.rmse_b.toFixed(c.digits + 1)} → {r.rmse_a.toFixed(c.digits + 1)}
-                  </td>
-                  <td className="num">
-                    {fmtP(r.p_adj)} {r.adjustment ? <span className="muted small">({r.adjustment})</span> : null}
-                  </td>
-                  <td className="num">
-                    {r.seasons_improved} of {r.n_seasons}
-                  </td>
-                  <td className="num">
-                    {fmtInt(r.n_rows)} / {fmtInt(r.n_players)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {nearThresholdNote(primaryRows) ? <p className="small">{nearThresholdNote(primaryRows)}</p> : null}
-        <p className="small muted">
-          ΔRMSE is a percentage of the second-named model&apos;s error; negative favours the first-named model. A = past performance only, B = through
-          the {t.bridge_label}, C = selected statistics, KS_enet = every available statistic with a tuned elastic net. {dt.meta.multiplicity} {dt.meta.interval}
-        </p>
-        <p className="small muted">
-          Past-performance input codes: <code>{t.baseline_features.join(', ')}</code>. Simple two-year baseline (sensitivity check):{' '}
-          <code>{t.simple_baseline_features.join(', ')}</code>.
-        </p>
-        <SourceList sources={sources} />
-        <p>
-          <a href={hrefFor(ROUTES.fantasyDetails, { target: t.id })}>Open the complete research view for {c.short}</a> (all secondary, sensitivity and
-          post hoc comparisons, cohorts, attrition and the selection exercise).
-        </p>
-      </Disclosure>
+      <p className="research-link small">
+        <strong>For researchers:</strong> exact intervals, adjusted p-values, model codes, every sensitivity check and the data sources are in the{' '}
+        <a href={hrefFor(ROUTES.fantasyDetails, { target: t.id })}>full research view for {c.short}</a>. An earlier exploratory analysis with a
+        different design is kept separately in the <a href={hrefFor(ROUTES.bridge)}>earlier exploratory bridge</a>.
+      </p>
     </section>
   );
 }
@@ -424,4 +426,3 @@ function StoryCase({ t, kase }: { t: DtTarget; kase: DirectTargets['cases'][numb
     </div>
   );
 }
-

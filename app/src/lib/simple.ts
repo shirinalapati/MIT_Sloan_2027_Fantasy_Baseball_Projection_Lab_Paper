@@ -328,7 +328,7 @@ export const ROLE_TEXT: Record<string, string> = {
   Projection: 'Earned a place: it improved forecasts on later, unseen seasons and passed every rule.',
   Diagnostic: 'Describes the player, but did not reliably improve this forecast beyond what the model already knew.',
   Exclude: 'Not supported as an added input for this target, given this baseline. Not a judgement that the stat is useless.',
-  Context: 'A context variable (age, park, playing time) given a fixed role by the researchers, not tested as a skill.',
+  Context: 'A background variable (age, park, playing time) that I gave a fixed role, not tested as a skill.',
   'Augmented Projection': 'Adds value only for a covered subset of players.',
   'Insufficient Evidence': 'Too little data to run the test.',
   'Not evaluated': 'This pair was never tested, so there is no result.',
@@ -340,7 +340,7 @@ export type Q1Headline = { headline: string; tone: 'gain' | 'null' | 'harm' | 'c
 export function q1Headline(row: Pick<Evaluation, 'verdict' | 'delta_pct' | 'ci_low_pct' | 'ci_high_pct'>, metric: string, target: string): Q1Headline {
   if (row.verdict === 'Context') {
     return {
-      headline: `${metric} is a context variable for ${target} forecasts: the researchers assigned it a fixed role rather than testing it as a skill.`,
+      headline: `${metric} is a background variable for ${target} forecasts: I gave it a fixed role, like age or park, rather than testing it as a skill.`,
       tone: 'context',
     };
   }

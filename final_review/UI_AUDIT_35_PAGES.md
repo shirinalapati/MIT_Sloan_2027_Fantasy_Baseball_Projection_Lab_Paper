@@ -328,3 +328,17 @@ research views. Every old route redirects to its new home (`app/src/lib/routes.t
 - Exact values in the smallest table cells, which are only partly legible after downscaling. Values on the new pages are tested against
   the JSON files instead.
 - Interactive states (hover tooltips, focus rings) cannot be seen in static screenshots. They were checked in Playwright; see APP_TEST_LOG.md.
+
+## Beginner-first pass (2026-11-30, branch final/web-beginner)
+There are still five primary destinations, and every old link still resolves. These were preserved:
+- negative findings;
+- the 2021–2025 vs 2026 split;
+- the hypothetical vs historical split.
+
+| Page | Change |
+|---|---|
+| Home | Shorter, concrete lede. "See the fantasy guide" action. One-line "How to check a stat yourself". "How to read the picture" under the example. Interval notes say "95% uncertainty ranges" instead of "player-cluster bootstrap intervals". |
+| Fantasy Results | New H1 "Which stats help forecast fantasy categories?". New lede stating there are no 2027 projections or rankings. New data-built guide with four cards. The old "Pick a category" cards and the "Three ways" section were merged: a chip picker sits in the story and "How each forecast was made" is a disclosure. The chart explains typical prediction error before naming RMSE. The "Full research details" table, codes and source list were replaced by one "For researchers" link. The earlier-bridge callout became one sentence in that link. |
+| Explore Metrics | Badges say "Not tested" and "I did not test this statistic for this prediction because …". Evaluated cards say "I tested this statistic for this prediction." Study-label codes, reason codes, partner codes, file paths and checksums were removed, and the partner input is named in words. A plain target definition was added. The search list shows no feature codes. "Window" became "yearly test", and the table column "Study label" became "Why". Stuff+ carries an in-house note. "Full research details" became a "For researchers" link. |
+| Player Stories | Chart legend reads "Without the added stats / With the added stats / What actually happened". |
+| How It Works | Glossary split into "Baseball stats" and "Words the study uses". ERA, WHIP, wOBA, FIP, Stuff+ (in-house), exit velocity and sprint speed are defined plainly. "Typical prediction error (RMSE)" comes first. The taxonomy labels are framed as the labels used in the paper and research views. First-person wording ("I gave it a fixed role"). |
