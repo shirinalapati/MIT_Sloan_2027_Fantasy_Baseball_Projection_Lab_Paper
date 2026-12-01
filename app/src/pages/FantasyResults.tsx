@@ -52,7 +52,7 @@ export default function FantasyResults() {
     <>
       <PageHead eyebrow="Fantasy results · Question 2" title="Do better stats predict fantasy categories better?">
         <p className="lede">
-          We tested four of the ten standard 5×5 rotisserie categories directly: home runs, stolen bases, ERA and WHIP. For each, three ways of
+          I tested four of the ten standard 5×5 rotisserie categories directly: home runs, stolen bases, ERA and WHIP. For each, three ways of
           forecasting next season were compared on exactly the same players.
         </p>
         <p className="small muted">
@@ -115,7 +115,7 @@ function ThreeWays() {
         <li>
           <span className="way-tag">C</span>
           <span>
-            <strong>{MODEL_PLAIN.C}.</strong> Add the stats that passed our screening rules, chosen each year using earlier seasons only.
+            <strong>{MODEL_PLAIN.C}.</strong> Add the stats that passed my screening rules, chosen each year using earlier seasons only.
           </span>
         </li>
       </ol>
@@ -203,7 +203,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
       <p className="answer">
         {v.tone === 'gain'
           ? `Adding screened stats made ${c.adj} forecasts more accurate: the typical miss shrank from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}, about ${fmtSig(e.shrink)} ${c.unit} smaller (${fmtPctAbs(e.pct)} less error).`
-          : `We couldn't establish a reliable improvement for ${c.name}: the typical miss went from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}.`}
+          : `I couldn't establish a reliable improvement for ${c.name}: the typical miss went from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}.`}
       </p>
       <p className="muted">
         That is a change in the typical size of forecast errors across {fmtInt(ca.n_rows)} {groupWord}-seasons, not extra {c.name} for any player
@@ -213,7 +213,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
         <PlainBadge tone={v.tone === 'harm' ? 'harm' : v.tone}>{v.text}</PlainBadge>{' '}
         <span className="uncertainty">
           Uncertainty range {fmtRange(ca.ci_low_pct, ca.ci_high_pct)}; better in {ca.seasons_improved} of {ca.n_seasons} test seasons (2021–2025).
-          {ca.verdict === 'adds information (player level)' ? ' It held up after accounting for the 12 main comparisons we tested.' : ''}
+          {ca.verdict === 'adds information (player level)' ? ' It held up after accounting for the 12 main comparisons I tested.' : ''}
         </span>
       </p>
 

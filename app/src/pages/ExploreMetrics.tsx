@@ -1,5 +1,5 @@
 /**
- * Explore Metrics: "What are you trying to predict?" → "Which statistic should we test?" → a plain
+ * Explore Metrics: "What are you trying to predict?" → "Which statistic should I test?" → a plain
  * answer, the effect in the target's own units, one chart, and optional detail. Question 1 results
  * (single-metric contrasts, 208 evaluations) and Question 2 results (screening tests inside the
  * direct fantasy models, 201 evaluations) are kept apart: neither ever borrows the other's verdict.
@@ -166,7 +166,7 @@ function Explorer({
         </div>
         <div className="step">
           <h2 className="step-title">
-            <span className="step-num">2</span> Which statistic should we test?
+            <span className="step-num">2</span> Which statistic should I test?
           </h2>
           <Combobox
             label={`Statistic (${metrics.length} in the catalog)`}

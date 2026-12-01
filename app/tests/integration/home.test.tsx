@@ -39,7 +39,7 @@ describe('Home: understandable in under a minute (flow A)', () => {
 
   it('shows three findings; the fantasy tiles give each gain in native units, computed from the data', async () => {
     render(<App />);
-    const found = (await screen.findByRole('heading', { level: 2, name: 'What we found' }, T)).closest('section') as HTMLElement;
+    const found = (await screen.findByRole('heading', { level: 2, name: 'What I found' }, T)).closest('section') as HTMLElement;
     expect(within(found).getByRole('heading', { name: 'The same stat can have different jobs' })).toBeInTheDocument();
     expect(within(found).getByRole('heading', { name: /Better predictions aren't automatically big fantasy gains/ })).toBeInTheDocument();
     expect(within(found).getByRole('heading', { name: /More stats isn't always better, and neither is fewer/ })).toBeInTheDocument();
@@ -77,7 +77,7 @@ describe('Home: understandable in under a minute (flow A)', () => {
 
   it('carries no forest plot, abstract or tool grid', async () => {
     render(<App />);
-    await screen.findByRole('heading', { level: 2, name: 'What we found' }, T);
+    await screen.findByRole('heading', { level: 2, name: 'What I found' }, T);
     expect(document.querySelector('.forest')).toBeNull();
     expect(document.querySelector('.tool-grid')).toBeNull();
     expect(screen.queryByText(/Headline contrasts across three evaluation designs/)).toBeNull();

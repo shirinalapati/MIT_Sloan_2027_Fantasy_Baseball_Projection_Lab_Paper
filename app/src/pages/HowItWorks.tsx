@@ -62,7 +62,7 @@ export default function HowItWorks() {
   return (
     <>
       <PageHead eyebrow="How it works" title="How the study works">
-        <p className="lede">The method in four steps, the two questions, the words we use, and where to find every technical detail.</p>
+        <p className="lede">The method in four steps, the two questions, the words I use, and where to find every technical detail.</p>
       </PageHead>
       {retired ? (
         <Callout kind="note" title="The Value Lab calculator has been retired">

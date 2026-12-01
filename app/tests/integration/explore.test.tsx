@@ -26,7 +26,7 @@ describe('Explore Metrics (flows F and G)', () => {
     window.location.hash = '#/explore';
     render(<App />);
     expect(await screen.findByRole('heading', { level: 2, name: /What are you trying to predict\?/ }, T)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: /Which statistic should we test\?/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Which statistic should I test\?/ })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Fantasy categories' })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Home runs' })).toHaveAttribute('aria-pressed', 'true');
   });

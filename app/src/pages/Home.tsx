@@ -36,7 +36,7 @@ export default function Home() {
         <h1 id="page-title" tabIndex={-1}>
           Which baseball stats actually help predict next season?
         </h1>
-        <p className="lede">We tested when a metric improves forecasts, and whether it helps predict home runs, steals, ERA or WHIP.</p>
+        <p className="lede">I tested when a metric improves forecasts, and whether it helps predict home runs, steals, ERA or WHIP.</p>
         <div className="hero-actions">
           <a className="btn primary big" href={hrefFor(ROUTES.explore)}>
             Explore a stat
@@ -53,7 +53,7 @@ export default function Home() {
           <>
             <TwoQuestions nMetrics={metrics.length} targets={targets} dt={direct_targets} />
             <section className="section" aria-labelledby="found">
-              <h2 id="found">What we found</h2>
+              <h2 id="found">What I found</h2>
               <div className="stories">
                 <StoryJobs flagships={flagships} />
                 <StoryFantasy dt={direct_targets} />
@@ -81,11 +81,11 @@ function TwoQuestions({ nMetrics, targets, dt }: { nMetrics: number; targets: Ta
       <h2 id="questions">Two questions</h2>
       <ol className="question-list">
         <li>
-          <strong>Does adding a stat make next-season forecasts more accurate?</strong> We tested {nMetrics} public metrics against forecasts that
+          <strong>Does adding a stat make next-season forecasts more accurate?</strong> I tested {nMetrics} public metrics against forecasts that
           already knew each player&apos;s recent history, for {targets.length} measures of underlying performance ({nEval} tests).
         </li>
         <li>
-          <strong>Does it help forecast what fantasy leagues actually score?</strong> We repeated the test directly for {cats} (
+          <strong>Does it help forecast what fantasy leagues actually score?</strong> I repeated the test directly for {cats} (
           {dt.meta.n_new_evaluations} separate tests).
         </li>
       </ol>

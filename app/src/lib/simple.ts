@@ -350,21 +350,21 @@ export function q1Headline(row: Pick<Evaluation, 'verdict' | 'delta_pct' | 'ci_l
       return { headline: `Yes: adding ${metric} made ${target} forecasts more accurate on later seasons the model had not seen.`, tone: 'gain' };
     }
     return {
-      headline: `Adding ${metric} improved ${target} forecasts in most test seasons and passed our rules, although the uncertainty range still includes no change.`,
+      headline: `Adding ${metric} improved ${target} forecasts in most test seasons and passed my rules, although the uncertainty range still includes no change.`,
       tone: 'gain',
     };
   }
   if (side === 'above') {
-    return { headline: `No: adding ${metric} made ${target} forecasts slightly less accurate in our tests.`, tone: 'harm' };
+    return { headline: `No: adding ${metric} made ${target} forecasts slightly less accurate in my tests.`, tone: 'harm' };
   }
   if (side === 'below') {
     return {
-      headline: `Adding ${metric} trimmed ${target} forecast error a little, but not by enough, or consistently enough, to earn a place under our rules.`,
+      headline: `Adding ${metric} trimmed ${target} forecast error a little, but not by enough, or consistently enough, to earn a place under my rules.`,
       tone: 'null',
     };
   }
   return {
-    headline: `We couldn't establish a reliable improvement from adding ${metric} to ${target} forecasts, once recent history was known.`,
+    headline: `I couldn't establish a reliable improvement from adding ${metric} to ${target} forecasts, once recent history was known.`,
     tone: 'null',
   };
 }
