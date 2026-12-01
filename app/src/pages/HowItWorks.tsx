@@ -224,7 +224,7 @@ export default function HowItWorks() {
               </section>
 
               <section className="section" aria-labelledby="faq-h">
-                <h2 id="faq-h">Questions people ask</h2>
+                <h2 id="faq-h">Questions</h2>
                 <div className="faq">
                   <Disclosure summary="Why next season?">
                     <p>

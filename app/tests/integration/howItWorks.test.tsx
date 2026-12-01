@@ -26,7 +26,7 @@ describe('How It Works', () => {
 
   it('answers the FAQ and keeps "inconclusive" separate from "useless"', async () => {
     render(<App />);
-    const faq = (await screen.findByRole('heading', { level: 2, name: 'Questions people ask' }, T)).closest('section') as HTMLElement;
+    const faq = (await screen.findByRole('heading', { level: 2, name: 'Questions' }, T)).closest('section') as HTMLElement;
     for (const q of [
       'Why next season?',
       'Why not 2027 player predictions?',
