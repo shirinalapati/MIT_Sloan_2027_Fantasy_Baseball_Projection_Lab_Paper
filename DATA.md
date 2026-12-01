@@ -2,6 +2,11 @@
 
 Written for: conference reviewers and researchers who want to know which data are here, which are not, and how to rebuild the rest.
 
+## Licence
+- **Code:** MIT licence (see [`LICENSE`](LICENSE)).
+- **This study's own data, figures and text:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- **Third-party data are not covered by either licence.** The Chadwick crosswalk remains under ODC-By 1.0, and MLB Advanced Media and Sports Reference data stay under their own terms (below).
+
 ## In 60 seconds
 - **Included: every dataset this study created.** That means:
   - player-level forecasts from every model, for Question 1, Question 2 and the earlier exploratory linkage;

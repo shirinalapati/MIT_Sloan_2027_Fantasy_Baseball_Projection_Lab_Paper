@@ -30,7 +30,7 @@ A statistic that describes a player well is not automatically a useful input for
 | Web app | Live at **https://app-fj9c.vercel.app**, deployed on Vercel from `main`. It builds and passes its tests, and you can also run it locally (below). |
 | Publication | The final revision is on GitHub `main` (pushed 2026-12-01). |
 | Data | Every dataset the study created is included: player-level forecasts for every model, feature-admission statistics for every window, aggregate results, derived inputs and the Question 1 reanalysis outputs. Third-party source data are not included, but the Question 2 outcomes rebuild exactly from the official MLB Stats API. See [`DATA.md`](DATA.md). |
-| Open questions | Data rights under the conference's open-data rule, a missing open-source licence, and blind review against this public repository: see [`final_review/REMAINING_BLOCKERS.md`](final_review/REMAINING_BLOCKERS.md). |
+| Open questions | Data rights under the conference's open-data rule, and blind review against this public repository: see [`final_review/REMAINING_BLOCKERS.md`](final_review/REMAINING_BLOCKERS.md). |
 
 ## Where things are
 | Path | What it is |
