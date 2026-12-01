@@ -8,19 +8,33 @@ It is a static site, built with Vite, React 18 and TypeScript. Every number it s
 
 ## Screens
 
-| Route | Screen |
-|---|---|
-| `#/` | Home: what the study asks, the three evidence tiers, links to each tool, headline contrasts |
-| `#/explorer` | Metric → Target Explorer: verdict, reason code, verdict basis, ΔRMSE with CI, fold-by-year chart, subgroups, nested windows; “Not evaluated” for pairs that were never evaluated. The four fantasy categories form a separate group with each pair's own Question 2 evaluation (window-by-window verdicts) or the eligibility reason it was not evaluated |
-| `#/targets` | Fantasy Targets (Question 2): direct forecasts of HR, SB, ERA and WHIP; direct admission vs category-history baseline vs two-stage bridge, broad competitors, per-season chart, admitted metrics by window, the exploratory 2026 check (no p-values), declared cases and the illustrative selection exercise |
-| `#/fantasy` | Fantasy Linkage Explorer: baseline vs augmented results with CI, multiplicity adjustment, by-year values, the 2026 exploratory row, the Level 1 association, and a target × category matrix |
-| `#/casebook` | Player Casebook: curated forecast changes (improved and worsened), decile effects, unit translation |
-| `#/models` | Model Comparison: nested 2021–2025 comparisons on identical rows, per-year RMSE, the 2026 check |
-| `#/value-lab` | Fantasy Value Lab (illustrative): 5×5 and points arithmetic, with ratios built from components |
-| `#/methods` | Methods, Limits & Sources: study notes, target definitions, verdict rules, caveats, data rights, SHA-256 provenance |
+Five primary destinations (the main navigation), each written for a fan first, with the research detail one or two clicks away:
 
-Page state lives in the URL hash (for example `#/explorer?metric=sprint_speed&target=baserunning_rv`), so every view can be linked.
-Hash routing means static hosting needs no rewrite rules.
+| Route | Destination |
+|---|---|
+| `#/` | **Home**: one promise, the two questions, three findings (with the numbers behind them on demand), one real player example |
+| `#/explore` | **Explore Metrics**: “What are you trying to predict?” (four fantasy categories or six performance targets) → “Which statistic should we test?” → a plain answer, the effect in the target's own units, one chart, then *Why*, *How reliable*, *Same stat, other targets* and *Full research details*. Pairs that were never tested say “Not evaluated” with the registered reason |
+| `#/fantasy-results` | **Fantasy Results** (Question 2): HR, SB, ERA and WHIP cards; for the chosen category, the native-unit change in typical forecast error, a zero-based chart of past performance only (A) vs through the performance forecast (B) vs screened stats (C) vs every candidate with a tuned elastic net, the exploratory 2026 check (no p-values), one declared player case, and the exact registered numbers |
+| `#/players` | **Player Stories**: two typical declared cases (one helped, one hurt) on a shared native-stat axis, then every declared case by category and selection rule; extremes are labelled non-representative |
+| `#/how-it-works` | **How It Works**: the method in four steps, the two questions and the ten targets, labels, glossary, FAQ, plain limitations, and links to every research view |
+
+Research views (linked from the pages above and the footer, not from the main navigation):
+
+| Route | View |
+|---|---|
+| `#/research/metric` | Full metric evidence: fold-by-year chart, subgroups, nested windows, every candidate for a target |
+| `#/research/fantasy` | Fantasy results: all registered, secondary, sensitivity and post hoc comparisons, cohorts, attrition, the illustrative selection exercise |
+| `#/research/models` | Model comparison: screened set vs history baseline vs every-candidate models, per-year RMSE, the 2026 check |
+| `#/research/cases` | All player cases: the 20 declared fantasy-category cases and the original 420-row performance casebook |
+| `#/research/bridge` | Earlier exploratory bridge (formerly “Fantasy Linkage”) |
+| `#/how-it-works/technical` | Technical documentation: accepted abstract (verbatim), verdict rules, tiers, protocol, data rights, checksums (collapsed) |
+
+Pre-redesign links keep working: `#/explorer`, `#/targets`, `#/fantasy`, `#/casebook`, `#/models` and `#/methods` redirect to their new
+homes with their query parameters (`src/lib/routes.ts`). The hypothetical **Value Lab** calculator was retired from the public app
+(it was arithmetic on made-up lines, not a research finding); `#/value-lab` opens How It Works with a short notice, and its source and
+test are archived in `archive/value-lab/` (outside the build and the test run).
+
+Page state lives in the URL hash, so every view can be linked. Hash routing means static hosting needs no rewrite rules.
 
 ## Requirements
 
@@ -44,8 +58,11 @@ The app reads these files at runtime from `/data/*.json`:
   that there are exactly 12 primary comparisons with Holm-adjusted p-values, that no 2026 row carries a p-value, that primary and
   secondary intervals bracket their estimates, that evaluations are unique per (target, window, metric), and that the 20 declared cases
   are internally consistent
-- `scoring.json` (optional). If it is present at build time, the Value Lab uses its points weights and shows its source and date. If it
-  is absent, the lab falls back to clearly labelled example weights.
+- `q1_pooled.json` (Question 1, pooled 2019–25 player-cluster bootstrap estimate and interval for each of the 208 evaluations; written by
+  `npm run export-q1-pooled` from `$PSL_ROOT/sloan2027/results/multiplicity/canonical_208_tests_cluster_bh.csv`, read-only). The plain
+  pages show this estimate with its own interval. `evaluations.json` keeps the published seven-fold average, which is shown only in the
+  research views, labelled as such and without an interval
+- `scoring.json` (optional; used only by the archived Value Lab).
 
 They are generated by the research pipeline (`sloan2027_fantasy/experiments/export_app_data.py`). Treat them as read-only inputs.
 
@@ -64,31 +81,35 @@ The validator (zod schemas in `src/data/schemas.ts`, cross-file rules in `src/da
 - a fantasy verdict outside the known set, or one that contradicts the protocol's verdict rule;
 - a CI that does not bracket its point estimate.
 
-**Known, pinned exception.** In `evaluations.json`, `delta_pct` is the mean of the fold deltas, while the CI comes from the player-cluster
-bootstrap. For 7 published rows the fold mean lies outside the interval. These rows are pinned to their exact values in
-`src/data/knownExceptions.ts`, and the Explorer shows a note on those cards. Any other non-bracketing row, or any change to a pinned
-value, fails the build.
+**Two summaries, kept apart.** In `evaluations.json`, `delta_pct` is the mean of the fold deltas, while `ci_low_pct`/`ci_high_pct`
+come from a bootstrap of the pooled change: a different estimand. For 7 published rows the fold mean lies outside that interval (pinned
+in `src/data/knownExceptions.ts`). The app therefore never prints the fold mean next to that interval: it shows the pooled estimate with
+its own interval (`q1_pooled.json`) and the fold mean separately, labelled “seven-fold average (as published)”.
 
 ## Test
 
 ```bash
 npm test               # Vitest: unit + integration tests (jsdom, Testing Library)
 npx playwright install chromium   # once
-npm run test:e2e       # Playwright: builds, serves with `vite preview`, runs e2e tests, saves screenshots/
+npm run test:e2e       # Playwright: builds, serves with `vite preview` on port 4180 (E2E_PORT to change), runs the e2e tests
 ```
 
-The e2e suite:
+The e2e suite (`tests/e2e/`):
 
-- checks for console errors and failed requests;
-- exercises every nav tab (desktop and the mobile menu) and the filters;
-- checks that no page scrolls horizontally at 360 px;
-- writes desktop (1440×900) and mobile (390×844) screenshots of every screen to `screenshots/`.
+- `flows.spec.ts`: the user journeys A–M of the final-revision brief (first visit, each fantasy category, sprint speed across
+  targets, “Not evaluated”, player-case arithmetic, researcher paths, refresh/back/forward/deep links/keyboard, no sideways scroll at
+  360/390/768/1280/1440, no console errors or external images, no repository links before release, no 2026 p-values) plus the audit
+  follow-ups;
+- `a11y.spec.ts`: axe (WCAG 2.1 A/AA, serious or critical) on every page in light and dark, with every disclosure open, and a
+  keyboard-only journey;
+- `screenshots.spec.ts`: full-page screenshots of every route at 1440 and 390 px (plus 768/1280 and dark samples) written to
+  `../final_review/ui/`.
 
 ## Build
 
 ```bash
 npm run build          # validate-data → tsc → vite build → dist/
-npm run preview        # serve dist/ at http://localhost:4173
+npm run preview        # serve dist/ at http://localhost:4173 (the e2e suite uses its own server on 4180)
 ```
 
 ## Deploy (Vercel)
@@ -123,13 +144,16 @@ built site also works on any static host: upload `app/dist/` as is. Asset paths 
 
 ```
 app/
-  content/study_notes.md      source text rendered on the Methods page
+  archive/value-lab/          retired calculator (not built, not tested)
+  content/study_notes.md      source text rendered on the technical documentation page
   public/data/*.json          research outputs (read-only inputs)
   scripts/validate-data.ts    build-time data gate
+  scripts/export-q1-pooled.mjs  writes public/data/q1_pooled.json from the canonical multiplicity file
   src/data/                   schemas, validator, loaders, constants
   src/lib/                    formatting, labels, lookups, wording, casebook filters, fantasy math, scoring, markdown
   src/components/             badges, controls, result metadata, charts (forest, line, bars, matrix)
-  src/pages/                  one file per screen
+  src/lib/routes.ts           the five destinations, research views and legacy redirects
+  src/lib/simple.ts           plain-language helpers (native units, verdicts, case arithmetic)
+  src/pages/                  one file per screen (five destinations + research views)
   tests/unit, tests/integration, tests/e2e
-  screenshots/                generated by `npm run test:e2e`
 ```

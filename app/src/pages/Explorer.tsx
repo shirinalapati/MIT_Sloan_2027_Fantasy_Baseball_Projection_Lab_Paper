@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useData } from '../data/load';
-import type { DirectTargets, Evaluation, Meta, Metric, Target } from '../data/schemas';
+import type { DirectTargets, Evaluation, Meta, Metric, Q1Pooled, Q1PooledRow, Target } from '../data/schemas';
 import { NESTED_YEARS, SOURCE_FILES, nestedSourceFile } from '../data/constants';
 import { setParams, useRoute } from '../router';
 import { Callout, Gate, PageHead, Tile } from '../components/Page';
@@ -28,6 +28,8 @@ import {
   DirectResultCard,
   type DirectVerdictFilter,
 } from './ExplorerDirect';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_METRIC = 'sprint_speed';
 const DEFAULT_TARGET = 'baserunning_rv';
@@ -47,15 +49,16 @@ const VERDICT_FILTERS = ['all', 'Projection', 'Diagnostic', 'Exclude', 'Context'
 type VerdictFilter = (typeof VERDICT_FILTERS)[number];
 
 export default function Explorer() {
-  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets');
+  const state = useData('meta', 'targets', 'metrics', 'evaluations', 'direct_targets', 'q1_pooled');
   return (
     <>
-      <PageHead eyebrow="Primary tool" title="Metric → Target Explorer">
+      <PageHead eyebrow="Research view · both questions" title="Full metric evidence">
         <p className="lede">
           Pick a metric and a target: a performance target (Question 1) or a fantasy category (Question 2). You will see whether adding that
           metric to the target&apos;s history baseline made out-of-time forecasts more accurate, which role the study assigned, and on what basis.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.explore} plainLabel="Explore Metrics" />
       <Gate state={state} what="metric evaluations">
         {(d) => <ExplorerBody {...d} />}
       </Gate>
@@ -69,12 +72,14 @@ function ExplorerBody({
   metrics,
   evaluations,
   direct_targets: dt,
+  q1_pooled: pooled,
 }: {
   meta: Meta;
   targets: Target[];
   metrics: Metric[];
   evaluations: Evaluation[];
   direct_targets: DirectTargets;
+  q1_pooled: Q1Pooled;
 }) {
   const route = useRoute();
   const mIdx = useMemo(() => metricIndex(metrics), [metrics]);
@@ -178,7 +183,7 @@ function ExplorerBody({
               questions are evaluated separately.
             </p>
             <div className="card">
-              <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} selected="" />
+              <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} pooled={pooled} selected="" />
             </div>
           </section>
           {directSlot.target ? (
@@ -207,7 +212,7 @@ function ExplorerBody({
         <>
           <section className="section" aria-labelledby="result-title" style={{ marginTop: 20 }}>
             {lookup.status === 'evaluated' ? (
-              <EvaluatedCard row={lookup.row} metric={metric} target={target} meta={meta} metricsIdx={mIdx} />
+              <EvaluatedCard row={lookup.row} metric={metric} target={target} meta={meta} metricsIdx={mIdx} pooled={pooled} />
             ) : (
               <NotEvaluatedCard metric={metric} metricId={metricId} target={target} evaluatedFor={evaluatedFor} targets={targets} onPick={pick} meta={meta} />
             )}
@@ -220,7 +225,7 @@ function ExplorerBody({
               Select a row to open it above.
             </p>
             <div className="card">
-              <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} selected={target.id} />
+              <AcrossTargets metricId={metricId} metric={metric} targets={targets} eIdx={eIdx} pooled={pooled} selected={target.id} />
             </div>
           </section>
 
@@ -232,6 +237,7 @@ function ExplorerBody({
               {target.n_candidates} candidate metrics, sorted from the largest average improvement to the largest average worsening.
             </p>
             <CandidateTable
+              pooled={pooled}
               target={target}
               evaluations={evaluations}
               metricsIdx={mIdx}
@@ -251,20 +257,27 @@ function ExplorerBody({
 }
 
 // ------------------------------------------------------------------------- evaluated pair
+function pooledRow(pooled: Q1Pooled, metric: string, target: string): Q1PooledRow | undefined {
+  return pooled.rows.find((r) => r.metric === metric && r.target === target);
+}
+
 function EvaluatedCard({
   row,
   metric,
   target,
   meta,
   metricsIdx,
+  pooled,
 }: {
   row: Evaluation;
   metric: Metric | undefined;
   target: Target;
   meta: Meta;
   metricsIdx: Map<string, Metric>;
+  pooled: Q1Pooled;
 }) {
   const name = metric?.description ?? row.metric;
+  const pr = pooledRow(pooled, row.metric, row.target);
   const basis = verdictBasisKind(row);
   const nImproved = Math.round(row.folds_improved_share * row.n_folds);
   const outside = estimateOutsideCi(row);
@@ -284,16 +297,32 @@ function EvaluatedCard({
       valueText: fmtPct(f.delta_pct),
       group: 'Per fold, by outcome season (point estimates)',
     })),
+    ...(pr
+      ? [
+          {
+            key: 'pooled',
+            label: 'Pooled 2019–25',
+            labelText: 'Pooled 2019–25 change with its 95% player-cluster bootstrap interval',
+            sub: `95% player-cluster interval, ${fmtInt(pr.n_boot)} draws`,
+            est: pr.pooled_pct,
+            lo: pr.pooled_ci_low_pct,
+            hi: pr.pooled_ci_high_pct,
+            valueText: fmtPct(pr.pooled_pct),
+            valueSub: pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null ? fmtCI(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct) : 'interval in target units only',
+            group: 'Summary',
+          },
+        ]
+      : []),
     {
       key: 'mean',
-      label: `Mean of ${row.n_folds} folds`,
-      labelText: `Mean of ${row.n_folds} folds with 95% bootstrap CI`,
-      sub: '95% player-cluster bootstrap CI',
+      label: `Seven-fold average (as published)`,
+      labelText: `Average of the ${row.n_folds} fold changes, as published (no interval of its own)`,
+      sub: 'mean of the fold changes; no interval of its own',
       est: row.delta_pct,
-      lo: row.ci_low_pct,
-      hi: row.ci_high_pct,
+      lo: null,
+      hi: null,
+      tone: 'ink' as const,
       valueText: fmtPct(row.delta_pct),
-      valueSub: fmtCI(row.ci_low_pct, row.ci_high_pct),
       group: 'Summary',
     },
   ];
@@ -319,17 +348,18 @@ function EvaluatedCard({
         </h2>
         <VerdictBadge verdict={row.verdict} />
       </div>
-      <p style={{ maxWidth: '85ch' }}>{evaluationSummary(row, name, target)}</p>
+      <p style={{ maxWidth: '85ch' }}>
+        {evaluationSummary(row, name, target, pr ? { pct: pr.pooled_pct, lo: pr.pooled_ci_low_pct, hi: pr.pooled_ci_high_pct } : undefined)}
+      </p>
 
-      {outside ? (
-        <Callout kind="note" title="Why the estimate sits outside its interval">
-          <p>
-            The point estimate here is the mean of the {row.n_folds} fold deltas ({fmtPct(row.delta_pct)}), while the 95% interval{' '}
-            {fmtCI(row.ci_low_pct, row.ci_high_pct)} comes from the player-cluster bootstrap. They are different summaries, and for this pair the
-            fold mean falls outside the bootstrap interval. Both values are shown exactly as published in the research table.
-          </p>
-        </Callout>
-      ) : null}
+      <Callout kind="note" title="Two summaries, kept apart">
+        <p>
+          The pooled 2019–25 change{pr ? ` (${fmtPct(pr.pooled_pct)})` : ''} is estimated on the paired errors of all {row.n_folds} folds together and
+          carries its own 95% player-cluster bootstrap interval. The published seven-fold average ({fmtPct(row.delta_pct)}) is the mean of the
+          fold-level changes; it has no interval of its own, so none is shown beside it.
+          {outside ? ' For this pair the seven-fold average lies outside the pooled interval, which is possible because they are different summaries.' : ''}
+        </p>
+      </Callout>
       {allZero ? (
         <Callout kind="note" title="All fold deltas are zero at reported precision">
           <p>
@@ -340,12 +370,27 @@ function EvaluatedCard({
       ) : null}
 
       <div className="tile-row">
-        <Tile label={`ΔRMSE, mean of ${row.n_folds} folds`} value={fmtPct(row.delta_pct)} sub={`95% CI ${fmtCI(row.ci_low_pct, row.ci_high_pct)}`} />
-        <Tile
-          label="ΔRMSE in target units"
-          value={fmtUnits(row.delta_rmse, unitDigits)}
-          sub={`baseline RMSE ${fmtUnits(row.baseline_rmse, unitDigits)}`}
-        />
+        {pr ? (
+          <Tile
+            label="ΔRMSE, pooled 2019–25"
+            value={fmtPct(pr.pooled_pct)}
+            sub={
+              pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null
+                ? `95% player-cluster interval ${fmtCI(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct)}`
+                : 'interval in target units only'
+            }
+          />
+        ) : null}
+        <Tile label={`Seven-fold average (as published)`} value={fmtPct(row.delta_pct)} sub="mean of fold changes; no interval of its own" />
+        {pr && pr.pooled_base_rmse !== null ? (
+          <Tile
+            label="Pooled ΔRMSE in target units"
+            value={fmtUnits(pr.pooled_delta_rmse, unitDigits)}
+            sub={`baseline RMSE ${fmtUnits(pr.pooled_base_rmse, unitDigits)}`}
+          />
+        ) : (
+          <Tile label="ΔRMSE in target units (fold average)" value={fmtUnits(row.delta_rmse, unitDigits)} sub={`baseline RMSE ${fmtUnits(row.baseline_rmse, unitDigits)}`} />
+        )}
         <Tile label="Folds improved (lift consistency)" value={`${nImproved} of ${row.n_folds}`} sub="needs ≥ 60% or a CI below 0" />
         <Tile
           label="Reliability (year-to-year r)"
@@ -549,12 +594,14 @@ function AcrossTargets({
   metric,
   targets,
   eIdx,
+  pooled,
   selected,
 }: {
   metricId: string;
   metric: Metric | undefined;
   targets: Target[];
   eIdx: ReturnType<typeof buildEvaluationIndex>;
+  pooled: Q1Pooled;
   selected: string;
 }) {
   const name = metric?.description ?? metricId;
@@ -575,21 +622,26 @@ function AcrossTargets({
     if (l.status !== 'evaluated') {
       return { ...common, est: null, lo: null, hi: null, valueText: 'Not evaluated', missingText: 'Not evaluated' };
     }
+    const pr = pooledRow(pooled, metricId, t.id);
     return {
       ...common,
-      est: l.row.delta_pct,
-      lo: l.row.ci_low_pct,
-      hi: l.row.ci_high_pct,
-      valueText: fmtPct(l.row.delta_pct),
-      valueSub: fmtCI(l.row.ci_low_pct, l.row.ci_high_pct),
-      tableExtra: { verdict, folds: `${Math.round(l.row.folds_improved_share * l.row.n_folds)}/${l.row.n_folds}` },
+      est: pr ? pr.pooled_pct : null,
+      lo: pr ? pr.pooled_ci_low_pct : null,
+      hi: pr ? pr.pooled_ci_high_pct : null,
+      valueText: pr ? fmtPct(pr.pooled_pct) : '—',
+      valueSub: pr && pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null ? fmtCI(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct) : undefined,
+      tableExtra: {
+        verdict,
+        folds: `${Math.round(l.row.folds_improved_share * l.row.n_folds)}/${l.row.n_folds}`,
+        foldavg: fmtPct(l.row.delta_pct),
+      },
     };
   });
   return (
     <ForestPlot
       headingLevel="h3"
       title={`${name}: ΔRMSE % for each target`}
-      subtitle="Mean of fold deltas with the 95% player-cluster bootstrap interval."
+      subtitle="Pooled 2019–25 change with its 95% player-cluster bootstrap interval (2,000 draws)."
       rows={rows}
       axisLabel="ΔRMSE, % of baseline RMSE"
       betterLabel="more accurate with the metric"
@@ -599,6 +651,7 @@ function AcrossTargets({
       extraColumns={[
         { key: 'verdict', label: 'Verdict' },
         { key: 'folds', label: 'Folds improved', num: true },
+        { key: 'foldavg', label: 'Seven-fold average (as published)', num: true },
       ]}
       tableCaption={`${name} across targets`}
     />
@@ -607,6 +660,7 @@ function AcrossTargets({
 
 // ------------------------------------------------------------------------- candidate table
 function CandidateTable({
+  pooled,
   target,
   evaluations,
   metricsIdx,
@@ -615,6 +669,7 @@ function CandidateTable({
   onFilter,
   onPick,
 }: {
+  pooled: Q1Pooled;
   target: Target;
   evaluations: Evaluation[];
   metricsIdx: Map<string, Metric>;
@@ -651,10 +706,13 @@ function CandidateTable({
               <th scope="col">Metric</th>
               <th scope="col">Verdict</th>
               <th scope="col" className="num">
-                ΔRMSE % (mean of folds)
+                ΔRMSE %, pooled 2019–25
               </th>
               <th scope="col" className="num">
-                95% CI
+                95% player-cluster interval
+              </th>
+              <th scope="col" className="num">
+                Seven-fold average (as published)
               </th>
               <th scope="col" className="num">
                 Folds improved
@@ -681,8 +739,8 @@ function CandidateTable({
                 <td>
                   <VerdictBadge verdict={e.verdict} size="sm" />
                 </td>
+                <PooledCells pr={pooledRow(pooled, e.metric, e.target)} />
                 <td className="num">{fmtPct(e.delta_pct)}</td>
-                <td className="num">{fmtCI(e.ci_low_pct, e.ci_high_pct)}</td>
                 <td className="num">
                   {Math.round(e.folds_improved_share * e.n_folds)}/{e.n_folds}
                 </td>
@@ -694,5 +752,22 @@ function CandidateTable({
         </table>
       </div>
     </div>
+  );
+}
+
+function PooledCells({ pr }: { pr: Q1PooledRow | undefined }) {
+  if (!pr) {
+    return (
+      <>
+        <td className="num">—</td>
+        <td className="num">—</td>
+      </>
+    );
+  }
+  return (
+    <>
+      <td className="num">{fmtPct(pr.pooled_pct)}</td>
+      <td className="num">{pr.pooled_ci_low_pct !== null && pr.pooled_ci_high_pct !== null ? fmtCI(pr.pooled_ci_low_pct, pr.pooled_ci_high_pct) : '—'}</td>
+    </>
   );
 }

@@ -24,6 +24,8 @@ import {
   summarizeDirect,
 } from '../lib/direct';
 import { ProvenanceLine } from '../components/Direct';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_TARGET = 'pitching_fip';
 const GROUP_ORDER: ComparisonGroup[] = ['admission', 'kitchen', 'lookahead', 'screens', 'estimators', 'single'];
@@ -46,12 +48,13 @@ export default function Models() {
   const state = useData('meta', 'targets', 'metrics', 'model_comparisons', 'direct_targets');
   return (
     <>
-      <PageHead eyebrow="Historical research evidence" title="Model Comparison">
+      <PageHead eyebrow="Research view · historical research evidence" title="Model comparison">
         <p className="lede">
           Does choosing features target by target beat simply using all of them? Within each target, every model below is scored on the same
           player-season rows across nested outer years 2021–2025, where feature selection used only earlier seasons. A separate 2026 check follows.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.how} plainLabel="How It Works" />
       <Gate state={state} what="model comparisons">
         {(d) => <ModelsBody {...d} />}
       </Gate>
@@ -66,7 +69,7 @@ function rowFor(c: Comparison, mIdx: Map<string, Metric>, opts: { group?: string
     key: `${c.comparison}|${c.cohort ?? ''}|${c.model_a}|${c.model_b}`,
     group: opts.group,
     label: c.comparison,
-    labelText: `${c.comparison}${c.cohort ? `, ${c.cohort}` : ''}`,
+    labelText: `${c.comparison}${c.cohort ? `, ${cohortLabel(c.cohort)}` : ''}`,
     sub: `${modelLabel(c.model_a, mIdx)} vs ${modelLabel(c.model_b, mIdx)}`,
     est: c.delta_pct,
     lo: c.ci_low_pct,
@@ -120,7 +123,7 @@ function ModelsBody({
   );
   const cohorts = [...new Set(rows2026.map((c) => c.cohort ?? ''))];
   const rows26: ForestRow[] = cohorts.flatMap((co) =>
-    rows2026.filter((c) => (c.cohort ?? '') === co).map((c) => rowFor(c, mIdx, { group: `2026 · ${co}`, hollow: true })),
+    rows2026.filter((c) => (c.cohort ?? '') === co).map((c) => rowFor(c, mIdx, { group: `2026 · ${cohortLabel(co)}`, hollow: true })),
   );
 
   const adm = findComparison(model_comparisons.comparisons, target.id, 'ADM vs B0 (selection policy lift)');
@@ -219,8 +222,9 @@ function ModelsBody({
         <Callout kind="caution" title="Directional / exploratory">
           <p>
             {meta.evidence_tiers['historical-2026']}. Forecasts were frozen in the workflow before the 2026 tables were downloaded, but the season had
-            already been played. Retrospective = the canonical eligibility rule; prospective = 2025 eligibility with any 2026 outcome. Treat intervals
-            that include zero as directional only.
+            already been played. Two cohorts are shown: the canonical one (the usual playing-time rule met in both seasons) and a 2025-eligible one
+            that keeps players whatever they did in 2026. The data files call the second one &ldquo;prospective&rdquo;, but both are retrospective
+            checks of a season that had already been played. Treat intervals that include zero as directional only.
           </p>
         </Callout>
         <div className="card">
@@ -387,11 +391,18 @@ function Takeaways({ meta, targets, rows, dt }: { meta: Meta; targets: Target[];
             ) : null}
           </ul>
           <p className="small" style={{ marginBottom: 0 }}>
-            <a href={hrefFor('/targets')}>Full Question 2 evidence on Fantasy Targets</a>
+            <a href={hrefFor(ROUTES.results)}>Full Question 2 evidence on Fantasy Targets</a>
           </p>
           <ProvenanceLine tier={tier} sources={sourceRefs(dt, ['comparisons'])} />
         </article>
       </div>
     </section>
   );
+}
+
+/** Display label for a 2026 cohort. The data value "prospective (…)" names a cohort rule, not a prospective test. */
+function cohortLabel(cohort: string): string {
+  if (cohort.startsWith('retrospective')) return 'canonical cohort (playing-time rule met in both seasons)';
+  if (cohort.startsWith('prospective')) return '2025-eligible cohort (any 2026 playing time; still retrospective)';
+  return cohort;
 }

@@ -13,6 +13,7 @@ import type {
   Meta,
   Metric,
   ModelComparisons,
+  Q1Pooled,
   Target,
 } from './schemas';
 import { parseScoring, type ScoringConfig } from '../lib/scoring';
@@ -28,6 +29,8 @@ export interface DataFiles {
   fantasy: Fantasy;
   /** Question 2: direct fantasy-target results (HR, SB, ERA, WHIP). Fetched only by pages that show them. */
   direct_targets: DirectTargets;
+  /** Pooled 2019–25 player-cluster bootstrap estimates for the 208 Question 1 evaluations. */
+  q1_pooled: Q1Pooled;
 }
 export type DataName = keyof DataFiles;
 

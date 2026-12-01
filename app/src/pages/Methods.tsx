@@ -1,6 +1,8 @@
 import notesSource from '../../content/study_notes.md?raw';
 import { useData } from '../data/load';
-import type { DirectTargets, Meta, Target } from '../data/schemas';
+import type { DirectTargets, Flagship, Meta, Target } from '../data/schemas';
+import { FlagshipContrasts } from '../components/FlagshipContrasts';
+import { Disclosure } from '../components/Simple';
 import { Gate, PageHead } from '../components/Page';
 import { MarkdownBlocks } from '../components/Markdown';
 import { DataTable } from '../components/charts/ChartFigure';
@@ -10,6 +12,8 @@ import { fmtInt, fmtShare } from '../lib/format';
 import { DIRECT_PRIMARY_COMPARISONS } from '../data/constants';
 import { attritionRange, directComparisonTitle, directShort, directTitle, listPhrase, numberWord } from '../lib/direct';
 import { hrefFor } from '../router';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const doc = parseMarkdown(notesSource);
 
@@ -36,23 +40,24 @@ function NotesSection({ prefix, id }: { prefix: string; id: string }) {
 }
 
 export default function Methods() {
-  const state = useData('meta', 'targets', 'direct_targets');
+  const state = useData('meta', 'targets', 'direct_targets', 'flagships');
   return (
     <>
-      <PageHead eyebrow="Read before you rely on anything here" title="Methods, Limits & Sources">
+      <PageHead eyebrow="Research view · read before you rely on anything here" title="Technical documentation">
         <p className="lede">
           The study&apos;s original abstract and what changed under stronger validation, how verdicts are assigned, the caveats that apply
           everywhere in this lab, data rights, and checksums for every source file.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.how} plainLabel="How It Works" />
       <Gate state={state} what="study metadata">
-        {({ meta, targets, direct_targets }) => <MethodsBody meta={meta} targets={targets} dt={direct_targets} />}
+        {({ meta, targets, direct_targets, flagships }) => <MethodsBody meta={meta} targets={targets} dt={direct_targets} flagships={flagships} />}
       </Gate>
     </>
   );
 }
 
-function MethodsBody({ meta, targets, dt }: { meta: Meta; targets: Target[]; dt: DirectTargets }) {
+function MethodsBody({ meta, targets, dt, flagships }: { meta: Meta; targets: Target[]; dt: DirectTargets; flagships: Flagship[] }) {
   const abstract = find('Original accepted abstract');
   const changed = find('What changed');
   const others = doc.sections.filter((s) => !KNOWN.some((k) => s.heading.startsWith(k)));
@@ -79,6 +84,10 @@ function MethodsBody({ meta, targets, dt }: { meta: Meta; targets: Target[]; dt:
                 Projection-Signal-Lab
               </a>{' '}
               (the original study, left unchanged)
+              <span className="small muted">
+                {' '}
+                The final revision of this work has not been published yet; until it is, the first link shows the previous public version.
+              </span>
             </dd>
             <dt>Feedback</dt>
             <dd>
@@ -153,6 +162,16 @@ function MethodsBody({ meta, targets, dt }: { meta: Meta; targets: Target[]; dt:
         </div>
       </section>
 
+      <section className="section" aria-labelledby="flagships">
+        <h2 id="flagships">Seven pre-specified headline contrasts (H1–H7)</h2>
+        <p className="section-intro">
+          Single-metric contrasts across three evaluation designs: pooled 2019–25, nested 2021–25 and the exploratory 2026 check.
+        </p>
+        <Disclosure summary="Show the headline contrasts chart and table">
+          <FlagshipContrasts flagships={flagships} meta={meta} targets={targets} />
+        </Disclosure>
+      </section>
+
       <WhySection targets={targets} dt={dt} />
       <DirectTargetsSection dt={dt} />
       <DirectProtocolSection targets={targets} dt={dt} />
@@ -201,15 +220,18 @@ function MethodsBody({ meta, targets, dt }: { meta: Meta; targets: Target[]; dt:
               {meta.generated_at} (schema {meta.schema_version})
             </dd>
           </dl>
-          <DataTable
-            caption="SHA-256 of every source artifact behind the app data"
-            rows={shaRows}
-            rowKey={(r) => r.file}
-            columns={[
-              { key: 'file', label: 'Source file', render: (r) => <code style={{ overflowWrap: 'anywhere' }}>{r.file}</code> },
-              { key: 'hash', label: 'SHA-256', render: (r) => <span className="hash">{r.hash}</span> },
-            ]}
-          />
+          <details className="data-table">
+            <summary>Show all {shaRows.length} source checksums</summary>
+            <DataTable
+              caption="SHA-256 of every source artifact behind the app data"
+              rows={shaRows}
+              rowKey={(r) => r.file}
+              columns={[
+                { key: 'file', label: 'Source file', render: (r) => <code style={{ overflowWrap: 'anywhere' }}>{r.file}</code> },
+                { key: 'hash', label: 'SHA-256', render: (r) => <span className="hash">{r.hash}</span> },
+              ]}
+            />
+          </details>
         </div>
       </section>
 
@@ -244,8 +266,8 @@ function TwoQuestionsSection({ targets, dt }: { targets: Target[]; dt: DirectTar
             the original study; its accepted abstract is preserved below.
           </p>
           <p className="small">
-            <a href={hrefFor('/explorer')}>Metric Explorer</a> · <a href={hrefFor('/models')}>Model Comparison</a> ·{' '}
-            <a href={hrefFor('/fantasy')}>the earlier exploratory fantasy bridge</a>
+            <a href={hrefFor(ROUTES.explore)}>Explore Metrics</a> · <a href={hrefFor(ROUTES.models)}>Model comparison</a> ·{' '}
+            <a href={hrefFor(ROUTES.bridge)}>the earlier exploratory fantasy bridge</a>
           </p>
         </div>
         <div className="card">
@@ -256,7 +278,7 @@ function TwoQuestionsSection({ targets, dt }: { targets: Target[]; dt: DirectTar
             {dt.meta.n_new_evaluations} new evaluations, counted separately from the {q1Evaluations}.
           </p>
           <p className="small">
-            <a href={hrefFor('/targets')}>Fantasy Targets</a> · <a href={hrefFor('/casebook')}>declared player cases</a>
+            <a href={hrefFor(ROUTES.results)}>Fantasy Results</a> · <a href={hrefFor(ROUTES.players)}>declared player cases</a>
           </p>
         </div>
       </div>
@@ -473,16 +495,19 @@ function DirectHistorySection({ dt }: { dt: DirectTargets }) {
             App data exported {m.built_utc} at repository commit <code>{m.repo_head_at_export}</code>.
           </li>
         </ol>
-        <DataTable
-          caption="SHA-256 of every source artifact behind direct_targets.json"
-          rows={m.source_files}
-          rowKey={(r) => r.key}
-          columns={[
-            { key: 'key', label: 'Table', render: (r) => r.key.replace(/_/g, ' ') },
-            { key: 'file', label: 'Source file', render: (r) => <code style={{ overflowWrap: 'anywhere' }}>{r.path}</code> },
-            { key: 'hash', label: 'SHA-256', render: (r) => <span className="hash">{r.sha256}</span> },
-          ]}
-        />
+        <details className="data-table">
+          <summary>Show all {m.source_files.length} source checksums</summary>
+          <DataTable
+            caption="SHA-256 of every source artifact behind direct_targets.json"
+            rows={m.source_files}
+            rowKey={(r) => r.key}
+            columns={[
+              { key: 'key', label: 'Table', render: (r) => r.key.replace(/_/g, ' ') },
+              { key: 'file', label: 'Source file', render: (r) => <code style={{ overflowWrap: 'anywhere' }}>{r.path}</code> },
+              { key: 'hash', label: 'SHA-256', render: (r) => <span className="hash">{r.sha256}</span> },
+            ]}
+          />
+        </details>
       </div>
     </section>
   );

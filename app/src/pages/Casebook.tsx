@@ -23,6 +23,8 @@ import {
 } from '../lib/casebook';
 import { fmt, fmtCI, fmtInt, fmtPct, fmtShare, fmtSigned } from '../lib/format';
 import { DirectCasesSection } from './CasebookDirect';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_CONTRAST = 'pitching_fip:stuff_plus';
 
@@ -41,12 +43,13 @@ export default function CasebookPage() {
   const state = useData('meta', 'targets', 'metrics', 'casebook');
   return (
     <>
-      <PageHead eyebrow="Historical research evidence" title="Player Casebook">
+      <PageHead eyebrow="Research view · both questions" title="All player cases">
         <p className="lede">
           Curated player-seasons showing what adding one metric did to individual forecasts, including the cases where it made them worse.
           Forecasts are the study&apos;s own out-of-time forecasts; observed values are public season statistics.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.players} plainLabel="Player Stories" />
       <DirectCasesSection />
       <div className="section">
         <h2 id="q1-cases-title">Performance-target cases (Question 1)</h2>
@@ -153,6 +156,20 @@ function CasebookBody({ meta, targets, metrics, casebook }: { meta: Meta; target
             <ResultIcon improved={false} size={12} /> {summary.worsened} worsened
           </span>
         </p>
+        {(() => {
+          // Repeated players: the same player in several seasons is related evidence, not independent anecdotes.
+          const counts = new Map<string, number>();
+          for (const r of rows) counts.set(`${r.contrast}|${r.player}`, (counts.get(`${r.contrast}|${r.player}`) ?? 0) + 1);
+          const repeated = [...counts.values()].filter((n) => n > 1);
+          if (!repeated.length) return null;
+          const most = Math.max(...repeated);
+          return (
+            <p className="note-line">
+              {repeated.length} player{repeated.length === 1 ? '' : 's'} appear{repeated.length === 1 ? 's' : ''} in more than one season in this list
+              (up to {most} seasons for one player). Seasons of the same player are related, not independent examples.
+            </p>
+          );
+        })()}
         <CaseTable rows={rows} targets={targets} mIdx={mIdx} contrastLabel={contrastLabel} />
       </section>
 

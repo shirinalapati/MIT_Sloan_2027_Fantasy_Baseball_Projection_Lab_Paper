@@ -33,6 +33,7 @@ export function loadAll() {
     casebook: readData<Casebook>('casebook'),
     fantasy: readData<Fantasy>('fantasy'),
     direct_targets: readData<DirectTargets>('direct_targets'),
+    q1_pooled: readData('q1_pooled'),
     ...(existsSync(path.join(DATA_DIR, 'scoring.json')) ? { scoring: readData('scoring') } : {}),
   };
 }

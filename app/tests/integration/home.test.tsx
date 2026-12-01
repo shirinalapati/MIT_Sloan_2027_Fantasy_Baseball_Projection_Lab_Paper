@@ -4,8 +4,11 @@ import App from '../../src/App';
 import { clearDataCache } from '../../src/data/load';
 import type { DirectTargets, Metric, Target } from '../../src/data/schemas';
 import { installDataFetch, readData } from '../helpers/data';
+import { primaryComparison } from '../../src/lib/direct';
+import { caseArithmetic, categoryText, fmtSig } from '../../src/lib/simple';
 
 const T = { timeout: 15000 };
+const dt = readData<DirectTargets>('direct_targets');
 
 beforeEach(() => {
   clearDataCache();
@@ -13,42 +16,71 @@ beforeEach(() => {
   window.location.hash = '#/';
 });
 
-describe('Home: two-question entrance', () => {
-  it('offers both questions above the existing content, with working links and counts from the data', async () => {
+describe('Home: understandable in under a minute (flow A)', () => {
+  it('leads with one promise, two actions and an honest note', async () => {
     render(<App />);
-    const heading = await screen.findByRole('heading', { level: 2, name: 'Two questions' }, T);
-    const section = heading.closest('section') as HTMLElement;
+    expect(await screen.findByRole('heading', { level: 1, name: 'Which baseball stats actually help predict next season?' }, T)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Explore a stat' })).toHaveAttribute('href', '#/explore');
+    expect(screen.getByRole('link', { name: 'See fantasy findings' })).toHaveAttribute('href', '#/fantasy-results');
+    expect(screen.getByText('Research on previous MLB seasons · Not live projections or 2027 player picks')).toBeInTheDocument();
+  });
 
-    const q1 = within(section)
-      .getByRole('heading', { level: 3, name: 'Which metrics help predict underlying baseball performance?' })
-      .closest('article') as HTMLElement;
-    expect(within(q1).getByRole('link', { name: 'Open the Metric Explorer' })).toHaveAttribute('href', '#/explorer');
-    expect(within(q1).getByRole('link', { name: 'Model Comparison' })).toHaveAttribute('href', '#/models');
-    const targets = readData<Target[]>('targets');
+  it('states the two questions with counts from the data', async () => {
+    render(<App />);
+    const q = (await screen.findByRole('heading', { level: 2, name: 'Two questions' }, T)).closest('section') as HTMLElement;
     const metrics = readData<Metric[]>('metrics');
+    const targets = readData<Target[]>('targets');
     const nEval = targets.reduce((s, t) => s + t.n_candidates, 0);
-    expect(
-      await within(q1).findByText(new RegExp(`${metrics.length} public metrics.*${nEval} metric × target evaluations`), {}, T),
-    ).toBeInTheDocument();
+    expect(q).toHaveTextContent(`${metrics.length} public metrics`);
+    expect(q).toHaveTextContent(`(${nEval} tests)`);
+    expect(q).toHaveTextContent(`${dt.meta.n_new_evaluations} separate tests`);
+    expect(q).toHaveTextContent(/home runs, stolen bases, ERA and WHIP/);
+  });
 
-    const q2 = within(section)
-      .getByRole('heading', { level: 3, name: 'Which metrics help predict what fantasy leagues actually score?' })
-      .closest('article') as HTMLElement;
-    expect(within(q2).getByRole('link', { name: 'Open Fantasy Targets' })).toHaveAttribute('href', '#/targets');
-    const dt = readData<DirectTargets>('direct_targets');
-    expect(
-      await within(q2).findByText(new RegExp(`${dt.meta.n_new_evaluations} new evaluations, counted separately`), {}, T),
-    ).toBeInTheDocument();
+  it('shows three findings; the fantasy tiles give each gain in native units, computed from the data', async () => {
+    render(<App />);
+    const found = (await screen.findByRole('heading', { level: 2, name: 'What we found' }, T)).closest('section') as HTMLElement;
+    expect(within(found).getByRole('heading', { name: 'The same stat can have different jobs' })).toBeInTheDocument();
+    expect(within(found).getByRole('heading', { name: /Better predictions aren't automatically big fantasy gains/ })).toBeInTheDocument();
+    expect(within(found).getByRole('heading', { name: /More stats isn't always better, and neither is fewer/ })).toBeInTheDocument();
+    const tiles = within(found).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/fantasy-results?category='));
+    expect(tiles).toHaveLength(dt.targets.length);
+    for (const t of dt.targets) {
+      const r = primaryComparison(dt, t.id, 'C vs A')!;
+      const c = categoryText(t.id);
+      const tile = tiles.find((a) => a.getAttribute('href') === `#/fantasy-results?category=${t.id}`) as HTMLElement;
+      expect(tile).toHaveTextContent(c.title);
+      expect(tile).toHaveTextContent(`${fmtSig(r.rmse_b - r.rmse_a)} ${c.unit}`);
+    }
+    expect(found).toHaveTextContent('not extra home runs or steals for anyone');
+    expect(found).toHaveTextContent(/none of the four gains could be confirmed/);
+  });
 
-    // the 30-second version: asked, surprised, proven / not proven
-    const thirty = await within(section).findByRole('heading', { name: 'The 30-second version' }, T);
-    const card = thirty.closest('.card') as HTMLElement;
-    expect(within(card).getByText(/2026 did not confirm/)).toBeInTheDocument();
-    expect(within(card).getByText('No 2027 forecasts are published.')).toBeInTheDocument();
-    expect(within(card).getByText(/Retrospective evidence only/)).toBeInTheDocument();
+  it('finding 3 names the targets where the tuned every-candidate model beat screening (no "selection always wins")', async () => {
+    render(<App />);
+    const story = (await screen.findByRole('heading', { name: /More stats isn't always better/ }, T)).closest('article') as HTMLElement;
+    expect(story).toHaveTextContent(/did better than screening for Hitter WAR, Pitcher WAR, ERA and WHIP/);
+    expect(story).not.toHaveTextContent(/always beats/i);
+  });
 
-    // the existing Home content is still there, below the entrance
-    const asks = screen.getByRole('heading', { level: 2, name: 'What the study asks' });
-    expect(section.compareDocumentPosition(asks) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  it('the real example is a declared typical case whose arithmetic matches the data', async () => {
+    render(<App />);
+    const ex = (await screen.findByRole('heading', { level: 2, name: 'One real example' }, T)).closest('section') as HTMLElement;
+    const c = dt.cases.find((x) => x.target === 'hr' && /median/.test(x.selection))!;
+    const a = caseArithmetic(c);
+    expect(ex).toHaveTextContent(c.player);
+    expect(ex).toHaveTextContent(`Forecast from past performance alone: ${c.baseline_forecast.toFixed(1)}`);
+    expect(ex).toHaveTextContent(`After adding the screened stats: ${c.direct_forecast.toFixed(1)}`);
+    expect(ex).toHaveTextContent(`${a.helped ? 'shrank' : 'grew'} by ${Math.abs(a.change).toFixed(1)} HR`);
+    expect(within(ex).getByRole('link', { name: 'More player stories' })).toHaveAttribute('href', '#/players');
+  });
+
+  it('carries no forest plot, abstract or tool grid', async () => {
+    render(<App />);
+    await screen.findByRole('heading', { level: 2, name: 'What we found' }, T);
+    expect(document.querySelector('.forest')).toBeNull();
+    expect(document.querySelector('.tool-grid')).toBeNull();
+    expect(screen.queryByText(/Headline contrasts across three evaluation designs/)).toBeNull();
+    expect(screen.queryByText(/Original accepted abstract/)).toBeNull();
   });
 });

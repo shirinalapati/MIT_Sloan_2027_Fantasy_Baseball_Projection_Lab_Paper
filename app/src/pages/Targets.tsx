@@ -43,6 +43,9 @@ import {
 import { metricIndex } from '../lib/lookup';
 import { metricLabel } from '../lib/labels';
 import { digitsFor, fmt, fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtSigned, fmtUnits } from '../lib/format';
+import { ResearchBanner } from '../components/Page';
+import { nearThresholdNote } from '../lib/simple';
+import { ROUTES } from '../lib/routes';
 
 const DEFAULT_SEASON_CMP: DirectPrimaryComparison = 'C vs A';
 
@@ -85,13 +88,14 @@ export default function TargetsPage() {
   const state = useData('targets', 'metrics', 'direct_targets');
   return (
     <>
-      <PageHead eyebrow="Question 2 · registered before fitting · retrospective evidence" title="Direct fantasy forecasts (Question 2)">
+      <PageHead eyebrow="Research view · Question 2 · registered before fitting · retrospective evidence" title="Fantasy results: full research details">
         <p className="lede">
           Which public metrics help forecast what fantasy leagues actually score? Question 2 applies the same admission procedure as
           Question 1 directly to fantasy categories, and compares the result on identical players with a category-history baseline and with
           a two-stage bridge through the original performance forecasts.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.results} plainLabel="Fantasy Results" />
       <Gate state={state} what="direct fantasy-target results">
         {(d) => <TargetsBody {...d} />}
       </Gate>
@@ -498,25 +502,25 @@ function TargetCard({
         <h3 id="tq-links">Go deeper</h3>
         <ul className="tq-links">
           <li>
-            <a href={hrefFor('/casebook', { q2t: t.id })}>Declared player cases for {short}</a> (Player Casebook)
+            <a href={hrefFor(ROUTES.cases, { q2t: t.id })}>Declared player cases for {short}</a> (Player Casebook)
           </li>
           {leadMetric ? (
             <li>
-              <a href={hrefFor('/explorer', { metric: leadMetric, target: t.id })}>
+              <a href={hrefFor(ROUTES.metricDetails, { metric: leadMetric, target: t.id })}>
                 {short} evaluations in the Metric Explorer, starting with {metricLabel(leadMetric, mIdx)}
               </a>
             </li>
           ) : null}
           {bridgeTarget && leadMetric ? (
             <li>
-              <a href={hrefFor('/explorer', { metric: leadMetric, target: bridgeTarget.id })}>
+              <a href={hrefFor(ROUTES.metricDetails, { metric: leadMetric, target: bridgeTarget.id })}>
                 Question 1: the same metric for {bridgeTarget.label.charAt(0).toLowerCase() + bridgeTarget.label.slice(1)}
               </a>{' '}
               (a separate evaluation; its verdict does not carry over)
             </li>
           ) : null}
           <li>
-            <a href={hrefFor('/methods')}>Protocol, evidence tiers and source checksums</a> (Methods &amp; Sources)
+            <a href={hrefFor(ROUTES.technical)}>Protocol, evidence tiers and source checksums</a> (Methods &amp; Sources)
           </li>
         </ul>
       </section>
@@ -570,6 +574,12 @@ function PrimarySection({ dt, target: t, tier }: { dt: DirectTargets; target: Dt
           <ComparisonCard key={cmp} cmp={cmp} row={primaryComparison(dt, t.id, cmp)} unit={t.unit} />
         ))}
       </div>
+      {(() => {
+        const note = nearThresholdNote(
+          DIRECT_PRIMARY_COMPARISONS.map((cmp) => primaryComparison(dt, t.id, cmp)).filter((r): r is DtComparison => !!r),
+        );
+        return note ? <p className="small">{note}</p> : null;
+      })()}
       {u ? (
         <p className="tq-units">
           <strong>In native units:</strong> direct admission moved the typical {directShort(t)} forecast by{' '}
@@ -880,11 +890,11 @@ function DirectVsIndirect({
       <p className="small">
         {bridgeTarget && leadMetric ? (
           <>
-            <a href={hrefFor('/explorer', { metric: leadMetric, target: bridgeTarget.id })}>Question 1 evidence for the bridge target</a>{' '}
+            <a href={hrefFor(ROUTES.metricDetails, { metric: leadMetric, target: bridgeTarget.id })}>Question 1 evidence for the bridge target</a>{' '}
             ·{' '}
           </>
         ) : null}
-        <a href={hrefFor('/fantasy')}>The earlier exploratory bridge to ten categories (Fantasy Linkage, a separate analysis)</a>
+        <a href={hrefFor(ROUTES.bridge)}>The earlier exploratory bridge to ten categories (Fantasy Linkage, a separate analysis)</a>
       </p>
       <ProvenanceLine tier={tier} sources={sourceRefs(dt, ['comparisons', 'units'])} />
     </section>
@@ -1098,9 +1108,29 @@ function DecisionSection({ dt, tier }: { dt: DirectTargets; tier: ResolvedTier }
     const top = g[0].top_n;
     if (g.every((r) => r.t_low > 0)) {
       const runs = g.filter((r) => r.mean_diff_runs_saved !== null).map((r) => r.mean_diff_runs_saved as number);
-      return `${who}: the ${policies} top ${top} each realised more value than the baseline's top ${top} in ${rangeText(Math.min(...g.map((r) => r.seasons_better)), Math.max(...g.map((r) => r.seasons_better)))} of ${nSeasons(g[0])} seasons${
-        runs.length ? `, and saved ${fmt(Math.min(...runs), 0)}–${fmt(Math.max(...runs), 0)} more runs per season on average` : ''
-      }.`;
+      // Volume: extra innings thrown by each policy's picks versus the history-only picks, averaged over seasons.
+      const ipDiffs = g
+        .map((r) => {
+          const seasons = [...new Set(dt.decision.per_season.filter((x) => x.group === group).map((x) => x.outcome_season))];
+          const d = seasons
+            .map((y) => {
+              const pol = dt.decision.per_season.find((x) => x.group === group && x.outcome_season === y && x.policy === r.policy);
+              const base = dt.decision.per_season.find((x) => x.group === group && x.outcome_season === y && x.policy === r.vs);
+              return pol?.realised_ip_selected != null && base?.realised_ip_selected != null ? pol.realised_ip_selected - base.realised_ip_selected : null;
+            })
+            .filter((v): v is number => v !== null);
+          return d.length ? d.reduce((a, v) => a + v, 0) / d.length : null;
+        })
+        .filter((v): v is number => v !== null);
+      return `${who}: the ${policies} top ${top} each realised more value than the history-only baseline's top ${top} in ${rangeText(Math.min(...g.map((r) => r.seasons_better)), Math.max(...g.map((r) => r.seasons_better)))} of ${nSeasons(g[0])} seasons${
+        runs.length
+          ? `, and their picks saved ${fmt(Math.min(...runs), 0)}–${fmt(Math.max(...runs), 0)} more runs per season than the history-only picks (runs saved are each measured against the pool's reference ERA, so this is a difference between two sets of picks, not runs below that reference)`
+          : ''
+      }${
+        ipDiffs.length
+          ? `. Part of this is volume: those picks also threw about ${fmtInt(Math.min(...ipDiffs))}–${fmtInt(Math.max(...ipDiffs))} more innings per season`
+          : ''
+      }. Illustrative only: no ADP, positions or replacement level.`;
     }
     if (g.every((r) => r.t_low <= 0 && r.t_high >= 0)) {
       return `${who}: no policy reliably improved the selections. The ${policies} top ${top} beat the baseline's in ${rangeText(Math.min(...g.map((r) => r.seasons_better)), Math.max(...g.map((r) => r.seasons_better)))} of ${nSeasons(g[0])} seasons, and every interval includes zero.`;
@@ -1355,8 +1385,8 @@ function CohortSection({ dt, tier, q1Targets }: { dt: DirectTargets; tier: Resol
       </details>
       <p className="muted small" style={{ marginTop: 10 }}>
         <InfoIcon size={14} /> Question 1&apos;s {q1Targets.length} performance targets and their {q1Evaluations} metric × target
-        evaluations are unchanged and counted separately; see the <a href={hrefFor('/explorer')}>Metric Explorer</a> and{' '}
-        <a href={hrefFor('/models')}>Model Comparison</a>.
+        evaluations are unchanged and counted separately; see the <a href={hrefFor(ROUTES.metricDetails)}>Metric Explorer</a> and{' '}
+        <a href={hrefFor(ROUTES.models)}>Model Comparison</a>.
       </p>
     </section>
   );

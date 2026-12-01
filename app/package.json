@@ -15,7 +15,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "export-q1-pooled": "node scripts/export-q1-pooled.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

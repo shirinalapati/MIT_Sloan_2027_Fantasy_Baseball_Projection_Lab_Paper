@@ -203,6 +203,44 @@ export const modelComparisonsSchema = z
   })
   .strict();
 
+// ---------------------------------------------------------------- q1_pooled.json
+/**
+ * Pooled 2019–25 player-cluster bootstrap results for the 208 Question 1 evaluations (the estimand the
+ * paper reports), exported by app/scripts/export-q1-pooled.mjs from the canonical multiplicity file.
+ * The plain-language pages show this estimate with its own interval; evaluations.json keeps the
+ * published seven-fold average, which has no interval of its own.
+ */
+export const q1PooledRowSchema = z
+  .object({
+    target: text,
+    metric: text,
+    verdict: evaluationVerdict,
+    pooled_delta_rmse: num,
+    pooled_ci_low: num,
+    pooled_ci_high: num,
+    pooled_base_rmse: num.positive().nullable(),
+    pooled_pct: num,
+    pooled_ci_low_pct: num.nullable(),
+    pooled_ci_high_pct: num.nullable(),
+    p_one_sided: share,
+    q_bh_all: share,
+    q_bh_within_target: share,
+    holm_p_flagship: share.nullable(),
+    flagship: text.nullable(),
+    fold_mean_delta_rmse: num,
+    n_rows: posInt,
+    n_players: posInt,
+    n_boot: posInt,
+  })
+  .strict();
+export const q1PooledSchema = z
+  .object({
+    source: z.object({ path: text, sha256: z.string().regex(/^[0-9a-f]{64}$/), research_root: text }).strict(),
+    estimand: text,
+    rows: z.array(q1PooledRowSchema).min(1),
+  })
+  .strict();
+
 // ---------------------------------------------------------------- flagships.json
 /** "−2.44 [−3.60, −1.35]" written with ASCII signs, e.g. "-2.44 [-3.60, -1.35]" or "+0.72 [-0.49, +1.82]". */
 export const CI_STRING_RE = /^([+-]?\d+(?:\.\d+)?) \[([+-]?\d+(?:\.\d+)?), ([+-]?\d+(?:\.\d+)?)\]$/;
@@ -803,6 +841,8 @@ export type FantasyOutcome = (typeof KNOWN_FANTASY_OUTCOMES)[number];
 export type CaseSelection = (typeof CASE_SELECTIONS)[number];
 export type Scoring = z.infer<typeof scoringSchema>;
 export type DirectTargets = z.infer<typeof directTargetsSchema>;
+export type Q1Pooled = z.infer<typeof q1PooledSchema>;
+export type Q1PooledRow = z.infer<typeof q1PooledRowSchema>;
 export type DtMeta = z.infer<typeof dtMetaSchema>;
 export type DtTarget = z.infer<typeof dtTargetSchema>;
 export type DtCohort = z.infer<typeof dtCohortSchema>;

@@ -41,6 +41,8 @@ import {
 import { compare2026, fantasyResultSentence } from '../lib/wording';
 import { numberWord } from '../lib/direct';
 import { digitsFor, fmt, fmtCI, fmtInt, fmtP, fmtPct, fmtShare, fmtSigned, fmtUnits } from '../lib/format';
+import { ResearchBanner } from '../components/Page';
+import { ROUTES } from '../lib/routes';
 
 const POOLED = '2021-2025 pooled (primary)' as const;
 const L1_YEARS: Array<2021 | 2022 | 2023 | 2024 | 2025 | 2026> = [2021, 2022, 2023, 2024, 2025, 2026];
@@ -50,12 +52,13 @@ export default function FantasyPage() {
   const state = useData('meta', 'targets', 'metrics', 'fantasy');
   return (
     <>
-      <PageHead eyebrow="Exploratory fantasy linkage" title="Fantasy Linkage Explorer">
+      <PageHead eyebrow="Research view · earlier exploratory analysis" title="Earlier exploratory bridge">
         <p className="lede">
           None of the six study targets is a fantasy category. This bridge asks whether out-of-time forecasts of those targets add information
           about next-season fantasy outcomes, beyond a direct fantasy-history baseline (BF) built from the same public data.
         </p>
       </PageHead>
+      <ResearchBanner plain={ROUTES.results} plainLabel="Fantasy Results" />
       <Gate state={state} what="fantasy-bridge results">
         {(d) => <FantasyBody {...d} />}
       </Gate>
@@ -87,12 +90,12 @@ function FantasyBody({ meta, targets, metrics, fantasy }: { meta: Meta; targets:
 
   return (
     <>
-      <Callout kind="info" icon={<InfoIcon />} title="A separate, earlier analysis">
+      <Callout kind="info" icon={<InfoIcon />} title="Why a newer, direct test was needed">
         <p>
           This page is the exploratory bridge: forecasts of the {numberWord(targets.length)} performance targets fed into fantasy-category models. Question 2
           forecasts fantasy categories directly (HR, SB, ERA and WHIP) under its own protocol, registered before fitting, and compares direct
           admission with this kind of bridge on identical players. The two analyses are reported separately.{' '}
-          <a href={hrefFor('/targets')}>Open Fantasy Targets (Question 2)</a>.
+          <a href={hrefFor(ROUTES.results)}>Open Fantasy Results (Question 2)</a>.
         </p>
       </Callout>
       <Callout kind="caution" title={`Evidence tier: ${meta.evidence_tiers.exploratory_fantasy}`}>

@@ -22,10 +22,23 @@ export function targetPhrase(t: Pick<Target, 'label'>): string {
   return lowerFirst(t.label);
 }
 
-export function evaluationSummary(row: Evaluation, metricName: string, target: Pick<Target, 'label'>): string {
+/**
+ * One estimand, one interval: when the pooled 2019–25 cluster-bootstrap result is supplied, the sentence
+ * reports it with its own interval; the published seven-fold average is never paired with that interval.
+ */
+export function evaluationSummary(
+  row: Evaluation,
+  metricName: string,
+  target: Pick<Target, 'label'>,
+  pooled?: { pct: number; lo: number | null; hi: number | null },
+): string {
   const tp = targetPhrase(target);
   const nImproved = Math.round(row.folds_improved_share * row.n_folds);
-  const change = `RMSE changed by ${fmtPct(row.delta_pct)} on average across ${row.n_folds} out-of-time folds (95% CI ${fmtCI(row.ci_low_pct, row.ci_high_pct)})`;
+  const change = pooled
+    ? `pooled over the ${row.n_folds} out-of-time folds, RMSE changed by ${fmtPct(pooled.pct)}${
+        pooled.lo !== null && pooled.hi !== null ? ` (95% player-cluster interval ${fmtCI(pooled.lo, pooled.hi)})` : ''
+      }`
+    : `RMSE changed by ${fmtPct(row.delta_pct)} on average across ${row.n_folds} out-of-time folds (seven-fold average, as published)`;
   const folds = `${nImproved} of ${row.n_folds} folds improved`;
   switch (row.verdict) {
     case 'Projection':
