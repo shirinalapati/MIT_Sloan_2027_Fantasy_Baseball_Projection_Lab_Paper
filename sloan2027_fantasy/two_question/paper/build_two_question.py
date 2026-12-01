@@ -437,23 +437,31 @@ def build(blind: bool) -> TQBuilder:
     b.title_block(TITLE, SUBTITLE)
     # ============================================================================ Abstract
     b.para(
-        "**Abstract.** A statistic that describes a player well does not automatically improve next season's forecast, and a better forecast of an underlying skill "
-        "does not automatically improve a forecast of what a fantasy league scores. This paper tests both claims with one auditable admission rule on MLB "
-        "player-seasons from 2015–2025, scoring every forecast on later seasons that the model had not seen. **Question 1** re-tests the original study's six "
-        "next-season performance targets (wOBA, FIP, baserunning and fielding run-value rates, hitter and pitcher bWAR rates; 208 metric–target evaluations of 163 "
-        f"metrics). With selection repeated inside each training window, admitted metrics lowered out-of-time error for five targets "
-        f"({ev(m(f'{lo5:.1f}–{hi5:.1f}%'), S['t2'], 'abstract')} lower RMSE) but not hitter WAR, and the same metric did different jobs: sprint speed improved "
-        f"baserunning forecasts ({D.T3('H5', 'Nested 2021–25, %', 1, 'abstract')}) yet added nothing to wOBA. **Question 2**, registered before any of its models was fit "
-        "but scored on seasons the study had already examined, applies the same procedure directly to four of the ten standard 5×5 categories (home runs, stolen "
-        f"bases, ERA and WHIP; {Q.logv(str(nE), Q.F_ELIG, 'abstract', 'n_new_evaluations')} new evaluations, outcome seasons 2021–2025). On identical players it "
-        "compares a Marcel-style category-history baseline, a two-stage bridge that first forecasts the matching Question 1 target (wOBA for home runs, baserunning value for steals, FIP for ERA and WHIP) and then uses that forecast to predict the category, and direct admission of metrics into the category model itself. "
-        f"Direct admission lowered error for all four categories, with every 95% interval below zero: ERA {pt('era', 'C vs A', 'abstract')}, WHIP "
-        f"{pt('whip', 'C vs A', 'abstract')}, home runs {pt('hr', 'C vs A', 'abstract')} (RMSE {Q.rmse_arrow('hr', 'C vs A', 'abstract')}) and stolen bases "
-        f"{pt('sb', 'C vs A', 'abstract', nd=2)}, only {sb_rmse('abstract')} steals of RMSE. It tied the bridge except for WHIP "
-        f"({cp('whip', 'C vs B', 'abstract')}); a tuned elastic net on all candidates was more accurate for ERA and WHIP; and in a retrospective 2026 check no "
-        "primary interval excluded zero. In an illustrative ranking exercise, better ERA and WHIP forecasts picked pitchers who saved more runs in all five seasons, "
-        "while better hitter forecasts did not pick better hitters. Which metrics belong in a forecast depends on the target and the baseline, and a forecasting "
-        "gain is not automatically a fantasy advantage. No 2027 forecasts are made.", size=21)
+        "**Abstract.** Baseball analysts have access to hundreds of statistics describing player performance, but not every useful-looking statistic makes "
+        "future predictions more accurate. A statistic may simply repeat information already captured by a player's past performance. This study investigates "
+        "two questions: **Which baseball statistics provide genuinely new predictive information, and can those findings improve fantasy baseball forecasting?**",
+        size=21)
+    b.para(
+        "First, I developed a systematic framework for evaluating whether individual statistics improve next-season predictions beyond a model already "
+        "accounting for a player's performance history. Using MLB data from 2015–2025, I evaluated 163 statistics across 208 combinations involving six "
+        "outcomes: hitting (wOBA), pitching (FIP), baserunning, fielding, hitter WAR, and pitcher WAR. The framework assessed improvements on future seasons, "
+        "consistency across years, and whether statistics provided overlapping information. Adding selected statistics improved historical forecasting accuracy "
+        f"for five of the six outcomes, reducing prediction error by approximately {ev(m(f'{lo5:.0f}–{hi5:.1f}%'), S['t2'], 'abstract')}. However, the same "
+        "statistic could be useful for one prediction and unnecessary for another. For example, sprint speed improved baserunning forecasts but provided "
+        "virtually no additional information for predicting future hitting performance.", size=21)
+    b.para(
+        "Second, I tested whether this framework could improve predictions of four traditional fantasy baseball categories: home runs, stolen bases, ERA, and "
+        f"WHIP. Across {Q.logv(str(nE), Q.F_ELIG, 'abstract', 'n_new_evaluations')} additional statistic–outcome evaluations, the selected statistics improved "
+        "historical prediction accuracy in all four categories. The practical benefits varied considerably. Home-run forecasting error decreased from "
+        f"approximately {Q.cval('hr', 'C vs A', 'rmse_b', '.2f', 'abstract')} to {Q.cval('hr', 'C vs A', 'rmse_a', '.2f', 'abstract')} home runs, while the "
+        f"improvement for stolen bases was only {sb_rmse('abstract')} steals. ERA and WHIP forecasting errors decreased by 4.6% and 5.4%, respectively. "
+        "However, a conventional Elastic Net model outperformed the framework for ERA and WHIP, and the improvements were not conclusively replicated in a "
+        "retrospective 2026 evaluation. A simplified fantasy player-selection experiment also found benefits for pitcher selection but not hitter selection.",
+        size=21)
+    b.para(
+        "**The findings demonstrate that a statistic's predictive usefulness depends on what is being forecast, what information the model already contains, "
+        "and how the forecasting method uses it.** The framework provides an interpretable way to evaluate those relationships, while the fantasy extension "
+        "shows that improving prediction accuracy does not necessarily translate into a meaningful fantasy advantage.", size=21)
 
     # ============================================================================ 1 Introduction
     b.h1("1. Introduction: two questions a fantasy manager should ask")
