@@ -177,8 +177,8 @@ function Explorer({
             hint="Stats tested for this target are listed first. You can also pick one that was not tested."
           />
           {suggestions.length ? (
-            <div className="chip-row" role="group" aria-label={group === 'fantasy' ? 'Stats admitted in the latest window' : 'Stats that earned a place'}>
-              <span className="chip-row-label">{group === 'fantasy' ? 'Admitted in the latest window:' : 'Earned a place:'}</span>
+            <div className="chip-row" role="group" aria-label={group === 'fantasy' ? 'Statistics selected in the latest window' : 'Stats that earned a place'}>
+              <span className="chip-row-label">{group === 'fantasy' ? 'Selected in the latest window:' : 'Earned a place:'}</span>
               {suggestions.map((m) => (
                 <button
                   key={m}
@@ -472,7 +472,7 @@ function WhereElse({
             <a href={hrefFor(ROUTES.explore, { group: 'fantasy', target: t.id, metric: metric.id })} aria-current={t.id === current ? 'true' : undefined}>
               {categoryText(t.id).title}
             </a>
-            : {look.status === 'evaluated' ? (look.final.selected ? 'admitted in the latest window' : 'tested, not admitted in the latest window') : 'not evaluated'}
+            : {look.status === 'evaluated' ? (look.final.selected ? 'selected in the latest window' : 'tested, not selected in the latest window') : 'not evaluated'}
           </li>
         ))}
       </ul>
@@ -532,32 +532,32 @@ function FantasyResultCard({
   const sources = sourceRefs(dt, ['evaluations', 'eligibility', 'admitted']);
   const mName = inSentence(metric.description);
   const verdictText = final.selected
-    ? `Yes, in the latest window: ${mName} passed the qualifying test for ${c.name} and was admitted to the forecast.`
-    : `No, in the latest window: ${mName} did not pass the qualifying test for ${c.name}.`;
+    ? `Yes, in the latest window: ${mName} passed my prediction tests for ${c.name} and was selected for the forecast.`
+    : `No, in the latest window: ${mName} did not pass my prediction tests for ${c.name}.`;
   return (
     <article className="card result-card" aria-labelledby="res-h" data-status="evaluated">
-      <p className="result-kicker">Fantasy extension · qualifying test inside the direct forecast · {c.short}</p>
+      <p className="result-kicker">Fantasy extension · prediction test inside the direct forecast · {c.short}</p>
       <h2 id="res-h">
         {metric.description} → {c.title}
       </h2>
       <p className="answer">{verdictText}</p>
       <p>
-        <PlainBadge tone={final.selected ? 'gain' : 'null'}>{final.selected ? 'Admitted' : 'Not admitted'}</PlainBadge>{' '}
+        <PlainBadge tone={final.selected ? 'gain' : 'null'}>{final.selected ? 'Selected' : 'Not selected'}</PlainBadge>{' '}
         <span className="muted small">
-          Admitted in {admittedCount} of {windows.length} yearly windows ({windows[0]?.window_T}–{windows[windows.length - 1]?.window_T}) · Study
+          Selected in {admittedCount} of {windows.length} yearly windows ({windows[0]?.window_T}–{windows[windows.length - 1]?.window_T}) · Study
           label in the latest window: {final.verdict}
         </span>
       </p>
       {final.delta_pct_of_baseline !== null ? (
         <div className="effect">
-          <span className="effect-label">Qualifying test, this stat alone</span>
+          <span className="effect-label">Prediction test: this statistic alone</span>
           <span className="effect-value">{fmtPct(final.delta_pct_of_baseline)}</span>
           <span className="effect-unit">change in error</span>
           <span className="effect-pct">{f ? `better in ${f.k} of ${f.n} earlier test seasons` : 'no folds recorded'}</span>
         </div>
       ) : null}
       <WindowStrip
-        label="Qualifying-test result in each yearly window (each decided with earlier seasons only)"
+        label="Prediction-test result in each yearly window (each decided with earlier seasons only)"
         cells={windows.map((w) => ({
           year: w.window_T,
           admitted: w.selected,
@@ -574,21 +574,21 @@ function FantasyResultCard({
       ) : null}
       <div className="callout note">
         <p style={{ margin: 0 }}>
-          <strong>Admitted stats work as a team.</strong> The direct {c.adj} forecast uses every admitted stat together
+          <strong>Selected statistics work as a team.</strong> The direct {c.adj} forecast uses every selected statistic together
           {model ? `; as a set they cut the typical miss by ${fmtPctAbs(model.delta_pct)} in 2021–2025` : ''}. That gain cannot be credited to {mName}{' '}
           alone. <a href={hrefFor(ROUTES.results, { category: targetId })}>See the {c.name} result</a>
         </p>
       </div>
       <Disclosure summary="Window by window">
-        <div className="table-scroll" role="region" aria-label="Qualifying-test result by window" tabIndex={0}>
+        <div className="table-scroll" role="region" aria-label="Prediction-test result by window" tabIndex={0}>
           <table>
             <caption className="sr-only">
-              Qualifying-test result for {metric.description} and {c.short} in each yearly window
+              Prediction-test result for {metric.description} and {c.short} in each yearly window
             </caption>
             <thead>
               <tr>
                 <th scope="col">Window (forecasting)</th>
-                <th scope="col">Admitted?</th>
+                <th scope="col">Selected?</th>
                 <th scope="col" className="num">
                   Change in error
                 </th>
@@ -618,7 +618,7 @@ function FantasyResultCard({
           </table>
         </div>
         <p className="small muted">
-          Each window decides admission using only seasons before the year it forecasts. Negative change = more accurate with the stat.
+          Each window decides selection using only seasons before the year it forecasts. Negative change = more accurate with the stat.
         </p>
       </Disclosure>
       <Disclosure summary="Same stat, other targets">

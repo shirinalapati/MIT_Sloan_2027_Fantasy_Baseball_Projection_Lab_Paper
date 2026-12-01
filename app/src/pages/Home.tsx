@@ -138,6 +138,9 @@ function StoryJobs({ flagships }: { flagships: Flagship[] }) {
   );
 }
 
+const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const countWord = (n: number): string => COUNT_WORDS[n] ?? String(n);
+
 // ------------------------------------------------------------------ finding 2: fantasy categories
 function StoryFantasy({ dt }: { dt: DirectTargets }) {
   const rows = dt.targets.flatMap((t) => {
@@ -150,26 +153,28 @@ function StoryFantasy({ dt }: { dt: DirectTargets }) {
   return (
     <article className="story card story-wide" aria-labelledby="story-b">
       <p className="story-kicker">Finding 2</p>
-      <h3 id="story-b">Better predictions aren&apos;t automatically big fantasy gains</h3>
+      <h3 id="story-b">Better predictions don&apos;t always mean big fantasy gains</h3>
       <p>
         {allBetter
-          ? `Adding the qualifying stats made forecasts of all ${rows.length} fantasy categories more accurate than past performance alone, but the size matters.`
-          : 'Adding the qualifying stats changed the accuracy of fantasy-category forecasts, and the size matters.'}{' '}
-        Each tile shows how much the <em>typical forecast miss</em> shrank, in the category&apos;s own units.
+          ? `Adding selected baseball statistics improved historical forecasts for all ${countWord(rows.length)} fantasy categories compared with using past performance alone. However, some improvements were very small.`
+          : 'Adding selected baseball statistics changed the accuracy of historical forecasts for the fantasy categories, and some changes were very small.'}
       </p>
+      <p>The numbers below show how much the typical prediction error decreased for each category.</p>
       <ul className="cat-tiles">
         {rows.map(({ t, r }) => {
           const c = categoryText(t.id);
           const e = nativeEffect(r);
+          const better = e.shrink >= 0;
           return (
             <li key={t.id} className="cat-tile">
               <a href={hrefFor(ROUTES.results, { category: t.id })} className="cat-tile-link">
                 <span className="cat-tile-name">{c.title}</span>
+                <span className="cat-tile-label">{better ? 'Prediction error decreased by' : 'Prediction error increased by'}</span>
                 <span className="cat-tile-big">
-                  {fmtSig(e.shrink)} {c.unit}
+                  {fmtSig(Math.abs(e.shrink))} {c.unit}
                 </span>
                 <span className="cat-tile-sub">
-                  smaller typical miss ({e.before.toFixed(c.digits)} → {e.after.toFixed(c.digits)}), {fmtPctAbs(e.pct)} less error
+                  {e.before.toFixed(c.digits)} → {e.after.toFixed(c.digits)} ({fmtPctAbs(e.pct)} {better ? 'improvement' : 'worse'})
                 </span>
                 <span className="pct-bar" aria-hidden="true">
                   <span className="pct-bar-fill" style={{ width: `${(Math.abs(r.delta_pct) / maxPct) * 100}%` }} />
@@ -180,9 +185,11 @@ function StoryFantasy({ dt }: { dt: DirectTargets }) {
         })}
       </ul>
       <p className="muted small">
-        Each number is a change in the typical size of forecast errors, not extra home runs or steals for anyone. ERA and WHIP are scored only for pitchers who threw
-        at least 20 innings the next season.
-        {all26Inconclusive ? ' In the single, already-played 2026 season, none of the four gains could be confirmed.' : ''}
+        These are decreases in the typical size of forecasting errors, not extra home runs or stolen bases for any player. ERA and WHIP are scored only
+        for pitchers who threw at least 20 innings the next season.
+        {all26Inconclusive
+          ? ' In the exploratory check on the already-played 2026 season, none of the four improvements could be conclusively confirmed.'
+          : ''}
       </p>
       <p className="story-link">
         <a href={hrefFor(ROUTES.results)}>See the fantasy results</a>
@@ -200,6 +207,7 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
   const ridgeWorse: string[] = [];
   const ridgeBetter: string[] = [];
   const enetBetter: string[] = [];
+  const enetWorse: string[] = [];
   const rows: Array<{ label: string; est: number; lo: number; hi: number }> = [];
   for (const t of targets) {
     const ks = findComparison(mc.comparisons, t.id, 'KS vs ADM (kitchen minus selective)', NESTED_SAMPLE);
@@ -207,26 +215,35 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
     if (ks && ks.ci_low_pct !== null && ks.ci_low_pct > 0) ridgeWorse.push(name(t.id));
     if (ks && ks.ci_high_pct !== null && ks.ci_high_pct < 0) ridgeBetter.push(name(t.id));
     if (en && en.ci_high_pct !== null && en.ci_high_pct < 0) enetBetter.push(name(t.id));
+    if (en && en.ci_low_pct !== null && en.ci_low_pct > 0) enetWorse.push(name(t.id));
     if (en && en.ci_low_pct !== null && en.ci_high_pct !== null)
-      rows.push({ label: `${name(t.id)}: every-candidate elastic net vs qualifying stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
+      rows.push({ label: `${name(t.id)}: Elastic Net (every available statistic) vs selected statistics`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
   }
   for (const t of dt.targets) {
     const en = findDirectComparison(dt, t.id, 'KS_enet vs C');
     if (!en) continue;
     if (en.ci_high_pct < 0) enetBetter.push(categoryText(t.id).short);
-    rows.push({ label: `${categoryText(t.id).short}: every-candidate elastic net vs qualifying stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
+    if (en.ci_low_pct > 0) enetWorse.push(categoryText(t.id).short);
+    rows.push({ label: `${categoryText(t.id).short}: Elastic Net (every available statistic) vs selected statistics`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
   }
   return (
     <article className="story card" aria-labelledby="story-c">
       <p className="story-kicker">Finding 3</p>
-      <h3 id="story-c">More stats isn&apos;t always better, and neither is fewer</h3>
+      <h3 id="story-c">Using more statistics doesn&apos;t always improve predictions</h3>
       <p>
-        A short list of qualifying stats beat a simple model that used every candidate stat
-        {ridgeWorse.length ? ` for ${listPhrase(ridgeWorse)}` : ''}
-        {ridgeBetter.length ? `, although that simple model did better for ${listPhrase(ridgeBetter)}` : ''}. But a well-tuned model that used every candidate (an elastic net) did better
-        than the qualifying stats for {listPhrase(enetBetter)}, and was statistically tied for the rest.
+        Using a carefully selected group of baseball statistics produced more accurate historical forecasts than a basic model using every available
+        statistic{ridgeWorse.length ? ` for ${listPhrase(ridgeWorse)}` : ''}.
       </p>
-      <p className="muted">What matters is testing against a strong alternative, not a weak one.</p>
+      <p>
+        {ridgeBetter.length ? `However, the basic model using every available statistic worked better for ${listPhrase(ridgeBetter)}. ` : ''}
+        {enetWorse.length === 0
+          ? `A more advanced model called Elastic Net also matched or outperformed the selected-statistics approach across the targets tested: it was more accurate for ${listPhrase(enetBetter)} and statistically tied for the rest.`
+          : `A more advanced model called Elastic Net was more accurate than the selected statistics for ${listPhrase(enetBetter)}, less accurate for ${listPhrase(enetWorse)}, and statistically tied for the rest.`}
+      </p>
+      <p>
+        <strong>The takeaway:</strong> There is no single best set of baseball statistics. What matters is what you&apos;re predicting and how well
+        your model performs against strong alternatives.
+      </p>
       <Disclosure summary="The numbers behind this">
         <ul className="tight-list">
           {rows.map((r) => (
@@ -236,7 +253,7 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
           ))}
         </ul>
         <p className="small muted">
-          Negative favours the every-candidate elastic net. Performance targets: test seasons 2021–2025, with metrics re-selected each year from
+          Negative favours the Elastic Net model using every available statistic. Performance targets: test seasons 2021–2025, with metrics re-selected each year from
           earlier seasons only. Fantasy categories: test seasons 2021–2025. Ranges are 95% player-cluster bootstrap intervals.
         </p>
       </Disclosure>
@@ -266,7 +283,7 @@ function MiniCase({ dt }: { dt: DirectTargets }) {
             <strong>{c.player}</strong> · {cat.name} in {c.outcome_season} (forecast made with data through {c.feature_season})
           </p>
           <p>
-            Forecast from past performance alone: <strong>{fmt(c.baseline_forecast, digits)}</strong>. After adding the qualifying stats:{' '}
+            Forecast from past performance alone: <strong>{fmt(c.baseline_forecast, digits)}</strong>. After adding the selected statistics:{' '}
             <strong>{fmt(c.direct_forecast, digits)}</strong>. Actual: <strong>{c.realised.toFixed(cat.kind === 'count' ? 0 : digits)}</strong>. The
             miss {a.helped ? 'shrank' : 'grew'} by {Math.abs(a.change).toFixed(digits)} {cat.unit}.
           </p>

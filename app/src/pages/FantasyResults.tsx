@@ -41,8 +41,8 @@ import {
 const MODEL_PLAIN = {
   A: 'Past performance only',
   B: 'Through the performance forecast',
-  C: 'Past performance + qualifying stats',
-  KS_enet: 'Every candidate stat (tuned elastic net)',
+  C: 'Past performance + selected baseball statistics',
+  KS_enet: 'Every available statistic (tuned elastic net)',
 } as const;
 
 export default function FantasyResults() {
@@ -115,7 +115,7 @@ function ThreeWays() {
         <li>
           <span className="way-tag">C</span>
           <span>
-            <strong>{MODEL_PLAIN.C}.</strong> Add the stats that passed my qualifying test, chosen each year using earlier seasons only.
+            <strong>{MODEL_PLAIN.C}.</strong> Add the statistics that passed my prediction tests, chosen each year using earlier seasons only.
           </span>
         </li>
       </ol>
@@ -181,10 +181,10 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
     : null;
   const enText = en
     ? intervalSide(en.ci_low_pct, en.ci_high_pct) === 'below'
-      ? `Reality check: a well-tuned model using every candidate stat was more accurate than the qualifying stats (${fmtPctAbs(en.delta_pct)} less error). Picking qualifying stats buys a short, auditable list of inputs here, not extra accuracy.`
+      ? `Reality check: a well-tuned model using every available statistic was more accurate than the selected statistics (${fmtPctAbs(en.delta_pct)} less error). Selecting statistics buys a short, auditable list of inputs here, not extra accuracy.`
       : intervalSide(en.ci_low_pct, en.ci_high_pct) === 'above'
-        ? `Reality check: a well-tuned model using every candidate stat was less accurate than the qualifying stats.`
-        : `Reality check: a well-tuned model using every candidate stat was statistically tied with the qualifying stats (${fmtPct(en.delta_pct)}, range ${fmtCI(en.ci_low_pct, en.ci_high_pct)}).`
+        ? `Reality check: a well-tuned model using every available statistic was less accurate than the selected statistics.`
+        : `Reality check: a well-tuned model using every available statistic was statistically tied with the selected statistics (${fmtPct(en.delta_pct)}, range ${fmtCI(en.ci_low_pct, en.ci_high_pct)}).`
     : null;
 
   const bars = [
@@ -202,7 +202,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
       <h2 id="story-h">{c.title}</h2>
       <p className="answer">
         {v.tone === 'gain'
-          ? `Adding the qualifying stats made ${c.adj} forecasts more accurate: the typical miss shrank from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}, about ${fmtSig(e.shrink)} ${c.unit} smaller (${fmtPctAbs(e.pct)} less error).`
+          ? `Adding the selected baseball statistics made ${c.adj} forecasts more accurate: the typical miss shrank from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}, about ${fmtSig(e.shrink)} ${c.unit} smaller (${fmtPctAbs(e.pct)} less error).`
           : `I couldn't establish a reliable improvement for ${c.name}: the typical miss went from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}.`}
       </p>
       <p className="muted">
@@ -277,13 +277,13 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
               'How much forecasts moved',
               units
                 ? `Adding the stats moved the typical player's forecast by ${units.abs_shift_median.toFixed(c.digits)} ${c.unit} (median). The miss shrank for ${fmtShare(units.share_helped)} of player-seasons and grew for ${fmtShare(units.share_hurt)}${
-                    units.share_unchanged > 0.01 ? `; ${fmtShare(units.share_unchanged)} were unchanged because nothing was admitted in some windows` : ''
+                    units.share_unchanged > 0.01 ? `; ${fmtShare(units.share_unchanged)} were unchanged because no additional statistic was selected in some windows` : ''
                   }.`
                 : 'Not exported.',
             ],
             ['What past performance included', `${t.baseline_features.map(baselineInputText).join('; ')}.`],
             [
-              'Stats admitted (any window)',
+              'Statistics selected (any window)',
               union.length ? (
                 <span>
                   {union.map((m, i) => (
@@ -302,13 +302,13 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
               ),
             ],
             [
-              'Admitted together, not one at a time',
-              'The gain above belongs to the whole admitted set used together. It cannot be credited to any single stat.',
+              'Selected together, not one at a time',
+              'The gain above belongs to the whole set of selected statistics used together. It cannot be credited to any single statistic.',
             ],
             ...(hy
               ? ([
                   [
-                    'Bridge + qualifying stats together',
+                    'Bridge + selected statistics together',
                     `Combining routes B and C: ${fmtPct(hy.delta_pct)} versus C alone (${plainVerdict(hy.verdict, hy.p_adj).text.toLowerCase()}).`,
                   ],
                 ] as Array<[string, string]>)
@@ -382,7 +382,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
         {nearThresholdNote(primaryRows) ? <p className="small">{nearThresholdNote(primaryRows)}</p> : null}
         <p className="small muted">
           ΔRMSE is a percentage of the second-named model&apos;s error; negative favours the first-named model. A = past performance only, B = through
-          the {t.bridge_label}, C = qualifying stats, KS_enet = every candidate stat with a tuned elastic net. {dt.meta.multiplicity} {dt.meta.interval}
+          the {t.bridge_label}, C = selected statistics, KS_enet = every available statistic with a tuned elastic net. {dt.meta.multiplicity} {dt.meta.interval}
         </p>
         <p className="small muted">
           Past-performance input codes: <code>{t.baseline_features.join(', ')}</code>. Simple two-year baseline (sensitivity check):{' '}

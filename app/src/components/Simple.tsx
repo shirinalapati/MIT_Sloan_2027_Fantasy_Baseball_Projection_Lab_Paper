@@ -291,7 +291,7 @@ export function WindowStrip({ cells, label }: { cells: WindowCell[]; label: stri
                   <path d="M5 8h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
               )}
-              {c.admitted ? 'Admitted' : 'Not admitted'}
+              {c.admitted ? 'Selected' : 'Not selected'}
             </span>
             <span className="ws-change">{c.change}</span>
           </li>

@@ -26,7 +26,7 @@ const STEPS = [
   },
   {
     title: 'Compare methods and show what did and did not generalize',
-    text: 'Qualifying stats are compared with history-only and every-candidate models on identical players, and every null or negative result is kept.',
+    text: 'The selected statistics are compared with history-only models and with models that use every available statistic, on identical players, and every null or negative result is kept.',
   },
 ];
 
@@ -38,15 +38,15 @@ const GLOSSARY: Array<[string, string]> = [
   ],
   ['Past-performance forecast (baseline)', "The forecast built from the player's own history, playing time, age, role and park, before any added stat."],
   [
-    'Qualifying stats (feature admission)',
-    'The extra stats that earned a place in a forecast: adding them made forecasts clearly and consistently more accurate on later seasons the model had not seen, without repeating what it already knew.',
+    'Selected baseball statistics (feature admission)',
+    'Statistics that passed my prediction tests for a given forecast: adding them made forecasts of later, unseen seasons clearly and consistently more accurate, without repeating what the forecast already knew.',
   ],
   ['Tested on later seasons (out-of-time)', 'Every forecast is scored on a season after the ones the model was trained on.'],
   [
     'Through the performance forecast (bridge)',
     'First forecast underlying performance (wOBA, baserunning value or FIP), then use that to forecast the fantasy category.',
   ],
-  ['Every candidate stat (kitchen sink)', 'A model given every eligible stat at once, with a simple or tuned penalty (ridge, elastic net, LightGBM).'],
+  ['Every available statistic (kitchen sink)', 'A model given every eligible additional statistic at once, with a simple or tuned penalty (ridge, elastic net, LightGBM).'],
   ['wOBA', 'Weighted on-base average: offence per plate appearance, weighting each way of reaching base by its run value.'],
   ['FIP', 'Fielding-independent pitching: runs allowed estimated from strikeouts, walks, hit batters and home runs, on an ERA-like scale.'],
   ['bWAR', 'Baseball-Reference wins above replacement. It differs from FanGraphs fWAR.'],
@@ -86,6 +86,23 @@ export default function HowItWorks() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="section" aria-labelledby="tests-h">
+        <h2 id="tests-h">What it takes for a statistic to be selected</h2>
+        <p>
+          I tested whether adding a baseball statistic improved predictions of a player&apos;s next season beyond what past performance alone could
+          already predict.
+        </p>
+        <p>
+          I checked whether the improvement was large enough to matter, appeared consistently across historical seasons, provided new information
+          rather than repeating existing statistics, remained reasonably stable, and was available for enough players. A statistic also had to avoid
+          making forecasts worse for most large groups of players.
+        </p>
+        <p className="small muted">
+          The exact thresholds (for example, at least 0.5% less forecast error, and improvement in at least 60% of test seasons unless the uncertainty
+          range was entirely below zero) are listed in the <a href={hrefFor(ROUTES.technical)}>technical documentation</a>.
+        </p>
       </section>
 
       <Gate state={state} what="targets">
@@ -209,7 +226,7 @@ export default function HowItWorks() {
                   </Disclosure>
                   <Disclosure summary="Why are there disappointing results?">
                     <p>
-                      Because they are real. Sprint speed adds nothing to wOBA; the stolen-base gain is tiny; a tuned every-candidate model beats the qualifying stats
+                      Because they are real. Sprint speed adds nothing to wOBA; the stolen-base gain is tiny; a tuned model using every available statistic beats the selected statistics
                       for ERA and WHIP; 2026 did not confirm the fantasy gains; better hitter forecasts did not pick better hitters. Hiding these would make
                       the positive results less trustworthy.
                     </p>

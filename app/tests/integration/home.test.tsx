@@ -41,8 +41,8 @@ describe('Home: understandable in under a minute (flow A)', () => {
     render(<App />);
     const found = (await screen.findByRole('heading', { level: 2, name: 'What I found' }, T)).closest('section') as HTMLElement;
     expect(within(found).getByRole('heading', { name: 'The same stat can have different jobs' })).toBeInTheDocument();
-    expect(within(found).getByRole('heading', { name: /Better predictions aren't automatically big fantasy gains/ })).toBeInTheDocument();
-    expect(within(found).getByRole('heading', { name: /More stats isn't always better, and neither is fewer/ })).toBeInTheDocument();
+    expect(within(found).getByRole('heading', { name: /Better predictions don't always mean big fantasy gains/ })).toBeInTheDocument();
+    expect(within(found).getByRole('heading', { name: /Using more statistics doesn't always improve predictions/ })).toBeInTheDocument();
     const tiles = within(found).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/fantasy-results?category='));
     expect(tiles).toHaveLength(dt.targets.length);
     for (const t of dt.targets) {
@@ -50,16 +50,17 @@ describe('Home: understandable in under a minute (flow A)', () => {
       const c = categoryText(t.id);
       const tile = tiles.find((a) => a.getAttribute('href') === `#/fantasy-results?category=${t.id}`) as HTMLElement;
       expect(tile).toHaveTextContent(c.title);
+      expect(tile).toHaveTextContent('Prediction error decreased by');
       expect(tile).toHaveTextContent(`${fmtSig(r.rmse_b - r.rmse_a)} ${c.unit}`);
     }
-    expect(found).toHaveTextContent('not extra home runs or steals for anyone');
-    expect(found).toHaveTextContent(/none of the four gains could be confirmed/);
+    expect(found).toHaveTextContent('not extra home runs or stolen bases for any player');
+    expect(found).toHaveTextContent(/none of the four improvements could be conclusively confirmed/);
   });
 
-  it('finding 3 names the targets where the tuned every-candidate model beat the qualifying stats (no "selection always wins")', async () => {
+  it('finding 3 names the targets where the tuned every-statistic model beat the selected statistics (no "selection always wins")', async () => {
     render(<App />);
-    const story = (await screen.findByRole('heading', { name: /More stats isn't always better/ }, T)).closest('article') as HTMLElement;
-    expect(story).toHaveTextContent(/did better than the qualifying stats for Hitter WAR, Pitcher WAR, ERA and WHIP/);
+    const story = (await screen.findByRole('heading', { name: /Using more statistics doesn't always improve predictions/ }, T)).closest('article') as HTMLElement;
+    expect(story).toHaveTextContent(/more accurate for Hitter WAR, Pitcher WAR, ERA and WHIP and statistically tied for the rest/);
     expect(story).not.toHaveTextContent(/always beats/i);
   });
 
@@ -70,7 +71,7 @@ describe('Home: understandable in under a minute (flow A)', () => {
     const a = caseArithmetic(c);
     expect(ex).toHaveTextContent(c.player);
     expect(ex).toHaveTextContent(`Forecast from past performance alone: ${c.baseline_forecast.toFixed(1)}`);
-    expect(ex).toHaveTextContent(`After adding the qualifying stats: ${c.direct_forecast.toFixed(1)}`);
+    expect(ex).toHaveTextContent(`After adding the selected statistics: ${c.direct_forecast.toFixed(1)}`);
     expect(ex).toHaveTextContent(`${a.helped ? 'shrank' : 'grew'} by ${Math.abs(a.change).toFixed(1)} HR`);
     expect(within(ex).getByRole('link', { name: 'More player stories' })).toHaveAttribute('href', '#/players');
   });
