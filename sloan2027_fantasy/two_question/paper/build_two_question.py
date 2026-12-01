@@ -446,7 +446,7 @@ def build(blind: bool) -> TQBuilder:
         f"baserunning forecasts ({D.T3('H5', 'Nested 2021–25, %', 1, 'abstract')}) yet added nothing to wOBA. **Question 2**, registered before any of its models was fit "
         "but scored on seasons the study had already examined, applies the same procedure directly to four of the ten standard 5×5 categories (home runs, stolen "
         f"bases, ERA and WHIP; {Q.logv(str(nE), Q.F_ELIG, 'abstract', 'n_new_evaluations')} new evaluations, outcome seasons 2021–2025). On identical players it "
-        "compares a Marcel-style category-history baseline, a two-stage bridge that feeds the Question 1 forecasts into the category model, and direct admission. "
+        "compares a Marcel-style category-history baseline, a two-stage bridge that first forecasts the matching Question 1 target (wOBA for home runs, baserunning value for steals, FIP for ERA and WHIP) and then uses that forecast to predict the category, and direct admission of metrics into the category model itself. "
         f"Direct admission lowered error for all four categories, with every 95% interval below zero: ERA {pt('era', 'C vs A', 'abstract')}, WHIP "
         f"{pt('whip', 'C vs A', 'abstract')}, home runs {pt('hr', 'C vs A', 'abstract')} (RMSE {Q.rmse_arrow('hr', 'C vs A', 'abstract')}) and stolen bases "
         f"{pt('sb', 'C vs A', 'abstract', nd=2)}, only {sb_rmse('abstract')} steals of RMSE. It tied the bridge except for WHIP "
@@ -470,7 +470,7 @@ def build(blind: bool) -> TQBuilder:
         "hitter bWAR per 600 PA and pitcher bWAR per 200 IP), which public metrics add reliable out-of-time information beyond a strong target-specific history "
         "baseline, which are useful only as description or context, and when should an analyst leave a metric out?",
         "**Question 2 (new, registered).** For four *fantasy-scored* outcomes (next-season HR, SB, ERA and WHIP), does the same procedure find useful metrics, and "
-        "do directly admitted forecasts beat a category-history baseline and a two-stage bridge built from the Question 1 forecasts? Does better category accuracy "
+        "do directly admitted forecasts beat a category-history baseline and a two-stage bridge that predicts the category from a Question 1 forecast (for example, home runs from a wOBA forecast)? Does better category accuracy "
         "change who would be selected?",
     ])
     b.para(
