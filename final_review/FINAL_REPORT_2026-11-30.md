@@ -5,7 +5,7 @@ Written for: the author, deciding what to review, approve and release before the
 ## Verdict
 - **Author-review ready.** The manuscript, results, web app, data release and documentation are complete, consistent and tested.
 - **Not yet compliance-cleared.** Four decisions are yours (section 6).
-- **Nothing has been pushed, deployed, e-mailed or submitted.**
+- **Update 2026-12-01:** with the author's go-ahead, `main` was pushed to GitHub and the app was deployed at https://app-fj9c.vercel.app. Nothing has been e-mailed or submitted.
 - **Fallback.** The submission-ready state before tonight's work is tag `fallback/submission-ready-2026-11-30`, with copies in `local/fallback_2026-11-30/`.
 
 ## 1. What is new tonight

@@ -60,20 +60,20 @@ git push origin main          # push main only; never `git push --all`
   PSL_ROOT=$(pwd)/q1_reanalysis python -m pytest sloan2027_fantasy/tests -q  # expect: 10 passed, 6 skipped
   ```
 
-## 4. Deploy the web app (optional; public; needs your go-ahead and a Vercel login)
-`vercel.json` at the repository root builds `app/` (`npm ci --prefix app`, `npm run build --prefix app`, output `app/dist`).
-- [ ] Create a **new** Vercel project for this repository, for example `fantasy-projection-lab`. **Do not** link the existing future-predictor project or touch future-predictor-green.vercel.app.
+## 4. Deploy the web app: done (2026-12-01)
+Live at **https://app-fj9c.vercel.app** (Vercel project `app-fj9c`, deployed from `main`). `vercel.json` at the repository root, and `app/vercel.json` when the project's root directory is `app`, build the app with `npm install` and `npm run build`; the output is `app/dist`.
+- [x] Create a **new** Vercel project for this repository, for example `fantasy-projection-lab`. **Do not** link the existing future-predictor project or touch future-predictor-green.vercel.app.
   - **Dashboard:** Add New → Project → import this repository → Deploy.
   - **CLI from the repository root:** `npx vercel login`, then `npx vercel link` (choose "create a new project"), then `npx vercel --prod`.
 - [ ] In a private window, open each route and refresh:
-  - `/#/`, `/#/explore`, `/#/fantasy-results?category=sb`, `/#/players`, `/#/how-it-works`, `/#/how-it-works/technical`;
+  - `/#/`, `/#/explore`, `/#/fantasy-results?category=sb`, `/#/players`, `/#/how-it-works`, `/#/how-it-works/fantasy-baseball`;
   - an old link, `/#/targets?target=whip`, which should redirect to Fantasy Results.
 - [ ] Optional: add the app URL to the README and the app footer, then push again.
 
 ## 5. Submit (only you can do this)
 - [ ] Form for Paper ID 18: https://forms.gle/nVY938fRkfgMJ2tb9 (sign in as yourself).
 - [ ] Upload the blind DOCX, plus a PDF exported from Word if the form asks for one.
-- [ ] Paste the repository URL (and the app URL, if deployed) **in the form only**.
+- [ ] Paste the repository URL and the app URL (https://app-fj9c.vercel.app) **in the form only**.
 - [ ] Keep the confirmation e-mail or screenshot.
 
 ## 6. After submitting (optional)

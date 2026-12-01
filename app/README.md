@@ -114,12 +114,14 @@ npm run preview        # serve dist/ at http://localhost:4173 (the e2e suite use
 
 ## Deploy (Vercel)
 
-The repository root contains `vercel.json`, so the project deploys with no dashboard settings:
+Live at **https://app-fj9c.vercel.app**, deployed from `main`. Every push to `main` redeploys it.
+
+The repository root contains `vercel.json`, so the project deploys with no dashboard settings. If the Vercel project's root directory is set to `app`, `app/vercel.json` is used instead, with the same commands run inside `app/`:
 
 | Setting | Value |
 |---|---|
 | Framework preset | none (`"framework": null`) |
-| Install command | `npm ci --prefix app` |
+| Install command | `npm install --prefix app --no-audit --no-fund` (npm ci failed on Vercel's npm) |
 | Build command | `npm run build --prefix app` |
 | Output directory | `app/dist` |
 
