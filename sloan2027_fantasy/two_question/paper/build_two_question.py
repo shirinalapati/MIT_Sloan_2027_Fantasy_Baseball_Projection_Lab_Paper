@@ -463,6 +463,11 @@ def build(blind: bool) -> TQBuilder:
         "change who would be selected?",
     ])
     b.para(
+        "The fantasy extension is a practical test of whether the admission framework generalizes beyond underlying performance measures. Rather than "
+        "assume that statistics which improve wOBA, FIP or baserunning forecasts also improve fantasy outcomes, the paper applies the same framework directly "
+        "to home runs, stolen bases, ERA and WHIP, and asks whether better accuracy translates into better historical player selection, including where the "
+        "framework offers little or no practical advantage.")
+    b.para(
         "The two questions need different designs. The six performance targets are rates that exclude playing time, and the original samples condition on players "
         "who played again. Fantasy categories are totals and ratios, and a manager drafting in March cannot condition on who stays healthy. Question 2 therefore uses "
         "draft-day pools in which a player who never returns scores zero home runs and steals, treats ERA and WHIP as undefined (never zero) for pitchers who did not "
