@@ -87,3 +87,11 @@ Colour is never the only carrier of meaning: markers differ in shape and fill, a
 2. **Equations.** Check that Equations 1–7 render. They are OMML and numbered with fields; update fields when Word asks.
 3. **Fonts.** Check the Cambria rendering. The proof used metric-compatible Caladea.
 4. **Personal information.** Remove it on save with the Document Inspector or the Mac privacy option, then confirm Author is empty in any PDF exported from Word.
+
+## Re-check after the registered follow-up (2026-11-30, evening)
+- **What changed.** One clause was added in Section 7.2, and one paragraph in Appendix F (p. 34, above Figure 8).
+- **A first attempt spilled.** It put a full paragraph in Section 7.2, which pushed two lines of the Conclusion onto a new page (49 pages). It was replaced by a short in-paragraph pointer, which restored 48 pages with the main text on pp. 1–26.
+- **Checks.**
+  - No placeholders or error glyphs (text scan).
+  - Blank-space scan: only the deliberate section-end pages (p. 27 Appendix A, p. 34, p. 40).
+  - The Appendix F page was inspected by eye.

@@ -52,6 +52,21 @@ On the final build, the check reports:
 - 6 notes, all documentation points that are addressed above;
 - 2 items that cannot be re-derived, because the original Question 1 row-level predictions were never saved.
 
+## 3b. Registered follow-up added (2026-11-30, evening)
+A short extension (`two_question/extension/`) was registered, and its protocol committed, before any new model was fit. It tested two ideas on the same retrospective seasons:
+- **Playing time × rate.** Forecasting playing time and the per-plate-appearance rate separately for HR and SB.
+- **Forecast averaging.** Equal-weight averages of direct admission with the tuned elastic net, for all four categories.
+
+**Decision gate.** The pre-specified gate (Holm p < 0.05, ΔRMSE ≤ −1%, better in ≥ 4 of 5 seasons, 2026 not worse than +1%) was formally met by one comparison, ERA average vs direct admission: −1.23% [−1.65, −0.79]. The same average was less accurate than the elastic net alone (+0.48% [+0.03, +0.93]), so it adds nothing beyond the paper's existing finding that the elastic net beats selection for ERA.
+
+**Other results.** Splitting playing time and rate made HR (+1.07% [−0.13, +2.31]) and SB (+0.35% [−1.10, +2.29]) forecasts worse.
+
+**What changed in the paper.**
+- Established results are unchanged.
+- Section 7.2 gained one clause pointing to the follow-up.
+- Appendix F gained one paragraph with the registered comparisons (7 logged numbers; the claims ledger now has 816 printed values).
+- The page count is unchanged (48; main text pp. 1–26).
+
 ## 4. Smaller edits
 - **Captions:** every figure caption now states the cohort, period, what is plotted, which direction favors which model, how the 95% interval is built, the source file and the evidence tier.
 - **Box 1 and the abstract** separate statistical support from fantasy usefulness. The abstract says "No 2027 forecasts are made".

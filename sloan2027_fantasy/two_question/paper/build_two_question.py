@@ -388,6 +388,24 @@ def unscaled(label: str) -> str:
     return m(f"{float(m_.group(1)):+.2f}% [{float(m_.group(2)):+.2f}, {float(m_.group(3)):+.2f}]")
 
 
+# ---------------------------------------------------------------------------- registered follow-up (two_question/extension, 2026-11-30)
+F_EXT = TQ / "extension" / "results" / "ex_comparisons.csv"
+
+
+def ext(t: str, comparison: str, sec: str, field: str | None = None) -> str:
+    d = pd.read_csv(F_EXT)
+    r = d[(d.target == t) & (d.comparison == comparison) & (d.variant == "main")]
+    assert len(r) == 1, (t, comparison, len(r))
+    r = r.iloc[0]
+    if field == "seasons":
+        return Q.log(str(int(r.seasons_improved)), F_EXT, sec, result_id=f"EXT:{t}:{comparison}:seasons", query=f"target=={t} & comparison=={comparison}; seasons_improved",
+                     tier="pre-specified follow-up (retrospective)", validation="computed from source at build time")
+    s_ = m(f"{r.delta_pct:+.2f}% [{r.ci_low_pct:+.2f}, {r.ci_high_pct:+.2f}]")
+    return Q.log(s_, F_EXT, sec, result_id=f"EXT:{t}:{comparison}", query=f"target=={t} & comparison=={comparison} & variant==main", estimate=float(r.delta_pct),
+                 ci_definition="95% paired player-cluster bootstrap (2,000 draws), pooled 2021-2025", multiplicity="Holm across the 8 registered follow-up comparisons",
+                 tier="pre-specified follow-up (retrospective)", validation="computed from source at build time")
+
+
 # ---------------------------------------------------------------------------- the manuscript
 def build(blind: bool) -> TQBuilder:
     CLAIMS.clear()
@@ -842,7 +860,7 @@ def build(blind: bool) -> TQBuilder:
         f"selection for every Question 1 target, winning for both WAR rates ({D.T2('overall_war', KEN, sec=S_['moreless'])} and "
         f"{D.T2('pitcher_war', KEN, sec=S_['moreless'])}, elastic net minus selected). What decides accuracy is how well a model controls estimation noise for a given "
         "target and amount of data, not the number of inputs. Admission's distinctive value is a short, auditable list of inputs with recorded reasons, including the "
-        "metrics it declines; a tuned broad model is the right accuracy benchmark, and any claim that selection wins should name the comparison.")
+        "metrics it declines; a tuned broad model is the right accuracy benchmark, as a registered follow-up also found (Appendix F).")
     b.h2("7.3 Where fantasy conventional wisdom agrees and disagrees with the evidence")
     b.para(
         f"Appendix I (Table {T['audit']}) matches eleven beliefs from public fantasy analysis and documentation to the closest test in this paper.")
@@ -1031,6 +1049,15 @@ def build(blind: bool) -> TQBuilder:
         f"{icv(unscaled('WHIP'), 'F', 'K2b:WHIP', 'K2b; WHIP C vs A unscaled 2020 IP weights')}, against {cp('era', 'C vs A', 'F', nd=2)} and "
         f"{cp('whip', 'C vs A', 'F', nd=2)} as reported.",
     ], size=20)
+    b.para(
+        "**Registered follow-up (after the main results).** After the main analysis, a short extension was registered before any new model was fit, on the same retrospective seasons "
+        "(repository folder `two_question/extension`). Forecasting playing time and the per-plate-appearance rate separately did not help: against direct admission, "
+        f"error changed by {ext('hr', 'E1b vs C', 'F')} for home runs and {ext('sb', 'E1b vs C', 'F')} for steals. An equal-weight average of direct "
+        f"admission and the tuned elastic net beat direct admission for ERA ({ext('era', 'COMB2 vs C', 'F')}, better in "
+        f"{ext('era', 'COMB2 vs C', 'F', field='seasons')} of 5 seasons) and WHIP ({ext('whip', 'COMB2 vs C', 'F')}), but it was less accurate than "
+        f"the elastic net alone for ERA ({ext('era', 'COMB2 vs KS_enet', 'F')}) and no better for WHIP ({ext('whip', 'COMB2 vs KS_enet', 'F')}). "
+        "The follow-up changes none of the conclusions above: the ERA and WHIP gains belong to the well-regularized broad model, not to combining it with the "
+        "admitted set.", size=20)
     b.figure("fig_q_direct_forest.png",
              "All 12 Question 2 primary comparisons. Blue: outcome seasons 2021–2025 pooled (filled when Holm-adjusted p < 0.05 across the 12). Orange: the retrospective "
              "2026 season (exploratory; no p-values). ΔRMSE as % of the second-named model's RMSE; 95% paired player-cluster bootstrap intervals (2,000 draws); left of "
