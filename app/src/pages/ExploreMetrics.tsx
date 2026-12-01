@@ -274,7 +274,7 @@ function PerformanceResultCard({
           This pair was never tested, so there is no result: not a positive one and not a negative one.{' '}
           {mismatch
             ? `${metric.description} is a ${metric.player_types.join(' and ')} stat, and ${tt.short} is a ${target.group} target.`
-            : `${metric.description} was not among the ${target.n_candidates} candidate stats screened for ${tt.inline} in the original study.`}
+            : `${metric.description} was not among the ${target.n_candidates} candidate stats tested for ${tt.inline} in the original study.`}
         </p>
         <WhereElse metric={metric} others={others} targets={targets} dt={dt} pooled={pooled} />
       </article>
@@ -532,11 +532,11 @@ function FantasyResultCard({
   const sources = sourceRefs(dt, ['evaluations', 'eligibility', 'admitted']);
   const mName = inSentence(metric.description);
   const verdictText = final.selected
-    ? `Yes, in the latest window: ${mName} passed the screening rules for ${c.name} and was admitted to the forecast.`
-    : `No, in the latest window: ${mName} did not pass the screening rules for ${c.name}.`;
+    ? `Yes, in the latest window: ${mName} passed the qualifying test for ${c.name} and was admitted to the forecast.`
+    : `No, in the latest window: ${mName} did not pass the qualifying test for ${c.name}.`;
   return (
     <article className="card result-card" aria-labelledby="res-h" data-status="evaluated">
-      <p className="result-kicker">Fantasy extension · screening test inside the direct forecast · {c.short}</p>
+      <p className="result-kicker">Fantasy extension · qualifying test inside the direct forecast · {c.short}</p>
       <h2 id="res-h">
         {metric.description} → {c.title}
       </h2>
@@ -550,14 +550,14 @@ function FantasyResultCard({
       </p>
       {final.delta_pct_of_baseline !== null ? (
         <div className="effect">
-          <span className="effect-label">Screening test, this stat alone</span>
+          <span className="effect-label">Qualifying test, this stat alone</span>
           <span className="effect-value">{fmtPct(final.delta_pct_of_baseline)}</span>
           <span className="effect-unit">change in error</span>
           <span className="effect-pct">{f ? `better in ${f.k} of ${f.n} earlier test seasons` : 'no folds recorded'}</span>
         </div>
       ) : null}
       <WindowStrip
-        label="Screening result in each yearly window (each decided with earlier seasons only)"
+        label="Qualifying-test result in each yearly window (each decided with earlier seasons only)"
         cells={windows.map((w) => ({
           year: w.window_T,
           admitted: w.selected,
@@ -580,10 +580,10 @@ function FantasyResultCard({
         </p>
       </div>
       <Disclosure summary="Window by window">
-        <div className="table-scroll" role="region" aria-label="Screening result by window" tabIndex={0}>
+        <div className="table-scroll" role="region" aria-label="Qualifying-test result by window" tabIndex={0}>
           <table>
             <caption className="sr-only">
-              Screening result for {metric.description} and {c.short} in each yearly window
+              Qualifying-test result for {metric.description} and {c.short} in each yearly window
             </caption>
             <thead>
               <tr>

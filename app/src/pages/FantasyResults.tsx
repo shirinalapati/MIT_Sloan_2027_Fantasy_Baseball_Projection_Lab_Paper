@@ -41,7 +41,7 @@ import {
 const MODEL_PLAIN = {
   A: 'Past performance only',
   B: 'Through the performance forecast',
-  C: 'Past performance + screened stats',
+  C: 'Past performance + qualifying stats',
   KS_enet: 'Every candidate stat (tuned elastic net)',
 } as const;
 
@@ -115,7 +115,7 @@ function ThreeWays() {
         <li>
           <span className="way-tag">C</span>
           <span>
-            <strong>{MODEL_PLAIN.C}.</strong> Add the stats that passed my screening rules, chosen each year using earlier seasons only.
+            <strong>{MODEL_PLAIN.C}.</strong> Add the stats that passed my qualifying test, chosen each year using earlier seasons only.
           </span>
         </li>
       </ol>
@@ -181,10 +181,10 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
     : null;
   const enText = en
     ? intervalSide(en.ci_low_pct, en.ci_high_pct) === 'below'
-      ? `Reality check: a well-tuned model using every candidate stat was more accurate than the screened stats (${fmtPctAbs(en.delta_pct)} less error). Screening buys a short, auditable list of inputs here, not extra accuracy.`
+      ? `Reality check: a well-tuned model using every candidate stat was more accurate than the qualifying stats (${fmtPctAbs(en.delta_pct)} less error). Picking qualifying stats buys a short, auditable list of inputs here, not extra accuracy.`
       : intervalSide(en.ci_low_pct, en.ci_high_pct) === 'above'
-        ? `Reality check: a well-tuned model using every candidate stat was less accurate than the screened stats.`
-        : `Reality check: a well-tuned model using every candidate stat was statistically tied with the screened stats (${fmtPct(en.delta_pct)}, range ${fmtCI(en.ci_low_pct, en.ci_high_pct)}).`
+        ? `Reality check: a well-tuned model using every candidate stat was less accurate than the qualifying stats.`
+        : `Reality check: a well-tuned model using every candidate stat was statistically tied with the qualifying stats (${fmtPct(en.delta_pct)}, range ${fmtCI(en.ci_low_pct, en.ci_high_pct)}).`
     : null;
 
   const bars = [
@@ -202,7 +202,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
       <h2 id="story-h">{c.title}</h2>
       <p className="answer">
         {v.tone === 'gain'
-          ? `Adding screened stats made ${c.adj} forecasts more accurate: the typical miss shrank from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}, about ${fmtSig(e.shrink)} ${c.unit} smaller (${fmtPctAbs(e.pct)} less error).`
+          ? `Adding the qualifying stats made ${c.adj} forecasts more accurate: the typical miss shrank from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}, about ${fmtSig(e.shrink)} ${c.unit} smaller (${fmtPctAbs(e.pct)} less error).`
           : `I couldn't establish a reliable improvement for ${c.name}: the typical miss went from ${e.before.toFixed(c.digits)} to ${e.after.toFixed(c.digits)} ${c.unit}.`}
       </p>
       <p className="muted">
@@ -308,7 +308,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
             ...(hy
               ? ([
                   [
-                    'Bridge + screened stats together',
+                    'Bridge + qualifying stats together',
                     `Combining routes B and C: ${fmtPct(hy.delta_pct)} versus C alone (${plainVerdict(hy.verdict, hy.p_adj).text.toLowerCase()}).`,
                   ],
                 ] as Array<[string, string]>)
@@ -382,7 +382,7 @@ function CategoryStory({ dt, t, metricName }: { dt: DirectTargets; t: DtTarget; 
         {nearThresholdNote(primaryRows) ? <p className="small">{nearThresholdNote(primaryRows)}</p> : null}
         <p className="small muted">
           ΔRMSE is a percentage of the second-named model&apos;s error; negative favours the first-named model. A = past performance only, B = through
-          the {t.bridge_label}, C = screened stats, KS_enet = every candidate stat with a tuned elastic net. {dt.meta.multiplicity} {dt.meta.interval}
+          the {t.bridge_label}, C = qualifying stats, KS_enet = every candidate stat with a tuned elastic net. {dt.meta.multiplicity} {dt.meta.interval}
         </p>
         <p className="small muted">
           Past-performance input codes: <code>{t.baseline_features.join(', ')}</code>. Simple two-year baseline (sensitivity check):{' '}

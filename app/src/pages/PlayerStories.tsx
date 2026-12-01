@@ -29,7 +29,7 @@ export default function PlayerStories() {
     <>
       <PageHead eyebrow="Player stories" title="What adding stats did to real forecasts">
         <p className="lede">
-          Historical player-seasons from the study: the forecast from past performance alone, the forecast after adding the screened stats, and what
+          Historical player-seasons from the study: the forecast from past performance alone, the forecast after adding the qualifying stats, and what
           actually happened. Some got better, some got worse.
         </p>
         <p className="small muted">These are past seasons used to test the method, not 2027 projections or recommendations.</p>

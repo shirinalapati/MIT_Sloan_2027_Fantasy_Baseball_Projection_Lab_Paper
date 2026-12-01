@@ -26,7 +26,7 @@ const STEPS = [
   },
   {
     title: 'Compare methods and show what did and did not generalize',
-    text: 'Screened stats are compared with history-only and every-candidate models on identical players, and every null or negative result is kept.',
+    text: 'Qualifying stats are compared with history-only and every-candidate models on identical players, and every null or negative result is kept.',
   },
 ];
 
@@ -38,8 +38,8 @@ const GLOSSARY: Array<[string, string]> = [
   ],
   ['Past-performance forecast (baseline)', "The forecast built from the player's own history, playing time, age, role and park, before any added stat."],
   [
-    'Screened stats (feature admission)',
-    'Stats that passed the admission rules: a material, consistent gain on later seasons, not redundant, stable, with enough coverage.',
+    'Qualifying stats (feature admission)',
+    'The extra stats that earned a place in a forecast: adding them made forecasts clearly and consistently more accurate on later seasons the model had not seen, without repeating what it already knew.',
   ],
   ['Tested on later seasons (out-of-time)', 'Every forecast is scored on a season after the ones the model was trained on.'],
   [
@@ -100,7 +100,7 @@ export default function HowItWorks() {
                     <h3>1. Underlying performance (the original study)</h3>
                     <p>
                       When does a public stat genuinely improve a next-season forecast of underlying performance? {metrics.length} metrics were
-                      screened for six targets, one target at a time: {targets.reduce((s, t) => s + t.n_candidates, 0)} metric × target tests. Not every
+                      tested for six targets, one target at a time: {targets.reduce((s, t) => s + t.n_candidates, 0)} metric × target tests. Not every
                       metric was tested for every target.
                     </p>
                   </div>
@@ -209,7 +209,7 @@ export default function HowItWorks() {
                   </Disclosure>
                   <Disclosure summary="Why are there disappointing results?">
                     <p>
-                      Because they are real. Sprint speed adds nothing to wOBA; the stolen-base gain is tiny; a tuned every-candidate model beats screening
+                      Because they are real. Sprint speed adds nothing to wOBA; the stolen-base gain is tiny; a tuned every-candidate model beats the qualifying stats
                       for ERA and WHIP; 2026 did not confirm the fantasy gains; better hitter forecasts did not pick better hitters. Hiding these would make
                       the positive results less trustworthy.
                     </p>

@@ -48,7 +48,7 @@ export const RESEARCH_VIEWS: Array<{ path: string; label: string; summary: strin
   {
     path: ROUTES.models,
     label: 'Model comparison',
-    summary: 'Screened metrics versus history-only and every-candidate models (ridge, tuned ridge, elastic net, LightGBM, random forest).',
+    summary: 'Qualifying stats versus history-only and every-candidate models (ridge, tuned ridge, elastic net, LightGBM, random forest).',
     parent: ROUTES.how,
   },
   {

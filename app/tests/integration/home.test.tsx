@@ -56,10 +56,10 @@ describe('Home: understandable in under a minute (flow A)', () => {
     expect(found).toHaveTextContent(/none of the four gains could be confirmed/);
   });
 
-  it('finding 3 names the targets where the tuned every-candidate model beat screening (no "selection always wins")', async () => {
+  it('finding 3 names the targets where the tuned every-candidate model beat the qualifying stats (no "selection always wins")', async () => {
     render(<App />);
     const story = (await screen.findByRole('heading', { name: /More stats isn't always better/ }, T)).closest('article') as HTMLElement;
-    expect(story).toHaveTextContent(/did better than screening for Hitter WAR, Pitcher WAR, ERA and WHIP/);
+    expect(story).toHaveTextContent(/did better than the qualifying stats for Hitter WAR, Pitcher WAR, ERA and WHIP/);
     expect(story).not.toHaveTextContent(/always beats/i);
   });
 
@@ -70,7 +70,7 @@ describe('Home: understandable in under a minute (flow A)', () => {
     const a = caseArithmetic(c);
     expect(ex).toHaveTextContent(c.player);
     expect(ex).toHaveTextContent(`Forecast from past performance alone: ${c.baseline_forecast.toFixed(1)}`);
-    expect(ex).toHaveTextContent(`After adding the screened stats: ${c.direct_forecast.toFixed(1)}`);
+    expect(ex).toHaveTextContent(`After adding the qualifying stats: ${c.direct_forecast.toFixed(1)}`);
     expect(ex).toHaveTextContent(`${a.helped ? 'shrank' : 'grew'} by ${Math.abs(a.change).toFixed(1)} HR`);
     expect(within(ex).getByRole('link', { name: 'More player stories' })).toHaveAttribute('href', '#/players');
   });

@@ -58,10 +58,10 @@ describe('Fantasy Results (flows B–E)', () => {
     expect(s).not.toHaveTextContent(/draft pick|win your league|extra steals/i);
   });
 
-  it('ERA: the next-season workload condition and the direct-vs-bridge tie are visible; the tuned elastic net beat screening (flow D)', async () => {
+  it('ERA: the next-season workload condition and the direct-vs-bridge tie are visible; the tuned elastic net beat the qualifying stats (flow D)', async () => {
     const s = await story('era');
     expect(s).toHaveTextContent(/statistically tied/);
-    expect(s).toHaveTextContent(/a well-tuned model using every candidate stat was more accurate than the screened stats/);
+    expect(s).toHaveTextContent(/a well-tuned model using every candidate stat was more accurate than the qualifying stats/);
     const en = findDirectComparison(dt, 'era', 'KS_enet vs C')!;
     expect(en.ci_high_pct).toBeLessThan(0);
     expect(s).toHaveTextContent(/at least 20 innings the next season/);
@@ -73,7 +73,7 @@ describe('Fantasy Results (flows B–E)', () => {
     const cb = primaryComparison(dt, 'whip', 'C vs B')!;
     expect(cb.verdict).toBe('adds information (player level)');
     expect(s).toHaveTextContent(/This is the clearest case where the direct route won/);
-    expect(s).toHaveTextContent(/more accurate than the screened stats/);
+    expect(s).toHaveTextContent(/more accurate than the qualifying stats/);
   });
 
   it('the error chart starts at zero and lists every model with its RMSE', async () => {

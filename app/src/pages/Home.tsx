@@ -153,8 +153,8 @@ function StoryFantasy({ dt }: { dt: DirectTargets }) {
       <h3 id="story-b">Better predictions aren&apos;t automatically big fantasy gains</h3>
       <p>
         {allBetter
-          ? `Adding screened stats made forecasts of all ${rows.length} fantasy categories more accurate than past performance alone, but the size matters.`
-          : 'Adding screened stats changed the accuracy of fantasy-category forecasts, and the size matters.'}{' '}
+          ? `Adding the qualifying stats made forecasts of all ${rows.length} fantasy categories more accurate than past performance alone, but the size matters.`
+          : 'Adding the qualifying stats changed the accuracy of fantasy-category forecasts, and the size matters.'}{' '}
         Each tile shows how much the <em>typical forecast miss</em> shrank, in the category&apos;s own units.
       </p>
       <ul className="cat-tiles">
@@ -208,23 +208,23 @@ function StoryMoreFewer({ mc, dt, targets }: { mc: ModelComparisons; dt: DirectT
     if (ks && ks.ci_high_pct !== null && ks.ci_high_pct < 0) ridgeBetter.push(name(t.id));
     if (en && en.ci_high_pct !== null && en.ci_high_pct < 0) enetBetter.push(name(t.id));
     if (en && en.ci_low_pct !== null && en.ci_high_pct !== null)
-      rows.push({ label: `${name(t.id)}: every-candidate elastic net vs screened stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
+      rows.push({ label: `${name(t.id)}: every-candidate elastic net vs qualifying stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
   }
   for (const t of dt.targets) {
     const en = findDirectComparison(dt, t.id, 'KS_enet vs C');
     if (!en) continue;
     if (en.ci_high_pct < 0) enetBetter.push(categoryText(t.id).short);
-    rows.push({ label: `${categoryText(t.id).short}: every-candidate elastic net vs screened stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
+    rows.push({ label: `${categoryText(t.id).short}: every-candidate elastic net vs qualifying stats`, est: en.delta_pct, lo: en.ci_low_pct, hi: en.ci_high_pct });
   }
   return (
     <article className="story card" aria-labelledby="story-c">
       <p className="story-kicker">Finding 3</p>
       <h3 id="story-c">More stats isn&apos;t always better, and neither is fewer</h3>
       <p>
-        Carefully screened stats beat a simple model that used every candidate stat
+        A short list of qualifying stats beat a simple model that used every candidate stat
         {ridgeWorse.length ? ` for ${listPhrase(ridgeWorse)}` : ''}
         {ridgeBetter.length ? `, although that simple model did better for ${listPhrase(ridgeBetter)}` : ''}. But a well-tuned model that used every candidate (an elastic net) did better
-        than screening for {listPhrase(enetBetter)}, and was statistically tied for the rest.
+        than the qualifying stats for {listPhrase(enetBetter)}, and was statistically tied for the rest.
       </p>
       <p className="muted">What matters is testing against a strong alternative, not a weak one.</p>
       <Disclosure summary="The numbers behind this">
@@ -266,7 +266,7 @@ function MiniCase({ dt }: { dt: DirectTargets }) {
             <strong>{c.player}</strong> · {cat.name} in {c.outcome_season} (forecast made with data through {c.feature_season})
           </p>
           <p>
-            Forecast from past performance alone: <strong>{fmt(c.baseline_forecast, digits)}</strong>. After adding the screened stats:{' '}
+            Forecast from past performance alone: <strong>{fmt(c.baseline_forecast, digits)}</strong>. After adding the qualifying stats:{' '}
             <strong>{fmt(c.direct_forecast, digits)}</strong>. Actual: <strong>{c.realised.toFixed(cat.kind === 'count' ? 0 : digits)}</strong>. The
             miss {a.helped ? 'shrank' : 'grew'} by {Math.abs(a.change).toFixed(digits)} {cat.unit}.
           </p>

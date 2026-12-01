@@ -365,7 +365,7 @@ function DirectNotEvaluatedCard({
         seasons="Not applicable: this pair has no evaluation."
         method={
           target
-            ? `Candidates for ${slot.short} were screened by the registered eligibility rules (player type, baseline members and aliases, context roles, an a priori family screen, data availability); this metric was not evaluated.`
+            ? `Candidates for ${slot.short} were filtered by the registered eligibility rules (player type, baseline members and aliases, context roles, an a priori family screen, data availability); this metric was not evaluated.`
             : 'Not applicable.'
         }
         ciType="None: no estimate exists for this pair."

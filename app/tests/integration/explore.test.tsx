@@ -63,7 +63,7 @@ describe('Explore Metrics (flows F and G)', () => {
     await user.click(await screen.findByRole('button', { name: 'Stolen bases' }, T));
     c = await card();
     expect(c).toHaveTextContent(/Fantasy extension/);
-    expect(within(c).getByText(/^Yes, in the latest window: Statcast sprint speed passed the screening rules for stolen bases/)).toBeInTheDocument();
+    expect(within(c).getByText(/^Yes, in the latest window: Statcast sprint speed passed the qualifying test for stolen bases/)).toBeInTheDocument();
     // a screening result inside the admitted set is never credited with the whole model's gain
     expect(within(c).getByText(/cannot be credited to Statcast sprint speed/)).toBeInTheDocument();
     // no Question 1 wording or numbers leak into a Question 2 card
@@ -81,7 +81,7 @@ describe('Explore Metrics (flows F and G)', () => {
     expect(c).toHaveAttribute('data-status', 'not-evaluated');
     expect(within(c).getByText('Not evaluated')).toBeInTheDocument();
     expect(c).toHaveTextContent(/family 'speed' is outside the a priori relevance screen for HR/);
-    expect(c).not.toHaveTextContent(/Uncertainty range|Admitted in|Screening test/);
+    expect(c).not.toHaveTextContent(/Uncertainty range|Admitted in|Qualifying test/);
     expect(c.querySelector('.effect')).toBeNull();
     expect(c.querySelector('.ws-cells')).toBeNull();
   });

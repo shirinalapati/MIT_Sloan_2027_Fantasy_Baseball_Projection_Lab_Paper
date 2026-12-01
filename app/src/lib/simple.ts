@@ -208,7 +208,7 @@ export const NOT_TESTED_TEXT: Record<string, string> = {
   excluded_baseline_member: 'It is already part of the past-performance forecast, so it cannot be tested as an addition.',
   excluded_target_alias: "It is the category's own history in another form, so it cannot count as new information.",
   excluded_context_role: 'It is a context variable (age, park or playing time): listed, but not tested as a skill.',
-  excluded_family_screen: 'Its family of stats was screened out before testing as not plausibly related to this category.',
+  excluded_family_screen: 'Its family of stats was ruled out before testing as not plausibly related to this category.',
   excluded_infeasible: 'There was no usable data for it in the player pool.',
   excluded_catalog_scope: "It is outside this category's list of candidate stats, which was fixed before testing.",
 };

@@ -94,7 +94,7 @@ test('D: ERA — next-season workload conditioning, direct vs bridge, and the br
   await page.goto('/#/fantasy-results?category=era');
   const story = page.locator('section.category-story');
   await expect(story).toContainText('statistically tied');
-  await expect(story).toContainText('more accurate than the screened stats');
+  await expect(story).toContainText('more accurate than the qualifying stats');
   await story.getByText('More detail: seasons, inputs and who is included').click();
   await expect(story).toContainText('at least 20 innings the next season');
 });
@@ -105,7 +105,7 @@ test('E: WHIP — the clearest direct-over-bridge gain and the elastic-net alter
   await expect(page).toHaveURL(/category=whip/);
   const story = page.locator('section.category-story');
   await expect(story).toContainText('This is the clearest case where the direct route won');
-  await expect(story).toContainText('more accurate than the screened stats');
+  await expect(story).toContainText('more accurate than the qualifying stats');
 });
 
 test('F: sprint speed → baserunning, → wOBA, → stolen bases, with no cross-protocol contamination', async ({ page }) => {
@@ -120,7 +120,7 @@ test('F: sprint speed → baserunning, → wOBA, → stolen bases, with no cross
   await page.getByRole('radio', { name: 'Fantasy categories' }).check();
   await page.getByRole('button', { name: 'Stolen bases', exact: true }).click();
   await expect(card).toContainText('Fantasy extension');
-  await expect(card).toContainText('screening rules for stolen bases');
+  await expect(card).toContainText('qualifying test for stolen bases');
   await expect(card).not.toContainText('Earned a place in the forecast');
   await expect(card).not.toContainText('Typical forecast miss');
   expect(problems).toEqual([]);
