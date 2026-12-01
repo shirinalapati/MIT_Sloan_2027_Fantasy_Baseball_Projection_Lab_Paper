@@ -443,7 +443,7 @@ def build(blind: bool) -> TQBuilder:
         "next-season performance targets (wOBA, FIP, baserunning and fielding run-value rates, hitter and pitcher bWAR rates; 208 metric–target evaluations of 163 "
         f"metrics). With selection repeated inside each training window, admitted metrics lowered out-of-time error for five targets "
         f"({ev(m(f'{lo5:.1f}–{hi5:.1f}%'), S['t2'], 'abstract')} lower RMSE) but not hitter WAR, and the same metric did different jobs: sprint speed improved "
-        f"baserunning forecasts ({D.T3('H5', 'Nested 2021–25, %', 1, 'abstract')}) yet added nothing to wOBA. **Question 2**, registered before any model was fit "
+        f"baserunning forecasts ({D.T3('H5', 'Nested 2021–25, %', 1, 'abstract')}) yet added nothing to wOBA. **Question 2**, registered before any of its models was fit "
         "but scored on seasons the study had already examined, applies the same procedure directly to four of the ten standard 5×5 categories (home runs, stolen "
         f"bases, ERA and WHIP; {Q.logv(str(nE), Q.F_ELIG, 'abstract', 'n_new_evaluations')} new evaluations, outcome seasons 2021–2025). On identical players it "
         "compares a Marcel-style category-history baseline, a two-stage bridge that feeds the Question 1 forecasts into the category model, and direct admission. "
@@ -491,7 +491,7 @@ def build(blind: bool) -> TQBuilder:
         "intended reader is a fantasy manager or public analyst, and the contributions are specific and checkable:")
     b.bullets([
         f"**An auditable admission rule with its human choices labelled** (Section {S_['q1design']}), applied to six performance targets chosen to differ and to four "
-        f"scored categories chosen for baseball reasons before any result existed (Section {S_['four']}).",
+        f"scored categories chosen for baseball reasons and registered before any direct-target model was fit (Section {S_['four']}).",
         "**Stronger validation of the original six-target results**: nested chronological selection, identical-row comparisons with broad models, placebo metrics "
         f"and a retrospective 2026 check (Section {S_['q1res']}). Appendix A follows every claim of the accepted abstract.",
         "**A registered direct test on fantasy categories** with a Marcel-style baseline, genuine zeros and a selection-honest forecast bridge (Sections "
@@ -509,7 +509,7 @@ def build(blind: bool) -> TQBuilder:
          "targets more accurate (208 metric–target evaluations), with selection repeated inside each training window and accuracy scored on later seasons "
          f"(2021–2025) that the model had not seen. **Question 2:** the same rule applied directly to home runs, stolen bases, ERA and WHIP ({nE} new evaluations), "
          "compared on identical players with a category-history baseline, a two-stage bridge through the Question 1 forecasts and broad all-candidate models; "
-         "registered before any model was fit."),
+         "registered before any of its models was fit."),
         ("What we found",
          "The same metric does different jobs: sprint speed improved baserunning forecasts but not wOBA. Admitted metrics improved five of six performance targets. "
          f"Directly admitted metrics lowered forecast error for all four categories: clearly for ERA ({pt('era', 'C vs A', 'Box 1')}) and WHIP "
@@ -598,19 +598,29 @@ def build(blind: bool) -> TQBuilder:
         f"rotisserie and head-to-head each-category \"the most commonly used scoring formats\" {c('lit:F01')}. Neither reports how many leagues use each format, so "
         "this paper does not rank the formats by popularity.")
     b.para(
-        f"Home runs, stolen bases, ERA and WHIP are four of the ten 5×5 categories, chosen for the baseball reasons in Section {S_['four']}. Together they cover "
-        "counted and ratio outcomes for hitters and pitchers. Home runs and stolen bases score in all three formats; ERA and WHIP count in the category formats and "
-        "enter points leagues only through their parts. The four are therefore not a complete projection or valuation system. A complete system would also forecast "
-        "runs, RBI, batting average, wins, saves and strikeouts (and variants such as OBP, quality starts or holds), forecast playing time separately, and turn the "
-        "forecasts into one player value that reflects league size, positions, replacement level and draft prices. Points leagues would need every scored event under "
+        f"Of the four categories this paper forecasts directly (Section {S_['four']}), home runs and stolen bases score in all three formats, while ERA and WHIP "
+        "count in the category formats and enter points leagues only through their parts. Forecasting four categories is therefore not a complete projection or "
+        "valuation system. A complete system would also forecast the other six categories (and variants such as OBP, quality starts or holds), forecast playing "
+        "time separately, and turn the forecasts into one player value that reflects league size, positions, replacement level and draft prices. Points leagues would need every scored event under "
         f"their own weights, and weekly matchups add variation that season totals do not capture. This paper attempts none of these steps (Section {S_['limits']}).")
     b.h2("5.2 Why HR, SB, ERA and WHIP")
     b.para(
-        "Question 2 needs outcomes that a fantasy league actually scores. Home runs, stolen bases, ERA and WHIP were fixed before any direct-target model was fit "
-        "because each maps onto one of the strongest Question 1 tests, not because their effects were known to be positive. Home runs test whether contact quality "
-        "transfers from wOBA to a counted power outcome. Stolen bases test whether sprint speed's value for baserunning carries over to steal volume, which also "
-        "depends on attempts and opportunity. ERA tests whether FIP-type skill transfers to actual run prevention, and WHIP tests walk and hit suppression, which FIP "
-        f"partly ignores. Table {T['four direct']} defines each target; the ratio definitions follow MLB's glossary {c('lit:R31', 'lit:R32')}.")
+        "Question 2 tests whether the Question 1 admission framework generalizes to representative fantasy outcomes; it does not try to build or validate a "
+        "complete ten-category forecasting system. Four of the ten standard 5×5 categories give a focused test, each connected to one of the original studies:",
+        keep_next=True)
+    b.bullets([
+        "**Hitting power (HR):** does contact quality, which the wOBA study examined, carry over to a counted power outcome?",
+        "**Speed and baserunning (SB):** does sprint speed's value for baserunning carry over to steal volume, which also depends on attempts and opportunity?",
+        "**Pitching run prevention (ERA):** does FIP-type skill carry over to the runs a pitcher actually allows?",
+        "**Pitching baserunner prevention (WHIP):** walks and hits allowed per inning, a distinct pitching outcome that also counts hits on balls in play, which "
+        "FIP leaves out.",
+    ])
+    b.para(
+        "The four cover two hitting and two pitching outcomes, and both counting (HR, SB) and rate (ERA, WHIP) statistics. They are not claimed to be "
+        "statistically representative of all ten categories. Runs, RBI, batting average, wins, saves and strikeouts were outside the scope of the direct admission "
+        "extension; only the earlier exploratory linkage (Appendix D) relates them to the original targets' forecasts. The four targets were fixed in the "
+        "registered protocol before any direct-target model was fit, and what was already known at that point is disclosed below. "
+        f"Table {T['four direct']} defines each target; the ratio definitions follow MLB's glossary {c('lit:R31', 'lit:R32')}.")
     t2 = pd.DataFrame([
         ["**HR**", "Season total of home runs (count)", "Hitters with ≥150 PA in season t; a hitter with no MLB plate appearance in t+1 scores 0", "Contact quality (exit velocity, barrels, xwOBA) beyond HR history and projected PA; pairs with the wOBA bridge", "Injuries, lineup or park changes, swing changes"],
         ["**SB**", "Season total of stolen bases (count)", "Same hitter pool, zeros included", "Sprint speed and attempt behaviour beyond SB history and on-base opportunities; pairs with the baserunning bridge (run value, not volume)", "Manager green light, lineup slot, the 2023–2024 rule environment (one announced-rule indicator)"],
