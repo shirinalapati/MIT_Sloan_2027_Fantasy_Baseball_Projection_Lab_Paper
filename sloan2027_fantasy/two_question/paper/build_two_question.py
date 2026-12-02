@@ -980,9 +980,11 @@ def build(blind: bool) -> TQBuilder:
         f"{D.T2('pitcher_war', KEN, sec=S_['moreless'])}, elastic net minus selected). What decides accuracy is how well a model controls estimation noise for a given "
         "target and amount of data, not the number of inputs. Admission's distinctive value is a short, auditable list of inputs with recorded reasons, including the "
         "metrics it declines; a tuned broad model is the right accuracy benchmark, as a registered follow-up also found (Appendix F). "
-        f"What selection buys is parsimony: for wOBA, FIP, baserunning and fielding the selected models tied the elastic net while adding on average "
-        f"{nfeat('hitting_woba')}, {nfeat('pitching_fip')}, {nfeat('baserunning_rv')} and {nfeat('defense_rv')} metrics, against "
-        f"{nks('hitting_woba')}, {nks('pitching_fip')}, {nks('baserunning_rv')} and {nks('defense_rv')} candidates given to the broad model.")
+        "The main advantage of selecting statistics was model simplicity without sacrificing prediction accuracy. For wOBA, FIP, baserunning, and fielding, "
+        "our selected models performed about as well as the Elastic Net models while using far fewer additional statistics. On average, the selected models "
+        f"added just {nfeat('hitting_woba')}, {nfeat('pitching_fip')}, {nfeat('baserunning_rv')}, and {nfeat('defense_rv')} statistics, respectively, beyond "
+        f"the baseline. In comparison, the Elastic Net models considered {nks('hitting_woba')}, {nks('pitching_fip')}, {nks('baserunning_rv')}, and "
+        f"{nks('defense_rv')} candidate statistics for those same outcomes.")
     b.h2("7.3 Where fantasy conventional wisdom agrees and disagrees with the evidence")
     b.para(
         f"Appendix I (Table {T['audit']}) matches eleven beliefs from public fantasy analysis and documentation to the closest test in this paper.")
