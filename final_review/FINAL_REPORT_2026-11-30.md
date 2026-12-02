@@ -1,5 +1,7 @@
 # Final report: submission package for Paper ID 18 (2026-11-30, 22:11 PST)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 Written for: the author, deciding what to review, approve and release before the deadline (Tuesday 1 December 2026, 8:59 p.m. PT).
 
 ## Verdict

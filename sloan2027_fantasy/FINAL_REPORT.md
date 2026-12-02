@@ -1,5 +1,7 @@
 # FINAL REPORT: Sloan 2027 Paper 18, fantasy revision (2026-11-13)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 Every number below comes from a committed artifact. Intervals are 95% paired player-cluster bootstrap intervals; ΔRMSE is given as a percentage of the reference model's RMSE, and negative favors the first-named model.
 
 **Status:**

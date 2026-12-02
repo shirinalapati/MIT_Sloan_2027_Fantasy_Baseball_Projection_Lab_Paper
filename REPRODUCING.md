@@ -8,7 +8,8 @@ This repository extends the study in [Projection-Signal-Lab](https://github.com/
    - The reanalysis outputs under `sloan2027/results/`. These are produced by `sloan2027/reproducibility/run_all.sh` on the reanalysis branch.
    Set `PSL_ROOT` to that checkout.
 2. **Python 3.13** with `pip install -r requirements.txt`. The checkout's `src/` is added to `sys.path` automatically.
-3. **For the manuscript:** the organizers' SSAC Word template. Set `SSAC_TEMPLATE=/path/to/template.docx`; the template is not redistributed here.
+3. **External datasets:** the MLB Stats API, Baseball Savant and Baseball-Reference sources are not redistributed; the README's **Data Sources and Reproduction** section gives retrieval instructions, as the conference organizers requested.
+4. **For the manuscript:** the organizers' SSAC Word template. Set `SSAC_TEMPLATE=/path/to/template.docx`; the template is not redistributed here.
 4. **For the app:** Node 24 and npm 11 (see `app/README.md`).
 
 ## 2. Run order (all scripts are deterministic; seed 42)

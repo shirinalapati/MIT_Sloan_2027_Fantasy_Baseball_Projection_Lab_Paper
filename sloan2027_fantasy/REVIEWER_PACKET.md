@@ -1,5 +1,7 @@
 # Reviewer packet: Paper 18, revised full paper (for Meredith Wills and Billy)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 **Status (2026-11-13):** this version was revised after an internal referee-style review (`audits/referee_self_review.md`). How each issue was handled is listed in `FINAL_REPORT.md`, Section 3. Nothing has been submitted or sent; the author will share this packet.
 
 **What to read:** `paper/sloan_2027_fantasy_revised_proof.pdf`, 38 pages:

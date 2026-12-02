@@ -1,5 +1,7 @@
 # Referee-style review of the two-question manuscript (internal, 2026-11-25)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 Reviewed: `paper/sloan_2027_two_question_blind.docx` (proof `paper/sloan_2027_two_question_proof.pdf`, 44 pages: main text 1–32, appendices 33–39, references 40–44), the registered protocol and amendments, the result files and the audits. This is a self-review written to the competition's four criteria; it is not an independent external review.
 
 ## Scores (1–5)

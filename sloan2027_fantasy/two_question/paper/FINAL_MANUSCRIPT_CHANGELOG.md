@@ -15,7 +15,7 @@ The science is unchanged: no model was refit and no result file was regenerated.
 ## 1. Structure: one argument per question, detail moved to appendices
 | Final section | Contents | Moved from / to |
 |---|---|---|
-| Title block | Accepted title **unchanged**; new subtitle "With a pre-specified extension to home runs, stolen bases, ERA and WHIP" | new |
+| Title block | Accepted title **unchanged**; new subtitle, revised 2026-12-01 to "With a Pre-Specified Extension to Four Fantasy Baseball Categories: Home Runs, Stolen Bases, ERA, and WHIP" (originally "With a pre-specified extension to home runs, stolen bases, ERA and WHIP") | new |
 | Abstract | Rewritten (328 words). It covers both questions and the methods, gives two findings in native units (HR RMSE 7.89 → 7.74; SB gain only 0.035 steals), and reports the negative findings (ties with the bridge, a tuned elastic net better for ERA/WHIP, 2026 inconclusive, hitter picks not better). It also says "four of the ten standard 5×5 categories", "registered before any model was fit but scored on seasons the study had already examined", and "No 2027 forecasts are made". | rewritten |
 | 1 Introduction | Adds a paragraph saying the method is not a new algorithm, plus **Box 1: what we tested / what we found / what we cannot conclude** | Box 1 new |
 | 2 Prior work | Projection systems, beliefs, prior research, community views | Formats and scoring weights → **Appendix I.1** |

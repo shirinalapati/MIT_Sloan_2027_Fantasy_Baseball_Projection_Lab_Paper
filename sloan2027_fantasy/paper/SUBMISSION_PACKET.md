@@ -1,5 +1,7 @@
 # Submission packet: Paper ID 18 (revised candidate, prepared 2026-11-13)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 **Deadline:** Tuesday, December 1, 2026, 11:59 p.m. Eastern = **8:59 p.m. Pacific**. Late submissions are not accepted.
 **Form:** https://forms.gle/nVY938fRkfgMJ2tb9. A Google sign-in is required, so only the author can submit. Claude has not submitted anything.
 

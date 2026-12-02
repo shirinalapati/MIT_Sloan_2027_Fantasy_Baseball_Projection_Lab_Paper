@@ -1,5 +1,7 @@
 # FINAL REPORT — two-question revision of Paper ID 18 (2026-11-25)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 > **Superseded on 2026-11-30 by the final submission revision.** The manuscript is now `paper/FINAL_SUBMISSION_BLIND.docx` (the 2026-11-25 version is archived in `paper/archive_2026-11-25/`). Readiness, audits and open blockers are in the repository-level `final_review/` folder (start with `final_review/REMAINING_BLOCKERS.md`). This report is kept unchanged below as the historical record.
 
 **Disposition: READY WITH DECLARED LIMITATIONS.** The research, manuscript, audits and app are complete and consistent. Before submitting, the author must open the DOCX in Microsoft Word, read the paper, decide how to handle anonymity and data rights, and decide whether to publish the branch. **Nothing was submitted, emailed, pushed or deployed.**

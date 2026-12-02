@@ -63,7 +63,7 @@ import tq_content as Q  # noqa: E402
 from tq_practice import formats_appendix, section_practice  # noqa: E402
 
 TITLE = "One Metric, Different Jobs: Target-Specific Feature Admission for Major League Baseball Player Projection"
-SUBTITLE = "With a pre-specified extension to home runs, stolen bases, ERA and WHIP"
+SUBTITLE = "With a Pre-Specified Extension to Four Fantasy Baseball Categories: Home Runs, Stolen Bases, ERA, and WHIP"
 H, Pi = "hitter", "pitcher"
 TF, AV, DM, JT = "target_forecast_added", "admitted_vs_history_target_forecast", "direct_metric_added", "joint_target_forecasts"
 LIFT, KSR, KEN = "Selected vs baseline, % [95% CI]", "Kitchen-sink ridge vs selected, %", "Kitchen-sink elastic net vs selected, %"
@@ -115,7 +115,13 @@ class TQBuilder(Builder):
     def title_block(self, title: str, subtitle: str | None = None):
         p = self._fresh(self.p_title); p.append(self._run(title, 36, bold=True)); self._append(p)
         if subtitle:
-            p = self._fresh(self.p_track); p.append(self._run(subtitle, 24, italic=True)); self._append(p)
+            p = self._fresh(self.p_track)
+            head, sep, tail = subtitle.partition(": ")
+            p.append(self._run(head + sep.rstrip() if sep else subtitle, 24, italic=True))
+            if sep:  # break after the colon so the category list sits on its own line
+                br = OxmlElement("w:r"); br.append(OxmlElement("w:br")); p.append(br)
+                p.append(self._run(tail, 24, italic=True))
+            self._append(p)
         p = self._fresh(self.p_track); p.append(self._run("Baseball", 28)); self._append(p)
         p = self._fresh(self.p_track); p.append(self._run("Paper ID: 18", 28)); self._append(p)
         if not self.blind:

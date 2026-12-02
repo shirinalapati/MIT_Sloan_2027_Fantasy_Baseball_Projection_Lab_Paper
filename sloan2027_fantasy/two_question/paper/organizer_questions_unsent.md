@@ -1,5 +1,7 @@
 # Questions for the SSAC Research Papers team: DRAFT, NOT SENT
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 **Status:** draft only; nothing has been emailed. Only the author can decide whether to send it, and from which address.
 **To (if sent):** researchpapers@sloansportsconference.com · **Re:** Paper ID 18, Baseball track
 **Why it matters:** questions 2 and 3 are the two unresolved compliance items (P0) in `final_review/REMAINING_BLOCKERS.md`.

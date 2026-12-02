@@ -40,7 +40,7 @@ Written for: you, the author, doing the final read before submitting. Deadline: 
 
 ## 4. Decisions only you can make
 1. **Data rights** (P0). Sloan's rules ask for a repository "with the data used". The raw MLBAM and Sports Reference panels are not redistributable, so the repository has code, checksums, aggregates and rebuild scripts instead. Decide whether to send `organizer_questions_unsent.md` (a draft; nothing has been sent).
-2. **Anonymity** (P0). The manuscript is blind, but the repository link names your GitHub account. Put the link only in the submission form.
+2. **Anonymity** (P0). The manuscript is blind, but the repository link names your GitHub account. Resolved 2026-12-01: per organizer guidance the manuscript contains no GitHub link, and the link is emailed to Nikhil Chaturvedi instead (the earlier "submission form" advice is superseded).
 3. **Publishing** (P0 for the link to show this work). Done 2026-12-01: the final work is on GitHub `main`, and the app is live at https://app-fj9c.vercel.app. See `FINAL_RELEASE_CHECKLIST.md` at the repository root.
 4. **Named player cases.** Should the 20 Question 2 cases and the Question 1 casebook stay in the public repository and app?
 

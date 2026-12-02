@@ -19,7 +19,7 @@ Written for: conference reviewers and researchers who want to know which data ar
 - **How to fill the gap:**
   - **Question 2 outcomes:** a script rebuilds them from the official MLB Stats API in seconds. The result matches the study's own table byte for byte (SHA-256), and every Question 2 result then re-verifies exactly from the published forecasts.
   - **Question 1 targets:** these need the full original pipeline, including the third-party downloads.
-- **Status:** this is the author's reading of the published terms, not legal advice, and the conference organizers have not yet confirmed that it meets their open-data rule (see `final_review/REMAINING_BLOCKERS.md`).
+- **Status:** this is the author's reading of the published terms, not legal advice, and the conference organizers have not formally ruled on it. Their guidance for external datasets is to provide instructions for obtaining the data in the README, which the README's **Data Sources and Reproduction** section, this file and `REPRODUCING.md` do (see also `final_review/REMAINING_BLOCKERS.md`).
 
 ## Availability at a glance
 | Status | What | Where |
@@ -107,7 +107,7 @@ Written for: conference reviewers and researchers who want to know which data ar
 3. **The Chadwick subset carries its ODC-By attribution.**
 
 **Open questions for the author** (`final_review/REMAINING_BLOCKERS.md`):
-- whether the organizers accept this approach;
+- whether the organizers accept this approach (their stated guidance asks only for retrieval instructions in the README, which are provided);
 - whether to keep the derived files;
 - the Sports Reference AI/ML clause, which may cover training the study's models on Baseball-Reference WAR (Question 1 baserunning, fielding and WAR targets);
 - automated retrieval under MLB §1(xi) and the Sports Reference automated-access clause.

@@ -30,7 +30,17 @@ A statistic that describes a player well is not automatically a useful input for
 | Web app | Live at **https://app-fj9c.vercel.app**, deployed on Vercel from `main`. It builds and passes its tests, and you can also run it locally (below). |
 | Publication | The final revision is on GitHub `main` (pushed 2026-12-01). |
 | Data | Every dataset the study created is included: player-level forecasts for every model, feature-admission statistics for every window, aggregate results, derived inputs and the Question 1 reanalysis outputs. Third-party source data are not included, but the Question 2 outcomes rebuild exactly from the official MLB Stats API. See [`DATA.md`](DATA.md). |
-| Open questions | Data rights under the conference's open-data rule, and blind review against this public repository: see [`final_review/REMAINING_BLOCKERS.md`](final_review/REMAINING_BLOCKERS.md). |
+| Submission | The manuscript and this repository are complete and prepared for submission. See **Submission requirements** below. |
+| Open questions | Data rights under the conference's open-data rule: see [`final_review/REMAINING_BLOCKERS.md`](final_review/REMAINING_BLOCKERS.md). |
+
+## Submission requirements (current)
+Organizer guidance (Nikhil Chaturvedi, MIT Sloan research paper competition): do not include the GitHub link in the full-paper submission, to preserve anonymity for the judges; if the repository differs from the one submitted with the abstract, email the new link to him; and give instructions for obtaining external datasets in the README. Accordingly:
+1. **The full-paper submission is the anonymous manuscript only** ([`SSAC2027_Paper18_Blind_Manuscript.docx`](sloan2027_fantasy/two_question/paper/SSAC2027_Paper18_Blind_Manuscript.docx)), not a repository ZIP.
+2. **The blind manuscript contains no GitHub repository URL**, author name, affiliation or identifying metadata. It says only that links were provided to the organizers separately.
+3. **This repository differs from the one submitted with the abstract**, so its link is to be emailed directly to Nikhil Chaturvedi. *Outstanding manual action for the author; not yet confirmed as sent.*
+4. **External data:** retrieval and reconstruction instructions are in **Data Sources and Reproduction** below, [`DATA.md`](DATA.md) and [`REPRODUCING.md`](REPRODUCING.md).
+
+Older notes in this repository that say to paste the repository link into the submission form, or to wait for the organizers to clarify, are historical and superseded by this section.
 
 ## Where things are
 | Path | What it is |

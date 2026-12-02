@@ -36,7 +36,7 @@ Everything up to step 0 has been done locally. **Steps 2–6 are public actions.
   - take a fallback from "P0-1 details";
   - or ask first.
 - [ ] **Licence (P0-4).** Run the one-line command in "P0-4 command", locally, **before step 3**. Adding the file on github.com instead would make the push in step 3 fail.
-- [ ] **Anonymity.** Put the repository link only in the submission form. Optionally remove the two GitHub links from the app's technical page (`app/src/lib/links.ts`).
+- [x] **Anonymity (updated 2026-12-01 per organizer guidance).** The blind manuscript contains no GitHub link. *Superseded:* the earlier advice to put the repository link in the submission form. Organizer guidance (Nikhil Chaturvedi, MIT Sloan research paper competition): do not include the GitHub link in the full-paper submission, to preserve anonymity for the judges; if the repository differs from the one submitted with the abstract, email the new link to him; and give instructions for obtaining external datasets in the README.
 - [ ] **Optional:** send `sloan2027_fantasy/two_question/paper/organizer_questions_unsent.md` from your own address to researchpapers@sloansportsconference.com. First add the sentence given in P0-1, because the draft predates the data release.
 
 ## 3. Publish the repository (public; needs your go-ahead)
@@ -72,8 +72,8 @@ Live at **https://app-fj9c.vercel.app** (Vercel project `app-fj9c`, deployed fro
 
 ## 5. Submit (only you can do this)
 - [ ] Form for Paper ID 18: https://forms.gle/nVY938fRkfgMJ2tb9 (sign in as yourself).
-- [ ] Upload the blind DOCX, plus a PDF exported from Word if the form asks for one.
-- [ ] Paste the repository URL and the app URL (https://app-fj9c.vercel.app) **in the form only**.
+- [ ] Upload the anonymous manuscript `sloan2027_fantasy/two_question/paper/SSAC2027_Paper18_Blind_Manuscript.docx` (plus its PDF only if the form asks). The submission is the manuscript, not a repository ZIP.
+- [ ] Do **not** put the GitHub link in the manuscript or the form. **Email** the repository link (https://github.com/shirinalapati/MIT_Sloan_2027_Fantasy_Baseball_Projection_Lab_Paper) directly to Nikhil Chaturvedi, because it differs from the one submitted with the abstract. *Outstanding manual action.*
 - [ ] Keep the confirmation e-mail or screenshot.
 
 ## 6. After submitting (optional)

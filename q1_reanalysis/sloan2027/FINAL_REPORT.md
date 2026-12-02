@@ -1,5 +1,7 @@
 # FINAL REPORT — Sloan 2027 full paper (Paper ID 18, Baseball track)
 
+> **Historical note (2026-12-01):** instructions below to place the repository link in the submission form or to await organizer clarification are superseded. Current requirements are in the README section "Submission requirements (current)".
+
 Prepared 2026-11-12 on branch `research/sloan-2027`. Every number below comes from a committed artifact (see `results/experiment_ledger.csv` and `paper/claims_to_evidence.csv`). Percentages are ΔRMSE as a share of the reference model's RMSE; intervals are 95% paired player-cluster bootstrap intervals; negative favors the first-named model.
 
 ## 1. Bottom line
