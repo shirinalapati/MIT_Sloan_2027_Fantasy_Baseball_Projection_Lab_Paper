@@ -101,7 +101,7 @@ export default function App() {
               <LogoMark />
               <span>
                 <span className="brand-name">Fantasy Projection Lab</span>
-                <span className="brand-sub">Research companion to Paper ID 18</span>
+                <span className="brand-sub">Selected for submission to the 2027 MIT Sloan Sports Analytics Conference</span>
               </span>
             </a>
             <div className="header-tools">
