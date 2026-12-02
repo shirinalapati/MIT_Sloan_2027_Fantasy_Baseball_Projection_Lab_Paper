@@ -706,28 +706,51 @@ def build(blind: bool) -> TQBuilder:
             "each target) are Holm-adjusted as one family; the rest are secondary (Benjamini–Hochberg within target) or sensitivity analyses.",
             widths=[0.6, 1.3, 2.75, 1.9], font=18)
     b.para(
-        f"**Direct forecast with selected statistics (C).** The original engine and gates (Equation 3) are rerun for each category inside each outer window, with the past-performance "
-        f"baseline. After programmatic eligibility rules, {nE} metric–category pairs were evaluated: "
-        f"{Q.logv(str(Q.n_evaluated('hr')), Q.F_ELIG, S_['models'], 'n_eval:hr')} for HR, {Q.logv(str(Q.n_evaluated('sb')), Q.F_ELIG, S_['models'], 'n_eval:sb')} for SB and "
-        f"{Q.logv(str(Q.n_evaluated('era')), Q.F_ELIG, S_['models'], 'n_eval:era')} each for ERA and WHIP. The rules exclude baseline members and the target's own history "
-        "in another form, list context variables without evaluating them, screen out families with no plausible link (speed metrics for home runs, power metrics for "
-        "steals), and record three metrics as not evaluable because their columns are empty (xFIP, SIERA, maximum exit velocity). Metrics that share the target's "
-        "counted events, such as ISO and wOBA for home runs, are evaluated but flagged as *history-derivative* and never described as new process discoveries. "
-        "Intentional departures from the original studies, all registered in advance: counting targets are unweighted, ratio targets are weighted by season-t innings, "
-        "and the cohorts keep players who did not return. A worked example of the three verdicts for fantasy categories is in Appendix F.")
+        "**Direct forecasts using selected statistics (C).** The third approach asks whether adding baseball statistics directly to a fantasy prediction "
+        "improves its accuracy. For example, when predicting home runs, does incorporating a hitter's exit velocity or other batting statistics improve on a "
+        "forecast already based on past performance? We applied the same statistical selection procedure used in Question 1, repeating the selection process "
+        "separately for each fantasy category and historical training period.")
     b.para(
-        "**The two-step forecast (B), built only from earlier seasons.** The two-step forecast's training rows need Question 1 forecasts that were genuinely out of time. For a row with feature season f, the "
-        "two-step forecast uses the Question 1 selected-model forecast whose metric set was chosen in the nested window f+1, using outcomes up to f only, and whose coefficients were fit "
-        "on earlier seasons. Before 2021, when the procedure would have had too few inner windows to admit anything, it uses the history-baseline forecast. No upstream "
-        "metric set is ever chosen using a row's own outcome season; the earlier linkage did not have this property, and its construction is kept only as a "
-        "sensitivity check.")
+        f"We evaluated {nE} statistic–category combinations: {Q.logv(str(Q.n_evaluated('hr')), Q.F_ELIG, S_['models'], 'n_eval:hr')} for home runs, "
+        f"{Q.logv(str(Q.n_evaluated('sb')), Q.F_ELIG, S_['models'], 'n_eval:sb')} for stolen bases, and "
+        f"{Q.logv(str(Q.n_evaluated('era')), Q.F_ELIG, S_['models'], 'n_eval:era')} each for ERA and WHIP. Before testing, we excluded statistics already "
+        "included in the baseline, duplicate representations of the target's history, and statistics without a plausible relationship to the outcome (such as "
+        "pitching statistics for hitter categories). Some statistics were retained as descriptive context rather than tested as predictors. Three others—xFIP, "
+        "SIERA, and maximum exit velocity—could not be evaluated because their required data columns were empty. We also distinguished genuinely additional "
+        "information from statistics that partly reflect the same events being predicted. For example, isolated power (ISO) and wOBA can help forecast home "
+        "runs, but both already incorporate aspects of a hitter's past offensive production; improvements from these statistics should not be presented as "
+        "discoveries of entirely new information about hitting ability.")
     b.para(
-        "**Estimators, rows and inference.** Models A–D are ridge regressions with the penalty tuned on inner chronological folds, trained on feature seasons 2017 "
-        "onward (so that every training row has an upstream forecast) and scored on outer seasons 2021–2025. Differences in RMSE (the typical size of a forecast "
-        "error; lower is better) are reported in category units and as a percentage of the reference model's RMSE, with 95% paired bootstrap intervals that resample "
-        "players (2,000 draws) and two-sided bootstrap p-values; the point estimate and its interval come from the same pooled statistic. A comparison *adds "
-        "information* when its Holm-adjusted p is below 0.05 and the error falls; season-level consistency (seasons improved of five, and a t-interval over the five "
-        "season estimates) is reported beside every verdict. The 2026 season is a retrospective check with descriptive intervals only.")
+        "Three methodological choices were specified before the fantasy experiments: home runs and stolen bases were evaluated without playing-time weights; "
+        "ERA and WHIP used innings-based weights; and the eligible player groups included those who did not return the following season. These choices affect "
+        "which prediction errors the study emphasizes and which players its conclusions describe. Appendix F provides examples of how the selection framework "
+        "classified individual fantasy statistics.")
+    b.para(
+        "**Predicting fantasy categories through another forecast (B).** Rather than adding statistics directly to a fantasy-category prediction, the second "
+        "approach uses an intermediate forecast of an underlying baseball-performance measure. For example, to predict home runs, it first forecasts next "
+        "season's wOBA and then uses that forecast, alongside historical category information, to estimate home runs. This allows us to test whether "
+        "information useful for forecasting overall hitting or pitching performance also helps predict specific fantasy outcomes.")
+    b.para(
+        "An important safeguard is that the intermediate forecasts must themselves be genuine predictions—not values calculated using information from the "
+        "season being predicted. For example, a forecast of 2021 performance must be based only on information available through 2020. We reconstructed these "
+        "intermediate forecasts using the historical training windows from Question 1, ensuring that neither the selected statistics nor the fitted model could "
+        "use the outcome it was intended to predict. For earlier years with insufficient data to perform the full selection process, we used forecasts based "
+        "only on historical performance. An earlier exploratory version of this approach did not enforce the same strict historical separation and is retained "
+        "only as a sensitivity analysis, not as the main comparison.")
+    b.para(
+        "**How the approaches were compared.** All four forecasting approaches (A–D) used ridge regression, with model settings chosen using earlier seasons "
+        "rather than the season being evaluated. Models were trained on historical player-seasons beginning in 2017 and evaluated on the 2021–2025 seasons, "
+        "allowing each approach to be compared on the same observations.")
+    b.para(
+        "We measured accuracy using root mean squared error (RMSE), which summarizes the size of forecasting errors while placing greater weight on large "
+        "misses. Results are reported in familiar baseball units—for example, home runs, stolen bases, ERA, or WHIP—as well as percentage changes relative to "
+        "the comparison model. To assess uncertainty, we repeatedly resampled players 2,000 times and calculated 95% confidence intervals and two-sided p-values "
+        "from the resulting paired comparisons. Because the study makes multiple comparisons, we adjusted the p-values using Holm's method before declaring an "
+        "improvement statistically supported (adjusted p below 0.05 and lower error). We also report how many of the five evaluation seasons showed "
+        "improvement, alongside an interval based on the five yearly estimates, to distinguish consistent gains from results driven by particular seasons.")
+    b.para(
+        "Finally, we examined the 2026 season retrospectively as an additional descriptive check. Because those outcomes had already been examined during "
+        "research development, we do not treat 2026 as an untouched independent validation season.")
 
     # ============================================================================ 6 Question 2 results
     mc = {k: mc_holm(k) for k in ("HR CvA", "HR BvA", "SB CvA")}
