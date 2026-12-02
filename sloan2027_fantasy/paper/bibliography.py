@@ -82,7 +82,7 @@ def bibliography(blind: bool) -> dict:
         pass
     if blind:
         B["preprint"] = "[Author's earlier public preprint of this study (2026); citation withheld for blind review.]"
-        B["repo"] = "[Author's public code and data-rebuild repositories; links provided in the submission form and withheld here for blind review.]"
+        B["repo"] = "[Author's public code and data-rebuild repositories; links provided to the organizers separately and withheld here for blind review.]"
     else:
         B["preprint"] = "Alapati, S. (2026). One metric, different jobs: Target-specific feature admission for Major League Baseball player projection [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.22050908"
         B["repo"] = ("Alapati, S. (2026). MIT Sloan 2027 Fantasy Baseball Projection Lab [Code, results, and web application]. GitHub. "

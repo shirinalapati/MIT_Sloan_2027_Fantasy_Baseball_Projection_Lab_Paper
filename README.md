@@ -26,7 +26,7 @@ A statistic that describes a player well is not automatically a useful input for
 ## Status (2026-12-01)
 | Item | State |
 |---|---|
-| Manuscript | Final blind version built and checked: [`FINAL_SUBMISSION_BLIND.docx`](sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.docx) and a 50-page LibreOffice proof, [`FINAL_SUBMISSION_BLIND.pdf`](sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.pdf). **Not yet submitted.** The Word layout still needs the author's check. |
+| Manuscript | Final blind version built and checked: [`FINAL_SUBMISSION_BLIND.docx`](sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.docx) and a 54-page LibreOffice proof, [`FINAL_SUBMISSION_BLIND.pdf`](sloan2027_fantasy/two_question/paper/FINAL_SUBMISSION_BLIND.pdf). The submission copies are identical files named [`SSAC2027_Paper18_Blind_Manuscript.docx`](sloan2027_fantasy/two_question/paper/SSAC2027_Paper18_Blind_Manuscript.docx) and [`.pdf`](sloan2027_fantasy/two_question/paper/SSAC2027_Paper18_Blind_Manuscript.pdf). |
 | Web app | Live at **https://app-fj9c.vercel.app**, deployed on Vercel from `main`. It builds and passes its tests, and you can also run it locally (below). |
 | Publication | The final revision is on GitHub `main` (pushed 2026-12-01). |
 | Data | Every dataset the study created is included: player-level forecasts for every model, feature-admission statistics for every window, aggregate results, derived inputs and the Question 1 reanalysis outputs. Third-party source data are not included, but the Question 2 outcomes rebuild exactly from the official MLB Stats API. See [`DATA.md`](DATA.md). |
@@ -68,6 +68,35 @@ npm run build          # production build (validates data first)
 npx playwright test    # end-to-end on a production build at port 4180 (24 tests)
 ```
 
+## Data Sources and Reproduction
+The study uses four public, third-party data sources. Their terms do not allow this repository to redistribute the raw data, so this section explains how to obtain each one. Full details, with the terms quoted, are in [`DATA.md`](DATA.md); step-by-step commands and expected outputs are in [`REPRODUCING.md`](REPRODUCING.md).
+
+**1. External sources and how to obtain them**
+
+| Source | Used for | Where to get it | How |
+|---|---|---|---|
+| **MLB Stats API** (MLB Advanced Media) | Season totals: home runs, steals, earned runs, walks, hits, innings and plate appearances; splits; fielding | https://statsapi.mlb.com (public, no key) | **Automatic:** `python reproduce/q2_outcomes.py` downloads the Question 2 outcomes. The original study's pipeline (step 3 below) downloads the rest. |
+| **Baseball Savant / Statcast** (MLB Advanced Media) | Exit velocity, barrels, expected stats, sprint speed, plate discipline, pitch traits; pitch-level data for the in-house Stuff+ | https://baseballsavant.mlb.com (public leaderboards; pitch-level data through the `pybaseball` package) | **Automatic, but slow:** the original study's pipeline (step 3). The full pitch-level pull takes several hours and is rate-limited. |
+| **Baseball-Reference WAR** (Sports Reference) | Hitter and pitcher bWAR, baserunning and fielding run values (Question 1 targets) | The daily WAR files linked from https://www.baseball-reference.com/about/war_explained.shtml | **Manual download.** Sports Reference requires written permission for automated access, so download the batting and pitching WAR files by hand. |
+| **Chadwick Bureau register** | Player-ID crosswalk | https://github.com/chadwickbureau/register | **Included:** the subset used is in `data/derived_inputs/player_id_crosswalk_chadwick.csv` (ODC-By 1.0). |
+
+**2. What is already in this repository**
+- All code, the registered protocols, aggregate results and the feature-admission statistics for every window.
+- Every player-level forecast the study produced, with third-party values removed.
+- The in-house Stuff+ score and the run-environment (park) index values.
+- The Question 1 reanalysis code and outputs, the final blind manuscript, and the PDF proof.
+
+**3. How to reproduce, from easiest to hardest**
+1. **Question 2 outcomes and results (minutes, no restricted data):** run `python reproduce/q2_outcomes.py`, then `python reproduce/verify_q2.py`. Re-checked from a fresh clone on 2026-12-01: the rebuilt outcomes matched the study's checksum exactly, and every Question 2 result was recomputed (`ALL MATCH`). Details are in [`REPRODUCING.md`](REPRODUCING.md) §7.
+2. **The manuscript:** rebuild it from repository files with the organizers' Word template ([`REPRODUCING.md`](REPRODUCING.md) §7, step 3).
+3. **Everything from raw data (hours):** download the sources above, then rebuild the player-season panels with the original study's pipeline. Its data-pull scripts (`scripts/01_pull_data.py`, `10_fetch_statcast_history.py`, `13_fetch_bwar.py` and others) are in the [Projection-Signal-Lab repository](https://github.com/shirinalapati/Projection-Signal-Lab). The steps are in [`q1_reanalysis/REPRODUCING_original_study.md`](q1_reanalysis/REPRODUCING_original_study.md) (level C), and the code library is vendored here in `q1_reanalysis/src/psl/data/`. Then follow [`REPRODUCING.md`](REPRODUCING.md) sections 1–6 to refit the models.
+
+**4. Limits on full reproduction**
+- **Baseball-Reference WAR** must be downloaded manually (see above). The original pipeline's automated fetcher should be used only with Sports Reference's permission.
+- **Two inputs come from the author's separate projects:** the park (run-environment) index and a player table (birth dates, handedness, positions). The index values are included, but the code that produced them is not public. Player attributes can be rebuilt from the MLB Stats API and the Chadwick register.
+- **Upstream sources revise historical data** (Statcast reprocessing, bWAR updates), so a rebuild on a later date can differ slightly. The checksums in `data/checksums/` show whether a rebuild matches.
+- **No credentials** are needed for any source, but Baseball Savant and Baseball-Reference rate-limit automated requests.
+
 ## Reproduce the results
 From a fresh clone, with Python 3.13 (`pip install -r requirements.txt`) and internet access. Full details and expected outputs are in [`REPRODUCING.md`](REPRODUCING.md), section 7.
 1. **Rebuild the Question 2 outcomes from the official MLB Stats API:** `python reproduce/q2_outcomes.py`. It takes about 12 seconds and checks the rebuilt table against the study's checksum; the 2026-11-30 run matched exactly.
@@ -76,7 +105,7 @@ From a fresh clone, with Python 3.13 (`pip install -r requirements.txt`) and int
    ```bash
    PSL_ROOT=$(pwd)/q1_reanalysis SSAC_TEMPLATE=/path/to/template.docx python sloan2027_fantasy/two_question/paper/build_two_question.py
    ```
-   It needs the organizers' Word template. The printed-number ledger (809 values) and the text come out identical to the committed manuscript.
+   It needs the organizers' Word template. The printed-number ledger (824 values) and the text come out identical to the committed manuscript.
 4. **Refit the models from raw data:** this needs third-party downloads that this repository cannot redistribute. Rebuild the panels with [`q1_reanalysis/REPRODUCING_original_study.md`](q1_reanalysis/REPRODUCING_original_study.md), then follow [`REPRODUCING.md`](REPRODUCING.md) sections 1–6.
 
 ## Data and rights: what is in this repository
@@ -88,7 +117,7 @@ From a fresh clone, with Python 3.13 (`pip install -r requirements.txt`) and int
 | **Curated named cases** | 20 declared Question 2 cases and a 420-row Question 1 casebook (public season statistics plus this study's forecasts) | **Yes** (author decision; see [`final_review/REMAINING_BLOCKERS.md`](final_review/REMAINING_BLOCKERS.md)) |
 | **Third-party source data** | Raw MLB Advanced Media tables (MLB Stats API, Baseball Savant / Statcast) and Baseball-Reference WAR files; player-season and feature panels; modelling samples; realized outcomes | **No.** MLB allows "only individual, non-commercial, non-bulk use". Sports Reference bars copying "a materially significant portion" of its data and automated access without written permission. Rebuild scripts: `q1_reanalysis/src/psl/data/` and `reproduce/q2_outcomes.py`. Checksums verify a rebuild. |
 
-The conference asks for a repository "with the data used to conduct the research". Whether this approach satisfies the rule for rights-restricted sources has **not** been confirmed with the organizers. [`DATA.md`](DATA.md) quotes the terms and lists every dataset.
+The conference asks for a repository "with the data used to conduct the research". For external datasets, the organizers asked for instructions to obtain the data in the README; see **Data Sources and Reproduction** above. [`DATA.md`](DATA.md) quotes the terms and lists every dataset.
 
 ## Limitations
 - All evidence is retrospective. The 2026 check covers one already-played season and was inconclusive.

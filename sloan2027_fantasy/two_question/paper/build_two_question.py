@@ -1115,7 +1115,7 @@ def build(blind: bool) -> TQBuilder:
     run_block("data_c", ns)
     if blind:
         repo_sentence = ("Code, the registered protocol and its amendments, aggregate results, figure data, checksums and the web application are in public "
-                         f"repositories whose links are given in the submission form {c('repo')}. Commit identifiers are withheld here for review.")
+                         f"repositories whose links have been provided to the organizers separately and are withheld here for blind review {c('repo')}. Commit identifiers are withheld here for review.")
     else:
         repo_sentence = (f"Code, the registered protocol (commit 91233dd) and its amendments, aggregate results, figure data, checksums and the web application are public "
                          f"{c('repo')}; the canonical study is commit 17da742. An earlier version is available as a preprint {c('preprint')}.")
