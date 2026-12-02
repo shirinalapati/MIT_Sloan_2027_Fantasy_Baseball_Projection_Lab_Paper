@@ -940,8 +940,8 @@ def build(blind: bool) -> TQBuilder:
     b.para(
         f"**Hitters: no.** The direct-model top 150 realized slightly less home-run-plus-steals value than the baseline's "
         f"({Q.dval(H, 'C', 'mean_diff_realised_value', '+.1f', S_['decision'])}; better in {Q.dval(H, 'C', 'seasons_better', '.0f', S_['decision'])} of 5 seasons), and the "
-        f"two rankings shared {Q.dval(H, 'C', 'mean_overlap_with_A', '.0f', S_['decision'])} of their 150 picks. Small accuracy gains for counting categories barely reorder "
-        "the players who matter, and playing time, which every policy forecasts the same way, dominates realized totals. The earlier exploratory backtest of full 5×5 "
+        f"two rankings shared {Q.dval(H, 'C', 'mean_overlap_with_A', '.0f', S_['decision'])} of their 150 picks. Small accuracy gains for season totals barely reordered the top "
+        "hitters. Every policy used the same playing-time inputs (past plate appearances and a projection built from them), so the exercise cannot show how much better playing-time forecasts would change the picks. The earlier exploratory backtest of full 5×5 "
         "value reached the same conclusion: rank agreement improved slightly but the players actually picked were not detectably better (Spearman ρ for hitters "
         f"{num(ns['rho_h_b'], '.3f', S['rv'], S_['decision'])} → {num(ns['rho_h_a'], '.3f', S['rv'], S_['decision'])}).")
 
@@ -951,7 +951,10 @@ def build(blind: bool) -> TQBuilder:
                          f"{Q.dval(Pi, 'C', 'seasons_better', '.0f', 'Box 3')} of 5 seasons (illustrative; partly through innings)."),
         ("Home runs", f"Exit velocity and expected power help a little (typical error {Q.rmse_arrow('hr', 'C vs A', 'Box 3')} HR); Barrel% adds nothing once exit velocity is known."),
         ("Stolen bases", f"Sprint speed adds almost nothing beyond a player's own steal history ({sb_rmse('Box 3')} steals of typical error)."),
-        ("Counting stats", "Playing time dominates; better hitter forecasts barely changed which hitters ranked highest, and none of these metrics predicts playing time."),
+        ("Season totals (home runs and stolen bases)", "Home runs and stolen bases depend on both a player's ability and how often they play. The baseline models already "
+         "account for past playing time (plate appearances in each of the last two seasons) and a projection built from it, while the additional statistics "
+         f"mainly measure hitting and running ability. Although some improved prediction accuracy, they rarely changed which hitters ranked highest (about "
+         f"{Q.dval(H, 'C', 'mean_overlap_with_A', '.0f', 'Box 3')} of the top 150 picks were the same)."),
     ])
 
     # ============================================================================ 7 Discussion
@@ -996,8 +999,8 @@ def build(blind: bool) -> TQBuilder:
         f"{Q.uval('hr', 'C vs A', 'share_helped', '.0%', S_['small'])} of hitter-seasons. For steals the gain was {sb_rmse(S_['small'])} steals of RMSE: detectable in pooled "
         "data, too small to change a draft. For ERA and WHIP the gains were larger, but they apply only to pitchers who threw at least 20 innings the next season, a "
         f"group that lost about a quarter of the pool each year and kept the pitchers with better baseline forecasts (Section {S_['cohorts']}). The selection exercise "
-        "suggests where such gains can matter (pitcher ratios, where skill forecasts favored pitchers who kept their jobs) and where they do not (hitter counting "
-        "categories dominated by playing time). It omits draft position, roster positions, replacement level and in-season management, so it is not evidence that "
+        "suggests where such gains can matter (pitcher ratios, where skill forecasts favored pitchers who kept their jobs) and where they do not (hitter season totals, "
+        "where every policy shared the same playing-time inputs and the top picks barely changed). It omits draft position, roster positions, replacement level and in-season management, so it is not evidence that "
         "anyone wins a league. Finally, every result is retrospective. The 2026 check used forecasts frozen in the workflow before outcomes were downloaded, but the "
         "season had already been played; a genuine verification would freeze 2027 forecasts and the protocol before Opening Day 2027.")
     b.h2("7.5 Target, baseline, model and era conditionality")
