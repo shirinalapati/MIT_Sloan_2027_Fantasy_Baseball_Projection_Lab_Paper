@@ -1010,9 +1010,11 @@ def build(blind: bool) -> TQBuilder:
         "Every result is conditional on the target, the baseline, the population, the estimator and the seasons. The same metric changes role across targets, and "
         "Question 2 shows that the size of a metric's gain also depends on the baseline: against a past-performance baseline, the FIP forecast improved ERA forecasts "
         f"by {cp('era', 'B vs A', S_['conditional'], brackets=False)}; against the earlier linkage's richer baseline, by {D.Fp(Pi, 'ERA', TF, 'fip', sec=S_['conditional'])}. "
-        "Selection's advantage over an all-metric ridge model reflects estimation noise that a tuned elastic net already controls, and broad models won for aggregate "
-        "targets and for ERA and WHIP. Admission was not re-run inside the non-linear models, and the Diagnostic, Context and family labels rest on human choices "
-        "that other analysts could make differently.")
+        "The selected models sometimes outperformed models that included all available statistics, likely because using too many statistics can introduce "
+        "unnecessary noise into predictions. However, a tuned Elastic Net model was already effective at limiting this problem, and models considering a broader "
+        "set of statistics performed better for some outcomes, including ERA and WHIP. We also did not test our feature-selection procedure with more complex, "
+        "non-linear models, so we cannot conclude that it would improve those models. Finally, some decisions about how to classify and group statistics relied "
+        "on researcher judgment, meaning other analysts might make different choices and reach different classifications.")
     run_block("frontoffice", ns)
     b.h2("7.8 Alternative explanations")
     b.bullets([
