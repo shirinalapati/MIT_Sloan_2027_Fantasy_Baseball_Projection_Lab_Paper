@@ -122,3 +122,13 @@ All twelve appear in the main text, Box 1 or the abstract, and none is confined 
 - **Terminology (main text, tables, captions and figure legends):** "two-stage bridge" is now "two-step forecast", "direct admission" is now "direct forecast" (selected statistics added), and "category-history baseline" is now "past-performance baseline". The model codes A–D and the formal definitions are unchanged.
 - **New explanations:** the Introduction's Question 2 now describes the three approaches in plain words. Section 5.4 opens with what each approach receives, how to read a comparison's sign, and that no approach sees anything from the season it predicts.
 - **Unchanged:** results, numbers, formulas and conclusions. Figures 5, 9 and 10 were regenerated from unchanged data, with relabelled legends only. Pytest 16/16. The proof is now 52 pages.
+- **Section 5.4 rewritten** in the author's plain-language text (`48847f2`). The plausibility-screen example was corrected to "speed statistics for home runs" (`313d33f`).
+- **Table 10 (statistics selected for each fantasy category).**
+  - Clearer headings and caption. Statistics selected in the final, full-history window are shown in bold.
+  - A note under the table explains:
+    - that the numbers in parentheses are selection frequencies out of six windows;
+    - why the "selected at least once" list differs from the final Projection count (for home runs, 9 versus 5);
+    - what Projection, Diagnostic and Exclude mean, checked against `engine.py` (Diagnostic and Exclude differ by whether the statistic is a process metric);
+    - what the † history-derived flag means, and that K-BB% shares walks with WHIP but was not flagged under the registered protocol.
+  - **Verified against the results:** the counts (49, 36, 58 and 58 evaluated; 9, 1, 15 and 14 selected at least once), the window counts, and the verdict totals. The final Projection set equals the 2026 selected set for all four categories.
+  - No numbers changed. The ledger re-derives 143 of 143, and pytest passes 16/16.

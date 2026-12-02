@@ -354,10 +354,11 @@ def sel_txt(t):
             "avg_spin": "spin rate", "extension": "extension", "whiff_rate": "whiff rate", "stuff_plus": "Stuff+ (in-house)", "csw_rate": "CSW%",
             "z_contact_pct": "zone-contact rate", "strike_pct": "strike%", "whiff_fb": "fastball whiff rate", "k_bb_vs_rhb": "K-BB% vs RHB",
             "k_bb_vs_lhb": "K-BB% vs LHB"}
+    final = set(Q.selected(t, 2026))
     parts = []
     for f, k in cnt.items():
         lab = nice.get(f, f) + ("†" if f in hd or (t == "hr" and f.startswith("ops_vs")) else "")
-        parts.append(f"{lab} ({k})")
+        parts.append(f"**{lab} ({k})**" if f in final else f"{lab} ({k})")
     return Q.logv(", ".join(parts), Q.F_SETS, f"Table {T['admitted']}", f"admitted:{t}", query=f"target=={t}; selected sets windows 2021-2026",
                   tier="4: nested historical (new direct target); window 2026 = retrospective")
 
@@ -846,7 +847,7 @@ def build(blind: bool) -> TQBuilder:
 
     b.h2("6.3 What the procedure admitted")
     b.para(
-        f"Table {T['admitted']} lists every metric admitted in at least one window. Three patterns stand out. For home runs, the admitted process metrics were exit "
+        f"Table {T['admitted']} lists every statistic selected in at least one window and marks those kept in the final model. Three patterns stand out. For home runs, the admitted process metrics were exit "
         "velocity and expected power (two-year xwOBA or xISO), alongside history-derivative metrics that re-express home runs (ISO, wOBA forms, wRC+ and OPS against "
         "right-handers). Barrel% and hard-hit rate helped alone but were redundant once exit velocity was kept. For steals, the only metric ever admitted was sprint "
         "speed, and only from the 2023 window onward, once the training data reached the seasons around the rule changes. For ERA and WHIP, strikeout rate and K-BB% "
@@ -856,10 +857,23 @@ def build(blind: bool) -> TQBuilder:
     t9 = pd.DataFrame([[f"**{Q.TL[t]}**", Q.logv(str(Q.n_evaluated(t)), Q.F_ELIG, f"Table {T['admitted']}", f"n_eval:{t}"), sel_txt(t),
                         Q.logv(" / ".join(str(int(vc.loc[t].get(v, 0))) for v in ("Projection", "Diagnostic", "Exclude")), Q.F_EVAL, f"Table {T['admitted']}",
                                f"verdicts2026:{t}")]
-                       for t in Q.TARGETS], columns=["Target", "Candidates evaluated", "Admitted metrics (number of windows of 6, 2021–2026)", "Full-history verdicts: Projection / Diagnostic / Exclude"])
-    b.table(t9, "Metrics admitted for each direct target. Windows 2021–2025 are nested historical; the 2026 window uses all outcomes through 2025 and gives the "
-            "full-history verdicts (retrospective). † history-derivative: the metric shares the target's counted events and is not a new process discovery.",
-            widths=[0.6, 0.9, 3.6, 1.45], font=18)
+                       for t in Q.TARGETS], columns=["Prediction target", "Statistics evaluated", "Statistics selected at least once (number of windows selected, out of 6; bold = in the final model)",
+                               "Final classification: Projection / Diagnostic / Exclude"])
+    b.table(t9, "Which statistics the framework selected for each fantasy category. The list shows every statistic selected in at least one of six yearly "
+            "selection windows; the last column classifies all evaluated statistics in the final, full-history window. Windows 2021–2025 are nested historical "
+            "evaluations; the 2026 window uses all outcomes through 2025 and is retrospective, not an independent prospective test.",
+            widths=[1.0, 0.8, 3.3, 1.45], font=18,
+            note="Numbers in parentheses count how many of the six windows (2021–2026) selected each statistic; they are selection frequencies, not "
+                 "percentages, effect sizes or measures of improvement. For example, exit velocity (6) was selected in all six windows and line-drive rate (1) "
+                 "in one. Bold statistics were selected in the final, full-history window; they are exactly the Projection statistics in the last column. The "
+                 "two summaries therefore differ: home runs list nine statistics selected at least once, but only five qualified in the final window. "
+                 "**Projection** (selected for forecasting): passed every requirement, adding repeatable out-of-time accuracy beyond the past-performance "
+                 "baseline without redundancy, instability or harm to large player groups. **Diagnostic** (describes performance; not selected): a process "
+                 "statistic, one measuring how a player performs, such as exit velocity or whiff rate, that failed a requirement or was redundant with a kept "
+                 "statistic from the same family. **Exclude** (not selected): any other statistic that failed. Diagnostic and Exclude differ by the kind of "
+                 "statistic, a human-specified label, not by how close it came. † History-derived: the statistic contains some of the same events used to "
+                 "calculate the target (for home runs, ISO, OPS and wOBA all count home runs), so its gain is not a new source of information. Flags follow the "
+                 "registered protocol; walk-based statistics such as K-BB% share walks with WHIP but were not flagged.")
 
     b.h2("6.4 What the gains look like for individual forecasts")
     ih, isb, ie, iw = (case_idx(t, MEDIAN_RULE) for t in ("hr", "sb", "era", "whip"))
