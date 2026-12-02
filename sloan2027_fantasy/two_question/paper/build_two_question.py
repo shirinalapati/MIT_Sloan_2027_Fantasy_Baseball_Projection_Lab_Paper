@@ -1017,19 +1017,42 @@ def build(blind: bool) -> TQBuilder:
         "on researcher judgment, meaning other analysts might make different choices and reach different classifications.")
     run_block("frontoffice", ns)
     b.h2("7.8 Alternative explanations")
+    b.para("The improvements in forecasting accuracy may have explanations other than the additional statistics providing genuinely new information. "
+           "We examined six possibilities:", keep_next=True)
     b.bullets([
-        f"**A weak baseline.** Question 1 uses a two-year history baseline; Table {T['q1 units']} separates what a third season adds. Question 2 uses a stronger "
-        f"Marcel-style baseline, and the simpler two-year version would have inflated counting-stat gains (Section {S_['reality']}).",
-        "**Selection on the evaluation years.** Nested selection removes it in both questions; its effect on Question 1 was at most about half a percent of RMSE.",
-        "**Re-expressed history.** Some admitted metrics share the target's counted events (ISO for home runs; target-history windows in Question 1). They are flagged, "
-        "and the process-only HR model still beat the baseline.",
-        "**Multiplicity.** Primary families are Holm-adjusted and secondary families BH-adjusted. The direct-target protocol was registered before fitting, but the "
-        "seasons were not new, so the evidence is retrospective.",
-        f"**Season effects and era changes.** Player-cluster intervals describe players within 2021–2025; season-level variation is larger {c('cameron')}. The 2020 "
-        "season was 60 games, and the 2023 rule changes (pitch timer, pickoff limits, larger bases, shift restrictions) changed the steals environment.",
-        "**Survivorship and attrition.** The original samples exclude players who lost their jobs; the direct counting targets keep them, but ERA and WHIP accuracy "
-        "is conditional on pitching at least 20 innings, and those pitchers had better baseline forecasts. Rookies are outside every population.",
+        "**Models that were too simple to begin with.** If the original prediction model is weak, adding a useful statistic might appear to provide a larger "
+        "improvement than it would against a stronger model. Question 1 already accounts for a player's previous two seasons, and "
+        f"Table {T['q1 units']} separately examines the benefit of including a third season. Question 2 uses a stronger, Marcel-style baseline (modeled on "
+        "the Marcel projection system), which considers historical performance and playing-time information. Using a simpler two-year baseline would have "
+        f"made the improvements for home runs and stolen bases appear larger than they actually were (Section {S_['reality']}).",
+        "**Choosing statistics based on the same seasons used to evaluate them.** A model may appear more accurate if it selects statistics using information "
+        "from the seasons on which it is later evaluated. To avoid this, both questions repeat the selection process using only earlier seasons before "
+        "evaluating predictions on later seasons. In Question 1, accounting for this issue changed forecasting error by at most approximately 0.5%.",
+        "**Statistics that repeat information the model already knows.** Some selected statistics partly measure the same events as the outcome being "
+        "predicted. For example, isolated power (ISO) is calculated using extra-base hits and therefore overlaps with home-run production. We identify these "
+        "statistics rather than treating their predictive value as entirely new information. Importantly, a home-run model restricted to statistics describing "
+        "underlying hitting processes still outperformed the baseline, suggesting that the improvements were not solely due to reusing historical outcomes.",
+        "**Finding improvements by testing many statistics.** Evaluating many statistics increases the likelihood that some will appear useful purely by chance, "
+        "even if they do not genuinely improve predictions. To address this, we use two statistical methods that account for multiple comparisons. **Holm's "
+        "method**, used for the primary comparisons, controls the probability of incorrectly declaring at least one statistically significant result across "
+        "the group of tests. **The Benjamini–Hochberg method**, used for secondary comparisons, controls the expected proportion of false positives among the "
+        "results declared statistically significant. This approach applies stricter protection to the study's main conclusions while allowing a broader "
+        "examination of secondary findings. Although the fantasy experiments were specified before their models were fitted, they used seasons already examined "
+        "during the research. Their results should therefore be interpreted as retrospective evidence rather than independent confirmation.",
+        "**Differences between baseball seasons.** Relationships between statistics can change over time. For example, the shortened 2020 season and MLB's 2023 "
+        "rule changes—including larger bases and limits on pitcher disengagements—affected playing conditions and stolen-base opportunities. Our main confidence "
+        "intervals account for variation across players from 2021–2025, but they do not fully capture uncertainty from differences between seasons. As "
+        f"discussed in Reference {c('cameron')}, variation across seasons can be larger than variation estimated by resampling players alone.",
+        "**Excluding players who receive fewer opportunities or leave MLB.** The original studies focus on players who remained eligible for evaluation, "
+        "potentially making forecasting easier by excluding those who lost playing opportunities. The fantasy home-run and stolen-base analyses address this by "
+        "retaining players who did not return the following season. However, ERA and WHIP can only be evaluated for pitchers who recorded at least 20 innings, "
+        "because pitchers without sufficient innings do not have comparable season-level rate outcomes. The baseline forecast these pitchers to perform better "
+        "than those who dropped out, so the reported results may not apply to pitchers with uncertain playing time. Rookies were excluded from all study "
+        "populations.",
     ])
+    b.para("**Overall, these checks suggest that some forecasting improvements reflect useful additional information, but their size and reliability depend on "
+           "the baseline model, evaluation procedure, player population, and season being predicted.** The findings should not be interpreted as proof that the "
+           "selected statistics will improve every future forecast.")
 
     # ============================================================================ 8 Limitations
     b.h1("8. Limitations and reproducibility")
