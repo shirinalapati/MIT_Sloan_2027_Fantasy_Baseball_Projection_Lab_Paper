@@ -715,7 +715,7 @@ def build(blind: bool) -> TQBuilder:
         f"{Q.logv(str(Q.n_evaluated('sb')), Q.F_ELIG, S_['models'], 'n_eval:sb')} for stolen bases, and "
         f"{Q.logv(str(Q.n_evaluated('era')), Q.F_ELIG, S_['models'], 'n_eval:era')} each for ERA and WHIP. Before testing, we excluded statistics already "
         "included in the baseline, duplicate representations of the target's history, and statistics without a plausible relationship to the outcome (such as "
-        "pitching statistics for hitter categories). Some statistics were retained as descriptive context rather than tested as predictors. Three others—xFIP, "
+        "speed statistics for home runs). Some statistics were retained as descriptive context rather than tested as predictors. Three others—xFIP, "
         "SIERA, and maximum exit velocity—could not be evaluated because their required data columns were empty. We also distinguished genuinely additional "
         "information from statistics that partly reflect the same events being predicted. For example, isolated power (ISO) and wOBA can help forecast home "
         "runs, but both already incorporate aspects of a hitter's past offensive production; improvements from these statistics should not be presented as "
