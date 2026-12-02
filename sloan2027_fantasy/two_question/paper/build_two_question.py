@@ -707,7 +707,9 @@ def build(blind: bool) -> TQBuilder:
             "each target) are Holm-adjusted as one family; the rest are secondary (Benjamini–Hochberg within target) or sensitivity analyses.",
             widths=[0.6, 1.3, 2.75, 1.9], font=18)
     b.para(
-        "**Direct forecasts using selected statistics (C).** The third approach asks whether adding baseball statistics directly to a fantasy prediction "
+        "**Direct forecasts using selected statistics (C).** Direct admission (Model C) is the fantasy-category extension of the selected-model framework "
+        "introduced in Question 1. Rather than selecting statistics to predict underlying baseball performance, it applies the same selection procedure "
+        "directly to home runs, stolen bases, ERA, and WHIP. The third approach asks whether adding baseball statistics directly to a fantasy prediction "
         "improves its accuracy. For example, when predicting home runs, does incorporating a hitter's exit velocity or other batting statistics improve on a "
         "forecast already based on past performance? We applied the same statistical selection procedure used in Question 1, repeating the selection process "
         "separately for each fantasy category and historical training period.")
